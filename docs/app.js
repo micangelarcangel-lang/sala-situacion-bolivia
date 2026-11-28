@@ -6,6 +6,24 @@
     ["inc", "Incendios", "fire", "Focos de calor por satélite (NASA FIRMS) y complejos de incendio"], ["seq", "Sequías", "sun", "Índice de sequía SPI por departamento"], ["rio", "Ríos", "water", "Caudales de ríos y riesgo de crecida (modelo GloFAS)"],
     ["ev", "Eventos", "list", "Tabla de todos los eventos con filtros por tipo, departamento y municipio; descarga en CSV/Excel/JSON"], ["rep", "Boletines PDF", "doc", "Archivo de los boletines automáticos: alertas, diarios, semanales, mensuales y reportes preliminares"], ["dat", "Descargas", "db", "Descargar la base de datos completa (CSV, Excel, JSON, GeoJSON)"], ["sal2", "Impacto en salud", "heart", "Vista transversal: víctimas de todos los tipos de evento y contexto de salud de Bolivia", "modulo.html?t=salud"]];
   X.header("index.html");
+  /* Actualización explícita de los datos publicados: los JSON se solicitan con no-store y sello temporal en SALA.cargar. */
+  (function instalarActualizacion() {
+    var host = document.getElementById("hdr");
+    if (!host || document.getElementById("sires-refresh")) return;
+    var bar = document.createElement("div");
+    bar.id = "sires-refresh";
+    bar.style.cssText = "display:flex;justify-content:flex-end;align-items:center;gap:10px;padding:6px max(14px,calc((100vw - 1500px)/2));background:var(--soft);border-bottom:1px solid var(--line);";
+    bar.innerHTML = '<span id="sires-refresh-state" style="font-size:11px;color:var(--mut)">Datos publicados · carga bajo demanda</span><button type="button" class="btn s" id="sires-refresh-btn" style="display:inline-flex;align-items:center;gap:6px">↻ Actualizar datos</button>';
+    host.appendChild(bar);
+    document.getElementById("sires-refresh-btn").addEventListener("click", function () {
+      var b = this, state = document.getElementById("sires-refresh-state");
+      if (b.disabled) return;
+      b.disabled = true; b.textContent = "Actualizando…";
+      state.textContent = "Solicitando nuevamente los datos publicados";
+      /* Recarga completa para reconstruir mapas, gráficos, filtros y módulos con un mismo corte de datos. */
+      var u = new URL(location.href); u.searchParams.set("_actualizar", String(Date.now())); location.replace(u.href);
+    });
+  })();
   var wrap = document.querySelector(".wrap"), IC = {INFO: "info", ALERT: "shield", PULSE: "pulse", MAP: "map", LIST: "list", FIRE: "fire", SUN: "sun", WATER: "water", DL: "dl", DOC: "doc"};
   wrap.innerHTML = wrap.innerHTML.replace(/__I_(\w+)__/g, function (_, k) { return X.ic(IC[k]); });
   function $(id) { return document.getElementById(id); }
