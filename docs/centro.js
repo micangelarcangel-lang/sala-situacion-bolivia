@@ -70,6 +70,15 @@ var CMD = (function () {
   function actual(iso) { var t = typeof iso === "number" ? iso : ms(iso); return t ? X.ago(t) : "sin dato"; }
   function html() {
     var D = T.D, h = "";
+    h += '<header class="ops-head"><div><div class="ops-eyebrow">SALA DE OPERACIONES · BOLIVIA</div><h1>Centro de operaciones</h1><p>Vigilancia integrada de amenazas, eventos y capacidades territoriales.</p></div><div class="ops-clock"><span class="ops-pulse"></span><span>DATOS DEL REPOSITORIO</span><small>La vigencia depende de la última actualización de cada fuente.</small></div></header>';
+    h += '<nav class="ops-launch" aria-label="Módulos operativos">';
+    h += '<a href="index.html#res" class="ops-link"><span class="ops-icon">⌂</span><span><b>Situación nacional</b><small>Resumen, prioridades y tendencias</small></span><span class="ops-arrow">↗</span></a>';
+    h += '<a href="mapa.html" class="ops-link"><span class="ops-icon">◎</span><span><b>Territorio</b><small>Mapa y fichas de 339 municipios</small></span><span class="ops-arrow">↗</span></a>';
+    h += '<a href="modulo.html?t=salud" class="ops-link"><span class="ops-icon">✚</span><span><b>Impacto en salud</b><small>Eventos, víctimas y afectación</small></span><span class="ops-arrow">↗</span></a>';
+    h += '<a href="modulo.html?t=climatológica" class="ops-link"><span class="ops-icon">⌁</span><span><b>Amenazas</b><small>Incendios, clima, agua y geología</small></span><span class="ops-arrow">↗</span></a>';
+    h += '<a href="informes.html" class="ops-link"><span class="ops-icon">▤</span><span><b>Informes</b><small>Generación y archivo de reportes</small></span><span class="ops-arrow">↗</span></a>';
+    h += '<a href="fuentes.html" class="ops-link"><span class="ops-icon">⌘</span><span><b>Fuentes y calidad</b><small>Estado, cobertura y puntos ciegos</small></span><span class="ops-arrow">↗</span></a>';
+    h += '</nav>';
     h += '<div class="cm-top"><div class="cm-parte" id="cmP"></div><div class="cm-fam" id="cmF"></div></div>';
     h += '<div class="cm-tool" id="cmT"><button data-m="conv" class="on" data-tip="Cuántas familias de fuentes independientes tienen señal en cada municipio hoy">Convergencia de fuentes</button><button data-m="risk" data-tip="Índice de riesgo relativo entre los 339 municipios (por validar con el CCES)">Riesgo base</button><button data-m="av" data-tip="Nivel máximo de aviso SENAMHI vigente">Avisos SENAMHI</button><button id="cmBol" data-tip="Volver a la vista de todo el país">Ver toda Bolivia</button><span class="sp"></span><label><input type="checkbox" id="cmFoc"> Focos de calor</label><label><input type="checkbox" id="cmSis" checked> Sismos M≥4</label><label><input type="checkbox" id="cmRio" checked> Ríos</label></div>';
     h += '<div class="cm-main"><div><div class="cm-mw"><div class="cm-map" id="cmMap"></div><div class="cm-lab" id="cmLab"></div></div><div class="cm-leg" id="cmLeg"></div></div>';
