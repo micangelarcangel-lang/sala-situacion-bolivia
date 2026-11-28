@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIRES Bolivia | Centro Integrado de Operaciones</title>
+<style>
+:root{color-scheme:dark;--bg:#08111d;--panel:#101d2c;--panel2:#142438;--line:#24384d;--text:#e8f0f8;--muted:#91a6bb;--cyan:#43c6d9;--blue:#347fc4;--green:#45c58a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#173c5b 0,transparent 48%),var(--bg);color:var(--text);font:14px/1.45 Inter,Segoe UI,Arial,sans-serif;height:100vh;overflow:hidden}
+.top{height:66px;display:flex;align-items:center;gap:18px;padding:0 22px;border-bottom:1px solid var(--line);background:#0b1725ed}
+.brand{display:flex;align-items:center;gap:12px;min-width:270px}.mark{width:38px;height:38px;border:1px solid #39718c;border-radius:11px;display:grid;place-items:center;color:var(--cyan);font-weight:800;font-size:18px;background:linear-gradient(145deg,#163c56,#102235)}h1{font-size:16px;margin:0;letter-spacing:.04em}.sub{font-size:11px;color:var(--muted);margin-top:2px}.topright{margin-left:auto;display:flex;align-items:center;gap:14px}.live{font-size:11px;color:#9de3c0;display:flex;align-items:center;gap:7px}.live:before{content:"";width:7px;height:7px;border-radius:50%;background:#45c58a;box-shadow:0 0 12px #45c58a}
+button{font:inherit;color:inherit;cursor:pointer}.action{border:1px solid var(--line);background:#15273a;border-radius:8px;padding:8px 12px}.action:hover{border-color:var(--cyan);background:#1b344b}
+.layout{height:calc(100vh - 66px);display:grid;grid-template-columns:260px minmax(0,1fr)}aside{background:#0c1826;border-right:1px solid var(--line);overflow:auto;padding:16px 12px}.group{font-size:10px;color:#6f8aa4;letter-spacing:.13em;text-transform:uppercase;font-weight:800;padding:13px 10px 7px}.nav{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:10px;border:1px solid transparent;background:transparent;border-radius:9px;color:#b7c8d8;margin:2px 0}.nav:hover{background:#13263a;color:white}.nav.active{background:linear-gradient(100deg,#153d59,#142c43);border-color:#285675;color:#fff;box-shadow:inset 3px 0 var(--cyan)}.ico{width:24px;height:24px;border-radius:7px;background:#1b3045;color:#7fd5e1;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}.nav small{display:block;color:#7892a9;font-size:10px;margin-top:1px}.sidefoot{margin:18px 6px 5px;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:11px}
+main{min-width:0;display:flex;flex-direction:column}.toolbar{height:52px;display:flex;align-items:center;padding:0 18px;gap:12px;border-bottom:1px solid var(--line);background:#0c1826}.crumb{font-weight:700}.hint{color:var(--muted);font-size:11px}.spacer{flex:1}.framewrap{position:relative;flex:1;min-height:0;background:#eef2f8}.framewrap iframe{width:100%;height:100%;border:0;background:#eef2f8}.loading{position:absolute;inset:0;display:grid;place-items:center;background:#0b1725;color:#a9c0d3;z-index:2;pointer-events:none;opacity:0;transition:opacity .2s}.loading.show{opacity:1}.loader{width:26px;height:26px;border:3px solid #29435a;border-top-color:var(--cyan);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 12px}@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.layout{grid-template-columns:68px minmax(0,1fr)}aside{padding:12px 7px}.group{font-size:0;padding:10px 4px}.nav{justify-content:center;padding:9px 4px}.nav>span:not(.ico){display:none}.sidefoot{display:none}.brand{min-width:0}.brand .sub{display:none}.top{padding:0 12px}.topright .live{display:none}.toolbar{padding:0 10px}}
+</style></head><body>
+<header class="top"><div class="brand"><div class="mark">S</div><div><h1>SIRES BOLIVIA</h1><div class="sub">CENTRO INTEGRADO DE OPERACIONES · VIGILANCIA NACIONAL</div></div></div><div class="topright"><span class="live">CONSOLA DISPONIBLE</span><button class="action" id="reload">↻ Actualizar módulo</button><a class="action" href="index.html" style="text-decoration:none">Vista original ↗</a></div></header>
+<div class="layout"><aside>
+<div class="group">Centro de situación</div>
+<button class="nav active" data-url="index.html#res" data-title="Panorama nacional"><span class="ico">◫</span><span>Panorama nacional<small>Resumen, alertas y eventos</small></span></button>
+<button class="nav" data-url="centro.html" data-title="Centro de operaciones"><span class="ico">⌘</span><span>Centro de operaciones<small>Consola y coordinación</small></span></button>
+<div class="group">Territorio y amenazas</div>
+<button class="nav" data-url="mapa.html" data-title="Mapa territorial"><span class="ico">⌖</span><span>Mapa territorial<small>Capas y eventos geolocalizados</small></span></button>
+<button class="nav" data-url="explorador.html" data-title="Explorador de eventos"><span class="ico">⌕</span><span>Explorador de eventos<small>Consulta y análisis</small></span></button>
+<button class="nav" data-url="geologica.html" data-title="Vigilancia geológica"><span class="ico">◈</span><span>Vigilancia geológica<small>Sismos y amenazas geológicas</small></span></button>
+<button class="nav" data-url="hidrologica.html" data-title="Vigilancia hidrológica"><span class="ico">≋</span><span>Vigilancia hidrológica<small>Ríos, cuencas y crecidas</small></span></button>
+<button class="nav" data-url="climatologica.html" data-title="Vigilancia climatológica"><span class="ico">☼</span><span>Vigilancia climatológica<small>Sequía y variables climáticas</small></span></button>
+<button class="nav" data-url="meteorologica.html" data-title="Vigilancia meteorológica"><span class="ico">☁</span><span>Vigilancia meteorológica<small>Alertas y condiciones del tiempo</small></span></button>
+<div class="group">Salud y respuesta</div>
+<button class="nav" data-url="modulo.html?t=salud" data-title="Vigilancia en salud"><span class="ico">+</span><span>Vigilancia en salud<small>Eventos epidemiológicos</small></span></button>
+<button class="nav" data-url="modulo.html?t=transito" data-title="Tránsito y accidentes"><span class="ico">⇄</span><span>Tránsito y accidentes<small>Hechos viales y víctimas</small></span></button>
+<div class="group">Información y productos</div>
+<button class="nav" data-url="fuentes.html" data-title="Fuentes de información"><span class="ico">◎</span><span>Fuentes de información<small>Procedencia y actualización</small></span></button>
+<button class="nav" data-url="indicadores.html" data-title="Indicadores"><span class="ico">▥</span><span>Indicadores<small>Indicadores y series</small></span></button>
+<button class="nav" data-url="informes.html" data-title="Informes y boletines"><span class="ico">▤</span><span>Informes y boletines<small>Generación de productos</small></span></button>
+<button class="nav" data-url="departamento.html" data-title="Análisis departamental"><span class="ico">⌂</span><span>Análisis departamental<small>Fichas territoriales</small></span></button>
+<div class="sidefoot">Una noticia o alerta no equivale a un incidente confirmado. La verificación y el nivel de confianza deben consultarse en cada registro.</div>
+</aside><main><div class="toolbar"><span class="crumb" id="crumb">Panorama nacional</span><span class="hint">/ Módulo activo</span><span class="spacer"></span><span class="hint" id="moduleState">Cargando…</span></div><div class="framewrap"><div class="loading show" id="loading"><div><div class="loader"></div>Abriendo módulo…</div></div><iframe id="module" title="Módulo SIRES" src="index.html#res"></iframe></div></main></div>
+<script>
+const frame=document.getElementById('module'),loading=document.getElementById('loading'),state=document.getElementById('moduleState'),crumb=document.getElementById('crumb');
+function load(button){document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n===button));const url=button.dataset.url;crumb.textContent=button.dataset.title;state.textContent='Módulo seleccionado';loading.classList.add('show');frame.src=url;}
+document.querySelectorAll('.nav').forEach(b=>b.addEventListener('click',()=>load(b)));
+frame.addEventListener('load',()=>{loading.classList.remove('show');state.textContent='Contenido cargado';});
+document.getElementById('reload').addEventListener('click',()=>{loading.classList.add('show');try{frame.contentWindow.location.reload()}catch(e){frame.src=frame.src}});
+const params=new URLSearchParams(location.search),target=params.get('m');if(target){const b=[...document.querySelectorAll('.nav')].find(x=>x.dataset.url===target);if(b)load(b);}
+</script></body></html>
