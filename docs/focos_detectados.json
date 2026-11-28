@@ -355,12 +355,13 @@
    "La Paz": 3
   },
   "2026-11-28": {
-   "Santa Cruz": 26,
-   "La Paz": 4,
-   "Beni": 7,
-   "Pando": 1,
-   "Tarija": 39,
-   "Potosí": 1
+   "Santa Cruz": 64,
+   "La Paz": 21,
+   "Beni": 113,
+   "Pando": 5,
+   "Tarija": 42,
+   "Potosí": 1,
+   "Cochabamba": 2
   }
  },
  "municipios": {
@@ -1017,26 +1018,26 @@
    "Concepción (Santa Cruz)": 2
   },
   "2026-11-28": {
-   "Yacuiba (Tarija)": 39,
-   "Concepción (Santa Cruz)": 4,
-   "Ascención de Guarayos (Santa Cruz)": 4,
-   "Charagua (Santa Cruz)": 4,
-   "El Puente (Santa Cruz)": 3,
-   "San Javier (Santa Cruz)": 3,
-   "Santa Ana (Beni)": 3,
-   "San Miguel (Santa Cruz)": 2,
-   "Puerto Menor de Rurrenabaque (Beni)": 2,
-   "Ixiamas (La Paz)": 2,
-   "Fernández Alonso (Santa Cruz)": 1,
-   "Santa Rosa (Santa Cruz)": 1,
-   "San Rafael (Santa Cruz)": 1,
-   "San Julián (Santa Cruz)": 1,
-   "Viacha (La Paz)": 1
+   "Yacuiba (Tarija)": 42,
+   "Santa Ana (Beni)": 31,
+   "Exaltación (Beni)": 18,
+   "Reyes (Beni)": 16,
+   "Ixiamas (La Paz)": 16,
+   "San Ignacio (Santa Cruz)": 13,
+   "Puerto Menor de Rurrenabaque (Beni)": 11,
+   "Huacaraje (Beni)": 10,
+   "San Julián (Santa Cruz)": 9,
+   "San Rafael (Santa Cruz)": 7,
+   "Magdalena (Beni)": 7,
+   "San Miguel (Santa Cruz)": 6,
+   "Santa Rosa (Beni)": 6,
+   "Concepción (Santa Cruz)": 5,
+   "Ascención de Guarayos (Santa Cruz)": 5
   }
  },
- "actualizado": "2026-11-28T13:59:53.614269Z",
+ "actualizado": "2026-11-28T21:41:24.367709Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 879,
+ "detecciones_fuera_de_limites": 1000,
  "slack_dia": "2026-11-28"
 }

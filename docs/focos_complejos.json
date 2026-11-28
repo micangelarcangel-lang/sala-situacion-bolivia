@@ -1,11 +1,29 @@
 {
- "actualizado": "2026-11-28T13:59:53.614269Z",
+ "actualizado": "2026-11-28T21:41:24.367709Z",
  "dia": "2026-11-28",
  "complejos": [
   {
-   "n": 15,
-   "frp_mw": 344.0,
-   "lat": -16.313,
+   "n": 34,
+   "frp_mw": 976.0,
+   "lat": -13.634,
+   "lon": -65.954,
+   "departamento": "Beni",
+   "municipio": "Santa Ana",
+   "municipios": [
+    "Santa Ana"
+   ],
+   "bbox": [
+    -65.977,
+    -13.643,
+    -65.944,
+    -13.608
+   ],
+   "id": "2026-11-28:1"
+  },
+  {
+   "n": 19,
+   "frp_mw": 373.8,
+   "lat": -16.314,
    "lon": -61.525,
    "departamento": "Santa Cruz",
    "municipio": "San Miguel",
@@ -13,12 +31,12 @@
     "San Miguel"
    ],
    "bbox": [
-    -61.533,
+    -61.538,
     -16.399,
-    -61.477,
+    -61.476,
     -16.303
    ],
-   "id": "2026-11-28:1"
+   "id": "2026-11-28:2"
   },
   {
    "n": 9,
@@ -36,13 +54,32 @@
     -60.655,
     -17.11
    ],
-   "id": "2026-11-28:2"
+   "id": "2026-11-28:3"
   },
   {
-   "n": 39,
-   "frp_mw": 81.4,
-   "lat": -21.848,
-   "lon": -63.1,
+   "n": 15,
+   "frp_mw": 110.0,
+   "lat": -14.533,
+   "lon": -67.287,
+   "departamento": "Beni",
+   "municipio": "Puerto Menor de Rurrenabaque",
+   "municipios": [
+    "Puerto Menor de Rurrenabaque",
+    "Reyes"
+   ],
+   "bbox": [
+    -67.345,
+    -14.698,
+    -67.129,
+    -14.402
+   ],
+   "id": "2026-11-28:4"
+  },
+  {
+   "n": 42,
+   "frp_mw": 109.2,
+   "lat": -21.849,
+   "lon": -63.102,
    "departamento": "Tarija",
    "municipio": "Yacuiba",
    "municipios": [
@@ -54,7 +91,79 @@
     -63.085,
     -21.836
    ],
-   "id": "2026-11-28:3"
+   "id": "2026-11-28:5"
+  },
+  {
+   "n": 8,
+   "frp_mw": 109.2,
+   "lat": -16.03,
+   "lon": -60.885,
+   "departamento": "Santa Cruz",
+   "municipio": "San Ignacio",
+   "municipios": [
+    "San Ignacio"
+   ],
+   "bbox": [
+    -60.889,
+    -16.032,
+    -60.881,
+    -16.027
+   ],
+   "id": "2026-11-28:6"
+  },
+  {
+   "n": 8,
+   "frp_mw": 86.5,
+   "lat": -16.916,
+   "lon": -60.567,
+   "departamento": "Santa Cruz",
+   "municipio": "San Rafael",
+   "municipios": [
+    "San Rafael"
+   ],
+   "bbox": [
+    -60.59,
+    -16.996,
+    -60.562,
+    -16.904
+   ],
+   "id": "2026-11-28:7"
+  },
+  {
+   "n": 9,
+   "frp_mw": 69.9,
+   "lat": -16.833,
+   "lon": -62.88,
+   "departamento": "Santa Cruz",
+   "municipio": "San Julián",
+   "municipios": [
+    "San Julián"
+   ],
+   "bbox": [
+    -62.917,
+    -16.871,
+    -62.856,
+    -16.808
+   ],
+   "id": "2026-11-28:8"
+  },
+  {
+   "n": 10,
+   "frp_mw": 40.9,
+   "lat": -13.464,
+   "lon": -67.545,
+   "departamento": "La Paz",
+   "municipio": "Ixiamas",
+   "municipios": [
+    "Ixiamas"
+   ],
+   "bbox": [
+    -67.549,
+    -13.47,
+    -67.542,
+    -13.457
+   ],
+   "id": "2026-11-28:9"
   }
  ]
 }
