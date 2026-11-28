@@ -241,8 +241,8 @@ def main():
         try:
             r = fn()
             detalle = str(r)
-            parcial = bool(re.search(r"\\b[1-9]\\d*\\s+(?:PDF\\s+)?con error\\b|\\bfuentes con error\\b", detalle, re.I))
-            m = re.search(r"\\b(\\d+)\\s*/\\s*(\\d+)\\s+fuentes?\\b", detalle, re.I)
+            parcial = bool(re.search(r"\b[1-9]\d*\s+(?:PDF\s+)?con error\b|\bfuentes con error\b", detalle, re.I))
+            m = re.search(r"\b(\d+)\s*/\s*(\d+)\s+fuentes?\b", detalle, re.I)
             if m and int(m.group(1)) < int(m.group(2)):
                 parcial = True
             estado = "parcial" if parcial else "ok"
