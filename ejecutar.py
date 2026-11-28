@@ -5,7 +5,7 @@
 3) Avisa a Slack con el enlace al PDF
 Variables: DATOS_URL (secreto), SLACK_WEBHOOK (secreto), MODO/HORAS (solo ejecución manual), DATOS_FILE (pruebas)
 """
-import os, sys, json, time, urllib.request, urllib.parse, datetime as dt
+import os, sys, json, time, re, urllib.request, urllib.parse, datetime as dt
 from reporte_pdf import cargar_geo, build, agrupar_hechos
 
 DOCS = "docs"
