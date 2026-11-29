@@ -60,6 +60,26 @@
   "enlaces": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVEFzT1RSOVoyVXFVZjZNRFJQR21fTEgwUFNfYzc5dlo2SU12X2NsZDU2eTZLSWZHeUd0NnIteEtHR1g4WkJrMUc3cjJocTZ6X0g2RE1qcHhMRGdqbUM0ZW1vbFdLQS1IbUtoYTB1MnJFbndyUUItYnZQYWJCOVNPRHRpa2NpcGhzX25ONXhzclMyQ0c4SVBxclZmSTBhbGRuT0FtMjdxNDIyc0ZZ?oc=5"
  },
  {
+  "hecho_id": "noticia:fcxpn",
+  "fecha_hora_local": "2026-11-28 15:16",
+  "ts_ms": 1795893400000,
+  "titulo": "Aumento de casos de fiebre hemorrágica por el virus Chapare en La Paz, Bolivia - Atlas Global de Riesgo",
+  "tipo_amenaza": "biológica",
+  "nivel_num": 0,
+  "nivel_preliminar": "verde",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 1,
+  "fuentes": "Atlas Global de Riesgo",
+  "lat": -16.169,
+  "lon": -68.09,
+  "lugar": "La Paz, La Paz",
+  "departamento": "La Paz",
+  "municipio": "Nuestra Señora de La Paz",
+  "enlaces": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQa1h5aERxYkk3VVZCQi1OQnN0VE1TZXpCUXgzWTZWYzlrazIzQmJ2Rm9WTEk3eHJab2dablRlQm5Tb0ljUXNiT3pJYTNXZjUyUDRqdllZT1JfTDhib21Vd2xFRVFXaDlWRjJrR1pjX1NrMFliNDB1ejk5bGNCS0M4MFNsYjVUbjd3cmFLVWIxLVhFb0M5WVdzYWtKNDR1SVZZNG9ER0NLOHRTUQ?oc=5"
+ },
+ {
   "hecho_id": "noticia:j47pot",
   "fecha_hora_local": "2026-11-28 06:57",
   "ts_ms": 1795863470000,
