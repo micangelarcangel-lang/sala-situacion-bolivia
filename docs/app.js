@@ -651,5 +651,12 @@
   X.datos().then(function (d) {
     D = d; derivar(); pie(); var h = (location.hash || "#res").slice(1); mostrar(TABS.some(function (t) { return !t[4] && t[0] === h; }) ? h : "res"); try { interes(); } catch (e) { console.error("interes", e); }
     ayudas();
+    // El sitio es estático: actualiza los JSON publicados, no ejecuta el recolector.
+    var cicloActualizacion = 30 * 60 * 1000;
+    window.setInterval(function () {
+      if (document.visibilityState === "visible") {
+        location.reload();
+      }
+    }, cicloActualizacion);
   }).catch(function (e) { $("heroT").textContent = "No se pudieron cargar los datos: " + e.message; });
 })();
