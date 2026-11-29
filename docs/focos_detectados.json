@@ -362,6 +362,12 @@
    "Tarija": 42,
    "Potosí": 1,
    "Cochabamba": 2
+  },
+  "2026-11-29": {
+   "Santa Cruz": 77,
+   "Beni": 1,
+   "La Paz": 2,
+   "Potosí": 1
   }
  },
  "municipios": {
@@ -1033,11 +1039,26 @@
    "Santa Rosa (Beni)": 6,
    "Concepción (Santa Cruz)": 5,
    "Ascención de Guarayos (Santa Cruz)": 5
+  },
+  "2026-11-29": {
+   "San Miguel (Santa Cruz)": 32,
+   "San Rafael (Santa Cruz)": 16,
+   "Concepción (Santa Cruz)": 11,
+   "San José (Santa Cruz)": 6,
+   "Ascención de Guarayos (Santa Cruz)": 4,
+   "San Ramón (Santa Cruz)": 3,
+   "San Javier (Santa Cruz)": 2,
+   "Ixiamas (La Paz)": 2,
+   "San Matías (Santa Cruz)": 1,
+   "San Julián (Santa Cruz)": 1,
+   "San Andrés (Beni)": 1,
+   "San Ignacio (Santa Cruz)": 1,
+   "San Agustín (Potosí)": 1
   }
  },
- "actualizado": "2026-11-29T02:55:36.649311Z",
+ "actualizado": "2026-11-29T11:42:27.038799Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 936,
+ "detecciones_fuera_de_limites": 987,
  "slack_dia": "2026-11-29"
 }

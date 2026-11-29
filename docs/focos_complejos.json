@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-11-29T02:55:36.649311Z",
- "dia": "2026-11-28",
+ "actualizado": "2026-11-29T11:42:27.038799Z",
+ "dia": "2026-11-29",
  "complejos": [
   {
-   "n": 34,
-   "frp_mw": 976.0,
-   "lat": -13.634,
-   "lon": -65.954,
+   "n": 30,
+   "frp_mw": 894.5,
+   "lat": -13.636,
+   "lon": -65.953,
    "departamento": "Beni",
    "municipio": "Santa Ana",
    "municipios": [
@@ -16,64 +16,9 @@
     -65.977,
     -13.643,
     -65.944,
-    -13.608
+    -13.619
    ],
-   "id": "2026-11-28:1"
-  },
-  {
-   "n": 19,
-   "frp_mw": 373.8,
-   "lat": -16.314,
-   "lon": -61.525,
-   "departamento": "Santa Cruz",
-   "municipio": "San Miguel",
-   "municipios": [
-    "San Miguel"
-   ],
-   "bbox": [
-    -61.538,
-    -16.399,
-    -61.476,
-    -16.303
-   ],
-   "id": "2026-11-28:2"
-  },
-  {
-   "n": 9,
-   "frp_mw": 290.0,
-   "lat": -17.114,
-   "lon": -60.66,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
-   "municipios": [
-    "San Rafael"
-   ],
-   "bbox": [
-    -60.665,
-    -17.117,
-    -60.655,
-    -17.11
-   ],
-   "id": "2026-11-28:3"
-  },
-  {
-   "n": 15,
-   "frp_mw": 110.0,
-   "lat": -14.533,
-   "lon": -67.287,
-   "departamento": "Beni",
-   "municipio": "Puerto Menor de Rurrenabaque",
-   "municipios": [
-    "Puerto Menor de Rurrenabaque",
-    "Reyes"
-   ],
-   "bbox": [
-    -67.345,
-    -14.698,
-    -67.129,
-    -14.402
-   ],
-   "id": "2026-11-28:4"
+   "id": "2026-11-29:1"
   },
   {
    "n": 42,
@@ -91,7 +36,7 @@
     -63.085,
     -21.836
    ],
-   "id": "2026-11-28:5"
+   "id": "2026-11-29:2"
   },
   {
    "n": 8,
@@ -109,49 +54,68 @@
     -60.881,
     -16.027
    ],
-   "id": "2026-11-28:6"
+   "id": "2026-11-29:3"
   },
   {
-   "n": 8,
-   "frp_mw": 86.5,
-   "lat": -16.916,
-   "lon": -60.567,
+   "n": 36,
+   "frp_mw": 102.8,
+   "lat": -16.32,
+   "lon": -61.536,
+   "departamento": "Santa Cruz",
+   "municipio": "San Miguel",
+   "municipios": [
+    "San Miguel"
+   ],
+   "bbox": [
+    -61.565,
+    -16.4,
+    -61.476,
+    -16.283
+   ],
+   "id": "2026-11-29:4"
+  },
+  {
+   "n": 17,
+   "frp_mw": 100.8,
+   "lat": -16.913,
+   "lon": -60.557,
    "departamento": "Santa Cruz",
    "municipio": "San Rafael",
    "municipios": [
     "San Rafael"
    ],
    "bbox": [
-    -60.59,
-    -16.996,
-    -60.562,
-    -16.904
+    -60.579,
+    -16.939,
+    -60.545,
+    -16.907
    ],
-   "id": "2026-11-28:7"
+   "id": "2026-11-29:5"
   },
   {
    "n": 9,
-   "frp_mw": 69.9,
-   "lat": -16.833,
-   "lon": -62.88,
-   "departamento": "Santa Cruz",
-   "municipio": "San Julián",
+   "frp_mw": 83.4,
+   "lat": -14.502,
+   "lon": -67.323,
+   "departamento": "Beni",
+   "municipio": "Reyes",
    "municipios": [
-    "San Julián"
+    "Reyes",
+    "Puerto Menor de Rurrenabaque"
    ],
    "bbox": [
-    -62.917,
-    -16.871,
-    -62.856,
-    -16.808
+    -67.345,
+    -14.531,
+    -67.256,
+    -14.402
    ],
-   "id": "2026-11-28:8"
+   "id": "2026-11-29:6"
   },
   {
-   "n": 10,
-   "frp_mw": 40.9,
-   "lat": -13.464,
-   "lon": -67.545,
+   "n": 11,
+   "frp_mw": 39.1,
+   "lat": -13.463,
+   "lon": -67.546,
    "departamento": "La Paz",
    "municipio": "Ixiamas",
    "municipios": [
@@ -160,10 +124,28 @@
    "bbox": [
     -67.549,
     -13.47,
-    -67.542,
+    -67.543,
     -13.457
    ],
-   "id": "2026-11-28:9"
+   "id": "2026-11-29:7"
+  },
+  {
+   "n": 9,
+   "frp_mw": 25.4,
+   "lat": -16.418,
+   "lon": -62.185,
+   "departamento": "Santa Cruz",
+   "municipio": "Concepción",
+   "municipios": [
+    "Concepción"
+   ],
+   "bbox": [
+    -62.19,
+    -16.42,
+    -62.179,
+    -16.413
+   ],
+   "id": "2026-11-29:8"
   }
  ]
 }

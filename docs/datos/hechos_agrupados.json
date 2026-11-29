@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:1jbv3sj",
+  "fecha_hora_local": "2026-11-29 00:08",
+  "ts_ms": 1795925293000,
+  "titulo": "Bolivia — Gobernación de La Paz moviliza maquinaria para atender la emergencia por inundaciones en Tipuani - Prensa Mercosur",
+  "tipo_amenaza": "hidrológica",
+  "nivel_num": 1,
+  "nivel_preliminar": "amarilla",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 5,
+  "fuentes": "ABI - Agencia Boliviana de Información; El Diario - Bolivia; Opinión Bolivia; Prensa Mercosur; Red Uno",
+  "lat": -16.169,
+  "lon": -68.09,
+  "lugar": "La Paz, La Paz",
+  "departamento": "La Paz",
+  "municipio": "Nuestra Señora de La Paz",
+  "enlaces": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPMFJDNXF4ck50YWIzT2hwQkx0Y1hWUHU2ZG43QnpKUnhxN3pfczZGWGtNWnJaWmM3U1ZtZmNUT185bUxTWHM2ZWhPQ0JrMjlzS2U4Y0J0WTBHcllPNjVBblczeGNrUFRvSmdvNThYTm1FYzlNTlV5c2p5Zm52eGV5RHdpOS02MURpM2RRMFNMdWU1clgzaGVUNHFybks4M202by11UEppYW9DbzVPdF82aVQ1UDFPWVVOcFNVaVZYa3VlNkgxRmFReFlUQ0c1T1JnMHM2akxIZlA1Wmc?oc=5 | https://news.google.com/rss/articles/CBMitAFBVV95cUxQTzFZamlVbE01UC1fMjRJTmtUcTdXTGMteTNHRVlfQ1pONng5R19pMjc0MnFSeVM1c0x5N2lFUmlLSnA3eWtyR0JHUjVHOEE4Ul9GR2VMZ0xWbVZveV9PZzRqNFRxQ1J4Ni02cXFhNWZNbEFGd1JUNlhZWGdEQkdQM28yajZXYVB2MFdOenFnRWJqRjgtblRmSEhpaXhWNExQT0tHTjRyeUh3NEhiZkx2MG1yQy0?oc=5 | https://news.google.com/rss/articles/CBMi8gFBVV95cUxNelBSQTAtRHpzQ0JOeGw5WWNYM2JybHA1eGtldTI1WjRPWnViMXo2bEc2Ui01OXJFeXlHYS1FQnlER0pPSEsxVk0tX0phcXB1Sko0ZWNaNkxvMmNXTG1pLWVyTHc1ZEhjSGViOHRpbEYwZnpsNkR3T0pjVFFRUjNqenU3b0lLc19mNjNEY0lkd0Y1SnFnV1pvRWduQ2VOOFotX1ZXYXc2SEY0TE5xcGpRVjJVb1NydGRvRm5jRkRkTG85eWJpOXBGMU5xU19wcG93QndROS1HTnJSWnlESGo0amxYOHVmWDlOT3NYYTVMV2Jvd9IB8gFBVV95cUxNelBSQTAtRHpzQ0JOeGw5WWNYM2JybHA1eGtldTI1WjRPWnViMXo2bEc2Ui01OXJFeXlHYS1FQnlER0pPSEsxVk0tX0phcXB1Sko0ZWNaNkxvMmNXTG1pLWVyTHc1ZEhjSGViOHRpbEYwZnpsNkR3T0pjVFFRUjNqenU3b0lLc19mNjNEY0lkd0Y1SnFnV1pvRWduQ2VOOFotX1ZXYXc2SEY0TE5xcGpRVjJVb1NydGRvRm5jRkRkTG85eWJpOXBGMU5xU19wcG93QndROS1HTnJSWnlESGo0amxYOHVmWDlOT3NYYTVMV2Jvdw?oc=5"
+ },
+ {
   "hecho_id": "noticia:ce1usd",
   "fecha_hora_local": "2026-11-28 20:48",
   "ts_ms": 1795913285000,
@@ -38,26 +58,6 @@
   "departamento": "Oruro",
   "municipio": "Oruro",
   "enlaces": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQVEFzT1RSOVoyVXFVZjZNRFJQR21fTEgwUFNfYzc5dlo2SU12X2NsZDU2eTZLSWZHeUd0NnIteEtHR1g4WkJrMUc3cjJocTZ6X0g2RE1qcHhMRGdqbUM0ZW1vbFdLQS1IbUtoYTB1MnJFbndyUUItYnZQYWJCOVNPRHRpa2NpcGhzX25ONXhzclMyQ0c4SVBxclZmSTBhbGRuT0FtMjdxNDIyc0ZZ?oc=5"
- },
- {
-  "hecho_id": "noticia:lrdhk4",
-  "fecha_hora_local": "2026-11-28 06:59",
-  "ts_ms": 1795863553000,
-  "titulo": "Movilizan maquinaria a Tipuani tras declarar desastre por inundaciones - El Diario - Bolivia",
-  "tipo_amenaza": "hidrológica",
-  "nivel_num": 1,
-  "nivel_preliminar": "amarilla",
-  "fallecidos_max": 0,
-  "heridos_max": 0,
-  "cifras_discrepantes": "no",
-  "n_notas": 3,
-  "fuentes": "EL DÍA - Noticias de Bolivia para el mundo; El Diario - Bolivia; Red Uno",
-  "lat": -15.59,
-  "lon": -68.057,
-  "lugar": "Tipuani, La Paz",
-  "departamento": "La Paz",
-  "municipio": "Tipuani",
-  "enlaces": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTzFZamlVbE01UC1fMjRJTmtUcTdXTGMteTNHRVlfQ1pONng5R19pMjc0MnFSeVM1c0x5N2lFUmlLSnA3eWtyR0JHUjVHOEE4Ul9GR2VMZ0xWbVZveV9PZzRqNFRxQ1J4Ni02cXFhNWZNbEFGd1JUNlhZWGdEQkdQM28yajZXYVB2MFdOenFnRWJqRjgtblRmSEhpaXhWNExQT0tHTjRyeUh3NEhiZkx2MG1yQy0?oc=5 | https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRlRrcWdLV0hudmVmeGhMQmFpSGpocGdpTW1YR1oxdW93N19zM3FFZ1gtX2lDM29tcmgzczNJZWR2bHlROTkzS0tMam9TQUtrU2ZrQU54eG1aM3FpNGJaLXlnQlFOLVZXbkZXeExHNFVpczVHZ2dwbHpoYURjZmxsRVJ3czZfZjF0cjJOS2d2Mmc5Z1ZjVXo5Tms2clZpUDNGbEY4YVRjdVNZQUhjSWNTV2RaNzI5dWRMdk9F?oc=5 | https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS0N1azM5a3JZVG1WeXRSVzg2VGthU19YbnJzWFFrTzV1ZmJKaWYtYnoySlFTVkt4WGdXRnJHa042VjhqWm50STdNdFlPRlZrcW9UZFlsZG42c3hDSW9xdnpuZkhwRVFvNFZvSjlsNDZTVUwydE1lbHpTZHllS3FKd2ZrWmp2NXJPTThNRXA2bEFXX1g3bUpzRV84Rjlsd050VWUtNmQyMk8?oc=5"
  },
  {
   "hecho_id": "noticia:j47pot",
@@ -258,6 +258,26 @@
   "departamento": "Tarija",
   "municipio": "Tarija",
   "enlaces": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPVkF1QTdHMHdkMmtMTW9hSkROOFRQNklQdGFNWE5JMzAtTHV3enpUY3FOSmEyRmpBNU1Ya1JaS0dNT2lrT0laQnM0VEVNMGxpSE9CZWRFZlBiaXh5clVXaWFLUlE5Qkk0SVFSLV90V1pvMjdVWmV0bklhaGEtVEc0R3lSM1p2Y1hVaG1ZUU9WUncwZVlIcjBDdDQ5d2ZJcmV1eUJzblNtdzFZeWc1TVhvZzM1bEVLRVBHdS1yMVI2ZWlTSTh1MGlYdjRKSnJKRUZoM01QSg?oc=5"
+ },
+ {
+  "hecho_id": "noticia:wva0of",
+  "fecha_hora_local": "2026-11-27 09:37",
+  "ts_ms": 1795786656000,
+  "titulo": "Tipuani queda nuevamente bajo el agua y declara desastre por las inundaciones - EL DÍA - Noticias de Bolivia para el mundo",
+  "tipo_amenaza": "hidrológica",
+  "nivel_num": 1,
+  "nivel_preliminar": "amarilla",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 2,
+  "fuentes": "EL DÍA - Noticias de Bolivia para el mundo; Red Uno",
+  "lat": -15.59,
+  "lon": -68.057,
+  "lugar": "Tipuani, La Paz",
+  "departamento": "La Paz",
+  "municipio": "Tipuani",
+  "enlaces": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNRlRrcWdLV0hudmVmeGhMQmFpSGpocGdpTW1YR1oxdW93N19zM3FFZ1gtX2lDM29tcmgzczNJZWR2bHlROTkzS0tMam9TQUtrU2ZrQU54eG1aM3FpNGJaLXlnQlFOLVZXbkZXeExHNFVpczVHZ2dwbHpoYURjZmxsRVJ3czZfZjF0cjJOS2d2Mmc5Z1ZjVXo5Tms2clZpUDNGbEY4YVRjdVNZQUhjSWNTV2RaNzI5dWRMdk9F?oc=5 | https://news.google.com/rss/articles/CBMiqAFBVV95cUxPS0N1azM5a3JZVG1WeXRSVzg2VGthU19YbnJzWFFrTzV1ZmJKaWYtYnoySlFTVkt4WGdXRnJHa042VjhqWm50STdNdFlPRlZrcW9UZFlsZG42c3hDSW9xdnpuZkhwRVFvNFZvSjlsNDZTVUwydE1lbHpTZHllS3FKd2ZrWmp2NXJPTThNRXA2bEFXX1g3bUpzRV84Rjlsd050VWUtNmQyMk8?oc=5"
  },
  {
   "hecho_id": "noticia:18cdk4e",
@@ -6250,14 +6270,14 @@
   "fallecidos_max": 0,
   "heridos_max": 0,
   "cifras_discrepantes": "no",
-  "n_notas": 13,
-  "fuentes": "ABI - Agencia Boliviana de Información; Cityenlinea; El Mundo Bolivia; Infobae; Opinión Bolivia; Portuguesa Reporta; Prensa Mercosur; Reconquista Radios; Red Uno; Visión 360",
+  "n_notas": 10,
+  "fuentes": "Cityenlinea; El Mundo Bolivia; Infobae; Portuguesa Reporta; Prensa Mercosur; Reconquista Radios; Visión 360",
   "lat": -16.169,
   "lon": -68.09,
   "lugar": "La Paz, La Paz",
   "departamento": "La Paz",
   "municipio": "Nuestra Señora de La Paz",
-  "enlaces": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNU2lBT0tnd2dvQXhFX3ZxS3JGQmlkNmo0V24zRmpONjhzdElmREpIRHdCMVgtcWYxQWIySGtCeWxkNFNlTDVhWjY2ai0yVkxRR2c2eGt5OXo2OU9UcWlWeE53LWFlWlFER2RFZGg2eWUzV1FKV1U2eTAxRkpwbGVwcDBRaWktc2hESmVPdg?oc=5 | https://news.google.com/rss/articles/CBMirwFBVV95cUxNeG9TWTBpcXVSZWdCc1doYVNRLURoRmRmQjNUOVBnVHVvRjZ3cWhlVjRPS1RKYTlxMWxXMFV1Z2xGVzlXdkNXZTEwMll6T2tWZlRaWE1kUDhlTnFiblpCTGhzVWJqYlZzYVRkUGd2VFJfbUlNMGxiNExpTEpLUHZNS0laSTVKbENQaEhlS3dTSk9kY05HQURBcUlIRVZrOWtnZFQyMkxvTllycW1tWXZv?oc=5 | https://news.google.com/rss/articles/CBMi8gFBVV95cUxNelBSQTAtRHpzQ0JOeGw5WWNYM2JybHA1eGtldTI1WjRPWnViMXo2bEc2Ui01OXJFeXlHYS1FQnlER0pPSEsxVk0tX0phcXB1Sko0ZWNaNkxvMmNXTG1pLWVyTHc1ZEhjSGViOHRpbEYwZnpsNkR3T0pjVFFRUjNqenU3b0lLc19mNjNEY0lkd0Y1SnFnV1pvRWduQ2VOOFotX1ZXYXc2SEY0TE5xcGpRVjJVb1NydGRvRm5jRkRkTG85eWJpOXBGMU5xU19wcG93QndROS1HTnJSWnlESGo0amxYOHVmWDlOT3NYYTVMV2Jvd9IB8gFBVV95cUxNelBSQTAtRHpzQ0JOeGw5WWNYM2JybHA1eGtldTI1WjRPWnViMXo2bEc2Ui01OXJFeXlHYS1FQnlER0pPSEsxVk0tX0phcXB1Sko0ZWNaNkxvMmNXTG1pLWVyTHc1ZEhjSGViOHRpbEYwZnpsNkR3T0pjVFFRUjNqenU3b0lLc19mNjNEY0lkd0Y1SnFnV1pvRWduQ2VOOFotX1ZXYXc2SEY0TE5xcGpRVjJVb1NydGRvRm5jRkRkTG85eWJpOXBGMU5xU19wcG93QndROS1HTnJSWnlESGo0amxYOHVmWDlOT3NYYTVMV2Jvdw?oc=5"
+  "enlaces": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNU2lBT0tnd2dvQXhFX3ZxS3JGQmlkNmo0V24zRmpONjhzdElmREpIRHdCMVgtcWYxQWIySGtCeWxkNFNlTDVhWjY2ai0yVkxRR2c2eGt5OXo2OU9UcWlWeE53LWFlWlFER2RFZGg2eWUzV1FKV1U2eTAxRkpwbGVwcDBRaWktc2hESmVPdg?oc=5 | https://news.google.com/rss/articles/CBMirwFBVV95cUxNeG9TWTBpcXVSZWdCc1doYVNRLURoRmRmQjNUOVBnVHVvRjZ3cWhlVjRPS1RKYTlxMWxXMFV1Z2xGVzlXdkNXZTEwMll6T2tWZlRaWE1kUDhlTnFiblpCTGhzVWJqYlZzYVRkUGd2VFJfbUlNMGxiNExpTEpLUHZNS0laSTVKbENQaEhlS3dTSk9kY05HQURBcUlIRVZrOWtnZFQyMkxvTllycW1tWXZv?oc=5 | https://news.google.com/rss/articles/CBMi5wFBVV95cUxNR3VHXzlzM3FScDJhREJPcnpXdXpGX2RFbmROTXNFTXkyd3Zwd2E4c0oxY0J5T0RBS0UwaGhCQVo5SjdaVWdUU25vOWUtSG1hak94MmhrLWg0c1hyZE5YVGtqRzRxZG15bkw3LTFORlFKMmhtNENISGREMkFtRlpFSUoyMnExOEMya2FCaTJGWXdJOUU4My1PLWdrNEhQcVJMLUNkZFJyMG9JSklnZEFoVTlPblV0dGEzSWxISUc5TnBWelYySF83Y05TbmhIVU5QNjE5RHZCYjlOU1pzanFsSWdhZVZ5YWc?oc=5"
  },
  {
   "hecho_id": "noticia:13t9yo2",
