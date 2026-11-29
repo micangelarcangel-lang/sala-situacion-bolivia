@@ -28,6 +28,8 @@ var CMD = (function () {
     T.lista.forEach(function (m) { idx[m.n + " (" + m.d + ")"] = m; SG[m.k] = vacio(); });
     /* institucional: avisos SENAMHI vigentes hoy (inicio <= hoy <= fin) con municipios ubicados */
     T.avisos.forEach(function (a) {
+      /* Excluir avisos ya vencidos o marcados explícitamente como no vigentes. */
+      if ((a.fin && a.fin < HOY) || a.vigente === false) return;
       if (a.inicio > HOY) { NO.proximos++; return; }
       NO.vigentes++; NO.maxNiv = Math.max(NO.maxNiv, a.nivel_num != null ? a.nivel_num : -1);
       var mm = (a.municipios || []).map(function (z) { return idx[z]; }).filter(Boolean);
