@@ -89,6 +89,7 @@ var HID = (function () {
       a._ms = Object.keys(ms); a._cu = a._b.length ? uniq(a._b.map(function (b) { return b.cu; }).filter(Boolean)) : cuencas(a); return a;
     }).sort(function (a, b) { return (b.publicada || "").localeCompare(a.publicada || ""); });
     AV.forEach(function (a, i) { a._i = i; });
+    if (st.p === "vig" && !AV.some(vig)) st.p = 30;   /* sin avisos vigentes hoy: se parte de los últimos 30 días para que el mapa no quede vacío */
     ST = ((D.caudales || {}).puntos) || [];
     var R = /río|rio|inundaci|riada|desborde|crecida|mazamorra|cauce|lluvia/i;
     PR = D.ev.filter(function (e) { return e.categoria === "hidrológica" && e.origen === "prensa" && ((e.departamentos && e.departamentos.length) || e.lat != null) && R.test(e.titulo); });

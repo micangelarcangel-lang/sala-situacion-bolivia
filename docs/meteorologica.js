@@ -87,6 +87,7 @@ var MET = (function () {
       a._ms = (a.municipios || []).map(claveMun).filter(function (k) { return k && T.M[k]; }); return a;
     }).sort(function (a, b) { return (b.publicada || "").localeCompare(a.publicada || ""); });
     AV.forEach(function (a, i) { a._i = i; });
+    if (st.p === "vig" && !AV.some(vig)) st.p = 30;   /* sin avisos vigentes hoy: se parte de los últimos 30 días para que el mapa no quede vacío */
     FC = D.ev.filter(function (e) { return e.categoria === "meteorológica" && e.origen === "modelo"; }).sort(function (a, b) { return a.ts - b.ts; });
     var R = /granizada|helada|nevada|lluvia|tormenta|vient|temporal|ola de (fr[ií]o|calor)|sequ[ií]a|descenso|ascenso|r[aá]faga/i;
     PR = D.ev.filter(function (e) { return e.categoria === "meteorológica" && e.origen === "prensa" && ((e.departamentos && e.departamentos.length) || e.lat != null) && R.test(e.titulo); }).map(function (e) { e._k = clasifica(e.titulo); return e; });

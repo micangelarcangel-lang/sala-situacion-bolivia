@@ -232,7 +232,7 @@ var MAPAZ = (function () {
     (lista || []).forEach(function (a) { if (!ult || (a.publicada || "") > (ult.publicada || "")) ult = a; if ((a.fin || "") >= d30) n30++; });
     var f = function (x) { return new Date(x + "T12:00:00").toLocaleDateString("es-BO", {day: "numeric", month: "short"}).replace(/\./g, ""); };
     var hace = ult ? Math.max(0, Math.round((Date.parse(hoy + "T12:00:00") - Date.parse(ult.fin + "T12:00:00")) / 864e5)) : 0;
-    return '<b>No hay avisos vigentes hoy en la lista oficial del SENAMHI.</b>' + (ult ? ' Último aviso: N° ' + esc(ult.numero || "") + ' · ' + esc(ult.fenomeno || String(ult.titulo || "").replace(/^[^—]*—\s*/, "")) + ' · ' + (ult.inicio === ult.fin ? f(ult.inicio) : f(ult.inicio) + " – " + f(ult.fin)) + ' (terminó hace ' + hace + ' d). Hubo ' + n30 + ' en los últimos 30 días: use «30 días» para verlos.' : '') +
+    return '<b>No hay avisos vigentes hoy en la lista oficial del SENAMHI.</b>' + (ult ? ' Último aviso: N° ' + esc(ult.numero || "") + ' · ' + esc(ult.fenomeno || String(ult.titulo || "").replace(/^[^—]*—\s*/, "")) + ' · ' + (ult.inicio === ult.fin ? f(ult.inicio) : f(ult.inicio) + " – " + f(ult.fin)) + ' (terminó hace ' + hace + ' d). Hubo ' + n30 + ' en los últimos 30 días; por eso el mapa parte de «30 días».' : '') +
       (h != null ? ' <i>Lista leída hace ' + (h < 1 ? 'menos de 1' : h) + ' h' + (h >= 4 ? ': la actualización automática se demora y un aviso emitido en las últimas horas puede no aparecer aún' : '') + '.</i>' : '');
   }
   /* ---------- iconos: cada clase tiene forma y color propios (los peligros son círculos o triángulos; los servicios, formas con glifo) ---------- */
