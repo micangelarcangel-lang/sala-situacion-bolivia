@@ -1,0 +1,7 @@
+{
+ "actualizado": null,
+ "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
+ "aviso": "Aún no se ha ejecutado el ajuste a vías (derrumbes_via.py corre en GitHub Actions). Mientras tanto los derrumbes se dibujan en su coordenada aproximada.",
+ "estado": {"candidatos": 0, "consultados": 0, "ajustados": 0, "sin_via": 0, "errores": 0, "ultimo_error": ""},
+ "items": {}
+}

@@ -16,3 +16,8 @@
 #mVi button.on{background:#1d6fb8;color:#fff;border-color:#1d6fb8}
 #mVi button:disabled{opacity:.45;cursor:not-allowed}
 #mVi label{display:flex;gap:6px;align-items:center}
+.vi-dep{max-width:620px}
+.vi-dt{border-collapse:collapse;width:100%;font-size:12.5px}.vi-dt th{text-align:left;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);padding:3px 8px 4px 0;font-weight:700}
+.vi-dt td{padding:3px 8px 3px 0;border-top:1px solid var(--line);white-space:nowrap}.vi-dt small{color:var(--mut)}
+.vi-ar{width:15px;height:15px;vertical-align:-3px;color:#2bd4d6;margin-right:2px}
+.vi-bar{display:inline-block;width:64px;height:7px;border-radius:4px;background:rgba(128,150,180,.25);vertical-align:1px;overflow:hidden}.vi-bar i{display:block;height:100%;background:linear-gradient(90deg,#9fb6d9,#e8f1ff);border-radius:4px}

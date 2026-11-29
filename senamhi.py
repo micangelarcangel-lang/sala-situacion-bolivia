@@ -198,18 +198,19 @@ def actualizar(docs, max_nuevos=60, geo=None):
         a["vigente"] = f["fin"] >= hoy
         a["nivel_num"] = NIV[f["nivel"]]
         alertas.append(a)
-    n_meteo, err_meteo = 0, ""
+    n_meteo, err_meteo, vistos = 0, "", set()
     try:
-        for a in avisos_meteo(previo, geo):
+        for a in avisos_meteo(previo, geo, limite=40):
             m = re.search(r"N°\s*(\d+)\s*/\s*(\d+)", a["titulo"])
             a["numero"] = f"{int(m.group(1))}/{m.group(2)}" if m else ""
             a["vigente"] = a["fin"] >= hoy
             a["nivel_num"] = NIV.get(a["nivel"], 0)
-            alertas.append(a); n_meteo += 1
+            alertas.append(a); n_meteo += 1; vistos.add(a["pdf"])
     except Exception as e:
         err_meteo = type(e).__name__ + ": " + str(e)[:80]
-        # conserva los meteorológicos ya guardados si falla la consulta
-        alertas += [dict(v, vigente=v.get("fin", "") >= hoy) for v in previo.values() if v.get("tipo") == "meteorológica"]
+    # historial: los avisos meteorológicos ya guardados que ya no figuran entre los últimos de la lista (o todos, si la consulta falló) se conservan
+    prev_m = sorted((v for v in previo.values() if v.get("tipo") == "meteorológica" and v.get("pdf") not in vistos), key=lambda x: x.get("publicada", ""), reverse=True)[:300]
+    alertas += [dict(v, vigente=v.get("fin", "") >= hoy) for v in prev_m]
     alertas.sort(key=lambda x: x["publicada"], reverse=True)
     json.dump({"actualizado": datetime.datetime.utcnow().isoformat() + "Z", "fuente": BASE + "alertas2.php", "alertas": alertas},
               open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

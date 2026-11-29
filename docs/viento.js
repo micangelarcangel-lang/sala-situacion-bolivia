@@ -4,7 +4,8 @@
    NO son observaciones: es un modelo de ~1° que no resuelve valles ni montañas. Sin dato = sin dibujo (nunca se inventa).
    Partículas: canvas propio sobre el mapa; las partículas viven en pantalla y leen el viento de una rejilla de pantalla que se recalcula al mover el mapa o cambiar la hora.
    Nubosidad: capa de imagen del mapa (canvas), interpolada con bicúbica en el espacio y, entre horas, siguiendo el viento a 10 m (aproximación visual).
-   Con «movimiento reducido» (sistema o Apariencia) no hay partículas: solo flechas estáticas. */
+   Con «movimiento reducido» (sistema o Apariencia) no hay partículas: solo flechas estáticas.
+   Recorte: si el módulo pasa los departamentos (o.deps), nubes y partículas se dibujan SOLO dentro de Bolivia (sin el cuadrado de la rejilla) y se resume el viento y la nubosidad por departamento. */
 var VIENTO = (function () {
   "use strict";
   var LA0 = -23.5, LO0 = -70.5, NY = 16, NX = 15, LA1 = LA0 + NY - 1, LO1 = LO0 + NX - 1, LOTE = 80, KEY = "sala_viento_v1", TTL = 60 * 6e4, HMS = 36e5, FS = 6, G = 12;
@@ -16,7 +17,7 @@ var VIENTO = (function () {
     dark: [[0, [62, 199, 240]], [12, [143, 227, 247]], [25, [242, 251, 255]], [40, [255, 211, 122]], [60, [255, 159, 28]]],
     light: [[0, [31, 111, 148]], [15, [23, 59, 107]], [30, [122, 47, 109]], [50, [181, 57, 15]], [60, [181, 57, 15]]]
   };
-  var NB = 13, BIN = 5, LUT = [], CVN = null, CXN = null, WC = 360, HC = 0, LATF = null, LONC = null;
+  var NB = 13, BIN = 5, LUT = [], CVN = null, CXN = null, WC = 540, HC = 0, LATF = null, LONC = null, MY0 = 0, MY1 = 0, DEPS = [], MASK = null, MASKB = null, CLIP = null, DEPST = null, depT = 0;
   var P = {n: 0, x: null, y: null, a: null, m: null, seg: [], cnt: null}, GW = 0, GH = 0, GU = null, GV = null, OUT = [0, 0, 0];
   var pend = {g: 0, n: 0, ui: 0, ro: 0};
 
@@ -137,9 +138,9 @@ var VIENTO = (function () {
   }
   /* valores en un punto (para popup y ficha): {sp km/h, ms, dr (grados de donde viene), hacia, c %, ms epoch} o null */
   function en(lat, lon, th) {
-    if (D.estado !== "ok") return null; th = cl(th == null ? S.th : th, 0, D.H - 1); var o = [0, 0]; if (!uvEn(lat, lon, th, o)) return null;
+    if (D.estado !== "ok") return null; th = cl(th == null ? S.th : th, 0, D.H - 1); var o = [0, 0]; if (!dentroBol(lat, lon) || !uvEn(lat, lon, th, o)) return null;
     var sp = Math.hypot(o[0], o[1]), dr = (Math.atan2(-o[0], -o[1]) * 180 / Math.PI + 360) % 360, c = nubeEn(lat, lon, th);
-    return {sp: sp, ms: sp / 3.6, dr: dr, hacia: (dr + 180) % 360, c: c === c ? c : null, t: D.ts[0] + th * HMS};
+    return {sp: sp, ms: sp / 3.6, dr: dr, hacia: (dr + 180) % 360, c: c === c ? c : null, t: D.ts[0] + th * HMS, dep: deptEn(lat, lon)};
   }
   function serie(lat, lon) {
     if (D.estado !== "ok") return null; var r = {t: [], sp: [], dr: [], c: []}, h;
@@ -149,9 +150,9 @@ var VIENTO = (function () {
 
   /* ---------- rejilla de pantalla (viento en px: u a la derecha, v hacia arriba) ---------- */
   function rejillaPantalla() {
-    pend.g = 0; if (!map || D.estado !== "ok" || !W) return;
+    pend.g = 0; if (!map || D.estado !== "ok" || !W) return; preparaMascara(); construyeClip();
     GW = Math.ceil(W / G) + 2; GH = Math.ceil(H / G) + 2; if (!GU || GU.length !== GW * GH) { GU = new Float32Array(GW * GH); GV = new Float32Array(GW * GH); }
-    var i, j, ll, o = OUT; for (j = 0; j < GH; j++) for (i = 0; i < GW; i++) { ll = map.unproject([i * G, j * G]); if (uvEn(ll.lat, ll.lng, S.th, o)) { GU[j * GW + i] = o[0]; GV[j * GW + i] = o[1]; } else { GU[j * GW + i] = NaN; GV[j * GW + i] = NaN; } }
+    var i, j, ll, o = OUT; for (j = 0; j < GH; j++) for (i = 0; i < GW; i++) { ll = map.unproject([i * G, j * G]); if (dentroBuf(ll.lat, ll.lng) && uvEn(ll.lat, ll.lng, S.th, o)) { GU[j * GW + i] = o[0]; GV[j * GW + i] = o[1]; } else { GU[j * GW + i] = NaN; GV[j * GW + i] = NaN; } }
   }
   function enPantalla(x, y, o) {
     var gx = x / G, gy = y / G, i = Math.floor(gx), j = Math.floor(gy); if (i < 0 || j < 0 || i >= GW - 1 || j >= GH - 1) return false;
@@ -164,7 +165,7 @@ var VIENTO = (function () {
   function dimensiona() {
     if (!map || !cv) return; var c = map.getContainer(); W = c.clientWidth; H = c.clientHeight; dpr = Math.min(2, window.devicePixelRatio || 1);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + "px"; cv.style.height = H + "px"; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = cl(Math.round(W * H / 260), 700, 5200); if (lento) n = Math.max(600, Math.round(n * Math.pow(.8, lento)));
+    var n = cl(Math.round(W * H / (DEPS.length ? 380 : 260)), 600, 5200); if (lento) n = Math.max(600, Math.round(n * Math.pow(.8, lento)));
     P.n = n; P.x = new Float32Array(n); P.y = new Float32Array(n); P.a = new Float32Array(n); P.m = new Float32Array(n); P.seg = []; for (var b = 0; b < NB; b++) P.seg.push(new Float32Array(n * 4)); P.cnt = new Int32Array(NB);
     for (var i = 0; i < n; i++) { P.a[i] = -1; }
   }
@@ -185,33 +186,83 @@ var VIENTO = (function () {
       P.x[i] = nx; P.y[i] = ny; P.a[i] += dt;
     }
     cx.globalCompositeOperation = "destination-out"; cx.fillStyle = "rgba(0,0,0," + (1 - Math.pow(1 - .07, dt)).toFixed(3) + ")"; cx.fillRect(0, 0, w, h);
-    cx.globalCompositeOperation = "source-over"; cx.lineWidth = claro() ? 1.5 : 1.35; cx.lineCap = "round";
+    cx.globalCompositeOperation = "source-over"; cx.lineWidth = claro() ? 1.5 : 1.35; cx.lineCap = "round"; cx.save(); if (CLIP) cx.clip(CLIP);
     for (b = 0; b < NB; b++) { var m = cnt[b]; if (!m) continue; cx.strokeStyle = LUT[b]; cx.beginPath(); var s2 = seg[b]; for (i = 0; i < m; i++) { cx.moveTo(s2[i * 4], s2[i * 4 + 1]); cx.lineTo(s2[i * 4 + 2], s2[i * 4 + 3]); } cx.stroke(); }
+    cx.restore();
   }
   /* flechas estáticas suavizadas (movimiento reducido o estilo «Flechas») */
   function flechas() {
     if (!cx || D.estado !== "ok") return; cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); if (!GU) rejillaPantalla();
-    var st = 56, o = OUT, x, y; cx.lineCap = "round"; cx.lineJoin = "round"; cx.lineWidth = 1.7;
+    var st = 56, o = OUT, x, y; cx.save(); if (CLIP) cx.clip(CLIP); cx.lineCap = "round"; cx.lineJoin = "round"; cx.lineWidth = 1.7;
     for (y = st / 2; y < H; y += st) for (x = st / 2 + ((Math.round(y / st) % 2) ? st / 2 : 0); x < W; x += st) {
       if (!enPantalla(x, y, o)) continue; var sp = Math.hypot(o[0], o[1]), L = 9 + Math.min(sp, 40) * .55, dx = sp ? o[0] / sp : 0, dy = sp ? -o[1] / sp : 0, ex = x + dx * L / 2, ey = y + dy * L / 2, bx = x - dx * L / 2, by = y - dy * L / 2, hs = 4.2;
       cx.strokeStyle = LUT[Math.min(NB - 1, (sp / BIN) | 0)]; cx.beginPath(); cx.moveTo(bx, by); cx.lineTo(ex, ey); cx.moveTo(ex - dx * hs - dy * hs * .6, ey - dy * hs + dx * hs * .6); cx.lineTo(ex, ey); cx.lineTo(ex - dx * hs + dy * hs * .6, ey - dy * hs - dx * hs * .6); cx.stroke();
     }
+    cx.restore();
   }
   function limpia() { if (cx) { cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H); } }
 
   /* ---------- nubosidad (imagen del mapa) ---------- */
   function preparaNubes() {
-    if (CVN) return; var y0 = Math.log(Math.tan(Math.PI / 4 + LA0 * Math.PI / 360)), y1 = Math.log(Math.tan(Math.PI / 4 + LA1 * Math.PI / 360)), r = (y1 - y0) / ((LO1 - LO0) * Math.PI / 180);
+    if (CVN) return; var y0 = Math.log(Math.tan(Math.PI / 4 + LA0 * Math.PI / 360)), y1 = Math.log(Math.tan(Math.PI / 4 + LA1 * Math.PI / 360)), r = (y1 - y0) / ((LO1 - LO0) * Math.PI / 180); MY0 = y0; MY1 = y1;
     HC = Math.round(WC * r); CVN = document.createElement("canvas"); CVN.width = WC; CVN.height = HC; CXN = CVN.getContext("2d"); LATF = new Float32Array(HC); LONC = new Float32Array(WC);
     for (var j = 0; j < HC; j++) { var y = y1 - (j + .5) / HC * (y1 - y0); LATF[j] = (2 * Math.atan(Math.exp(y)) - Math.PI / 2) * 180 / Math.PI; }
     for (var i = 0; i < WC; i++) LONC[i] = LO0 + (i + .5) / WC * (LO1 - LO0);
   }
+
+  /* ---------- recorte a Bolivia y lectura por departamento ---------- */
+  function anillos(f) { var g = f.geometry, ps = g.type === "Polygon" ? [g.coordinates] : g.coordinates, o = []; ps.forEach(function (p) { o.push(p[0]); }); return o; }
+  function enAnillo(lon, lat, r) { var d = false, i, j, a, b; for (i = 0, j = r.length - 1; i < r.length; j = i++) { a = r[i]; b = r[j]; if (((a[1] > lat) !== (b[1] > lat)) && (lon < (b[0] - a[0]) * (lat - a[1]) / (b[1] - a[1]) + a[0])) d = !d; } return d; }
+  function deptEn(lat, lon) { for (var i = 0; i < DEPS.length; i++) { var D0 = DEPS[i]; if (lon < D0.b[0] || lon > D0.b[2] || lat < D0.b[1] || lat > D0.b[3]) continue; for (var k = 0; k < D0.r.length; k++) if (enAnillo(lon, lat, D0.r[k])) return D0.n; } return ""; }
+  function mercY(lat) { return Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)); }
+  function preparaMascara() {
+    if (MASK || !DEPS.length) return; preparaNubes();
+    var c = document.createElement("canvas"), g, i, m = new Uint8Array(WC * HC), mb = new Uint8Array(WC * HC), buf = .45 * WC / (LO1 - LO0);
+    c.width = WC; c.height = HC; g = c.getContext("2d", {willReadFrequently: true});
+    var trazo = function () { g.beginPath(); DEPS.forEach(function (D0) { D0.r.forEach(function (r) { r.forEach(function (q, k) { var x = (q[0] - LO0) / (LO1 - LO0) * WC, y = (MY1 - mercY(q[1])) / (MY1 - MY0) * HC; if (k) g.lineTo(x, y); else g.moveTo(x, y); }); g.closePath(); }); }); };
+    g.fillStyle = "#000"; trazo(); g.fill(); var d = g.getImageData(0, 0, WC, HC).data; for (i = 0; i < m.length; i++) m[i] = d[i * 4 + 3];
+    g.lineJoin = "round"; g.lineWidth = buf * 2; g.strokeStyle = "#000"; trazo(); g.stroke(); g.fill(); d = g.getImageData(0, 0, WC, HC).data; for (i = 0; i < mb.length; i++) mb[i] = d[i * 4 + 3];
+    MASK = m; MASKB = mb;
+  }
+  function mk(arr, lat, lon) { var x = Math.floor((lon - LO0) / (LO1 - LO0) * WC), y = Math.floor((MY1 - mercY(lat)) / (MY1 - MY0) * HC); if (x < 0 || y < 0 || x >= WC || y >= HC) return 0; return arr[y * WC + x]; }
+  function dentroBol(lat, lon) { return !MASK || mk(MASK, lat, lon) > 100; }
+  function dentroBuf(lat, lon) { return !MASKB || mk(MASKB, lat, lon) > 100; }
+  /* trazado de Bolivia en píxeles de pantalla (para recortar las partículas); se rehace al mover el mapa */
+  function construyeClip() {
+    if (!map || !DEPS.length) { CLIP = null; return; }
+    var p = new Path2D(); DEPS.forEach(function (D0) { D0.r.forEach(function (r) { r.forEach(function (q, k) { var o = map.project([q[0], q[1]]); if (k) p.lineTo(o.x, o.y); else p.moveTo(o.x, o.y); }); p.closePath(); }); }); CLIP = p;
+  }
+  /* viento y nubosidad medios por departamento en la hora th: muestreo cada 0,15° dentro de cada departamento */
+  var MUES = null;
+  function muestras() {
+    if (MUES || !DEPS.length) return; MUES = []; for (var la = LA0 + .1; la < LA1; la += .15) for (var lo = LO0 + .1; lo < LO1; lo += .15) { var n = deptEn(la, lo); if (n) MUES.push([la, lo, n]); }
+  }
+  function statsDeps(th) {
+    muestras(); if (!MUES || D.estado !== "ok") return []; var A = {}, o = [0, 0], h0 = hi(th), i, q, a;
+    for (i = 0; i < MUES.length; i++) {
+      q = MUES[i]; a = A[q[2]] || (A[q[2]] = {n: q[2], u: 0, v: 0, s: 0, mx: 0, k: 0, c: 0, kc: 0});
+      if (uvEn(q[0], q[1], th, o)) { var sp = Math.hypot(o[0], o[1]); a.u += o[0]; a.v += o[1]; a.s += sp; if (sp > a.mx) a.mx = sp; a.k++; }
+      var cc = finaEn(h0, q[0], q[1]); if (cc === cc) { a.c += cc; a.kc++; }
+    }
+    return Object.keys(A).map(function (k) { var x = A[k]; return {n: x.n, sp: x.k ? x.s / x.k : null, mx: x.mx, hacia: x.k ? (Math.atan2(x.u, x.v) * 180 / Math.PI + 360) % 360 : null, c: x.kc ? x.c / x.kc : null}; }).sort(function (a, b) { return (b.sp || 0) - (a.sp || 0); });
+  }
+  function tablaDep() {
+    if (D.estado !== "ok" || !DEPS.length) return "";
+    var L = statsDeps(S.th); if (!L.length) return "";
+    return '<table class="vi-dt"><tr><th>Departamento</th><th>Viento medio</th><th>Máx. local</th><th>Nubosidad</th></tr>' + L.map(function (x) {
+      return '<tr><td>' + esc(x.n) + '</td><td>' + (x.sp == null ? "—" : '<svg class="vi-ar" viewBox="-8 -8 16 16" style="transform:rotate(' + Math.round(x.hacia) + 'deg)"><path d="M0 -6L4.5 5L0 2.6L-4.5 5Z" fill="currentColor"/></svg> ' + Math.round(x.sp) + ' km/h <small>hacia el ' + cardinal(x.hacia) + '</small>') + '</td><td>' + Math.round(x.mx) + ' km/h</td><td>' + (x.c == null ? "—" : '<span class="vi-bar"><i style="width:' + Math.round(x.c) + '%"></i></span> ' + Math.round(x.c) + ' %') + '</td></tr>';
+    }).join("") + '</table><small>Promedio sobre cada departamento (modelo de ~1°). «Máx. local» es el punto más ventoso del departamento. No son observaciones.</small>';
+  }
+  function pintaDep(forzar) {
+    var el = document.getElementById("viDep"); if (!el || !S.act) return; var n = Date.now(); if (!forzar && n - depT < 220) return; depT = n; el.innerHTML = tablaDep();
+  }
   function dibujaNubes() {
-    pend.n = 0; if (!map || D.estado !== "ok" || !map.getSource("vi-nub")) return; preparaNubes();
+    pend.n = 0; if (!map || D.estado !== "ok" || !map.getSource("vi-nub")) return; preparaNubes(); preparaMascara();
     var im = CXN.createImageData(WC, HC), d = im.data, c = claro(), R = c ? 78 : 206, Gc = c ? 96 : 224, B = c ? 132 : 255, AM = c ? .46 : .6, i, j, k = 0, th = cl(S.th, 0, D.H - 1);
     for (j = 0; j < HC; j++) { var lat = LATF[j]; for (i = 0; i < WC; i++, k += 4) {
+      var mm = MASK ? MASK[j * WC + i] : 255; if (!mm) { d[k + 3] = 0; continue; }
       var v = nubeEn(lat, LONC[i], th); if (v !== v) { d[k + 3] = 0; continue; }
-      var e = Math.min(lat - LA0, LA1 - lat, LONC[i] - LO0, LO1 - LONC[i]), fe = e >= .9 ? 1 : e <= 0 ? 0 : e / .9, a = Math.pow(v / 100, 1.15) * AM * fe;
+      var e = Math.min(lat - LA0, LA1 - lat, LONC[i] - LO0, LO1 - LONC[i]), fe = e >= .9 ? 1 : e <= 0 ? 0 : e / .9, a = Math.pow(v / 100, 1.15) * AM * fe * (mm / 255);
       d[k] = R; d[k + 1] = Gc; d[k + 2] = B; d[k + 3] = Math.round(a * 255);
     } }
     CXN.putImageData(im, 0, 0); var src = map.getSource("vi-nub"); if (src && src.play) { src.play(); src.pause(); } map.triggerRepaint();
@@ -268,19 +319,20 @@ var VIENTO = (function () {
     var t = el.querySelector("#viT"); if (t) t.textContent = ok ? etq(S.th) + (S.th - S.ahora >= .5 ? " · +" + Math.round(S.th - S.ahora) + " h" : " · ahora") : (D.estado === "error" ? "sin dato" : "consultando…");
     var pl = el.querySelector("#viPl"); if (pl) { pl.textContent = S.play ? "⏸ Detener la hora" : "▶ Reproducir 48 h"; pl.classList.toggle("on", S.play); }
     var pa = el.querySelector("#viPa"); if (pa) { pa.textContent = S.pausa ? "▶ Reanudar viento" : "⏸ Pausar viento"; pa.disabled = !(ok && S.est === "part"); pa.classList.toggle("on", S.pausa); }
-    if (O.alHora) O.alHora(ok ? etq(S.th) : "");
+    if (O.alHora) O.alHora(ok ? etq(S.th) : ""); pintaDep(false);
   }
   function leyenda() {
     var g = function (t, b) { return '<div class="glg"><b>' + t + '</b><div>' + b + '</div></div>'; };
     return g("Viento a 10 m (km/h)", '<span class="vi-gr" style="background:' + degradado() + '"></span><span class="vi-gt"><i>0</i><i>15</i><i>30</i><i>45</i><i>60+</i></span><small>' + (reducido() || S.est === "flech" ? "Flechas: hacia dónde sopla; el largo crece con la velocidad." : "Cada trazo es una partícula que sigue el viento; el color es la velocidad.") + '</small>') +
       g("Nubosidad (%)", '<span class="vi-gr vi-nb' + (claro() ? " cl" : "") + '"></span><span class="vi-gt"><i>0</i><i>25</i><i>50</i><i>75</i><i>100</i></span><small>Cobertura de nubes del modelo' + (S.nub ? "" : " (capa apagada)") + '.</small>') +
+      (DEPS.length ? g("Por departamento · hora elegida", '<div id="viDep" class="vi-dep">' + tablaDep() + '</div>') : "") +
       g("Qué es", '<small style="display:block;max-width:300px">Modelo Open-Meteo de ~1°: <span style="font-weight:700">no son observaciones</span> y no resuelve valles ni montañas. El viento es a 10 m. Entre horas, las nubes se desplazan con ese viento (aproximación visual). Pase el cursor para ver el valor.</small>');
   }
   function popup(e) {
     if (!S.act || D.estado !== "ok") { pop.remove(); return; }
     var q = en(e.lngLat.lat, e.lngLat.lng); if (!q) { pop.remove(); map.getCanvas().style.cursor = ""; return; }
     map.getCanvas().style.cursor = "crosshair"; var nm = O.nombre ? O.nombre(e.lngLat.lat, e.lngLat.lng) : "";
-    pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">Viento ' + Math.round(q.sp) + ' km/h <span style="font-weight:400">(' + f1(q.ms) + ' m/s)</span></b>del ' + cardinal(q.dr) + ' (' + Math.round(q.dr) + '°) · sopla hacia el ' + cardinal(q.hacia) + '<br>Nubosidad ' + (q.c == null ? "sin dato" : "≈ " + Math.round(q.c) + " %") + (nm ? '<br>' + esc(nm) : '') + '<br><i>' + esc(fHora(q.t)) + ' · modelo Open-Meteo ~1°, no son observaciones</i></div>').addTo(map);
+    pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + (q.dep ? esc(q.dep) + ' · ' : '') + 'Viento ' + Math.round(q.sp) + ' km/h <span style="font-weight:400">(' + f1(q.ms) + ' m/s)</span></b>del ' + cardinal(q.dr) + ' (' + Math.round(q.dr) + '°) · sopla hacia el ' + cardinal(q.hacia) + '<br>Nubosidad ' + (q.c == null ? "sin dato" : "≈ " + Math.round(q.c) + " %") + (nm ? '<br>' + esc(nm) : '') + '<br><i>' + esc(fHora(q.t)) + ' · modelo Open-Meteo ~1°, no son observaciones</i></div>').addTo(map);
   }
 
   /* ---------- mapa ---------- */
@@ -289,6 +341,7 @@ var VIENTO = (function () {
   }
   function adjunta(m, o) {
     if (map === m) { O = o || O; return; } map = m; O = o || {}; lut();
+    DEPS = (O.deps || []).map(function (f) { var r = anillos(f), b = [1e9, 1e9, -1e9, -1e9]; r.forEach(function (a) { a.forEach(function (q) { b[0] = Math.min(b[0], q[0]); b[1] = Math.min(b[1], q[1]); b[2] = Math.max(b[2], q[0]); b[3] = Math.max(b[3], q[1]); }); }); return {n: f.properties.n, r: r, b: b}; });
     cv = document.createElement("canvas"); cv.className = "vi-cv"; cv.setAttribute("aria-hidden", "true"); m.getCanvasContainer().appendChild(cv); cx = cv.getContext("2d");
     preparaNubes(); m.addSource("vi-nub", {type: "canvas", canvas: CVN, coordinates: [[LO0, LA1], [LO1, LA1], [LO1, LA0], [LO0, LA0]], animate: false});
     m.addLayer({id: "vi-nub", type: "raster", source: "vi-nub", layout: {visibility: "none"}, paint: {"raster-opacity": 1, "raster-resampling": "linear", "raster-fade-duration": 0}}, m.getLayer("ex-l") ? "ex-l" : undefined);
@@ -296,7 +349,7 @@ var VIENTO = (function () {
     var rq = 0, ev = null;
     m.on("mousemove", function (e) { if (!S.act) return; ev = e; if (rq) return; rq = requestAnimationFrame(function () { rq = 0; if (ev) popup(ev); }); });
     m.getCanvas().addEventListener("mouseleave", function () { pop.remove(); });
-    m.on("click", function (e) { if (!S.act || D.estado !== "ok" || !celda(e.lngLat.lat, e.lngLat.lng)) return; if (O.alElegir) O.alElegir(e.lngLat.lat, e.lngLat.lng); });
+    m.on("click", function (e) { if (!S.act || D.estado !== "ok" || !celda(e.lngLat.lat, e.lngLat.lng) || !dentroBol(e.lngLat.lat, e.lngLat.lng)) return; if (O.alElegir) O.alElegir(e.lngLat.lat, e.lngLat.lng); });
     m.on("movestart", function () { m._vmov = 1; cv.style.opacity = "0"; });
     m.on("moveend", function () { m._vmov = 0; if (!S.act) return; limpia(); rejillaPantalla(); for (var i = 0; i < P.n; i++) P.a[i] = -1; cv.style.opacity = "1"; if (S.est === "flech" || reducido()) flechas(); arranca(); });
     m.on("resize", function () { dimensiona(); if (S.act) { rejillaPantalla(); if (S.est === "flech" || reducido()) flechas(); } });

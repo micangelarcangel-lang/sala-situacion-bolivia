@@ -113,3 +113,5 @@
 /* símbolos de leyenda de Geológica: anillo (epicentro) y rombo (derrumbe) */
 .glg i.gar,.gar{display:inline-block;border-radius:50%!important;border:2px solid var(--c)!important;background:rgba(128,140,170,.18)!important;box-sizing:border-box;vertical-align:middle;margin-right:5px;flex:none}
 .glg i.gdr,.gdr{display:inline-block;width:11px!important;height:11px!important;border-radius:2px!important;transform:rotate(45deg);background:linear-gradient(#ffd98a,#b8680a)!important;border:1.6px solid #fff!important;box-sizing:border-box;margin:0 7px 0 3px;flex:none}
+
+.mvac{margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:12.5px;line-height:1.5;max-width:980px}.mvac i{color:var(--mut)}

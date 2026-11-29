@@ -14,10 +14,28 @@ var MAPAZ = (function () {
   function fc(f) { return {type: "FeatureCollection", features: f}; }
   function cen(m) { if (!m._c) m._c = A.cenPoly(m.f.geometry); return m._c; }
 
+  /* Nivel de atención ESTIMADO por el nombre y la ubicación (OpenStreetMap no trae el nivel oficial del SNIS): 3 = tercer nivel / instituto de alta complejidad
+     (solo en capitales de departamento y El Alto, salvo que el nombre lo diga), 2 = hospital, 1 = centro, puesto, policlínico, consultorio o clínica. */
+  var CAPM = ["nuestra senora de la paz", "la paz", "el alto", "montero", "santa cruz de la sierra", "cochabamba", "sucre", "oruro", "potosi", "tarija", "trinidad", "cobija"];
+  function sinAc(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  var RX_N3 = /instituto (?:nacional|boliviano|oncolog|oftalmolog|de gastro|gastroenterolog|de neuro|de torax|de rehabil)|hospital de clinicas|hospital obrero|hospital japones|hospital (?:del |de )?ninos?\b|hospital universitario|hospital de la mujer|hospital geriatrico|\bhode\b|seguro social universitario|hospital viedma|hospital san juan de dios|hospital del norte|hospital del sur|hospital materno infantil$|hospital (?:regional|central)\b/;
+  function nivelSalud(nombre, mun) {
+    var t = sinAc(nombre), cap = CAPM.indexOf(sinAc(mun)) >= 0;
+    if (/(?:3er|tercer)\.? ?nivel/.test(t)) return 3;
+    if (/(?:2do|segundo)\.? ?nivel/.test(t)) return 2;
+    if (/(?:1er|primer)\.? ?nivel/.test(t)) return 1;
+    if (/microhospital|hospitalito|\bposta\b|puesto|^p\.? ?s\.?\b|^c\.? ?s\.?\b|centro de salud|centro salud|consultorio|policonsultorio|policlinico|cimfa|\bcais\b|c\.a\.i\.s|rehabilitacion/.test(t)) return 1;
+    if (RX_N3.test(t) && cap) return 3;
+    if (/caja nacional de salud|\bcns\b/.test(t) && cap && /hospital|regional|central/.test(t)) return 3;
+    if (/hospital|\bhospi/.test(t)) return 2;
+    if (/clinica/.test(t)) return 1;
+    return 1;
+  }
+  var NVN = {3: "Tercer nivel / instituto (estimado)", 2: "Hospital, segundo nivel (estimado)", 1: "Primer nivel: centro, puesto, policlínico o clínica (estimado)"};
   function iniciar(t) {
     T = t; A = TERR.api; INF = []; cargaMalla();
-    T.est.forEach(function (p) { INF.push({lat: p[0], lon: p[1], n: p[2] || "(sin nombre)", k: /hospital/i.test(p[2] || "") ? "hosp" : p[3] === "consultorio" ? "cons" : "cli", op: p[4] || "", esp: p[5] || "", dep: p[6] || "", mun: p[7] || ""}); });
-    T.emer.forEach(function (p) { INF.push({lat: p[0], lon: p[1], n: p[2] || "(sin nombre)", k: p[3] === "bomberos" ? "bom" : p[3] === "rescate" ? "res" : "pol", op: "", esp: "", dep: p[4] || "", mun: p[5] || ""}); });
+    T.est.forEach(function (p) { var nv = nivelSalud(p[2], p[7]); INF.push({lat: p[0], lon: p[1], n: p[2] || "(sin nombre)", k: nv >= 2 || (/hospital/i.test(p[2] || "") && nv !== 1) ? "hosp" : p[3] === "consultorio" ? "cons" : "cli", nv: nv, op: p[4] || "", esp: p[5] || "", dep: p[6] || "", mun: p[7] || ""}); });
+    T.emer.forEach(function (p) { INF.push({lat: p[0], lon: p[1], n: p[2] || "(sin nombre)", k: p[3] === "bomberos" ? "bom" : p[3] === "rescate" ? "res" : "pol", nv: 0, op: "", esp: "", dep: p[4] || "", mun: p[5] || ""}); });
   }
   function cerca(lat, lon, km) { var o = []; INF.forEach(function (p) { var d = hav(lat, lon, p.lat, p.lon); if (d <= km) o.push({p: p, d: d}); }); o.sort(function (a, b) { return a.d - b.d; }); return o; }
 
@@ -133,7 +151,7 @@ var MAPAZ = (function () {
   /* capa de la superficie (se dibuja bajo los contornos); evitar = capas del módulo que tienen su propia ventanita al pasar el cursor */
   function capaMalla(map, evitar) {
     if (map.getSource("pgi")) return;
-    var pp = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 12, maxWidth: "270px"}), otras = ["inf-c", "inf-s", "inf-e"].concat(evitar || []), rq = 0, ev = null;
+    var pp = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 12, maxWidth: "270px"}), otras = ["inf-s", "inf-s2", "inf-s1", "inf-e", "inf-p"].concat(evitar || []), rq = 0, ev = null;
     function pon() {
       if (map.getSource("pgi") || !MG) return;
       var S = superficie(); if (!S) return;
@@ -172,10 +190,7 @@ var MAPAZ = (function () {
       filaR(ico("hosp") + 'Hospitales', R.map(function (r) { return r.hosp; })) + filaR(ico("cli") + 'Centros, puestos, clínicas', R.map(function (r) { return r.cli; })) + filaR(ico("cons") + 'Consultorios', R.map(function (r) { return r.cons; })) +
       filaR(ico("bom") + 'Bomberos y rescate', R.map(function (r) { return r.bom; })) + filaR(ico("pol") + 'Policía', R.map(function (r) { return r.pol; })) + '</table>';
   }
-  function legendaInfra() {
-    return leyendaPob() +
-      '<div class="glg"><b>Infraestructura (OpenStreetMap)</b><div>' + ["hosp", "cli", "cons", "bom", "pol"].map(function (k) { return '<span class="gic">' + ico(k, 18) + ICO[k].n + '</span>'; }).join("") + '</div></div>';
-  }
+  function legendaInfra() { return leyendaPob() + legInfra(true, true); }
 
   /* ---------- pronóstico de modelo (Open-Meteo, consultado desde el navegador): lo comparten Meteorológica e Hidrológica ----------
      ~270 puntos (9 capitales + una rejilla de 1° dentro de Bolivia), 7 días: tx, tn (°C), pp (mm), ra (ráfaga km/h). Caché de 1 h en el navegador. */
@@ -209,19 +224,39 @@ var MAPAZ = (function () {
     }).catch(function (e) { PRON.estado = "error"; PRON.msg = (e && e.message && !/failed to fetch|networkerror|load failed/i.test(e.message)) ? e.message : "sin conexión con Open-Meteo (red o bloqueo del navegador)"; fin(); });
   }
 
+
+  /* estado de la lista oficial del SENAMHI: cuándo se leyó y cuál fue el último aviso, para que «0 vigentes» no parezca un error del sistema */
+  function notaAvisos(D, lista, hoy) {
+    var meta = (D && D.senamhi_alertas) || {}, t = Date.parse(meta.actualizado || ""), h = t ? Math.max(0, Math.round((Date.now() - t) / 36e5)) : null, ult = null, n30 = 0;
+    var d30 = new Date(Date.parse(hoy + "T12:00:00") - 30 * 864e5).toISOString().slice(0, 10);
+    (lista || []).forEach(function (a) { if (!ult || (a.publicada || "") > (ult.publicada || "")) ult = a; if ((a.fin || "") >= d30) n30++; });
+    var f = function (x) { return new Date(x + "T12:00:00").toLocaleDateString("es-BO", {day: "numeric", month: "short"}).replace(/\./g, ""); };
+    var hace = ult ? Math.max(0, Math.round((Date.parse(hoy + "T12:00:00") - Date.parse(ult.fin + "T12:00:00")) / 864e5)) : 0;
+    return '<b>No hay avisos vigentes hoy en la lista oficial del SENAMHI.</b>' + (ult ? ' Último aviso: N° ' + esc(ult.numero || "") + ' · ' + esc(ult.fenomeno || String(ult.titulo || "").replace(/^[^—]*—\s*/, "")) + ' · ' + (ult.inicio === ult.fin ? f(ult.inicio) : f(ult.inicio) + " – " + f(ult.fin)) + ' (terminó hace ' + hace + ' d). Hubo ' + n30 + ' en los últimos 30 días: use «30 días» para verlos.' : '') +
+      (h != null ? ' <i>Lista leída hace ' + (h < 1 ? 'menos de 1' : h) + ' h' + (h >= 4 ? ': la actualización automática se demora y un aviso emitido en las últimas horas puede no aparecer aún' : '') + '.</i>' : '');
+  }
   /* ---------- iconos: cada clase tiene forma y color propios (los peligros son círculos o triángulos; los servicios, formas con glifo) ---------- */
-  function estrella(r1, r2) { var p = [], k, a; for (k = 0; k < 10; k++) { a = (-90 + 36 * k) * Math.PI / 180; p.push((24 + (k % 2 ? r2 : r1) * Math.cos(a)).toFixed(1) + " " + (24 + (k % 2 ? r2 : r1) * Math.sin(a)).toFixed(1)); } return "M" + p.join("L") + "Z"; }
+  function estrella(r1, r2, cy) { var p = [], k, a; cy = cy == null ? 24 : cy; for (k = 0; k < 10; k++) { a = (-90 + 36 * k) * Math.PI / 180; p.push((24 + (k % 2 ? r2 : r1) * Math.cos(a)).toFixed(1) + " " + (cy + (k % 2 ? r2 : r1) * Math.sin(a)).toFixed(1)); } return "M" + p.join("L") + "Z"; }
+  /* transforma un trazado con comandos absolutos M/L/C/Z: escala s alrededor de (24, 24) y lo lleva a centro vertical cy */
+  function xf(d, s, cy) { var par = 0; return d.replace(/[MLCZ]|-?\d*\.?\d+/g, function (t) { if (/[MLCZ]/.test(t)) { par = 0; return t; } var v = parseFloat(t), o = (par++ % 2 === 0) ? (v - 24) * s + 24 : (v - 24) * s + cy; return o.toFixed(2); }); }
+  var PIN = "M24 46.5C24 46.5 8.5 31 8.5 19.5A15.5 15.5 0 0 1 39.5 19.5C39.5 31 24 46.5 24 46.5Z";
+  var CRUZ = "M21.1 10.2h5.8v6.9h6.9v5.8h-6.9v6.9h-5.8v-6.9h-6.9v-5.8h6.9Z", CRUZ_P = "M21.6 12.6h4.8v5.1h5.1v4.8h-5.1v5.1h-4.8v-5.1h-5.1v-4.8h5.1Z";
+  var LLAMA = "M25 9C25.5 15 33 19 33 28C33 35 28.5 39 24 39C19.5 39 15 35 15 28C15 23.5 17.5 20.5 20 17.5C20.5 21 22 22.5 23.5 23C22.5 18.5 22.5 13 25 9Z";
+  var TRI = "M24 4.5L44.2 40.3Q45.6 43 42.4 43H5.6Q2.4 43 3.8 40.3Z";
+  /* señal de «caída de rocas»: ladera y tres piedras */
+  var ROCAS = "M11.5 38.6L36.5 38.6L11.5 26.8ZM19.6 18.8a2.7 2.7 0 1 1 0 5.4a2.7 2.7 0 1 1 0-5.4ZM27 21.8a3.1 3.1 0 1 1 0 6.2a3.1 3.1 0 1 1 0-6.2ZM20.4 27.6a2.2 2.2 0 1 1 0 4.4a2.2 2.2 0 1 1 0-4.4Z";
   var RR = "M14 6H34Q42 6 42 14V34Q42 42 34 42H14Q6 42 6 34V14Q6 6 14 6Z";
   var HEX = "M24 3L43 13.5V34.5L24 45L5 34.5V13.5Z";
   /* banda ondulada de 4 unidades de alto, centrada en y0 (glifo de agua) */
   function onda(y0) { var a = [], b = [], i, x, y; for (i = 0; i <= 16; i++) { x = 10 + i * 1.75; y = y0 + 2.4 * Math.sin((x - 10) / 28 * Math.PI * 3); a.push(x.toFixed(1) + " " + y.toFixed(1)); b.unshift(x.toFixed(1) + " " + (y + 4).toFixed(1)); } return "M" + a.concat(b).join("L") + "Z"; }
   var ICO = {
-    hosp: {f: "#1b8a4e", d: RR, g: "M15 13h5v8h8v-8h5v22h-5v-9h-8v9h-5Z", gc: "#fff", n: "Hospital"},
-    cli: {f: "#2fae6c", d: RR, g: "M21 12h6v9h9v6h-9v9h-6v-9h-9v-6h9Z", gc: "#fff", n: "Centro / puesto / clínica"},
-    cons: {f: "#a7dcbf", d: RR, g: "M21 12h6v9h9v6h-9v9h-6v-9h-9v-6h9Z", gc: "#14532d", n: "Consultorio"},
-    bom: {f: "#b3261e", d: "M24 2L46 24L24 46L2 24Z", g: "M25 9C25.5 15 33 19 33 28C33 35 28.500 39 24 39C19.500 39 15 35 15 28C15 23.500 17.500 20.500 20 17.500C20.500 21 22 22.500 23.500 23C22.500 18.500 22.500 13 25 9Z", gc: "#fff", n: "Bomberos / rescate"},
-    pol: {f: "#1d4ed8", d: "M24 3L42 9L41 26Q39 38 24 45Q9 38 7 26L6 9Z", g: estrella(9.5, 4), gc: "#fff", n: "Policía"},
-    der: {f: "#8a4b1f", d: "M24 4L45 41L3 41Z", g: "M21.2 17h5.6l-1 14h-3.6ZM24 33.4a3 3 0 1 1 0 6a3 3 0 1 1 0-6Z", gc: "#fff", n: "Derrumbe / deslizamiento"},
+    s3: {f: "#1b8a4e", d: PIN, g: CRUZ, gc: "#fff", n: "Hospital de tercer nivel o instituto", pin: 1, w: 4.4},
+    hosp: {f: "#1b8a4e", d: PIN, g: CRUZ, gc: "#fff", n: "Hospital (segundo nivel)", pin: 1, w: 3.4},
+    cli: {f: "#2fae6c", d: PIN, g: CRUZ_P, gc: "#fff", n: "Centro de salud, puesto o clínica", pin: 1, w: 2.8},
+    cons: {f: "#a7dcbf", d: PIN, g: CRUZ_P, gc: "#fff", n: "Consultorio", pin: 1, w: 2.4},
+    bom: {f: "#b3261e", d: PIN, g: xf(LLAMA, .62, 19.5), gc: "#fff", n: "Bomberos / rescate", pin: 1, w: 3.4},
+    pol: {f: "#1d4ed8", d: PIN, g: estrella(8.4, 3.6, 19.5), gc: "#fff", n: "Policía", pin: 1, w: 3.2},
+    der: {f: "#8a4b1f", d: TRI, g: ROCAS, gc: "#fff", n: "Derrumbe / deslizamiento", w: 3.6},
     /* fenómenos meteorológicos: hexágonos (forma que no usa ningún otro tipo de hecho) con un glifo y un color por fenómeno */
     vie: {f: "#0f8b8d", d: HEX, g: "M15 15h16a2 2 0 0 1 0 4H15a2 2 0 0 1 0-4ZM13 22h22a2 2 0 0 1 0 4H13a2 2 0 0 1 0-4ZM18 29h10a2 2 0 0 1 0 4H18a2 2 0 0 1 0-4Z", gc: "#fff", n: "Viento"},
     llu: {f: "#2563eb", d: HEX, g: "M27.5 7.5L14 26.5h8.2L19.5 40.5L34 20.5h-9Z", gc: "#fff", n: "Lluvia con tormenta eléctrica"},
@@ -236,22 +271,22 @@ var MAPAZ = (function () {
   /* color mezclado con blanco ("w") o negro ("b") en proporción t */
   function mez(h, c, t) { var n = parseInt(h.slice(1), 16), v = [n >> 16, (n >> 8) & 255, n & 255], d = c === "w" ? 255 : 0; return "rgb(" + v.map(function (x) { return Math.round(x + (d - x) * t); }).join(",") + ")"; }
   /* color del aro de cada clase (más vivo que el relleno, para leerse sobre vidrio oscuro) */
-  var ARO = {hosp: "#34d17a", cli: "#5ee0a0", cons: "#a7e8c7", bom: "#ff6b5e", pol: "#6b9bff", der: "#e0985a", vie: "#2bd4d6", llu: "#6b97ff", fri: "#b197fc", cal: "#ff6fb0", gra: "#a3b1c6", nev: "#8fdcff", otr: "#a3b1c6", fle: "#2bd4d6", ola: "#3fb8f5"};
+  var ARO = {s3: "#34d17a", hosp: "#34d17a", cli: "#5ee0a0", cons: "#a7e8c7", bom: "#ff6b5e", pol: "#6b9bff", der: "#f5a33a", vie: "#2bd4d6", llu: "#6b97ff", fri: "#b197fc", cal: "#ff6fb0", gra: "#a3b1c6", nev: "#8fdcff", otr: "#a3b1c6", fle: "#2bd4d6", ola: "#3fb8f5"};
   function aro(k) { return ARO[k] || ICO[k].f; }
   /* dibuja un ícono en un contexto 2D (figura de 48 u con 6 u de margen): cuerpo de vidrio oscuro, brillo superior, aro de color con halo y glifo blanco */
   function pinta(g, k, s) {
     var I = ICO[k], p = new Path2D(I.d), q = new Path2D(I.g), gr, c = aro(k);
-    g.save(); g.scale(s, s); g.translate(6, 6); g.lineJoin = "round"; g.lineCap = "round";
+    g.save(); g.scale(s, s); g.translate(6, I.pin ? 2 : 6); g.lineJoin = "round"; g.lineCap = "round";
     g.save(); g.shadowColor = c; g.shadowBlur = 5 * s; g.fillStyle = "rgba(8,16,32,.92)"; g.fill(p); g.restore();
     gr = g.createLinearGradient(0, 3, 0, 45); gr.addColorStop(0, "rgba(36,62,104,.95)"); gr.addColorStop(1, "rgba(7,15,30,.97)"); g.fillStyle = gr; g.fill(p);
     g.save(); g.clip(p); gr = g.createLinearGradient(0, 2, 0, 26); gr.addColorStop(0, "rgba(255,255,255,.26)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, 48, 28); g.restore();
-    g.strokeStyle = c; g.lineWidth = 3; g.stroke(p);
+    g.strokeStyle = c; g.lineWidth = I.w || 3; g.stroke(p);
     g.save(); g.shadowColor = "rgba(0,0,0,.5)"; g.shadowBlur = 1.2 * s; g.shadowOffsetY = .6 * s; g.fillStyle = "#fff"; g.fill(q); g.restore();
     g.restore();
   }
   function icono(map, k) {
     if (map.hasImage("i-" + k)) return;
-    var dpr = window.devicePixelRatio || 1, s = dpr >= 1.5 ? 3 : 2, c = document.createElement("canvas"); c.width = c.height = 60 * s;
+    var dpr = window.devicePixelRatio || 1, s = dpr >= 1.5 ? 3 : 2, c = document.createElement("canvas"), pin = !!ICO[k].pin; c.width = 60 * s; c.height = (pin ? 52 : 60) * s;
     pinta(c.getContext("2d"), k, s);
     map.addImage("i-" + k, c.getContext("2d").getImageData(0, 0, c.width, c.height), {pixelRatio: s * 2});
   }
@@ -265,7 +300,7 @@ var MAPAZ = (function () {
   }
   function ico(k, px) {
     var I = ICO[k]; defsSvg();
-    return '<svg class="gs" viewBox="-4 -4 56 56" width="' + (px || 16) + '" height="' + (px || 16) + '" aria-hidden="true"><path d="' + I.d + '" fill="url(#mz-gd)" stroke="' + aro(k) + '" stroke-width="3.4" stroke-linejoin="round"/><path d="' + I.d + '" fill="url(#mz-gl)"/><path d="' + I.g + '" fill="#fff"/></svg>';
+    return '<svg class="gs" viewBox="-4 -4 56 56" width="' + (px || 16) + '" height="' + (px || 16) + '" aria-hidden="true"><path d="' + I.d + '" fill="url(#mz-gd)" stroke="' + aro(k) + '" stroke-width="' + ((I.w || 3) + .4) + '" stroke-linejoin="round"/><path d="' + I.d + '" fill="url(#mz-gl)"/><path d="' + I.g + '" fill="#fff"/></svg>';
   }
   var BASES = function (osc) { return {
     osm: {t: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], a: "© colaboradores de OpenStreetMap", z: 19, p: osc ? {"raster-brightness-max": .82, "raster-saturation": -.2} : {}},
@@ -311,6 +346,13 @@ var MAPAZ = (function () {
     return {pon: pon, st: st};
   }
 
+  /* límites con jerarquía visual: país (línea de la base, la más marcada) > departamento (media) > municipio (fina pero visible a toda escala).
+     Requiere las fuentes «dep» y «mun». Devuelve nada; los ids «m-l» y «d-l» son los que alternan los paneles de capas. */
+  function limites(map, osc) {
+    var z = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; };
+    if (!map.getLayer("m-l")) map.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": osc ? "#9bb9ee" : "#10233d", "line-width": z(.4, .7, 1.2), "line-opacity": z(.3, .42, .55)}});
+    if (!map.getLayer("d-l")) map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": osc ? "#d4e3ff" : "#10233d", "line-width": z(.8, 1.3, 1.9), "line-opacity": osc ? .62 : .6}});
+  }
   /* o: {id, av, tool, bajo(map), alto(map), listo(map), refInfra} */
   function crear(o) {
     var osc = document.documentElement.getAttribute("data-theme") === "dark", av = document.getElementById(o.av), tool = o.tool;
@@ -330,8 +372,7 @@ var MAPAZ = (function () {
       map.addLayer({id: "ex-f", type: "fill", source: "ex", paint: {"fill-color": ["case", ["<", ["get", "pob"], 0], "#9aa3b2", ["step", ["get", "pob"], "#c9b8ff", 1000, "#a68cff", 5000, "#8461f0", 20000, "#6338d6", 100000, "#3f1fa3"]], "fill-opacity": .14}});
       capaMalla(map, o.evitar);
       map.addLayer({id: "ex-l", type: "line", source: "ex", paint: {"line-color": osc ? "#ffffff" : "#25165c", "line-width": 1.1, "line-opacity": .75}});
-      map.addLayer({id: "m-l", type: "line", source: "mun", minzoom: 6, paint: {"line-color": osc ? "#ffffff" : "#10233d", "line-width": .5, "line-opacity": .22}});
-      map.addLayer({id: "d-l", type: "line", source: "dep", paint: {"line-color": osc ? "#e6efff" : "#10233d", "line-width": 1.3, "line-opacity": .8}});
+      limites(map, osc);
       map.addLayer({id: "an-f", type: "fill", source: "an", paint: {"fill-color": "#f26a1b", "fill-opacity": ["match", ["get", "r"], 10, .16, 25, .12, 50, .09, .06]}});
       map.addLayer({id: "an-l", type: "line", source: "an", paint: {"line-color": "#f26a1b", "line-width": 1.6, "line-dasharray": [3, 2]}});
       if (o.alto) o.alto(map);
@@ -344,10 +385,13 @@ var MAPAZ = (function () {
     setTimeout(function () { clearInterval(t0); if (!arrancado && map.style && map.style._loaded) arranca(); }, 9000);
     return map;
   }
-  /* ---------- infraestructura: íconos que se agrupan al alejar (el número es la cantidad) y se abren al acercar ---------- */
-  var SAL = ["hosp", "cli", "cons"], EME = ["bom", "res", "pol"];
+  /* ---------- infraestructura: sin agrupar, clasificada por nivel y por escala del mapa ----------
+     País: solo tercer nivel e institutos · departamento (zoom ≥ 6,5): + hospitales · municipio (zoom ≥ 9,5): + centros y puestos de salud, bomberos y rescate (≥ 8), policía (≥ 10).
+     Los íconos que chocan se esconden (los de mayor prioridad ganan), así nunca se amontonan. */
+  var SAL = ["hosp", "cli", "cons"], EME = ["bom", "res", "pol"], INFL = ["inf-s", "inf-s2", "inf-s1", "inf-e", "inf-p"];
   function grupoInf(k) { return EME.indexOf(k) >= 0 ? "e" : "s"; }
-  function infoFeat(x) { return {type: "Feature", geometry: {type: "Point", coordinates: [x.p.lon, x.p.lat]}, properties: {k: x.p.k, g: grupoInf(x.p.k), n: x.p.n, d: +x.d.toFixed(1), op: x.p.op, m: x.p.mun, e: x.p.esp}}; }
+  function prioInf(p) { return p.k === "bom" || p.k === "res" ? 1 : p.k === "pol" ? 4 : p.nv === 3 ? 0 : p.nv === 2 ? 2 : 3; }
+  function infoFeat(x) { return {type: "Feature", geometry: {type: "Point", coordinates: [x.p.lon, x.p.lat]}, properties: {k: x.p.k, g: grupoInf(x.p.k), nv: x.p.nv || 0, pr: prioInf(x.p), n: x.p.n, d: +x.d.toFixed(1), op: x.p.op, m: x.p.mun, e: x.p.esp}}; }
   function infRefresca(map) {
     if (!map || !map._ok || !map.getSource("inf")) return;
     var on = map._infOn || {s: true, e: true};
@@ -356,20 +400,31 @@ var MAPAZ = (function () {
   function infData(map, feats) { if (!map) return; map._infF = feats || []; infRefresca(map); }
   function capasInfra(map, o) {
     map._ref = map._ref || o.ref;
-    map._ref = o.ref || map._ref; var pop = map._pop || new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 10, maxWidth: "300px"}), noC = ["!", ["has", "point_count"]];
-    var ik = function (a, z) { return ["interpolate", ["linear"], ["zoom"], 6, a, 12, z]; }, ikm = function (h, c, ot, h2, c2, o2) { return ["interpolate", ["linear"], ["zoom"], 6, ["match", ["get", "k"], "hosp", h, "cli", c, ot], 12, ["match", ["get", "k"], "hosp", h2, "cli", c2, o2]]; };
-    map.addSource("inf", {type: "geojson", data: fc([]), cluster: true, clusterMaxZoom: 11, clusterRadius: 42, clusterProperties: {sal: ["+", ["case", ["in", ["get", "k"], ["literal", SAL]], 1, 0]], eme: ["+", ["case", ["in", ["get", "k"], ["literal", EME]], 1, 0]]}});
-    map.addLayer({id: "inf-c", type: "circle", source: "inf", filter: ["has", "point_count"], paint: {"circle-radius": ["step", ["get", "point_count"], 13, 10, 17, 50, 22, 200, 27], "circle-color": "rgba(9,20,40,.9)", "circle-stroke-color": ["case", [">=", ["get", "sal"], ["get", "eme"]], "#34d17a", "#ff6b5e"], "circle-stroke-width": 2.6, "circle-blur": .15}});
-    map.addLayer({id: "inf-cn", type: "symbol", source: "inf", filter: ["has", "point_count"], layout: {"text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Bold"], "text-size": 12, "text-allow-overlap": true, "text-ignore-placement": true}, paint: {"text-color": "#ffffff"}});
-    map.addLayer({id: "inf-s", type: "symbol", source: "inf", filter: ["all", noC, ["in", ["get", "k"], ["literal", SAL]]], layout: {"icon-image": ["match", ["get", "k"], "hosp", "i-hosp", "cli", "i-cli", "i-cons"], "icon-size": ikm(.9, .75, .6, 1.5, 1.25, 1.0), "icon-allow-overlap": true, "icon-ignore-placement": true}});
-    map.addLayer({id: "inf-e", type: "symbol", source: "inf", filter: ["all", noC, ["in", ["get", "k"], ["literal", EME]]], layout: {"icon-image": ["match", ["get", "k"], "pol", "i-pol", "i-bom"], "icon-size": ik(.8, 1.3), "icon-allow-overlap": true, "icon-ignore-placement": true}});
-    ["inf-s", "inf-e"].forEach(function (L) {
-      map.on("mousemove", L, function (e) { var p = e.features[0].properties, r = typeof o.ref === "function" ? o.ref() : (o.ref || "del punto"); map.getCanvas().style.cursor = "help"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(p.n) + '</b>' + esc(INFN[p.k]) + (p.e && p.e !== "general" ? ' · ' + esc(p.e) : '') + (p.op ? ' · ' + esc(p.op) : '') + (+p.d >= 0 ? '<br>a ' + fmt(+p.d, 1) + ' km ' + esc(r) : '') + (p.m ? (+p.d >= 0 ? ' · ' : '<br>') + esc(p.m) : '') + '<br><i>OpenStreetMap: cobertura incompleta</i></div>').addTo(map); });
+    map._ref = o.ref || map._ref; var pop = map._pop || new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 10, maxWidth: "300px"});
+    var tam = function (a, b) { return ["interpolate", ["linear"], ["zoom"], 4, a, 8, (a + b) / 2, 13, b]; };
+    var lay = function (id, minz, filtro, img, a, b) { map.addLayer({id: id, type: "symbol", source: "inf", minzoom: minz, filter: filtro, layout: {"icon-image": img, "icon-size": tam(a, b), "icon-anchor": "bottom", "icon-allow-overlap": false, "icon-ignore-placement": false, "icon-padding": 4, "symbol-sort-key": ["get", "pr"]}}); };
+    var sal = ["==", ["get", "g"], "s"], nv = function (n) { return ["==", ["get", "nv"], n]; };
+    map.addSource("inf", {type: "geojson", data: fc([])});
+    lay("inf-s", 0, ["all", sal, nv(3)], "i-s3", .62, 1.05);
+    lay("inf-s2", 6.5, ["all", sal, nv(2)], "i-hosp", .5, .86);
+    lay("inf-s1", 9.5, ["all", sal, nv(1)], ["match", ["get", "k"], "cons", "i-cons", "i-cli"], .46, .74);
+    lay("inf-e", 8, ["all", ["==", ["get", "g"], "e"], ["!=", ["get", "k"], "pol"]], "i-bom", .5, .86);
+    lay("inf-p", 10, ["all", ["==", ["get", "g"], "e"], ["==", ["get", "k"], "pol"]], "i-pol", .46, .78);
+    INFL.forEach(function (L) {
+      map.on("mousemove", L, function (e) {
+        var p = e.features[0].properties, r = typeof o.ref === "function" ? o.ref() : (o.ref || "del punto"), niv = +p.nv ? NVN[+p.nv] : "";
+        map.getCanvas().style.cursor = "help";
+        pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(p.n) + '</b>' + esc(INFN[p.k]) + (niv ? '<br>' + esc(niv) : '') + (p.e && p.e !== "general" ? ' · ' + esc(p.e) : '') + (p.op ? ' · ' + esc(p.op) : '') + (+p.d >= 0 ? '<br>a ' + fmt(+p.d, 1) + ' km ' + esc(r) : '') + (p.m ? (+p.d >= 0 ? ' · ' : '<br>') + esc(p.m) : '') + '<br><i>OpenStreetMap: cobertura incompleta' + (niv ? '; nivel estimado por el nombre' : '') + '</i></div>').addTo(map);
+      });
       map.on("mouseleave", L, function () { pop.remove(); map.getCanvas().style.cursor = ""; });
     });
-    map.on("mousemove", "inf-c", function (e) { var p = e.features[0].properties; map.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + p.point_count + ' establecimientos y servicios</b>' + p.sal + ' de salud · ' + p.eme + ' bomberos, rescate o policía<br><i>clic para acercar y separarlos</i></div>').addTo(map); });
-    map.on("mouseleave", "inf-c", function () { pop.remove(); map.getCanvas().style.cursor = ""; });
-    map.on("click", "inf-c", function (e) { var f = e.features[0]; map.getSource("inf").getClusterExpansionZoom(f.properties.cluster_id).then(function (z) { map.easeTo({center: f.geometry.coordinates, zoom: Math.min(z + .3, 16)}); }).catch(function () { map.easeTo({center: f.geometry.coordinates, zoom: map.getZoom() + 2}); }); });
+  }
+  /* leyenda de infraestructura por nivel (sal / eme = qué grupos están encendidos) */
+  function legInfra(sal, eme) {
+    var it = function (k, t) { return '<span class="gic">' + ico(k, 20) + t + '</span>'; };
+    return '<div class="glg"><b>Infraestructura (OpenStreetMap)</b><div>' +
+      (sal ? it("s3", "Tercer nivel e institutos") + it("hosp", "Hospital (2.º nivel)") + it("cli", "Centro de salud / puesto") : "") + (eme ? it("bom", "Bomberos / rescate") + it("pol", "Policía") : "") +
+      '<small>Se muestra por escala: <b>país</b> = tercer nivel · <b>departamento</b> (acercar) = + hospitales · <b>municipio</b> (acercar más) = + centros de salud' + (eme ? ', bomberos y policía' : '') + '. El nivel se estima por el nombre (no es el registro oficial del SNIS).</small></div></div>';
   }
   /* escala real de un píxel de satélite: círculo cuyo diámetro mide `m` metros sobre el terreno (a la latitud de Bolivia), nunca menor que `min` px.
      Devuelve la expresión de radio para circle-radius: crece al acercar (cada zoom duplica el tamaño) y no se pierde al alejar. */
@@ -415,5 +470,5 @@ var MAPAZ = (function () {
     infData(map, E ? E.C.map(infoFeat) : []);
     pintaMalla(map, E);
   }
-  return {iniciar: iniciar, crear: crear, iconos: iconos, ico: ico, ICO: ICO, pinta: pinta, estiloBase: estiloBase, baseVis: baseVis, baseControl: baseControl, capasInfra: capasInfra, infData: infData, infoFeat: infoFeat, radioEscala: radioEscala, SIG: SIG, ALIAS: ALIAS, expo: expo, malla: malla, mallaMun: mallaMun, hayMalla: hayMalla, capaMalla: capaMalla, pintaMalla: pintaMalla, leyendaPob: leyendaPob, notaPob: notaPob, principales: principales, habX: habX, cabHab: cabHab, cerca: cerca, primero: primero, tablaAn: tablaAn, legendaInfra: legendaInfra, selec: selec, vis: vis, hav: hav, circulo: circulo, fc: fc, cen: cen, fmtP: fmtP, fmt: fmt, esc: esc, pron: pron, PRON: PRON, panelCapas: panelCapas, infTodos: infTodos, MG: function () { return MG; }, CAPS: CAPS, nombrePunto: nombrePunto};
+  return {iniciar: iniciar, crear: crear, iconos: iconos, ico: ico, ICO: ICO, pinta: pinta, estiloBase: estiloBase, limites: limites, legInfra: legInfra, notaAvisos: notaAvisos, INFL: INFL, nivelSalud: nivelSalud, NVN: NVN, baseVis: baseVis, baseControl: baseControl, capasInfra: capasInfra, infData: infData, infoFeat: infoFeat, radioEscala: radioEscala, SIG: SIG, ALIAS: ALIAS, expo: expo, malla: malla, mallaMun: mallaMun, hayMalla: hayMalla, capaMalla: capaMalla, pintaMalla: pintaMalla, leyendaPob: leyendaPob, notaPob: notaPob, principales: principales, habX: habX, cabHab: cabHab, cerca: cerca, primero: primero, tablaAn: tablaAn, legendaInfra: legendaInfra, selec: selec, vis: vis, hav: hav, circulo: circulo, fc: fc, cen: cen, fmtP: fmtP, fmt: fmt, esc: esc, pron: pron, PRON: PRON, panelCapas: panelCapas, infTodos: infTodos, MG: function () { return MG; }, CAPS: CAPS, nombrePunto: nombrePunto};
 })();

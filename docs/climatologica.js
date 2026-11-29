@@ -376,7 +376,7 @@ var CLIM2 = (function () {
       if (on("lag")) h += g("Lagos y salares", LAGOS.leyenda());
       if (on("cu") || on("rio")) h += g("Base hidrográfica", (on("rio") ? ln("#5fd0ff", "Ríos (más grueso = más longitud en Bolivia)") : "") + (on("cu") ? ln("#22b8cf", "Cuenca del Amazonas", "s") + ln("#8b8cff", "Cuenca del Plata", "s") + ln("#e0a85c", "Cuenca endorreica del Altiplano", "s") : ""));
     } else { h += g("PM2,5 (24 h) · modelo", '<span class="gesc">' + AQC.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[2] + '</span>'; }).join("") + '</span>'); if (EX) h += M.leyendaPob(false); }
-    if (on("pob")) h += M.leyendaPob(); if (on("sal") || on("eme")) h += M.legendaInfra();
+    if (on("pob")) h += M.leyendaPob(); if (on("sal") || on("eme")) h += M.legInfra(on("sal"), on("eme"));
     $("cL").innerHTML = h;
   }
   function refrescaAire() { if (map && map._ok) map.getSource("aq").setData(geoAire()); }

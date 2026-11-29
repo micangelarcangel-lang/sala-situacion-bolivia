@@ -1,0 +1,42 @@
+name: Derrumbes sobre la vía
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "40 */3 * * *"     # cada 3 horas: solo consulta Overpass por derrumbes nuevos (máx. 40 por ejecución)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: derrumbes
+  cancel-in-progress: false
+
+jobs:
+  derrumbes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pruebas (sin internet)
+        run: python -m unittest tests.test_derrumbes_via -v
+      - name: Ubicar derrumbes sobre la vía (si Overpass falla se conserva lo ya resuelto)
+        run: python derrumbes_via.py docs
+      - name: Guardar resultado
+        run: |
+          git config user.name "sala-bot"
+          git config user.email "sala-bot@users.noreply.github.com"
+          git add docs/derrumbes_via.json
+          if git diff --staged --quiet; then echo "Sin cambios que guardar"; exit 0; fi
+          git commit -m "Derrumbes: ajuste a la vía"
+          for intento in 1 2 3 4 5; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            echo "Intento $intento fallido; se reintenta en $((intento * 5)) s"
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudo guardar derrumbes_via.json tras 5 intentos"
+          exit 1

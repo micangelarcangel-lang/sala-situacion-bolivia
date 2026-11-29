@@ -1,7 +1,7 @@
 /* Módulo Geológica: sismos (mapa de epicentros por magnitud y profundidad), exposición por radio, derrumbes/deslizamientos de prensa y antecedentes.
    Mapa: epicentros como anillos (tamaño = magnitud, color = profundidad, opacidad = antigüedad, pulso = últimas 24 h); contexto a pedido desde «Capas»; datos solo al pasar el cursor. */
 var GEO = (function () {
-  var LG = {d: "", m: ""}, S = SALA, X = S2, A, T, Q = [], P = [], st = {p: 30, m: 0, pr: true, pob: false, sal: false, eme: false}, sel = null, selD = null, map = null, PN = null, LAT = 0, DEPC = {}, rq = 0, MK = [], baseAct = "calles", bErr = {}, bOk = {};
+  var LG = {d: "", m: ""}, S = SALA, X = S2, A, T, Q = [], P = [], st = {p: 30, m: 0, pr: false, vias: false, pob: false, sal: false, eme: false}, VIA = null, sel = null, selD = null, map = null, PN = null, LAT = 0, DEPC = {}, rq = 0, MK = [], baseAct = "calles", bErr = {}, bOk = {};
   var PROF = [[70, "Superficial (< 70 km)", "#d7263d"], [300, "Intermedio (70–300 km)", "#f2a41b"], [1e5, "Profundo (> 300 km)", "#4f5bd5"]];
   var BOL = /bolivia|la paz|potos|cochabamba|santa cruz|tarija|oruro|beni|pando|chuquisaca|yungas|el alto/i;
   function esc(s) { return S.esc(s == null ? "" : String(s)); }
@@ -58,7 +58,19 @@ var GEO = (function () {
 
   function fc(f) { return {type: "FeatureCollection", features: f}; }
   function geoSism(L) { return fc(L.map(function (q) { return {type: "Feature", geometry: {type: "Point", coordinates: [q.lon, q.lat]}, properties: {id: q.id, mag: q.mag, c: PROF[q.prof == null ? 1 : pc(q.prof)][2], ed: Math.max(0, Math.round((Date.now() - q.ts) / 36e5)), s: sel && sel.id === q.id ? 1 : 0}}; })); }
-  function geoPrensa() { return fc(st.pr ? P.mm.filter(function (e) { return e.lat != null && LUGAR.ev(T, LG, e); }).map(function (e) { return {type: "Feature", geometry: {type: "Point", coordinates: [e.lon, e.lat]}, properties: {id: e.id, t: e.titulo, f: e.fuente || "", u: e.metodo || "ubicación aproximada", s: selD && selD.id === e.id ? 1 : 0}}; }) : []); }
+  /* ajuste a la vía (derrumbes_via.json, lo calcula GitHub Actions con OpenStreetMap): solo se usa si la nota habla de una vía y se encontró una coincidencia razonable */
+  function viaDe(e) { var it = VIA && VIA.items && VIA.items[e.id]; return it && (it.precision === "texto" || it.precision === "cercana") ? it : null; }
+  function geoPrensa() {
+    return fc(st.pr ? P.mm.filter(function (e) { return e.lat != null && LUGAR.ev(T, LG, e); }).map(function (e) {
+      var v = viaDe(e), it = VIA && VIA.items && VIA.items[e.id];
+      return {type: "Feature", geometry: {type: "Point", coordinates: v ? [v.lon, v.lat] : [e.lon, e.lat]}, properties: {id: e.id, t: e.titulo, f: e.fuente || "", u: e.metodo || "ubicación aproximada", s: selD && selD.id === e.id ? 1 : 0,
+        v: v ? 1 : 0, cl: v ? v.via.clase : "", vn: v ? (v.via.nombre || "vía sin nombre") + (v.via.ref ? " · ruta " + v.via.ref : "") : "", vt: v ? v.via.tipo_es : "", dm: v ? v.dist_ajuste_m : 0, pc: v ? v.precision : "", sv: !v && it ? (it.motivo || "") : (!it ? "aún no calculada" : "")}};
+    }) : []);
+  }
+  function geoVia() {
+    var f = []; if (st.pr) P.mm.forEach(function (e) { var v = viaDe(e); if (v && v.tramo && v.tramo.length > 1 && e.lat != null && LUGAR.ev(T, LG, e)) f.push({type: "Feature", geometry: {type: "LineString", coordinates: v.tramo}, properties: {cl: v.via.clase, id: e.id}}); });
+    return fc(f);
+  }
   function geoExp() {
     var f = [];
     if (sel && EX) EX.mu.forEach(function (x) { f.push({type: "Feature", geometry: x.m.f.geometry, properties: {pob: x.m.pob == null ? -1 : x.m.pob, n: x.m.n}}); });
@@ -86,18 +98,12 @@ var GEO = (function () {
     h += g("Epicentros (un anillo por sismo)", '<span class="xs">' + ani(9, "#9aa7bd") + ani(14, "#9aa7bd") + ani(22, "#9aa7bd") + ' tamaño = magnitud (3 · 4 · 5)</span><br>' + PROF.map(function (p) { return '<span>' + ani(13, p[2]) + p[1] + '</span>'; }).join(" ") + '<br><small>Color = profundidad · más tenue = más antiguo · el anillo que late = ocurrió en las últimas 24 h</small>');
     if (sel) h += g("Distancia al epicentro", '<span><i class="gbn"></i>Bandas de 25, 50 y 100 km<br><small>más intensa = más cerca; no es intensidad del sismo. Pase el cursor para ver la población.</small></span>');
     if (st.pob) h += MAPAZ.leyendaPob();
-    if (st.sal || st.eme) h += g("Infraestructura (OpenStreetMap)", [["hosp", "Hospital", 1], ["cli", "Centro / puesto / clínica", 1], ["cons", "Consultorio", 1], ["bom", "Bomberos / rescate", 0], ["pol", "Policía", 0]].filter(function (x) { return x[2] ? st.sal : st.eme; }).map(function (x) { return '<span class="gic">' + MAPAZ.ico(x[0], 18) + x[1] + '</span>'; }).join(""));
-    if (st.pr) h += g("Derrumbes (prensa)", '<span class="gic"><i class="gdr"></i>Derrumbe / deslizamiento: reporte de prensa, ubicación aproximada</span>' + (selD && DX && DX.rad > 0 ? '<br><span><i style="background:rgba(245,166,35,.35);border:1px dashed #f5a623;border-radius:50%;width:12px;height:12px;box-sizing:border-box"></i>Incertidumbre de ubicación (~' + fmt(DX.rad) + ' km)</span>' : ""));
+    if (st.sal || st.eme) h += MAPAZ.legInfra(st.sal, st.eme);
+    if (st.pr) h += g("Derrumbes sobre la vía (prensa)", '<span class="gic">' + MAPAZ.ico("der", 22) + 'Derrumbe, deslizamiento o mazamorra · con la vía: sólido; sin vía identificada: tenue</span>' + '<span class="glin"><i style="--c:#ff6b5e"></i>Troncal (red fundamental)</span><span class="glin"><i style="--c:#ffa43a"></i>Primaria</span><span class="glin"><i style="--c:#ffd36b"></i>Secundaria</span><span class="glin"><i style="--c:#d9d3a0"></i>Terciaria</span>' + '<small>Reporte de prensa, no confirmado. El símbolo se ajusta a la vía solo si la nota habla de una carretera (por su número o nombre, o la vía importante más cercana); el kilómetro exacto casi nunca se conoce. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.' + (VIA && VIA.actualizado ? '' : ' <b>El ajuste a la vía aún no se ha calculado:</b> los derrumbes se ven en el centro del lugar nombrado.') + '</small>' + (selD && DX && DX.rad > 0 ? '<br><span><i style="background:rgba(245,166,35,.35);border:1px dashed #f5a623;border-radius:50%;width:12px;height:12px;box-sizing:border-box"></i>Incertidumbre de ubicación (~' + fmt(DX.rad) + ' km)</span>' : ""));
+    if (st.vias) h += g("Red vial por tipo de camino (OpenStreetMap)", '<span class="glin"><i style="--c:#ff6b5e"></i>Troncal / autopista</span><span class="glin"><i style="--c:#ffa43a"></i>Primaria</span><span class="glin"><i style="--c:#ffd36b"></i>Secundaria</span><span class="glin"><i style="--c:#d9d3a0"></i>Terciaria</span><small>Se ve al acercar el mapa (requiere el mapa base «Calles»).</small>');
     $("gL").innerHTML = h;
   }
-  function iconos() {
-    MAPAZ.iconos(map);
-    var c = document.createElement("canvas"), n = 56, x = c.getContext("2d"); c.width = c.height = n;
-    x.translate(n / 2, n / 2); x.rotate(Math.PI / 4); var g = x.createLinearGradient(0, -16, 0, 16); g.addColorStop(0, "#ffd98a"); g.addColorStop(1, "#b8680a");
-    x.beginPath(); x.rect(-14, -14, 28, 28); x.fillStyle = g; x.shadowColor = "rgba(0,0,0,.45)"; x.shadowBlur = 5; x.fill(); x.shadowBlur = 0; x.lineWidth = 3.2; x.strokeStyle = "rgba(255,255,255,.92)"; x.stroke();
-    x.beginPath(); x.rect(-5, -5, 10, 10); x.fillStyle = "rgba(60,30,0,.75)"; x.fill();
-    if (!map.hasImage("der-d")) map.addImage("der-d", x.getImageData(0, 0, n, n), {pixelRatio: 2});
-  }
+  function iconos() { MAPAZ.iconos(map); }
   function crearMapa() {
     var osc = document.documentElement.getAttribute("data-theme") === "dark";
     map = new maplibregl.Map({container: "gMap", style: MAPAZ.estiloBase(osc), bounds: [[-70.2, -23.2], [-56.8, -8.8]], fitBoundsOptions: {padding: 10}, attributionControl: {compact: true}});
@@ -107,19 +113,26 @@ var GEO = (function () {
     map.on("load", function () {
       iconos();
       map.addSource("dep", {type: "geojson", data: fc(T.D.geoDep.features)}); map.addSource("mun", {type: "geojson", data: fc(((T.D.geoMun || {}).features) || [])});
-      map.addSource("ex", {type: "geojson", data: geoExp()}); map.addSource("an", {type: "geojson", data: geoAn()}); map.addSource("sis", {type: "geojson", data: geoSism([])}); map.addSource("pr", {type: "geojson", data: geoPrensa()});
+      map.addSource("ex", {type: "geojson", data: geoExp()}); map.addSource("an", {type: "geojson", data: geoAn()}); map.addSource("sis", {type: "geojson", data: geoSism([])}); map.addSource("pr", {type: "geojson", data: geoPrensa()}); map.addSource("prv", {type: "geojson", data: geoVia()});
       map.addLayer({id: "d-f", type: "fill", source: "dep", paint: {"fill-color": "#ffffff", "fill-opacity": osc ? .05 : .03}});
       LUGAR.capa(map);
       map.addLayer({id: "ex-f", type: "fill", source: "ex", paint: {"fill-color": ["case", ["<", ["get", "pob"], 0], "#9aa3b2", ["step", ["get", "pob"], "#c9b8ff", 1000, "#a68cff", 5000, "#8461f0", 20000, "#6338d6", 100000, "#3f1fa3"]], "fill-opacity": .14}});
       MAPAZ.capaMalla(map, ["sis", "pr"]);
       map.addLayer({id: "ex-l", type: "line", source: "ex", paint: {"line-color": osc ? "#ffffff" : "#25165c", "line-width": 1.1, "line-opacity": .75}});
-      map.addLayer({id: "m-l", type: "line", source: "mun", minzoom: 6, paint: {"line-color": osc ? "#ffffff" : "#10233d", "line-width": .5, "line-opacity": .22}});
-      map.addLayer({id: "d-l", type: "line", source: "dep", paint: {"line-color": osc ? "#e6efff" : "#10233d", "line-width": 1.3, "line-opacity": .8}});
+      MAPAZ.limites(map, osc);
       map.addLayer({id: "an-f", type: "fill", source: "an", paint: {"fill-color": ["case", ["==", ["get", "u"], 1], "#f5a623", sel ? "#f26a1b" : "#7b4a2b"], "fill-opacity": ["case", ["==", ["get", "u"], 1], .2, ["match", ["get", "r"], 25, .13, 50, .1, 100, .07, .05]]}});
       map.addLayer({id: "an-l", type: "line", source: "an", paint: {"line-color": ["case", ["==", ["get", "u"], 1], "#f5a623", "#f26a1b"], "line-width": 1.6, "line-dasharray": [3, 2]}});
       MAPAZ.capasInfra(map, {ref: function () { return sel ? "del epicentro" : "del punto"; }});
-      map.addLayer({id: "pr-h", type: "circle", source: "pr", filter: ["==", ["get", "s"], 1], paint: {"circle-radius": 14, "circle-color": "#f5a623", "circle-opacity": .35, "circle-stroke-color": "#f5a623", "circle-stroke-width": 2}});
-      map.addLayer({id: "pr", type: "symbol", source: "pr", layout: {"icon-image": "der-d", "icon-size": ["interpolate", ["linear"], ["zoom"], 5, .62, 10, 1], "icon-allow-overlap": true, "icon-ignore-placement": true}});
+      /* red vial por tipo de camino (capa de la base vectorial; solo si esa base está activa) y tramo de la vía de cada derrumbe, coloreado por clase */
+      var CLR = ["match", ["get", "class"], ["motorway", "trunk"], "#ff6b5e", "primary", "#ffa43a", "secondary", "#ffd36b", "#d9d3a0"], CLRV = ["match", ["get", "cl"], ["motorway", "trunk"], "#ff6b5e", "primary", "#ffa43a", "secondary", "#ffd36b", "#d9d3a0"];
+      if (map.getSource("ofm")) {
+        map.addLayer({id: "vc-c", type: "line", source: "ofm", "source-layer": "transportation", minzoom: 4, filter: ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary", "tertiary"], true, false]], layout: {"line-cap": "round", "line-join": "round", visibility: "none"}, paint: {"line-color": "rgba(5,10,20,.8)", "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 4, 1.6, 8, 3.2, 12, 6, 16, 12]}});
+        map.addLayer({id: "vc-l", type: "line", source: "ofm", "source-layer": "transportation", minzoom: 4, filter: ["all", ["match", ["geometry-type"], ["LineString", "MultiLineString"], true, false], ["match", ["get", "class"], ["motorway", "trunk", "primary", "secondary", "tertiary"], true, false]], layout: {"line-cap": "round", "line-join": "round", visibility: "none"}, paint: {"line-color": CLR, "line-width": ["interpolate", ["exponential", 1.5], ["zoom"], 4, .8, 8, 1.8, 12, 3.6, 16, 8]}});
+      }
+      map.addLayer({id: "prv-c", type: "line", source: "prv", layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": "rgba(5,10,20,.85)", "line-width": ["interpolate", ["linear"], ["zoom"], 5, 3.4, 10, 6.4, 14, 11]}});
+      map.addLayer({id: "prv-l", type: "line", source: "prv", layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": CLRV, "line-width": ["interpolate", ["linear"], ["zoom"], 5, 1.8, 10, 3.8, 14, 7]}});
+      map.addLayer({id: "pr-h", type: "circle", source: "pr", filter: ["==", ["get", "s"], 1], paint: {"circle-radius": 16, "circle-color": "#f5a623", "circle-opacity": .3, "circle-stroke-color": "#f5a623", "circle-stroke-width": 2}});
+      map.addLayer({id: "pr", type: "symbol", source: "pr", layout: {"icon-image": "i-der", "icon-size": ["interpolate", ["linear"], ["zoom"], 5, .6, 10, .85, 14, 1.1], "icon-allow-overlap": false, "icon-ignore-placement": false, "icon-padding": 3, "symbol-sort-key": ["case", ["==", ["get", "v"], 1], 0, 1]}, paint: {"icon-opacity": ["case", ["==", ["get", "v"], 1], 1, .62]}});
       var MG = ["interpolate", ["linear"], ["get", "mag"], 2, 3.5, 3, 6, 4, 10, 5, 16, 6, 24], EDAD = ["interpolate", ["linear"], ["get", "ed"], 0, 1, 168, .85, 720, .5, 4000, .3], SELC = ["case", ["==", ["get", "s"], 1], osc ? "#ffffff" : "#000000", ["get", "c"]];
       map.addLayer({id: "sis-g", type: "circle", source: "sis", paint: {"circle-radius": ["*", MG, 2.1], "circle-color": ["get", "c"], "circle-opacity": ["*", .16, EDAD], "circle-blur": 1}});
       map.addLayer({id: "sis-p", type: "circle", source: "sis", filter: ["<=", ["get", "ed"], 24], paint: {"circle-radius": MG, "circle-color": "rgba(0,0,0,0)", "circle-stroke-color": ["get", "c"], "circle-stroke-width": 1.6, "circle-stroke-opacity": 0, "circle-opacity": 0}});
@@ -139,14 +152,18 @@ var GEO = (function () {
       });
       map.on("mouseleave", "ex-f", function () { pop.remove(); map.getCanvas().style.cursor = ""; });
       map.on("mousemove", "d-f", function (e) {
-        if (!PN || !PN.get("dep") || arriba(e, ["sis", "pr", "an-f", "ex-f", "inf-s", "inf-e", "inf-c"])) return; var d = e.features[0].properties.n, n = filtrado().filter(function (q) { return q.dep === d; }).length;
+        if (!PN || !PN.get("dep") || arriba(e, ["sis", "pr", "an-f", "ex-f", "inf-s", "inf-s2", "inf-s1", "inf-e", "inf-p"])) return; var d = e.features[0].properties.n, n = filtrado().filter(function (q) { return q.dep === d; }).length;
         pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(d) + '</b>' + n + ' sismo' + (n === 1 ? "" : "s") + ' en el filtro actual</div>').addTo(map);
       });
       map.on("mouseleave", "d-f", function () { pop.remove(); });
       map.on("mousemove", "sis", function (e) { var q = Q.filter(function (z) { return z.id === e.features[0].properties.id; })[0]; if (!q) return; map.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">M ' + fmt(q.mag, 1) + ' · ' + esc(q.lugar) + '</b>' + hora(q.ts) + ' · ' + hace(q.ts) + (q.prof != null ? ' · prof. ' + fmt(q.prof) + ' km (' + PROF[pc(q.prof)][1].split(" (")[0].toLowerCase() + ')' : ' · profundidad sin dato') + '<br>clic para ver población e infraestructura cercanas</div>').addTo(map); });
       map.on("mouseleave", "sis", function () { pop.remove(); map.getCanvas().style.cursor = ""; });
       map.on("click", "sis", function (e) { sel = Q.filter(function (z) { return z.id === e.features[0].properties.id; })[0] || null; selD = null; selecciona(); });
-      map.on("mousemove", "pr", function (e) { var p = e.features[0].properties; map.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(p.t) + '</b>' + esc(p.f) + ' · ' + esc(p.u) + ' · clic para ver la ficha</div>').addTo(map); });
+      map.on("mousemove", "pr", function (e) {
+        var p = e.features[0].properties; map.getCanvas().style.cursor = "pointer";
+        var v = +p.v ? '<br><b style="margin:0;display:inline">Vía:</b> ' + esc(p.vn) + ' · ' + esc(p.vt) + '<br><span class="nota">símbolo ajustado a la vía (' + (p.pc === "texto" ? "coincide con el texto de la nota" : "vía importante más cercana") + '), a ' + fmt(+p.dm / 1000, 1) + ' km del punto de la nota</span>' : '<br><span class="nota">sin vía identificada' + (p.sv ? ' (' + esc(p.sv) + ')' : '') + ': se muestra en el centro del lugar nombrado</span>';
+        pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(p.t) + '</b>' + esc(p.f) + ' · ' + esc(p.u) + v + '<br>clic para ver la ficha</div>').addTo(map);
+      });
       map.on("mouseleave", "pr", function () { pop.remove(); map.getCanvas().style.cursor = ""; });
       map.on("click", "pr", function (e) { var id = e.features[0].properties.id; selD = P.mm.filter(function (z) { return z.id === id; })[0] || null; if (selD) { sel = null; seleccionaD(); } });
       map.on("zoom", function () { $("gMap").classList.toggle("gz-lo", map.getZoom() < 6.3); }); map.on("zoomend", etiquetas);
@@ -165,22 +182,22 @@ var GEO = (function () {
   function vis(id, on) { MAPAZ.vis(map, id, on); }
   function capas() {
     if (!map || !map._ok) return; var on = function (i) { return !PN || PN.get(i); };
-    vis("d-l", on("dep")); vis("m-l", on("mun")); ["sis-g", "sis", "sis-c", "sis-p"].forEach(function (l) { vis(l, on("sis")); }); vis("pr", st.pr); vis("pr-h", st.pr);
+    vis("d-l", on("dep")); vis("m-l", on("mun")); ["sis-g", "sis", "sis-c", "sis-p"].forEach(function (l) { vis(l, on("sis")); }); vis("pr", st.pr); vis("pr-h", st.pr); vis("prv-c", st.pr); vis("prv-l", st.pr); vis("vc-c", st.vias); vis("vc-l", st.vias);
     vis("an-f", on("ban")); vis("an-l", on("ban")); vis("ex-f", st.pob); vis("ex-l", st.pob); vis("inf-s", st.sal); vis("inf-e", st.eme);
   }
   var GRUPOS = [
     {t: "Base", items: [{id: "dep", t: "Departamentos", on: true, sw: "#cfe0f7", h: "El nombre aparece al pasar el cursor"}, {id: "mun", t: "Límites municipales", on: true, sw: "#9db4d4", h: "Se ven al acercar el mapa"}]},
-    {t: "Sismos y derrumbes", items: [{id: "sis", t: "Epicentros (anillos)", on: true, sw: "#d7263d", h: "Observatorio San Calixto y USGS"}, {id: "ban", t: "Bandas de distancia", on: true, sw: "#f26a1b", h: "25, 50 y 100 km alrededor del sismo elegido"}, {id: "pr", t: "Derrumbes y deslizamientos (prensa)", on: true, sw: "#f5a623", h: "Ubicación aproximada"}]},
+    {t: "Sismos y derrumbes", items: [{id: "sis", t: "Epicentros (anillos)", on: true, sw: "#d7263d", h: "Observatorio San Calixto y USGS"}, {id: "ban", t: "Bandas de distancia", on: true, sw: "#f26a1b", h: "25, 50 y 100 km alrededor del sismo elegido"}, {id: "pr", t: "Derrumbes sobre la vía (prensa)", on: false, sw: "#f5a623", h: "Se ubican sobre la carretera cuando la nota habla de una vía; ubicación aproximada"}, {id: "vias", t: "Red vial por tipo de camino", on: false, sw: "#ff9f1c", h: "Troncal, primaria, secundaria y terciaria (OpenStreetMap)"}]},
     {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, sw: "#ff6b5e"}]}
   ];
   function alPanel() {
-    if (!PN) return; var pr = PN.get("pr"), cambio = pr !== st.pr; st.pr = pr; st.pob = PN.get("pob"); st.sal = PN.get("sal"); st.eme = PN.get("eme");
+    if (!PN) return; var pr = PN.get("pr"), cambio = pr !== st.pr; st.pr = pr; st.vias = PN.get("vias"); st.pob = PN.get("pob"); st.sal = PN.get("sal"); st.eme = PN.get("eme");
     if (cambio) { dibuja(); return; } capas(); if (map && map._ok) { MAPAZ.infData(map, geoInf()); leyenda(); }
   }
   function fuente() { return sel ? "q" : selD ? "d" : ""; }
   function refrescaMapa() {
     if (!map || !map._ok) return;
-    map.getSource("ex").setData(geoExp()); map.getSource("an").setData(geoAn()); MAPAZ.infData(map, geoInf()); map.getSource("sis").setData(geoSism(filtrado())); map.getSource("pr").setData(geoPrensa());
+    map.getSource("ex").setData(geoExp()); map.getSource("an").setData(geoAn()); MAPAZ.infData(map, geoInf()); map.getSource("sis").setData(geoSism(filtrado())); map.getSource("pr").setData(geoPrensa()); map.getSource("prv").setData(geoVia());
     MAPAZ.pintaMalla(map, sel ? EX : selD ? DX : null);
     map.setPaintProperty("an-f", "fill-color", ["case", ["==", ["get", "u"], 1], "#f5a623", sel ? "#f26a1b" : "#7b4a2b"]);
     capas(); leyenda();
@@ -231,6 +248,11 @@ var GEO = (function () {
       '<p class="nota" style="margin:8px 0 0">No hay intensidad medida (Mercalli) ni datos de viviendas, suelos o carreteras: <b>no se estima daño</b>. ' + (nP ? nP + ' nota(s) de prensa del mismo día en ' + esc(q.dep) + '. ' : 'Sin notas de prensa del mismo día en ' + esc(q.dep) + '. ') + 'Fuente: ' + esc(q.fuente) + '.</p>' +
       (ficha ? '<a class="btn" href="evento.html?id=' + encodeURIComponent(q.id) + '">Abrir ficha del hecho →</a>' : "") + '</div>';
   }
+  function viaTxt(e) {
+    var v = viaDe(e), it = VIA && VIA.items && VIA.items[e.id];
+    if (v) return esc((v.via.nombre || "vía sin nombre") + (v.via.ref ? " · ruta " + v.via.ref : "")) + ' · ' + esc(v.via.tipo_es) + ' <small>(' + (v.precision === "texto" ? "coincide con el texto" : "vía importante más cercana") + '; el símbolo está a ' + fmt(v.dist_ajuste_m / 1000, 1) + ' km del punto de la nota)</small>';
+    return it ? 'no identificada <small>(' + esc(it.motivo || "") + ')</small>' : 'aún no calculada';
+  }
   function tipoD(t) { return /mazamorra/i.test(t) ? "Mazamorra (flujo de lodo)" : /deslizamiento|deslizan|desliz/i.test(t) ? "Deslizamiento" : /derrumbe|derrumb/i.test(t) ? "Derrumbe" : "Movimiento de masa"; }
   function fichaDerr(e) {
     var m = DX && DX.m, R = DX ? DX.R : [], dh = (T.dh && T.dh.municipios && m && T.dh.municipios[m.k]) || [], desl = dh.filter(function (r) { return r[2] === "Deslizamiento"; }), fall = desl.reduce(function (a, r) { return a + (r[3] || 0); }, 0),
@@ -239,10 +261,10 @@ var GEO = (function () {
     return '<div class="xc gfi"><div class="gfi-h"><div class="gfi-m" style="--c:#7b4a2b;font-size:10.5px">' + ({"Derrumbe": "Derrumbe", "Deslizamiento": "Desliz.", "Mazamorra (flujo de lodo)": "Mazamorra"}[tipoD(e.titulo)] || "Mov. masa") + '</div><div><h3>' + esc(e.lugar || (e.departamentos || []).join(", ")) + '</h3><div class="nota">' + hora(e.ts) + ' · ' + hace(e.ts) + ' · ' + esc(e.fuente || "prensa") + '</div></div></div>' +
       '<p style="margin:4px 0 8px;font-size:13.5px">' + (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.titulo) + '</a>' : esc(e.titulo)) + '</p>' +
       '<div class="gsec">Parámetros del reporte</div><div class="gpars">' + dato("Tipo", tipoD(e.titulo)) + dato("Fuente", "Prensa (no confirmado)") +
-      dato("Ubicación", esc(e.metodo || "aproximada")) + dato("Incertidumbre", DX && DX.rad > 0 ? "≈ " + fmt(DX.rad) + " km de radio" : "no estimada") +
+      dato("Ubicación", esc(e.metodo || "aproximada")) + dato("Vía (OpenStreetMap)", viaTxt(e)) + dato("Incertidumbre", DX && DX.rad > 0 ? "≈ " + fmt(DX.rad) + " km de radio" : "no estimada") +
       dato("Aviso SENAMHI de lluvia ese día", av ? '<a href="' + esc(av.url) + '" target="_blank" rel="noopener">' + esc(av.nivel) + '</a> (' + esc(av.inicio === av.fin ? av.inicio : av.inicio + " a " + av.fin) + ')' : "sin aviso registrado") +
       dato("Avisos SENAMHI vigentes hoy en el departamento", vig.length ? vig.length + " (" + esc(vig.slice(0, 2).map(function (a) { return a.fenomeno || "aviso"; }).join(", ")) + ")" : "ninguno") + '</div>' +
-      '<p class="nota" style="margin:6px 0 0">La ubicación es el centro del lugar nombrado en la nota, no el punto exacto del evento' + (DX && DX.rad > 0 ? ': el círculo ámbar muestra hasta dónde podría estar realmente.' : '.') + '</p>' +
+      '<p class="nota" style="margin:6px 0 0">' + (viaDe(e) ? 'El símbolo se ajustó a la vía; el kilómetro exacto casi nunca se conoce' : 'La ubicación es el centro del lugar nombrado en la nota, no el punto exacto del evento') + '' + (DX && DX.rad > 0 ? ': el círculo ámbar muestra hasta dónde podría estar realmente.' : '.') + '</p>' +
       (m ? '<div class="gsec">Municipio: ' + esc(m.n) + '</div><div class="gpars">' + dato("Población (est.)", m.pob != null ? fmtP(m.pob) : "sin dato") + dato("Superficie", fmt(m.km2) + " km²") + dato("Antecedentes 1970–2015 (DesInventar)", desl.length ? desl.length + " deslizamiento(s), " + fall + " fallecido(s)" : "sin registros") + dato("Reportes de prensa en el municipio", npm + " en el período") + '</div>' : "") +
       (R.length ? '<div class="gsec">Qué hay cerca</div>' + MAPAZ.tablaAn(R).replace(/<tr>[^]*?<\/tr>/, function (x) { return x; }) + '<p class="nota" style="margin:6px 0">' + (hc ? 'Hospital más cercano: <b>' + esc(hc.p.n) + '</b> (' + fmt(hc.d, 1) + ' km). ' : 'Sin hospital a ≤ 25 km en el mapa. ') + (bc ? 'Bomberos/rescate: <b>' + esc(bc.p.n) + '</b> (' + fmt(bc.d, 1) + ' km). ' : 'Sin bomberos ni rescate a ≤ 25 km en el mapa. ') + MAPAZ.notaPob(DX) + '</p>' : "") +
       '<p class="nota" style="margin:8px 0 0">No hay datos de pendiente, geología, lluvia acumulada ni red vial: <b>no se estima susceptibilidad ni se confirma el hecho</b>. Sirve para ubicar el reporte y ver qué hay alrededor.</p></div>';
@@ -360,12 +382,12 @@ var GEO = (function () {
     $("gTm").innerHTML = '<p class="nota">Reportes de prensa de derrumbes, deslizamientos y similares. La posición es aproximada (se deduce del lugar nombrado). Se cruzan con los <b>avisos de lluvia del SENAMHI</b> vigentes el día de la nota en el mismo departamento: es una coincidencia de fecha y lugar, <b>no prueba que la lluvia fuera la causa</b>. ' + P.sin.length + ' notas no tienen lugar identificable y no se grafican.</p>' + (MM_.length ? '<p style="margin:6px 0;font-size:13.5px"><b>' + nAv + ' de ' + MM_.length + '</b> reportes coinciden con un aviso de lluvia del SENAMHI (fecha y departamento).</p>' : "") +
       (MM_.length ? '<table class="xt2"><tr><th align="left">Fecha</th><th align="left">Nota</th><th align="left">Medio</th><th align="left">Departamento</th><th align="left">Aviso SENAMHI de lluvia ese día</th><th></th></tr>' + MM_.map(function (e) { var av = (e.departamentos || []).length ? avisoLluvia(e) : null; return '<tr><td style="white-space:nowrap">' + hora(e.ts) + '</td><td>' + (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.titulo) + '</a>' : esc(e.titulo)) + '</td><td class="nota">' + esc(e.fuente || "") + '</td><td class="nota">' + esc((e.departamentos || []).join(", ") || "sin lugar") + '</td><td>' + ((e.departamentos || []).length ? (av ? '<a href="' + esc(av.url) + '" target="_blank" rel="noopener"><b style="color:' + (av.nivel === "ROJO" ? "#d7263d" : av.nivel === "NARANJA" ? "#f2831b" : "#d9a400") + '">' + esc(av.nivel) + '</b></a> <span class="nota">' + esc((av.inicio === av.fin ? av.inicio : av.inicio + " a " + av.fin)) + '</span>' : '<span class="nota">sin aviso registrado</span>') : '<span class="nota">sin dato</span>') + '</td><td>' + (e.lat != null ? '<button class="xlink" data-d="' + esc(e.id) + '">Ver en el mapa</button>' : '') + '</td></tr>'; }).join("") + '</table>' : '<p class="nota">Sin reportes de derrumbes o deslizamientos en este lugar.</p>') +
       '<details class="gdet"><summary>Notas de prensa sobre sismos (' + SS.length + ') — sirven para corroborar, no se grafican</summary><p class="nota">El mapa usa solo fuentes instrumentales.' + (P.desc ? ' ' + P.desc + ' notas clasificadas como geológicas se descartaron por no referirse a Bolivia (terremotos en otros países, usos figurados).' : '') + '</p>' + noticias(SS, "Sin notas en este lugar.") + '</details>';
-      [].forEach.call(document.querySelectorAll("#gTm button[data-d]"), function (b) { b.onclick = function () { selD = P.mm.filter(function (z) { return z.id === b.dataset.d; })[0] || null; if (selD) { sel = null; seleccionaD(); window.scrollTo({top: $("gMap").getBoundingClientRect().top + scrollY - 140, behavior: "smooth"}); } }; });
+      [].forEach.call(document.querySelectorAll("#gTm button[data-d]"), function (b) { b.onclick = function () { selD = P.mm.filter(function (z) { return z.id === b.dataset.d; })[0] || null; if (selD) { if (!st.pr) { st.pr = true; if (PN) PN.set("pr", true); } sel = null; seleccionaD(); window.scrollTo({top: $("gMap").getBoundingClientRect().top + scrollY - 140, behavior: "smooth"}); } }; });
   }
   function iniciar() {
     TERR.cargar().then(function (t) {
       T = t; A = TERR.api; A.estilos(); X.header("modulo.html"); document.title = "Geológica — Sala de Situación Bolivia";
-      return fetch("sismos_oficiales.json").then(function (r) { return r.json(); }).catch(function () { return {sismos: []}; });
+      return Promise.all([fetch("sismos_oficiales.json").then(function (r) { return r.json(); }).catch(function () { return {sismos: []}; }), fetch("derrumbes_via.json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })]).then(function (r) { VIA = r[1]; return r[0]; });
     }).then(function (off) {
       Q = preparar(T.D, off); P = prensa(T.D); MAPAZ.iniciar(T); MAPAZ.malla(recalcula);
       $("app").innerHTML = html(); if (window.EVI) EVI.panel("eviP", "geológica", T.D);

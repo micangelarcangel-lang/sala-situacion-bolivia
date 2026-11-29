@@ -153,7 +153,7 @@ var MET = (function () {
   function cfgMon() { return {col: "#0f8b8d", geoMun: D.geoMun, colN: NC, nivT: ["Verde", "Amarillo", "Naranja", "Rojo"], avisos: function (k) { return AV.filter(function (a) { return (a.municipios || []).indexOf(k) >= 0; }); }}; }
   function ayuda() {
     var v = st.v, h, fl = st.f ? '<span class="mfil">' + esc(fenDe(st.f).n) + '<button type="button" id="mFq" title="Quitar el filtro" aria-label="Quitar el filtro">×</button></span> ' : "";
-    if (v === "avisos") { var L = filtrados(); h = '<b>' + L.length + ' aviso' + (L.length === 1 ? "" : "s") + '</b> en ' + esc(LUGAR.etiqueta(LG)) + ' · ' + ({vig: "vigentes hoy", 7: "últimos 7 días", 30: "últimos 30 días", todo: "todo lo disponible"})[st.p] + ' ' + fl + '<span class="nota">— Pase el cursor por un municipio para ver su aviso y toque para el detalle. Excluye los avisos hidrológicos (módulo Hidrológica).</span>'; }
+    if (v === "avisos") { var L = filtrados(); h = '<b>' + L.length + ' aviso' + (L.length === 1 ? "" : "s") + '</b> en ' + esc(LUGAR.etiqueta(LG)) + ' · ' + ({vig: "vigentes hoy", 7: "últimos 7 días", 30: "últimos 30 días", todo: "todo lo disponible"})[st.p] + ' ' + fl + '<span class="nota">— Pase el cursor por un municipio para ver su aviso y toque para el detalle. Excluye los avisos hidrológicos (módulo Hidrológica).</span>'; if (!AV.some(vig)) h += '<div class="mvac">' + M.notaAvisos(D, AV, HOY) + '</div>'; }
     else if (v === "pron") h = '<b>' + esc(VR[st.vr].n) + '</b> · ' + (FX.estado === "ok" ? (st.dia === 0 ? "hoy" : fd(FX.dias[st.dia])) : FX.estado === "error" ? "sin conexión con el modelo" : "consultando…") + ' <span class="nota">— Superficie interpolada entre puntos del modelo Open-Meteo (~1°), no son estaciones; pase el cursor para ver el valor. Contorno naranja: municipio con aviso vigente.</span>';
     else if (v === "viento") h = '<b>Viento y nubes</b> · ' + (VIENTO.estado() === "ok" ? esc(VIENTO.hora()) : VIENTO.estado() === "error" ? "sin conexión con el modelo" : "consultando…") + ' <span class="nota">— Modelo Open-Meteo (~1°), no son observaciones. Las partículas siguen el viento a 10 m de altura; pase el cursor para ver el valor y toque un punto para ver las próximas 48 h.</span>';
     else h = '<b>' + prensaL().length + ' reportes</b> de prensa con lugar en ' + esc(LUGAR.etiqueta(LG)) + ' <span class="nota">— Ubicación aproximada (lugar nombrado en la nota); son hechos reportados, no avisos.</span>';
@@ -318,7 +318,7 @@ var MET = (function () {
       if (st.v !== "pron" || FX.estado !== "ok" || !FXP.length || sobre(e, ["wd"])) return; var r = SUPF.idw(FXP, e.lngLat.lng, e.lngLat.lat); if (r.v == null || r.dm > 1.6 || !r.n) return; SEL = {t: "fx", i: FX.pts.indexOf(r.n.p)}; selecciona(false);
     });
     m.getCanvas().addEventListener("mouseleave", function () { if (st.v === "pron") pop.remove(); });
-    VIENTO.adjunta(m, {banner: "mAq", nombre: nombreLugar, alCambiar: function () { if (st.v === "viento") { leyenda(); ayuda(); } }, alHora: function () { if (st.v === "viento") ayuda(); },
+    VIENTO.adjunta(m, {banner: "mAq", nombre: nombreLugar, deps: T.D.geoDep.features, alCambiar: function () { if (st.v === "viento") { leyenda(); ayuda(); } }, alHora: function () { if (st.v === "viento") ayuda(); },
       alElegir: function (lat, lon) { if (st.v !== "viento") return; SEL = {t: "vi", ll: [lat, lon]}; VIENTO.marca([lat, lon]); selecciona(false); }});
     VIENTO.activa(st.v === "viento");
     LUGAR.ajusta(m, T, LG, false); capasVista(); dibuja();
@@ -346,7 +346,7 @@ var MET = (function () {
     } else if (v === "viento") h += VIENTO.leyenda();
     else h += g("Fenómeno (según el titular)", FEN.concat([OTR]).map(function (f) { return '<span class="gic">' + M.ico(f.k, 18) + esc(f.n) + '</span>'; }).join(""));
     if (on("pob")) h += M.leyendaPob();
-    if (on("sal") || on("eme")) h += g("Infraestructura (OpenStreetMap)", ["hosp", "cli", "cons", "bom", "pol"].filter(function (k) { return (k === "bom" || k === "pol") ? on("eme") : on("sal"); }).map(function (k) { return '<span class="gic">' + M.ico(k, 18) + ({hosp: "Hospital", cli: "Centro / puesto / clínica", cons: "Consultorio", bom: "Bomberos / rescate", pol: "Policía"})[k] + '</span>'; }).join(""));
+    if (on("sal") || on("eme")) h += M.legInfra(on("sal"), on("eme"));
     $("mL").innerHTML = h;
   }
   function infraMapa(m) {

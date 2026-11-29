@@ -1,0 +1,59 @@
+name: Avisos SENAMHI (rápido)
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"     # cada ~15 min en minutos poco usados (GitHub puede demorarlo; es lo más frecuente que permite)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: alertas
+  cancel-in-progress: false
+
+jobs:
+  alertas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Leer los avisos del SENAMHI (si falla, se conserva lo anterior)
+        run: python alertas_rapido.py docs
+      - name: Guardar
+        run: |
+          git config user.name "sala-bot"
+          git config user.email "sala-bot@users.noreply.github.com"
+          git add docs/senamhi_alertas.json
+          # la marca de hora cambia siempre: solo se guarda si cambió algún aviso (o si la lectura guardada tiene más de 2 h)
+          if git diff --staged --quiet; then echo "Sin cambios"; exit 0; fi
+          python - <<'PY'
+          import json, subprocess, datetime
+          nuevo = json.load(open("docs/senamhi_alertas.json", encoding="utf-8"))
+          viejo = json.loads(subprocess.run(["git", "show", "HEAD:docs/senamhi_alertas.json"], capture_output=True, text=True).stdout or "{}")
+          f = lambda d: json.dumps(d.get("alertas", []), sort_keys=True, ensure_ascii=False)
+          try:
+              edad_h = (datetime.datetime.utcnow() - datetime.datetime.fromisoformat(viejo.get("actualizado", "").rstrip("Z"))).total_seconds() / 3600
+          except Exception:
+              edad_h = 99
+          # mismos avisos y lectura guardada de hace menos de 2 h: no se guarda (evita cientos de publicaciones al día); cada 2 h se guarda la marca de hora
+          if f(nuevo) == f(viejo) and edad_h < 2:
+              subprocess.run(["git", "reset", "-q", "docs/senamhi_alertas.json"])
+              subprocess.run(["git", "checkout", "--", "docs/senamhi_alertas.json"])
+              print("Mismos avisos: no se guarda")
+          PY
+          if git diff --staged --quiet; then echo "Sin avisos nuevos"; exit 0; fi
+          git commit -m "Avisos SENAMHI actualizados"
+          for intento in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            echo "Intento $intento fallido; se reintenta en $((intento * 5)) s"
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudo guardar tras 5 intentos"
+          exit 1

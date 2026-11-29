@@ -30,12 +30,10 @@ var BASEVEC = (function () {
     }
     add({id: "fondo", type: "background", paint: {"background-color": c.bg}});
     delete L[0].source;
-    add({id: "bosque", type: "fill", "source-layer": "landcover", minzoom: 6, filter: ["all", g(POL), cls(["wood", "forest", "grass", "farmland"])], paint: {"fill-color": c.bosque, "fill-opacity": lin([6, 0, 9, .55, 13, .35]), "fill-antialias": false}});
-    add({id: "urbano", type: "fill", "source-layer": "landuse", maxzoom: 16, filter: ["all", g(POL), cls(["residential", "suburb", "neighbourhood"])], paint: {"fill-color": c.resid, "fill-opacity": lin([6, .5, 12, .9])}});
-    add({id: "parque", type: "fill", "source-layer": "park", filter: g(POL), paint: {"fill-color": c.parque, "fill-opacity": .8}});
+    /* sin relleno de bosque / uso de suelo / parques: eran manchas azules sin significado para la vigilancia; solo agua, vías, límites y nombres */
     add({id: "agua", type: "fill", "source-layer": "water", filter: ["all", g(POL), sinTunel()], paint: {"fill-color": c.agua, "fill-antialias": true}});
-    add({id: "rio", type: "line", "source-layer": "waterway", filter: ["all", g(LIN), cls(["river", "canal"])], layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": c.rio, "line-opacity": lin([3, .55, 8, .9]), "line-width": exp(1.6, [3, .45, 8, 1.1, 12, 2.4, 16, 7])}});
-    add({id: "arroyo", type: "line", "source-layer": "waterway", minzoom: 10, filter: ["all", g(LIN), cls(["stream", "drain", "ditch"])], layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": c.rioFino, "line-opacity": .85, "line-width": exp(1.6, [10, .4, 14, 1.2, 18, 4])}});
+    add({id: "rio", type: "line", "source-layer": "waterway", minzoom: 8, filter: ["all", g(LIN), cls(["river", "canal"])], layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": c.rio, "line-opacity": lin([8, .5, 12, .85]), "line-width": exp(1.6, [8, .5, 12, 1.8, 16, 6])}});
+    add({id: "arroyo", type: "line", "source-layer": "waterway", minzoom: 11, filter: ["all", g(LIN), cls(["stream", "drain", "ditch"])], layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": c.rioFino, "line-opacity": .85, "line-width": exp(1.6, [10, .4, 14, 1.2, 18, 4])}});
     add({id: "edif", type: "fill", "source-layer": "building", minzoom: 13, filter: g(POL), paint: {"fill-color": c.edif, "fill-outline-color": c.edifL, "fill-opacity": lin([13, 0, 15, 1])}});
     add({id: "riel", type: "line", "source-layer": "transportation", minzoom: 9, filter: ["all", g(LIN), sinTunel(), cls(["rail", "transit"])], paint: {"line-color": c.riel, "line-width": lin([9, .5, 16, 1.6]), "line-dasharray": [3, 2]}});
     add({id: "sendero", type: "line", "source-layer": "transportation", minzoom: 14, filter: ["all", g(LIN), cls(["path", "pedestrian"])], layout: {"line-cap": "round"}, paint: {"line-color": c.cSec, "line-opacity": .7, "line-width": lin([14, .6, 19, 2.2]), "line-dasharray": [2, 2]}});
@@ -43,7 +41,7 @@ var BASEVEC = (function () {
     carretera("via-sec", ["secondary", "tertiary"], 8, 1.5, [8, .5, 11, 1.3, 14, 3, 20, 20], c.cSec, true);
     carretera("via-pri", ["primary", "trunk"], 5, 1.45, [5, .7, 8, 1.4, 11, 2.4, 14, 4.5, 20, 24], c.cPri, true);
     carretera("via-aut", ["motorway"], 5, 1.45, [5, .9, 8, 1.8, 11, 3, 14, 5.5, 20, 28], c.cAut, true);
-    add({id: "frontera", type: "line", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": c.fronte, "line-opacity": .9, "line-width": exp(1.3, [2, .8, 10, 1.8, 16, 4]), "line-dasharray": [3, 2]}});
+    add({id: "frontera", type: "line", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": c.fronte, "line-opacity": .95, "line-width": exp(1.3, [2, 1.2, 10, 2.4, 16, 4.5])}});
     /* rótulos */
     function txt(id, sl, minz, maxz, filtro, font, tam, color, extra, lay) {
       var o = {id: id, type: "symbol", "source-layer": sl, filter: filtro, layout: {"text-field": NOM, "text-font": [font], "text-size": tam, "text-max-width": 7, "text-padding": 3}, paint: {"text-color": color, "text-halo-color": c.tHalo, "text-halo-width": 1.4, "text-halo-blur": .4}};
