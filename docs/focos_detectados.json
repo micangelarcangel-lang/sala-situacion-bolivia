@@ -331,7 +331,7 @@
    "Oruro": 1
   },
   "2026-11-24": {
-   "Santa Cruz": 637,
+   "Santa Cruz": 638,
    "Beni": 766,
    "Pando": 14,
    "Cochabamba": 12,
@@ -342,7 +342,7 @@
    "Oruro": 1
   },
   "2026-11-25": {
-   "Santa Cruz": 298,
+   "Santa Cruz": 297,
    "Beni": 444,
    "La Paz": 23,
    "Pando": 13
@@ -969,7 +969,7 @@
   "2026-11-24": {
    "Exaltación (Beni)": 187,
    "San Andrés (Beni)": 153,
-   "San Ignacio (Santa Cruz)": 124,
+   "San Ignacio (Santa Cruz)": 125,
    "Magdalena (Beni)": 107,
    "Ixiamas (La Paz)": 103,
    "San José (Santa Cruz)": 102,
@@ -986,7 +986,7 @@
   "2026-11-25": {
    "Magdalena (Beni)": 156,
    "Exaltación (Beni)": 106,
-   "San Matías (Santa Cruz)": 66,
+   "San Matías (Santa Cruz)": 65,
    "San Ignacio (Santa Cruz)": 57,
    "San José (Santa Cruz)": 46,
    "San Rafael (Santa Cruz)": 35,
@@ -1035,9 +1035,9 @@
    "Ascención de Guarayos (Santa Cruz)": 5
   }
  },
- "actualizado": "2026-11-28T21:41:24.367709Z",
+ "actualizado": "2026-11-29T02:55:36.649311Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 1000,
- "slack_dia": "2026-11-28"
+ "detecciones_fuera_de_limites": 936,
+ "slack_dia": "2026-11-29"
 }

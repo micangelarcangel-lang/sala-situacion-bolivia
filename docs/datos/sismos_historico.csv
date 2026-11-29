@@ -1,4 +1,6 @@
 ﻿id,fecha_local,lat,lon,prof_km,mag,provincia,departamento,fuente
+20261128T222510_-21.975_-67.227,2026-11-28 22:25:10,-21.975,-67.227,181.0,3.2,Sud Lipez,Potosí,Observatorio San Calixto
+20261128T205825_-22.055_-67.355,2026-11-28 20:58:25,-22.055,-67.355,152.7,3.4,Sud Lipez,Potosí,Observatorio San Calixto
 20261127T184657_-21.447_-66.718,2026-11-27 18:46:57,-21.447,-66.718,215.8,3.7,Sud Lipez,Potosí,Observatorio San Calixto
 20261126T160405_-17.314_-67.274,2026-11-26 16:04:05,-17.314,-67.274,19.6,3.6,Inquisivi,La Paz,Observatorio San Calixto
 20261126T073052_-19.058_-67.23,2026-11-26 07:30:52,-19.058,-67.23,227.0,3.0,Sud Carangas,Oruro,Observatorio San Calixto
