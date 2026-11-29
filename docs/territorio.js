@@ -5,7 +5,7 @@ var TERR = (function () {
   var COL = {salud: "#2e7d32", bomberos: "#c62828", rescate: "#ef6c00", "policía": "#1565c0"};
   var SD = '<span class="sd">sin dato</span>', C = {}, TP = null;
   var SPICOL = ["#c0392b", -2, "#ef8a3b", -1.5, "#f7c873", -1, "#eef1f5", 1, "#8fc0e8", 1.5, "#3b82c4", 2, "#1d4e9c"];
-  function jget(u) { return C[u] || (C[u] = fetch(u).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); }
+  function jget(u) { return C[u] || (C[u] = fetch(u, {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; })); }
   function fmt(n, d) { return n == null || isNaN(n) ? "—" : Number(n).toLocaleString("es-BO", {maximumFractionDigits: d || 0}); }
   function hav(a, b, c, d) { var r = Math.PI / 180, dl = (c - a) * r, dn = (d - b) * r, q = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dn / 2) * Math.sin(dn / 2); return 12742 * Math.asin(Math.sqrt(q)); }
   function polys(g) { return g.type === "Polygon" ? [g.coordinates] : g.coordinates; }
