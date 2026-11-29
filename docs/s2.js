@@ -108,7 +108,7 @@ var S2 = (function () {
     var segs = function (k, arr) { return '<div class="nx-seg" data-k="' + k + '">' + arr.map(function (a) { return '<button type="button" data-v="' + a[0] + '">' + a[1] + '</button>'; }).join("") + '</div>'; };
     var ap = '<div class="nx-g nx-ap"><button class="ghost" id="btnAp" type="button" aria-haspopup="true" aria-expanded="false" data-tip="Tema, estilo de los botones, fondo y movimiento">' + ic("palette") + '<span class="nx-lb">Apariencia</span></button><div class="nx-p nx-app" role="dialog" aria-label="Apariencia">' +
       '<div class="nx-aps"><b>Tema</b>' + segs("tema", [["dark", "Oscuro"], ["light", "Claro"]]) + '</div>' +
-      '<div class="nx-aps"><b>Estilo de botones</b>' + segs("estilo", [["cristal", "Cristal"], ["relieve", "Relieve 3D"], ["plano", "Plano"]]) + '</div>' +
+      '<div class="nx-aps"><b>Estilo visual</b>' + segs("estilo", [["cristal", "Cristal"], ["globmaps", "GlobMaps"], ["relieve", "Relieve 3D"], ["plano", "Plano"]]) + '</div>' +
       '<div class="nx-aps"><b>Fondo</b>' + segs("fondo", [["auto", "Automático"], ["mundo", "Mundo"], ["globo", "Globo"], ["relieve", "Relieve"], ["red", "Red"], ["off", "Sin fondo"]]) + '<small>Automático cambia de fondo cada cierto tiempo.</small></div>' +
       '<div class="nx-aps"><b>Movimiento</b>' + segs("mov", [["on", "Animado"], ["off", "Reducido"]]) + '</div></div></div>';
     var h = '<div class="hdr"><div class="hdr-row"><a class="logo" href="index.html" aria-label="Inicio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>' +
