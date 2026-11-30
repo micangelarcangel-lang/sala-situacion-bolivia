@@ -194,7 +194,7 @@ var CLIM2 = (function () {
       '<div class="cvw"><b>Ver en el mapa</b><button type="button" data-v="fuego">' + X.ic("fire") + 'Incendios</button><button type="button" data-v="sequia">' + X.ic("sun") + 'Sequía y lluvia</button><button type="button" data-v="aire">' + X.ic("wave") + 'Aire y humo</button></div>' +
       '<div class="cvc" id="cCtl"></div><div class="xhelp" id="cH"></div>' +
       '<div class="xg"><div class="xmw"><div class="xtool" id="cTool"><span class="xtl">Mapa base</span><button type="button" data-b="calles" class="on">Calles</button><button type="button" data-b="topo">Relieve</button><button type="button" data-b="sat">Satélite</button><button type="button" data-b="none">Sin mapa</button></div><div style="position:relative"><div class="xmap" id="cMap"></div><div id="cCapas"></div><div class="xav" id="cAv" style="top:14px" hidden></div><div class="xav" id="cAq" style="top:70px" hidden></div></div><div class="xleg" id="cL"></div></div>' +
-      '<div class="xside"><div id="cDet"></div></div></div><div id="eviP"></div>' +
+      '<div class="xside"><div id="cDet"></div></div></div><div id="cCruce"></div><div id="eviP"></div>' +
       '<div class="g3"><div class="card"><h3>Focos por día y potencia</h3><div id="cG1" style="height:260px"></div><p class="nota" id="cG1n"></p></div>' +
       '<div class="card"><h3>Departamento × día (focos)</h3><div id="cG2" style="height:260px"></div><p class="nota" id="cG2n"></p></div>' +
       '<div class="card"><h3>Sequía: SPI por escala y departamento</h3><div id="cG3" style="height:260px"></div><p class="nota" id="cG3n"></p></div></div>' +
@@ -444,9 +444,54 @@ var CLIM2 = (function () {
     else h = '<b>PM2,5 estimado</b> (modelo CAMS) · ' + (AQ.estado === "ok" ? (edadDias(diaAire()) === 0 ? "hoy" : fd(diaAire())) : AQ.estado === "error" ? "sin conexión con el modelo" : "consultando…") + ' <span class="nota">— Toque un punto para ver población asignada y focos cercanos.</span>';
     $("cH").innerHTML = h;
   }
+
+  /* ---------- sequía: lluvia, ríos y lagos juntos ----------
+     Una sola variable no dice si hay sequía: se cuenta cuántas de las variables MEDIDAS apuntan a déficit (nunca se rellena lo que falta).
+       Lluvia: SPI-6 ≤ −1 (ERA5, referencia 1991–2020) · Ríos: caudal modelado GloFAS de los últimos 14 días < 80 % de la mediana 1993–2022 ·
+       Lagos: extensión del agua (Sentinel-2) ≥ 10 % menor que en el mismo mes del año anterior (el nivel del lago no está conectado). */
+  var LAGO_DEP = {titicaca: "La Paz", poopo: "Oruro", coipasa: "Oruro", uyuni: "Potosí", concepcion: "Santa Cruz"};
+  function caudalRel(p) {
+    if (!p || !p.fechas || !p.caudal_m3s || !p.p50) return null;
+    var hoy = p.hoy || "", fin = -1, i, c = 0, s1 = 0, s2 = 0;
+    for (i = 0; i < p.fechas.length; i++) { if (p.fechas[i] <= hoy) fin = i; else break; }
+    if (fin < 5) return null;
+    for (i = Math.max(0, fin - 13); i <= fin; i++) if (p.caudal_m3s[i] != null && p.p50[i]) { s1 += p.caudal_m3s[i]; s2 += p.p50[i]; c++; }
+    return c >= 5 && s2 > 0 ? s1 / s2 * 100 : null;
+  }
+  function chipC(t, c, tit) { return '<span style="display:inline-block;padding:1px 8px;border-radius:999px;font-weight:700;font-size:11.5px;color:#fff;background:' + c + '" title="' + esc(tit || "") + '">' + t + '</span>'; }
+  var CR = {no: "#7b8794", ok: "#2e9e5b", al: "#e08a00", ma: "#d7263d"};
+  function cruceDep(d) {
+    var q = SQ[d] || {}, sig = 0, med = 0, o = {d: d};
+    o.sp = q.spi6; if (o.sp != null) { med++; if (o.sp <= -1) sig++; }
+    o.pm = q.pct_normal;
+    o.rios = (((D.caudales || {}).puntos) || []).filter(function (p) { return p.departamento === d; }).map(function (p) { return {n: p.nombre, r: p.rio, v: caudalRel(p)}; }).filter(function (x) { return x.v != null; });
+    if (o.rios.length) { med++; if (o.rios.some(function (x) { return x.v < 80; })) sig++; }
+    o.lagos = LAGOS.estado() === "ok" ? LAGOS.lista().filter(function (l) { return LAGO_DEP[l.id] === d && LAGOS.medido(l); }) : [];
+    var cmp = o.lagos.filter(function (l) { return l.variacion_pct != null; });
+    if (cmp.length) { med++; if (cmp.some(function (l) { return l.variacion_pct <= -10; })) sig++; }
+    o.sig = sig; o.med = med; return o;
+  }
+  function pintaCruce() {
+    var el = $("cCruce"); if (!el) return; if (st.v !== "sequia") { el.innerHTML = ""; return; }
+    var ds = depsAlcance(), F = ds.map(cruceDep).sort(function (a, b) { return b.sig - a.sig || (a.sp == null ? 9 : a.sp) - (b.sp == null ? 9 : b.sp); });
+    var fila = function (o) {
+      var lluv = o.sp == null ? chipC("sin dato", CR.no) : chipC("SPI-6 " + sg(o.sp, 1), o.sp <= -1 ? CR.ma : o.sp < -0.5 ? CR.al : CR.ok, claseSPI(o.sp)) + (o.pm != null ? '<br><small class="nota">último mes: ' + Math.round(o.pm) + ' % de lo normal</small>' : '');
+      var rio = !o.rios.length ? chipC("sin punto de medición", CR.no, "GloFAS cubre solo 9 puntos en Bolivia") : o.rios.map(function (x) { return chipC(Math.round(x.v) + " %", x.v < 50 ? CR.ma : x.v < 80 ? CR.al : x.v > 120 ? "#2f7fd1" : CR.ok, "caudal frente a la mediana 1993–2022") + ' <small class="nota">' + esc(x.r || "") + " · " + esc(x.n) + "</small>"; }).join("<br>");
+      var lag = LAGOS.estado() !== "ok" ? chipC(LAGOS.estado() === "pend" || LAGOS.estado() === "carga" ? "consultando…" : "sin serie", CR.no) : !o.lagos.length ? chipC("sin lago medido", CR.no) : o.lagos.map(function (l) {
+        var v = l.variacion_pct; return (v == null ? chipC("sin comparación", CR.no, "no hay escena válida del mismo mes del año anterior") : chipC((Math.round(v) > 0 ? "+" : Math.round(v) < 0 ? "−" : "") + Math.abs(Math.round(v)) + " %", v <= -10 ? CR.ma : v < 0 ? CR.al : CR.ok, "extensión del agua frente al mismo mes del año anterior")) + ' <small class="nota">' + esc(l.nombre) + " · " + Math.round(l.actual.agua_km2).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " km²</small>"; }).join("<br>");
+      var se = o.med ? chipC(o.sig + " de " + o.med, o.sig >= 2 ? CR.ma : o.sig === 1 ? CR.al : CR.ok, "variables medidas que apuntan a déficit") : chipC("—", CR.no);
+      return '<tr data-d="' + esc(o.d) + '" style="cursor:pointer"><td><b>' + esc(o.d) + '</b></td><td>' + lluv + '</td><td>' + rio + '</td><td>' + lag + '</td><td>' + se + '</td></tr>';
+    };
+    var n2 = F.filter(function (o) { return o.sig >= 2; }).length;
+    el.innerHTML = '<div class="card" style="margin-top:12px"><h3>Sequía: lluvia, ríos y lagos, juntos</h3><p class="nota">' + (n2 ? '<b>' + n2 + ' de ' + F.length + ' departamentos</b> con dos o más señales de déficit. ' : 'Ningún departamento tiene dos o más señales de déficit a la vez. ') +
+      'Una sola variable no basta: aquí se cuenta cuántas de las <b>medidas</b> apuntan a déficit; lo que no se mide no se cuenta ni se estima.</p>' +
+      '<table class="mlist"><tr><th>Departamento</th><th>Lluvia (6 meses)</th><th>Ríos: caudal frente a lo normal</th><th>Lagos: agua frente a hace un año</th><th>Señales de déficit</th></tr>' + F.map(fila).join("") + '</table>' +
+      '<p class="nota" style="margin-top:8px"><b>Cómo leerlo.</b> Lluvia: SPI-6 ≤ −1 = déficit (ERA5, 1991–2020). Ríos: caudal <b>modelado</b> (GloFAS) de los últimos 14 días frente a la mediana 1993–2022; &lt; 80 % = déficit; son 9 puntos del país, no una red de aforo, y en ríos pequeños (p. ej. el Acre) el modelo puede dar valores extremos: lea la cifra con cautela. Lagos: <b>extensión del espejo de agua</b> medida por satélite (Sentinel-2), no el nivel; ≥ 10 % menos que en el mismo mes del año anterior = disminuyó. En los salares (Uyuni, Coipasa) el agua es estacional y la comparación es poco concluyente. Sequía meteorológica e hidrológica de vigilancia; no es una declaratoria.</p></div>';
+    [].forEach.call(el.querySelectorAll("tr[data-d]"), function (r) { r.onclick = function () { SEL = {t: "dep", d: r.dataset.d}; dibuja(); }; });
+  }
   function dibuja() {
     if (st.v === "aire" && AQ.estado === "ok" && !AQ.asig) asignarAire();
-    autoSel(); expoSel(); ayuda(); controles(); pulso(); refrescaMapa(); detalle(); graficos(); tablas(); avisoAire();
+    autoSel(); expoSel(); ayuda(); controles(); pulso(); refrescaMapa(); detalle(); graficos(); tablas(); avisoAire(); pintaCruce();
   }
   function iniciar() {
     TERR.cargar().then(function (t) {
@@ -461,7 +506,7 @@ var CLIM2 = (function () {
       HMAP.carga(function () { LAGOS.cargar(function () {
         map = M.crear({id: "cMap", av: "cAv", tool: "#cTool", bajo: bajo, alto: alto, listo: listo, refInfra: "del punto", evitar: ["fo", "fo2", "cx-n", "cx-r", "aq-p"].concat(HMAP.CAPAS_HIT, ["h-lg-f"])});
         PN = M.panelCapas($("cCapas"), GRUPOS, function () { capasVista(); leyenda(); }, {vista: st.v});
-        pulso();
+        pulso(); pintaCruce();
       }); });
     });
   }
