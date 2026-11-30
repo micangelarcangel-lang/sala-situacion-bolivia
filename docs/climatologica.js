@@ -4,7 +4,7 @@
 var CLIM2 = (function () {
   var S = SALA, X = S2, M = MAPAZ, A, T, D, map = null, PN = null, LG = {d: "", m: ""}, MK = [], rq = 0, SEL = null, EX = null, FL = [];
   var st = {v: "fuego", dias: 3, frp: 0, cx: true, spi: 6, dia: null, fo: true, pob: false, sal: false, eme: false, dep: true};
-  var FP = [], DIAS = [], CX = [], CXD = "", PRO = null, SQ = {}, DET = null;
+  var FP = [], DIAS = [], CX = [], CXD = "", PRO = null, SQ = {}, DET = null, EST = {estado: "pend", j: null};
   var AQ = {estado: "idle", pts: [], dias: [], msg: "", asig: null};
   var COLF = ["#d50000", "#ff6d00", "#ffab00", "#ffe082"];
   var AQC = [[15, "#43a047", "Dentro de la guía OMS (≤ 15)"], [25, "#fdd835", "Sobre la guía OMS (15–25)"], [37.5, "#fb8c00", "Meta interina 4 superada (25–37,5)"], [50, "#e53935", "Meta interina 3 superada (37,5–50)"], [75, "#8e24aa", "Meta interina 2 superada (50–75)"], [1e9, "#4a148c", "Meta interina 1 superada (> 75)"]];
@@ -183,7 +183,7 @@ var CLIM2 = (function () {
     {t: "Base", items: [{id: "dep", t: "Departamentos", on: true, sw: "#cfe0f7"}, {id: "mun", t: "Límites municipales", on: true, sw: "#9db4d4", h: "Se ven al acercar el mapa"}]},
     {t: "Fuego: qué es cada cosa", items: [{id: "den", t: "Densidad de focos", on: true, v: "fuego", sw: "#ff9800", h: "Mapa de calor de las detecciones"}, {id: "fo", t: "Focos de calor (detecciones)", on: true, v: "fuego", sw: "#ff6d00", h: "Aparecen al acercar el mapa"}, {id: "cxa", t: "Complejos de focos (sin reporte)", on: true, v: "fuego", sw: "#ffb02e"}, {id: "inc", t: "Incendios reportados", on: true, v: "fuego", sw: "#ff4d3d", h: "Complejos con nota de prensa u otro reporte en el lugar"}]},
     {t: "Sequía", items: [{id: "spi", t: "SPI por departamento", on: true, v: "sequia", sw: "#de2d26"}, {id: "lag", t: "Lagos y salares (satélite)", on: true, v: "sequia", sw: "#46b2ff", h: "Contorno de referencia y agua medida con Sentinel-2"}, {id: "cu", t: "Cuencas", on: false, v: "sequia", sw: "#22b8cf"}, {id: "rio", t: "Red de ríos", on: false, v: "sequia", sw: "#5fd0ff"}]},
-    {t: "Aire", items: [{id: "fo2", t: "Focos de calor", on: true, v: "aire", sw: "#ff5722"}]},
+    {t: "Aire", items: [{id: "ast", t: "Sensores y estaciones (medición)", on: true, v: "aire", sw: "#8e63ff", h: "Mediciones puntuales de PM2,5"}, {id: "fo2", t: "Focos de calor", on: true, v: "aire", sw: "#ff5722"}]},
     {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, v: "fuego|aire", sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, v: "fuego|aire", sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, v: "fuego|aire", sw: "#ff6b5e"}]}
   ];
   function html() {
@@ -279,7 +279,7 @@ var CLIM2 = (function () {
       '<div class="gsec">Material particulado estimado</div>' + barras + '<div class="gpars">' + dato("PM2,5 (24 h)", q.m != null ? fmt(q.m, 1) + " µg/m³ <small>(" + fmt(q.m / 15, 1) + " × la guía OMS)</small>" : "sin dato") + dato("PM2,5 máximo horario", q.x != null ? fmt(q.x, 1) + " µg/m³" : "—") + dato("PM10 (24 h)", q.p != null ? fmt(q.p, 1) + " µg/m³" : "—") + dato("Lectura", c ? esc(c[2]) : "—") + '</div>' +
       '<div class="gsec">Población y focos alrededor</div><div class="gpars">' + dato("Municipios asignados a este punto", asig.length) + dato("Población (est. INE)", pobt ? M.fmtP(pobt) : "sin dato") + dato("Focos de calor a ≤ 50 km (" + fd(DIAS[DIAS.length - 1]) + ")", foc.length + (foc.length ? " · " + fmt(mw) + " MW" : "")) + '</div>' +
       (top.length ? '<table class="xt2 gfi-t"><tr><td></td><td style="text-align:right"><b>Hab.</b></td></tr>' + top.map(function (x) { return '<tr><td><a href="municipio.html?d=' + encodeURIComponent(x.m.d) + '&m=' + encodeURIComponent(x.m.n) + '">' + esc(x.m.n) + '</a> <small>(' + esc(x.m.d) + ')</small></td><td style="text-align:right">' + (x.m.pob != null ? M.fmtP(x.m.pob) : "s/d") + '</td></tr>'; }).join("") + '</table>' : "") +
-      pie('<b>Estimación del modelo CAMS (Open-Meteo), no medición:</b> la resolución es de decenas de km y se muestra un punto cada ~1°. El humo puede viajar cientos de km, por eso la cercanía de focos no prueba el origen. Guía OMS 2021: PM2,5 de 24 h ≤ 15 µg/m³ (no es un límite de seguridad absoluto). El sistema no tiene estaciones de superficie conectadas.') + '</div>';
+      pie('<b>Estimación del modelo CAMS (Open-Meteo), no medición:</b> la resolución es de decenas de km y se muestra un punto cada ~1°. El humo puede viajar cientos de km, por eso la cercanía de focos no prueba el origen. Guía OMS 2021: PM2,5 de 24 h ≤ 15 µg/m³ (no es un límite de seguridad absoluto). Para las ciudades use la capa «Sensores y estaciones»: son mediciones puntuales, no un promedio del lugar.') + '</div>';
   }
   function detalle() {
     var el = $("cDet"); if (!el) return;
@@ -292,6 +292,33 @@ var CLIM2 = (function () {
   function geoFocos() { FL = focos(); return M.fc(FL.map(function (p, i) { return {type: "Feature", geometry: {type: "Point", coordinates: [p.lon, p.lat]}, properties: {i: i, frp: p.frp, a: edadF(p.f), s: SEL && SEL.t === "fo" && SEL.p === p ? 1 : 0}}; })); }
   function geoCx() { return M.fc(st.cx ? cxLugar().map(function (c) { return {type: "Feature", geometry: {type: "Point", coordinates: [c.lon, c.lat]}, properties: {id: c.id, n: c.n, w: c.frp_mw, r: reportes(c).length ? 1 : 0, nr: reportes(c).length, s: SEL && SEL.t === "cx" && SEL.c.id === c.id ? 1 : 0}}; }) : []); }
   function geoSeq() { return M.fc(T.D.geoDep.features.map(function (f) { var s = SQ[f.properties.n] || {}, v = s["spi" + st.spi]; return {type: "Feature", geometry: f.geometry, properties: {n: f.properties.n, v: v == null ? -99 : v, c: colSPI(v)}}; })); }
+  /* ---------- sensores y estaciones medidos (aire_estaciones.json, leído por GitHub Actions cada 30 min) ---------- */
+  function estVivas() { return EST.estado === "ok" && EST.j ? (EST.j.estaciones || []).filter(function (e) { return e.pm25 != null && e.lat != null && e.lon != null; }) : []; }
+  function geoEst() { return M.fc(estVivas().map(function (e, i) { return {type: "Feature", geometry: {type: "Point", coordinates: [e.lon, e.lat]}, properties: {i: i, v: e.pm25, c: claseAQ(e.pm25)[1]}}; })); }
+  function hace(iso) { var t = Date.parse(iso || ""); if (!t) return ""; var m = Math.max(0, Math.round((Date.now() - t) / 6e4)); return m < 60 ? "hace " + m + " min" : "hace " + Math.round(m / 60) + " h"; }
+  function cargaEst() {
+    fetch("aire_estaciones.json?v=" + Math.floor(Date.now() / 6e5)).then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(function (j) { EST.j = j; EST.estado = "ok"; })
+      .catch(function () { EST.estado = "error"; }).then(function () { if (map && map._ok && map.getSource("aqs")) map.getSource("aqs").setData(geoEst()); if (st.v === "aire") { leyenda(); ayuda(); pintaCruce(); } });
+  }
+  function estTxt() {
+    var n = estVivas().length, f = EST.j && EST.j.fuentes || {}, fs = ((f.sensor_community || {}).estado === "error" ? "Sensor.Community no respondió" : "") + ((f.openaq || {}).estado === "sin_clave" ? ((f.sensor_community || {}).estado === "error" ? " · " : "") + "OpenAQ sin clave configurada" : "");
+    if (EST.estado === "pend") return "consultando sensores…";
+    if (EST.estado === "error" || !EST.j) return "sin conexión con los sensores";
+    return n ? n + " sensor" + (n === 1 ? "" : "es") + " con medición reciente" + (EST.j.actualizado ? " · leídos " + hace(EST.j.actualizado) : "") : "ningún sensor con medición reciente en Bolivia" + (EST.j.actualizado ? " (lectura " + hace(EST.j.actualizado) + ")" : " (aún no se ejecutó la primera lectura)") + (fs ? " · " + fs : "");
+  }
+  /* por ciudad: lo que mide cada sensor frente a lo que dice el modelo en el punto más cercano */
+  function cercaModelo(lat, lon) { var b = null, bd = 1e9; puntosAire().forEach(function (q) { if (q.v == null) return; var d = Math.hypot((q.lon - lon) * Math.cos(lat * Math.PI / 180), q.lat - lat); if (d < bd) { bd = d; b = q; } }); return b; }
+  function tablaCiudades() {
+    var V = estVivas(), C = {}; V.forEach(function (e) { var k = e.ciudad || "Fuera de las ciudades de la lista"; (C[k] = C[k] || []).push(e); });
+    var med = function (a) { a = a.slice().sort(function (x, y) { return x - y; }); var m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+    var f = Object.keys(C).sort(function (a, b) { return med(C[b].map(function (e) { return e.pm25; })) - med(C[a].map(function (e) { return e.pm25; })); }).map(function (k) {
+      var L = C[k], m = med(L.map(function (e) { return e.pm25; })), mx = Math.max.apply(null, L.map(function (e) { return e.pm25; })), c = claseAQ(m), q = cercaModelo(L[0].lat, L[0].lon);
+      return '<tr><td><b>' + esc(k) + '</b></td><td>' + L.length + '</td><td><span style="display:inline-block;padding:1px 8px;border-radius:999px;font-weight:700;color:#111;background:' + c[1] + '">' + fmt(Math.round(m * 10) / 10) + ' µg/m³</span> <small class="nota">máx. ' + fmt(Math.round(mx * 10) / 10) + '</small></td><td>' + (q ? fmt(Math.round(q.v * 10) / 10) + ' µg/m³' : "—") + '</td><td>' + esc(c[2]) + '</td></tr>';
+    }).join("");
+    return '<div class="card" style="margin-top:12px"><h3>Aire en las ciudades: lo medido frente al modelo</h3><p class="nota">El modelo CAMS tiene celdas de decenas de km: <b>promedia la ciudad con el campo y subestima el aire urbano</b> (tráfico, quemas, polvo). Por eso se muestran también sensores y estaciones con medición propia. <b>' + esc(estTxt()) + '.</b></p>' +
+      (f ? '<table class="mlist"><tr><th>Ciudad</th><th>Sensores</th><th>PM2,5 medido (mediana)</th><th>Modelo CAMS cercano</th><th>Lectura</th></tr>' + f + '</table>' : '<p class="nota">No hay mediciones para comparar: <b>no se estima ni se rellena</b>. La red de monitoreo de calidad del aire de Bolivia no publica datos abiertos en línea; aquí solo entran sensores ciudadanos (Sensor.Community) y estaciones de OpenAQ cuando existen.</p>') +
+      '<p class="nota" style="margin-top:8px">Cada sensor es un punto, no el promedio de la ciudad; los sensores de bajo costo no están calibrados y pueden sobrestimar con humedad alta. Pase el cursor sobre un sensor del mapa para ver su valor y hora.</p></div>';
+  }
   function geoAire() { return M.fc(puntosAire().filter(function (p) { return p.v != null; }).map(function (p) { return {type: "Feature", geometry: {type: "Point", coordinates: [p.lon, p.lat]}, properties: {i: p.i, v: p.v, c: claseAQ(p.v)[1], s: SEL && SEL.t === "aq" && SEL.i === p.i ? 1 : 0}}; })); }
   function bajo(m) {
     var osc = document.documentElement.getAttribute("data-theme") === "dark";
@@ -313,8 +340,11 @@ var CLIM2 = (function () {
     m.addLayer({id: "cxh-r-l", type: "line", source: "cxh", filter: R1, paint: {"line-color": ROJO, "line-width": 2.4}});
     m.addLayer({id: "fo", type: "circle", source: "fo", paint: {"circle-radius": M.radioEscala(375, ["+", 1.5, ["*", .55, ["min", 9, ["sqrt", ["max", 0, ["get", "frp"]]]]]]), "circle-color": ["step", ["get", "a"], COLF[0], 1, COLF[1], 2, COLF[2], 3, COLF[3]], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 7, .8, 13, .62], "circle-stroke-color": ["case", ["==", ["get", "s"], 1], osc ? "#fff" : "#000", "rgba(255,255,255,.7)"], "circle-stroke-width": ["case", ["==", ["get", "s"], 1], 3, .8], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 5.5, 0, 7, 1]}});
     m.addSource("aq", {type: "geojson", data: geoAire()});
-    m.addLayer({id: "aq-c", type: "circle", source: "aq", layout: {visibility: "none"}, paint: {"circle-radius": ["interpolate", ["exponential", 1.6], ["zoom"], 4, 16, 6, 38, 8, 110, 10, 300], "circle-color": ["get", "c"], "circle-opacity": .5, "circle-blur": .55}});
-    m.addLayer({id: "aq-p", type: "circle", source: "aq", layout: {visibility: "none"}, paint: {"circle-radius": ["case", ["==", ["get", "s"], 1], 7, 4], "circle-color": ["get", "c"], "circle-stroke-color": ["case", ["==", ["get", "s"], 1], osc ? "#fff" : "#000", "rgba(255,255,255,.8)"], "circle-stroke-width": ["case", ["==", ["get", "s"], 1], 3, 1]}});
+    m.addLayer({id: "aq-c", type: "circle", source: "aq", layout: {visibility: "none"}, paint: {"circle-radius": ["interpolate", ["exponential", 1.6], ["zoom"], 4, 16, 6, 38, 8, 110, 10, 300], "circle-color": ["get", "c"], "circle-opacity": 0}});
+    m.addLayer({id: "aq-p", type: "circle", source: "aq", layout: {visibility: "none"}, paint: {"circle-radius": 16, "circle-color": "rgba(0,0,0,0)", "circle-opacity": 0, "circle-stroke-color": osc ? "#fff" : "#000", "circle-stroke-width": ["case", ["==", ["get", "s"], 1], 2.4, 0]}});
+    m.addSource("aqs", {type: "geojson", data: geoEst()});
+    m.addLayer({id: "aqs-h", type: "circle", source: "aqs", layout: {visibility: "none"}, paint: {"circle-radius": 15, "circle-color": ["get", "c"], "circle-opacity": .92, "circle-stroke-color": "rgba(255,255,255,.85)", "circle-stroke-width": 1.4}});
+    m.addLayer({id: "aqs", type: "symbol", source: "aqs", layout: {visibility: "none", "icon-image": "i-sen", "icon-size": .62, "icon-allow-overlap": true, "icon-ignore-placement": true}});
     m.addLayer({id: "fo2", type: "circle", source: "fo", layout: {visibility: "none"}, paint: {"circle-radius": 2.4, "circle-color": "#ff5722", "circle-opacity": .85}});
     var rad = ["interpolate", ["linear"], ["get", "n"], 5, 7, 70, 16], sel = ["case", ["==", ["get", "s"], 1], osc ? "#ffffff" : "#000000"];
     m.addLayer({id: "cx-n", type: "circle", source: "cx", filter: R0, paint: {"circle-radius": rad, "circle-color": "rgba(255,176,46,.10)", "circle-stroke-color": sel.concat([AMB]), "circle-stroke-width": ["case", ["==", ["get", "s"], 1], 3, 1.2], "circle-opacity": ["interpolate", ["linear"], ["zoom"], 8, 1, 10.5, .2], "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], 8, .85, 10.5, .3]}});
@@ -347,15 +377,20 @@ var CLIM2 = (function () {
     m.on("mousemove", "sq-f", function (e) { if (sobreLago(e)) return; var p = e.features[0].properties, s = SQ[p.n] || {}; m.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(p.n) + '</b>SPI-' + st.spi + ': ' + sg(s["spi" + st.spi], 2) + ' · ' + esc(claseSPI(s["spi" + st.spi])) + '<br>clic para ver el detalle</div>').addTo(m); });
     m.on("mouseleave", "sq-f", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
     m.on("click", "sq-f", function (e) { if (sobreLago(e)) return; SEL = {t: "dep", d: e.features[0].properties.n}; selecciona(true); });
-    m.on("mousemove", "aq-p", function (e) { var q = puntosAire()[e.features[0].properties.i]; if (!q) return; var c = claseAQ(q.v); m.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">PM2,5 ≈ ' + fmt(q.v, 0) + ' µg/m³</b>' + esc(c[2]) + '<br>estimación del modelo · clic para ver el detalle</div>').addTo(m); });
+    m.on("mousemove", "aq-p", function (e) { if (m.getLayer("aqs-h") && m.queryRenderedFeatures(e.point, {layers: ["aqs-h"]}).length) return; var q = puntosAire()[e.features[0].properties.i]; if (!q) return; var c = claseAQ(q.v); m.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">PM2,5 ≈ ' + fmt(q.v, 0) + ' µg/m³</b>' + esc(c[2]) + '<br>estimación del modelo · clic para ver el detalle</div>').addTo(m); });
     m.on("mouseleave", "aq-p", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
+    m.on("mousemove", "aqs-h", function (e) {
+      var q = estVivas()[e.features[0].properties.i]; if (!q) return; var c = claseAQ(q.pm25); m.getCanvas().style.cursor = "help";
+      pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">PM2,5 ' + fmt(q.pm25) + ' µg/m³ · ' + esc(c[2]) + '</b>' + esc(q.nombre || "Sensor") + (q.ciudad ? ' · ' + esc(q.ciudad) : '') + '<br>' + esc(q.tipo || "") + (q.pm10 != null ? '<br>PM10 ' + fmt(q.pm10) + ' µg/m³' : '') + '<br>Medido ' + esc(hace(q.hora)) + ' · ' + esc(q.fuente || "") + '<br><i>Medición puntual (no es el promedio de la ciudad); el modelo de fondo no la incluye.</i></div>').addTo(m);
+    });
+    m.on("mouseleave", "aqs-h", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
     m.on("click", "aq-p", function (e) { SEL = {t: "aq", i: e.features[0].properties.i}; selecciona(true); });
     LUGAR.ajusta(m, T, LG, false); capasVista(); dibuja();
   }
   function capasVista() {
     if (!map || !map._ok || !PN) return; var v = st.v, on = function (id) { return PN.get(id); }, V = function (ids, x) { ids.forEach(function (i) { M.vis(map, i, x); }); };
     V(["fo-h"], v === "fuego" && on("den")); V(["fo"], v === "fuego" && on("fo")); V(["cxh-n-f", "cxh-n-l", "cx-n"], v === "fuego" && on("cxa")); V(["cxh-r-f", "cxh-r-l", "cx-r", "cx-p"], v === "fuego" && on("inc")); V(["fo2"], v === "aire" && on("fo2"));
-    V(["sq-f", "sq-o"], v === "sequia" && on("spi")); V(["aq-c", "aq-p"], v === "aire");
+    V(["sq-f", "sq-o"], v === "sequia" && on("spi")); V(["aq-c", "aq-p"], v === "aire"); V(["aqs-h", "aqs"], v === "aire" && on("ast")); superficieAire();
     V(["h-lg-f", "h-lg-l"], v === "sequia" && on("lag")); V(["lg-ag-f", "lg-ag-l", "lg-sel"], v === "sequia" && on("lag"));
     V(["h-cu-f", "h-cu-l"], v === "sequia" && on("cu")); V(["h-rio-c", "h-rio-ab", "h-rio-fl", "h-rio-hit", "h-rio-hitc"], v === "sequia" && on("rio")); V(["h-hv-l", "h-ar-k", "h-ar-l", "h-ar-fl", "h-tr-w", "h-tr-k", "h-tr-l", "h-tr-fl", "h-pt-p", "h-pt-c", "h-pt-i", "h-ca-f", "h-ca-l"], false);
     M.vis(map, "d-l", on("dep")); M.vis(map, "m-l", on("mun"));
@@ -375,11 +410,17 @@ var CLIM2 = (function () {
       h += g("SPI-" + st.spi + " (sequía ←→ húmedo)", '<span class="gesc">' + [["#a50f15", "≤ −2"], ["#de2d26", "−2 a −1,5"], ["#fb6a4a", "−1,5 a −1"], ["#b8c4d6", "−1 a 1"], ["#9ecae1", "1 a 1,5"], ["#4292c6", "1,5 a 2"], ["#08519c", "≥ 2"]].map(function (x) { return '<span><i style="background:' + x[0] + '"></i>' + x[1] + '</span>'; }).join("") + '</span><small>Déficit de lluvia por departamento (sequía meteorológica); no es una declaratoria.</small>');
       if (on("lag")) h += g("Lagos y salares", LAGOS.leyenda());
       if (on("cu") || on("rio")) h += g("Base hidrográfica", (on("rio") ? ln("#5fd0ff", "Ríos (más grueso = más longitud en Bolivia)") : "") + (on("cu") ? ln("#22b8cf", "Cuenca del Amazonas", "s") + ln("#8b8cff", "Cuenca del Plata", "s") + ln("#e0a85c", "Cuenca endorreica del Altiplano", "s") : ""));
-    } else { h += g("PM2,5 (24 h) · modelo", '<span class="gesc">' + AQC.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[2] + '</span>'; }).join("") + '</span>'); if (EX) h += M.leyendaPob(false); }
+    } else { h += g("PM2,5 · fondo regional (modelo)", '<span class="gesc">' + AQC.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[2] + '</span>'; }).join("") + '</span><small>Superficie suave del modelo CAMS (~40 km): no resuelve ciudades.</small>'); if (on("ast")) h += g("Sensores y estaciones (medición)", '<span class="gic"><svg class="gs" viewBox="0 0 20 20" width="20" height="20"><circle cx="10" cy="10" r="8.5" fill="#8e63ff" stroke="#fff" stroke-width="1.2"/><path d="M6 14h2.2V9H6ZM8.9 14h2.2V6H8.9ZM11.8 14H14V8h-2.2Z" fill="#fff"/></svg>Sensor con medición reciente; el color es la categoría de PM2,5</span><small>' + esc(estTxt()) + '.</small>'); if (EX) h += M.leyendaPob(false); }
     if (on("pob")) h += M.leyendaPob(); if (on("sal") || on("eme")) h += M.legInfra(on("sal"), on("eme"));
     $("cL").innerHTML = h;
   }
-  function refrescaAire() { if (map && map._ok) map.getSource("aq").setData(geoAire()); }
+  function superficieAire() {
+    if (!map || !map._ok || typeof SUPF === "undefined") return;
+    if (st.v !== "aire" || AQ.estado !== "ok" || !AQ.pts) { SUPF.quita(map, "aq-sf"); return; }
+    var pts = puntosAire().filter(function (p) { return p.v != null; }).map(function (p) { return {lat: p.lat, lon: p.lon, v: p.v}; }); if (!pts.length) return;
+    SUPF.pon(map, "aq-sf", pts, SUPF.deClases(AQC), function () { return .8; }, (T.D.geoDep.features || []).map(function (f) { return f.geometry; }), "m-l", "aq" + diaAire() + ":" + pts.length, .82); map.setLayoutProperty("aq-sf", "visibility", "visible");
+  }
+  function refrescaAire() { if (map && map._ok) { map.getSource("aq").setData(geoAire()); superficieAire(); } }
   function refrescaMapa() {
     if (!map || !map._ok) return; var r = expoSel();
     map.getSource("fo").setData(geoFocos()); map.getSource("cx").setData(geoCx()); map.getSource("cxh").setData(geoHull()); map.getSource("sq").setData(geoSeq()); refrescaAire(); LAGOS.refresca(map); LAGOS.elige(map, SEL && SEL.t === "lg" ? (LAGOS.reg(SEL.n) || {}).id || "" : "");
@@ -441,7 +482,7 @@ var CLIM2 = (function () {
     var v = st.v, L = focos(), cl = cxLugar(), h;
     if (v === "fuego") h = '<b>' + fmt(L.length) + ' focos</b> en ' + esc(LUGAR.etiqueta(LG)) + ' · últimos ' + st.dias + (st.dias === 1 ? " día" : " días") + (st.frp ? ' · ≥ ' + st.frp + ' MW' : '') + ' · ' + cl.length + ' complejo(s) <span class="nota">— Toque un complejo o un foco para ver población e infraestructura cercanas.</span>';
     else if (v === "sequia") h = '<b>SPI-' + st.spi + '</b> por departamento · lluvia de ' + st.spi + (st.spi === 1 ? " mes" : " meses") + ' frente a 1991–2020 <span class="nota">— Toque un departamento para ver su detalle y el cruce con fuego.</span>';
-    else h = '<b>PM2,5 estimado</b> (modelo CAMS) · ' + (AQ.estado === "ok" ? (edadDias(diaAire()) === 0 ? "hoy" : fd(diaAire())) : AQ.estado === "error" ? "sin conexión con el modelo" : "consultando…") + ' <span class="nota">— Toque un punto para ver población asignada y focos cercanos.</span>';
+    else h = '<b>PM2,5 estimado</b> (modelo CAMS) · ' + (AQ.estado === "ok" ? (edadDias(diaAire()) === 0 ? "hoy" : fd(diaAire())) : AQ.estado === "error" ? "sin conexión con el modelo" : "consultando…") + ' <span class="nota">— Fondo regional del modelo (no ve ciudades). Los íconos violetas son sensores con medición propia: ' + esc(estTxt()) + '. Toque el mapa para ver población asignada y focos cercanos.</span>';
     $("cH").innerHTML = h;
   }
 
@@ -472,7 +513,7 @@ var CLIM2 = (function () {
     o.sig = sig; o.med = med; return o;
   }
   function pintaCruce() {
-    var el = $("cCruce"); if (!el) return; if (st.v !== "sequia") { el.innerHTML = ""; return; }
+    var el = $("cCruce"); if (!el) return; if (st.v === "aire") { el.innerHTML = tablaCiudades(); return; } if (st.v !== "sequia") { el.innerHTML = ""; return; }
     var ds = depsAlcance(), F = ds.map(cruceDep).sort(function (a, b) { return b.sig - a.sig || (a.sp == null ? 9 : a.sp) - (b.sp == null ? 9 : b.sp); });
     var fila = function (o) {
       var lluv = o.sp == null ? chipC("sin dato", CR.no) : chipC("SPI-6 " + sg(o.sp, 1), o.sp <= -1 ? CR.ma : o.sp < -0.5 ? CR.al : CR.ok, claseSPI(o.sp)) + (o.pm != null ? '<br><small class="nota">último mes: ' + Math.round(o.pm) + ' % de lo normal</small>' : '');
@@ -506,7 +547,7 @@ var CLIM2 = (function () {
       HMAP.carga(function () { LAGOS.cargar(function () {
         map = M.crear({id: "cMap", av: "cAv", tool: "#cTool", bajo: bajo, alto: alto, listo: listo, refInfra: "del punto", evitar: ["fo", "fo2", "cx-n", "cx-r", "aq-p"].concat(HMAP.CAPAS_HIT, ["h-lg-f"])});
         PN = M.panelCapas($("cCapas"), GRUPOS, function () { capasVista(); leyenda(); }, {vista: st.v});
-        pulso(); pintaCruce();
+        pulso(); pintaCruce(); cargaEst();
       }); });
     });
   }

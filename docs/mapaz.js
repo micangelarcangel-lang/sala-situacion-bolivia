@@ -256,6 +256,7 @@ var MAPAZ = (function () {
     cons: {f: "#a7dcbf", d: PIN, g: CRUZ_P, gc: "#fff", n: "Consultorio", pin: 1, w: 2.4},
     bom: {f: "#b3261e", d: PIN, g: xf(LLAMA, .62, 19.5), gc: "#fff", n: "Bomberos / rescate", pin: 1, w: 3.4},
     pol: {f: "#1d4ed8", d: PIN, g: estrella(8.4, 3.6, 19.5), gc: "#fff", n: "Policía", pin: 1, w: 3.2},
+    sen: {f: "#8e63ff", d: RR, g: "M14 33h6V22h-6ZM21 33h6V13h-6ZM28 33h6V19h-6Z", gc: "#fff", n: "Sensor / estación de aire (PM2,5)"},
     der: {f: "#8a4b1f", d: TRI, g: ROCAS, gc: "#fff", n: "Derrumbe / deslizamiento", w: 3.6},
     /* fenómenos meteorológicos: hexágonos (forma que no usa ningún otro tipo de hecho) con un glifo y un color por fenómeno */
     vie: {f: "#0f8b8d", d: HEX, g: "M15 15h16a2 2 0 0 1 0 4H15a2 2 0 0 1 0-4ZM13 22h22a2 2 0 0 1 0 4H13a2 2 0 0 1 0-4ZM18 29h10a2 2 0 0 1 0 4H18a2 2 0 0 1 0-4Z", gc: "#fff", n: "Viento"},
@@ -271,7 +272,7 @@ var MAPAZ = (function () {
   /* color mezclado con blanco ("w") o negro ("b") en proporción t */
   function mez(h, c, t) { var n = parseInt(h.slice(1), 16), v = [n >> 16, (n >> 8) & 255, n & 255], d = c === "w" ? 255 : 0; return "rgb(" + v.map(function (x) { return Math.round(x + (d - x) * t); }).join(",") + ")"; }
   /* color del aro de cada clase (más vivo que el relleno, para leerse sobre vidrio oscuro) */
-  var ARO = {s3: "#34d17a", hosp: "#34d17a", cli: "#5ee0a0", cons: "#a7e8c7", bom: "#ff6b5e", pol: "#6b9bff", der: "#f5a33a", vie: "#2bd4d6", llu: "#6b97ff", fri: "#b197fc", cal: "#ff6fb0", gra: "#a3b1c6", nev: "#8fdcff", otr: "#a3b1c6", fle: "#2bd4d6", ola: "#3fb8f5"};
+  var ARO = {sen: "#b79cff", s3: "#34d17a", hosp: "#34d17a", cli: "#5ee0a0", cons: "#a7e8c7", bom: "#ff6b5e", pol: "#6b9bff", der: "#f5a33a", vie: "#2bd4d6", llu: "#6b97ff", fri: "#b197fc", cal: "#ff6fb0", gra: "#a3b1c6", nev: "#8fdcff", otr: "#a3b1c6", fle: "#2bd4d6", ola: "#3fb8f5"};
   function aro(k) { return ARO[k] || ICO[k].f; }
   /* dibuja un ícono en un contexto 2D (figura de 48 u con 6 u de margen): cuerpo de vidrio oscuro, brillo superior, aro de color con halo y glifo blanco */
   function pinta(g, k, s) {
