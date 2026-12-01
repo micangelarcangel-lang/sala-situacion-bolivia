@@ -8,9 +8,9 @@
   if (window.FONDO) return;
   var DAT = window.FONDO_DATOS || null;
   var TAU = Math.PI * 2, RAD = Math.PI / 180, PERIODO = 28000, FUNDIDO = 2500;
-  var ESC_TODAS = ["mundo", "globo", "relieve", "red", "lluvia", "inundacion", "sequia", "granizo", "sismo", "deslizamiento", "calor", "incendio", "volcan"], MODOS = ["auto", "mundo", "globo", "relieve", "red", "lluvia", "inundacion", "sequia", "granizo", "sismo", "deslizamiento", "calor", "incendio", "volcan", "off"];
+  var ESC_BASE = ["mundo", "globo", "relieve", "red"], ESC_RIESGO = ["lluvia", "inundacion", "sequia", "granizo", "sismo", "deslizamiento", "calor", "incendio", "volcan"], ESC_TODAS = ESC_BASE.concat(ESC_RIESGO), MODOS = ["auto"].concat(ESC_TODAS).concat(["off"]);
   var cv = null, cx = null, W = 0, H = 0, dpr = 1, bs = null, bsx = null, gr = null;
-  var modo = "auto", prevModo = null, tCambio = 0, raf = 0, last = 0, tema = "dark", P = null, reducido = false, errores = 0;
+  var modo = "auto", prevModo = null, tCambio = 0, raf = 0, last = 0, tema = "dark", P = null, reducido = false, errores = 0, escenaRiesgo = null, detalleRiesgo = "Sin señal de amenaza dominante";
   var BOL = {lat: -16.7, lon: -64.7};
 
   /* ---------- datos ---------- */
@@ -62,7 +62,7 @@
   /* ---------- lienzo ---------- */
   function crea() {
     cv = document.createElement("canvas"); cv.id = "fondo"; cv.setAttribute("aria-hidden", "true");
-    cv.style.cssText = "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block";
+    cv.style.cssText = "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block";
     var b = document.body; if (b.firstChild) b.insertBefore(cv, b.firstChild); else b.appendChild(cv);
     cx = cv.getContext("2d");
     bs = document.createElement("canvas"); bsx = bs.getContext("2d");
@@ -363,14 +363,60 @@
   function sIncendio(t){sFenomeno(t,"incendio");}
   function sVolcan(t){sFenomeno(t,"volcan");}
 
+
+  /* ---------- selección automática basada en fuentes operativas ---------- */
+  function fechaLocal(d) { var x=d||new Date(); return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); }
+  function clasificaFenomeno(t) {
+    t=String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+    if(/inund|desbord|crecida|riada|avenida de agua|alerta hidrolog/.test(t)) return "inundacion";
+    if(/graniz/.test(t)) return "granizo";
+    if(/lluv|precipit|torment|descarga electrica|actividad convectiva/.test(t)) return "lluvia";
+    if(/sequia|deficit hidric|deficit de precipit/.test(t)) return "sequia";
+    if(/ola de calor|temperatura maxima extrema|calor extremo/.test(t)) return "calor";
+    if(/incendio forestal|focos de calor/.test(t)) return "incendio";
+    if(/sismo|terremoto/.test(t)) return "sismo";
+    if(/desliz|derrumbe|movimiento en masa/.test(t)) return "deslizamiento";
+    if(/volcan|erupcion/.test(t)) return "volcan";
+    return null;
+  }
+  function seleccionaRiesgo(datos) {
+    var puntos={}, razones={}, hoy=fechaLocal(), manana=fechaLocal(new Date(Date.now()+48*3600000));
+    function suma(k,n,why){if(!k)return;puntos[k]=(puntos[k]||0)+n;razones[k]=razones[k]||[];if(why)razones[k].push(why);}
+    ((datos.alertas&&datos.alertas.alertas)||[]).forEach(function(a){
+      var inicio=String(a.inicio||"0000"),fin=String(a.fin||"9999"); if(fin<hoy||inicio>manana)return;
+      var k=clasificaFenomeno([a.tipo,a.fenomeno,a.titulo,a.descripcion,a.texto].join(" "));
+      var nivel=Number(a.nivel_num)||(/roja/i.test(a.nivel)?3:/naranja/i.test(a.nivel)?2:1);
+      suma(k,3+nivel*1.5,"SENAMHI · "+(a.fenomeno||a.titulo||"aviso vigente"));
+    });
+    ((datos.rios&&datos.rios.puntos)||[]).forEach(function(p){
+      var ratio=Number(p.ratio_p90_max_10d)||0,nivel=Number(p.nivel)||0;
+      if(nivel>=2||ratio>=1)suma("inundacion",2.5+Math.min(2,ratio),"GloFAS · "+p.nombre+": "+(p.estado||"caudal elevado"));
+      else if(nivel===1||ratio>=.7)suma("lluvia",1.1,"GloFAS · "+p.nombre+": vigilancia de caudal");
+    });
+    var deps=(datos.sequia&&datos.sequia.departamentos)||{},sequias=0;
+    Object.keys(deps).forEach(function(k){var spi=Number((deps[k]||{}).spi3);if(isFinite(spi)&&spi<=-1.5)sequias++;});
+    if(sequias>=2)suma("sequia",Math.min(4,sequias),"SPI-3 · "+sequias+" departamentos con déficit moderado o mayor");
+    var desde=Date.now()-72*3600000;
+    ((datos.eventos&&datos.eventos.eventos)||[]).forEach(function(e){var ts=Number(e.ts)||Date.parse(e.fecha||e.fecha_hora||"");if(!ts||ts<desde)return;var k=clasificaFenomeno([e.titulo,e.descripcion,e.tipo,e.categoria].join(" "));suma(k,1,"Eventos recientes de la base unificada");});
+    var ganador=null,max=0;Object.keys(puntos).forEach(function(k){if(puntos[k]>max){max=puntos[k];ganador=k;}});
+    escenaRiesgo=ganador;detalleRiesgo=ganador?(razones[ganador]||[]).slice(0,3).join(" · "):"Sin amenaza dominante en alertas vigentes; fondo territorial";
+    if(modo==="auto")pintaEstatico();
+  }
+  function cargaContexto() {
+    if(!window.fetch)return;
+    function json(n){return fetch(n+"?fondo="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error(n);return r.json();}).catch(function(){return null;});}
+    Promise.all([json("senamhi_alertas.json"),json("caudales.json"),json("sequia.json"),json("eventos_unificados.json")]).then(function(r){seleccionaRiesgo({alertas:r[0],rios:r[1],sequia:r[2],eventos:r[3]});});
+  }
+
   /* ---------- composición ---------- */
   var DIB = {mundo: sMundo, globo: sGlobo, relieve: sRelieve, red: sRed, lluvia: sLluvia, inundacion: sInundacion, sequia: sSequia, granizo: sGranizo, sismo: sSismo, deslizamiento: sDeslizamiento, calor: sCalor, incendio: sIncendio, volcan: sVolcan};
-  function disponibles() { var o = [], i; for (i = 0; i < ESC_TODAS.length; i++) { var e = ESC_TODAS[i]; if ((e === "mundo" && !M.ok) || (e === "globo" && !E.ok)) continue; o.push(e); } return o.length ? o : ["relieve"]; }
+  function disponibles() { var o = [], i; for (i = 0; i < ESC_BASE.length; i++) { var e = ESC_BASE[i]; if ((e === "mundo" && !M.ok) || (e === "globo" && !E.ok)) continue; o.push(e); } return o.length ? o : ["relieve"]; }
   function activa(ms) {
     var lst = disponibles(), N = lst.length, r = {a: null, fa: 1, b: null, fb: 0};
     if (modo === "off") return r;
     if (modo === "auto") {
-      var pos = ms % (PERIODO * N), idx = Math.floor(pos / PERIODO), ph = pos - idx * PERIODO, f = ph > PERIODO - FUNDIDO ? (ph - (PERIODO - FUNDIDO)) / FUNDIDO : 0;
+      if (escenaRiesgo && DIB[escenaRiesgo]) { r.a = escenaRiesgo; r.fa = 1; return r; }
+      var pos = ms % (PERIODO * N), idx = Math.floor(ms / PERIODO) % N, ph = ms % PERIODO, f = ph > PERIODO - FUNDIDO ? (ph - (PERIODO - FUNDIDO)) / FUNDIDO : 0;
       f = f * f * (3 - 2 * f); r.a = lst[idx]; r.fa = 1 - f; if (f > 0 && N > 1) { r.b = lst[(idx + 1) % N]; r.fb = f; }
       return r;
     }
@@ -409,12 +455,12 @@
   function inicia() {
     try { var g = localStorage.getItem("sala_fondo"); if (g && MODOS.indexOf(g) >= 0) modo = g; } catch (e) {}
     try { reducido = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
-    tema = leeTema(); paleta(); decodifica(); crea();
+    tema = leeTema(); paleta(); decodifica(); crea(); cargaContexto(); window.setInterval(cargaContexto,900000);
     var rz = 0; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(tamano, 120); });
     document.addEventListener("visibilitychange", function () { if (document.hidden) para(); else arranca(); });
     if (window.MutationObserver) new MutationObserver(function () { var t = leeTema(); if (t !== tema) { tema = t; paleta(); pintaEstatico(); } }).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]});
     if (reducido || modo === "off") dibuja(estaticoMs(), true); else arranca();
   }
-  window.FONDO = {set: set, modo: function () { return modo; }, escenas: ESC_TODAS.slice(), modos: MODOS.slice()};
+  window.FONDO = {set:set,modo:function(){return modo;},escenas:ESC_TODAS.slice(),modos:MODOS.slice(),estado:function(){return {escena:escenaRiesgo,detalle:detalleRiesgo};}};
   if (document.body) inicia(); else document.addEventListener("DOMContentLoaded", inicia);
 })();

@@ -4,7 +4,7 @@
 :root[data-theme=light]{--gl-bg:rgba(255,255,255,.66);--gl-bg2:rgba(255,255,255,.42);--gl-bd:rgba(20,60,110,.15);--gl-hi:rgba(255,255,255,.95);--gl-sh:0 12px 34px rgba(20,50,100,.15);--glow:rgba(29,111,184,.28);--pop:rgba(255,255,255,.975)}
 html{background:#02040a}:root[data-theme=light]{background:#e6eefa}
 :root[data-theme] body{background:transparent!important}
-#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#fondo{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}body>:not(#fondo){position:relative;z-index:1}
 
 /* ---------- encabezado ---------- */
 :root[data-theme] body .hdr{background:linear-gradient(180deg,rgba(2,6,14,.82),rgba(4,12,26,.58))!important;backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border-bottom:1px solid var(--gl-bd);box-shadow:0 10px 36px rgba(0,0,0,.4)!important;padding:10px 22px 12px}
