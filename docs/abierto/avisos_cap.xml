@@ -20,10 +20,10 @@
       <expires>2026-12-06T23:59:59-04:00</expires>
       <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
       <headline>AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 52/2026</headline>
-      <description></description>
+      <description> AAVISO HIDROLÓGICO PARA EMISIÓN DE ALERTA N° 52/2026 ALERTA NARANJA PARA EL PERIODO: 02 AL 06 DICIEMBRE DE 2026 PROBABLES ASCENSOS REPENTINOS Y PROGRESIVOS DE NIVEL, CON POSIBLES DESBORDES EN LAS CUENCAS BERMEJO, GUADALQUIVIR, PILCOMAYO, PARAPETÍ, GRANDE (CHUQUISACA), PIRAÍ, YAPACANÍ, ICHILO, URUGUAYITO, ZAPOCÓ, CHAPARE, MIZQUE, CAINE, BENI, MANIQUI, TIJAMUCHÍ, COLORADO CON AFECTACIONES EN: DEL 02 AL 04/12/2026: ✓ Departamento de Tarija (Cuenca Rio Bermejo, Guadalquivir): ➢ Río Guadalquivir, y afluentes secundarios ascensos próximos a los niveles de seguridad con posibles desbordes para los poblados de: San Mateo, Monte Sur y zonas cercanas. ➢ Río Bermejo, y afluentes secundarios ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: Los Pozos, Bermejo y comunidades cercanas. ➢ Río Salinas, y afluentes secundarios, ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: Entre Ríos, Los Naranjos, Salinas y comunidades cercanas. ➢ Río San Telmo, y afluentes secundarios, ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: San Telmo y comunidades cercanas. ➢ Quebradas, ascensos próximos a los niveles de seguridad en los poblados de: Yacuiba y zonas cercanas. DEL 02 AL 05/12/2026: ✓ Departamento de Chuquisaca (Cuenca Río Pilcomayo, Grande y Parapetí): ➢ Río Parapetí, ascensos con posibles desbordes en áreas próximas a las poblaciones de: Azurduy, Monteag</description>
       <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1551.pdf</web>
       <area>
-        <areaDesc>Bolivia</areaDesc>
+        <areaDesc>La Paz, Cochabamba, Santa Cruz, Beni, Chuquisaca, Tarija</areaDesc>
       </area>
     </info>
   </alert>
@@ -46,10 +46,10 @@
       <expires>2026-12-06T23:59:59-04:00</expires>
       <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
       <headline>AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 51/2026</headline>
-      <description></description>
+      <description> AAVISO HIDROLÓGICO PARA EMISIÓN DE ALERTA N° 51/2026 ALERTA AMARILLA PARA EL PERIODO: 02 AL 06 DICIEMBRE 2026 POSIBLE INCREMENTO DE NIVELES, FORMACIÓN DE HUMEDALES (CURICHIS) Y DESBORDAMIENTOS PUNTUALES, EN LAS CUENCAS DE LOS RÍOS PILCOMAYO (POTOSÍ y TARIJA), CHAYANTA, PARAPETÍ, GRANDE, MAMORÉ, BENI, MADRE DE DIOS, TAHUAMANU, ACRE AFECTANDO A: DEL 02 AL 04/12/2026: ✓ Departamento de Tarija (Cuenca Rio Pilcomayo y Caraparí): ➢ Río Pilaya, y afluentes secundarios, ascensos cerca a los niveles de seguridad en áreas próximas a las poblaciones de: San Josesito y poblados cercanos. ➢ Río Pilcomayo, y afluentes secundarios, ascensos cerca a los niveles de seguridad en áreas próximas a las poblaciones de: Puente Aruma, Ibibobo, La Esmeralda, La Victoria y poblados cercanos aguas debajo de Villa Montes. ➢ Río Caraparí, afluentes y quebradas secundarias, ascensos cerca a los niveles de seguridad en áreas próximas a las poblaciones de: Caraparíy poblados cercanos. DEL 02 AL 04/12/2026: ✓ Departamento de Potosí (Cuenca Chayanta): ➢ Río Chayanta, ascensos progresivos con posibles desbordes en áreas próximas a las poblaciones de: San Pedro, Chayanta y poblados cercanos. ➢ Río San Pedro, y afluentes secundarios ascensos progresivos con posibles desbordes en áreas próximas a las poblaciones de: San Pedro y poblados cercanos. ➢ Río Alto Pilcomayo, y afluentes secundarios ascensos progresivos con posibles desbordes en áreas próximas a las poblaciones de: Tinguipaya, Yocalla, Tarapaya y poblad</description>
       <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1550.pdf</web>
       <area>
-        <areaDesc>Bolivia</areaDesc>
+        <areaDesc>La Paz, Santa Cruz, Beni, Pando, Potosí, Tarija</areaDesc>
       </area>
     </info>
   </alert>

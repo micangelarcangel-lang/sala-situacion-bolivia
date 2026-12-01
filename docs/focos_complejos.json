@@ -1,78 +1,60 @@
 {
- "actualizado": "2026-12-01T02:59:00.036900Z",
- "dia": "2026-11-30",
+ "actualizado": "2026-12-01T20:50:57.341038Z",
+ "dia": "2026-12-01",
  "complejos": [
   {
-   "n": 15,
-   "frp_mw": 163.6,
-   "lat": -17.368,
-   "lon": -58.678,
+   "n": 18,
+   "frp_mw": 492.0,
+   "lat": -18.389,
+   "lon": -62.117,
    "departamento": "Santa Cruz",
-   "municipio": "San Matías",
+   "municipio": "Charagua",
    "municipios": [
-    "San Matías"
+    "Charagua"
    ],
    "bbox": [
-    -58.688,
-    -17.389,
-    -58.67,
-    -17.357
+    -62.194,
+    -18.392,
+    -62.103,
+    -18.362
    ],
-   "id": "2026-11-30:1"
+   "id": "2026-12-01:1"
   },
   {
-   "n": 17,
-   "frp_mw": 98.9,
-   "lat": -12.719,
-   "lon": -65.077,
-   "departamento": "Beni",
-   "municipio": "Exaltación",
+   "n": 9,
+   "frp_mw": 137.5,
+   "lat": -17.583,
+   "lon": -59.677,
+   "departamento": "Santa Cruz",
+   "municipio": "San José",
    "municipios": [
-    "Exaltación"
+    "San José"
    ],
    "bbox": [
-    -65.127,
-    -12.764,
-    -65.029,
-    -12.666
+    -59.684,
+    -17.586,
+    -59.672,
+    -17.58
    ],
-   "id": "2026-11-30:2"
+   "id": "2026-12-01:2"
   },
   {
-   "n": 15,
-   "frp_mw": 77.4,
-   "lat": -16.914,
-   "lon": -60.554,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
+   "n": 11,
+   "frp_mw": 70.7,
+   "lat": -21.864,
+   "lon": -63.137,
+   "departamento": "Tarija",
+   "municipio": "Yacuiba",
    "municipios": [
-    "San Rafael"
+    "Yacuiba"
    ],
    "bbox": [
-    -60.579,
-    -16.939,
-    -60.545,
-    -16.907
+    -63.194,
+    -21.877,
+    -63.11,
+    -21.834
    ],
-   "id": "2026-11-30:3"
-  },
-  {
-   "n": 30,
-   "frp_mw": 69.6,
-   "lat": -16.317,
-   "lon": -61.545,
-   "departamento": "Santa Cruz",
-   "municipio": "San Miguel",
-   "municipios": [
-    "San Miguel"
-   ],
-   "bbox": [
-    -61.565,
-    -16.4,
-    -61.515,
-    -16.283
-   ],
-   "id": "2026-11-30:4"
+   "id": "2026-12-01:3"
   },
   {
    "n": 10,
@@ -90,7 +72,7 @@
     -63.728,
     -13.313
    ],
-   "id": "2026-11-30:5"
+   "id": "2026-12-01:4"
   },
   {
    "n": 9,
@@ -108,7 +90,7 @@
     -63.639,
     -16.943
    ],
-   "id": "2026-11-30:6"
+   "id": "2026-12-01:5"
   }
  ]
 }
