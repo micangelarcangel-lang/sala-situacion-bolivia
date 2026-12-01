@@ -8,7 +8,7 @@
   if (window.FONDO) return;
   var DAT = window.FONDO_DATOS || null;
   var TAU = Math.PI * 2, RAD = Math.PI / 180, PERIODO = 28000, FUNDIDO = 2500;
-  var ESC_TODAS = ["mundo", "globo", "relieve", "red"], MODOS = ["auto", "mundo", "globo", "relieve", "red", "off"];
+  var ESC_TODAS = ["mundo", "globo", "relieve", "red", "lluvia", "inundacion", "sequia", "granizo", "sismo", "deslizamiento", "calor", "incendio", "volcan"], MODOS = ["auto", "mundo", "globo", "relieve", "red", "lluvia", "inundacion", "sequia", "granizo", "sismo", "deslizamiento", "calor", "incendio", "volcan", "off"];
   var cv = null, cx = null, W = 0, H = 0, dpr = 1, bs = null, bsx = null, gr = null;
   var modo = "auto", prevModo = null, tCambio = 0, raf = 0, last = 0, tema = "dark", P = null, reducido = false, errores = 0;
   var BOL = {lat: -16.7, lon: -64.7};
@@ -312,8 +312,59 @@
     }
   }
 
+
+  /* ---------- fenómenos naturales: escenas ambientales procedurales ---------- */
+  function sFenomeno(t, tipo) {
+    var i, x, y, a, z, g, phase = t * 0.001;
+    var cold = tipo === "lluvia" || tipo === "granizo";
+    var rgb = tipo === "sequia" || tipo === "calor" ? "255,174,74" : tipo === "incendio" || tipo === "volcan" ? "255,112,54" : cold ? "104,190,255" : "92,190,210";
+    // Resplandor atmosférico de profundidad.
+    g = cx.createRadialGradient(W * 0.72, H * 0.28, 0, W * 0.72, H * 0.28, Math.max(W,H) * 0.8);
+    g.addColorStop(0, "rgba("+rgb+","+(P.osc?0.13:0.09)+")"); g.addColorStop(1, "rgba("+rgb+",0)");
+    cx.fillStyle=g; cx.fillRect(0,0,W,H);
+    if (tipo === "lluvia" || tipo === "granizo") {
+      var n = Math.min(260, Math.round(W*H/(tipo==="granizo"?9000:4800)));
+      cx.lineCap="round";
+      for(i=0;i<n;i++){
+        x=(i*97.31+Math.sin(i*12.7)*38+W)%W;
+        y=((i*61.7+phase*(tipo==="granizo"?150:520)*(0.55+(i%7)/10))%(H+80))-40;
+        if(tipo==="granizo"){cx.beginPath();cx.arc(x,y,1.2+(i%4)*.55,0,TAU);cx.fillStyle="rgba(205,232,255,"+(0.22+(i%5)*.07)+")";cx.fill();}
+        else {cx.strokeStyle="rgba(150,205,255,"+(0.12+(i%5)*.035)+")";cx.lineWidth=0.7+(i%3)*.35;cx.beginPath();cx.moveTo(x,y);cx.lineTo(x-5,y+15+(i%4)*5);cx.stroke();}
+      }
+      if(tipo==="lluvia"){
+        var flash=Math.pow(Math.max(0,Math.sin(phase*1.7+Math.sin(phase*.31)*2)),36);
+        if(flash>.72){cx.fillStyle="rgba(190,220,255,"+(flash*.09)+")";cx.fillRect(0,0,W,H);cx.strokeStyle="rgba(205,225,255,"+(flash*.6)+")";cx.lineWidth=2;cx.beginPath();cx.moveTo(W*.72,0);cx.lineTo(W*.68,H*.18);cx.lineTo(W*.74,H*.25);cx.lineTo(W*.63,H*.43);cx.stroke();}
+      }
+    } else if(tipo==="inundacion" || tipo==="riada"){
+      for(i=0;i<18;i++){var yy=H*(.48+i*.035)+Math.sin(phase*.8+i*.7)*9;cx.beginPath();cx.moveTo(0,yy);for(x=0;x<=W;x+=18)cx.lineTo(x,yy+Math.sin(x*.009+phase*1.4+i)*8);cx.strokeStyle="rgba(65,170,220,"+(0.045+i*.003)+")";cx.lineWidth=2+(i%3);cx.stroke();}
+      for(i=0;i<34;i++){x=(i*137.7+phase*42)%W;y=H*(.52+(i%9)*.045)+Math.sin(phase+i)*7;cx.beginPath();cx.ellipse(x,y,8+(i%5)*4,1.5,0,0,TAU);cx.strokeStyle="rgba(160,220,245,.22)";cx.stroke();}
+    } else if(tipo==="sequia" || tipo==="calor"){
+      for(i=0;i<13;i++){y=H*(.28+i*.055)+Math.sin(phase*.6+i)*9;cx.beginPath();for(x=0;x<=W;x+=12){z=y+Math.sin(x*.012+phase*1.3+i*.8)*5+Math.sin(x*.027-phase+i)*2; if(x===0)cx.moveTo(x,z);else cx.lineTo(x,z);}cx.strokeStyle="rgba(255,190,105,"+(tipo==="calor"?.08:.055)+")";cx.lineWidth=1.5+(i%3);cx.stroke();}
+      for(i=0;i<9;i++){x=(i*211+phase*9)% (W+100)-50;g=cx.createRadialGradient(x,H*.78,0,x,H*.78,90+i*14);g.addColorStop(0,"rgba(255,176,80,.07)");g.addColorStop(1,"rgba(255,176,80,0)");cx.fillStyle=g;cx.fillRect(x-110,H*.55,220,H*.45);}
+    } else if(tipo==="sismo"){
+      var ox=W*.68,oy=H*.58;
+      for(i=0;i<7;i++){var rr=((phase*34+i*105)%(Math.max(W,H)*.8));cx.beginPath();cx.ellipse(ox,oy,rr,rr*.48,-.18,0,TAU);cx.strokeStyle="rgba(255,185,120,"+((1-rr/(Math.max(W,H)*.9))*.22)+")";cx.lineWidth=1.4;cx.stroke();}
+      for(i=0;i<22;i++){x=(i*83.7)%W;y=H*.72+Math.sin(i*4+phase*2)*H*.08;cx.fillStyle="rgba(210,190,170,.12)";cx.fillRect(x,y,1.5,1.5);}
+    } else if(tipo==="deslizamiento" || tipo==="derrumbre"){
+      for(i=0;i<34;i++){x=(i*113.9+phase*(16+i%5)*8)%(W+40)-20;y=(i*47.3+phase*(32+i%7)*12)%(H*.78);z=1+(i%4)*1.7;cx.save();cx.translate(x,y);cx.rotate(phase*.5+i);cx.fillStyle="rgba(180,150,125,"+(0.12+(i%4)*.035)+")";cx.beginPath();cx.moveTo(-z*2,z);cx.lineTo(0,-z*1.8);cx.lineTo(z*2,z);cx.closePath();cx.fill();cx.restore();}
+      cx.fillStyle="rgba(165,135,110,.045)";cx.beginPath();cx.moveTo(0,H*.82);cx.quadraticCurveTo(W*.42,H*.55,W*.62,H*.82);cx.lineTo(W,H);cx.lineTo(0,H);cx.fill();
+    } else if(tipo==="incendio" || tipo==="volcan"){
+      for(i=0;i<85;i++){x=(i*71.3+Math.sin(i*3+phase)*22)%W;y=H-((i*43.7+phase*(tipo==="volcan"?24:42)*(0.5+i%6/8))%(H*.78));z=1+(i%4)*.8;cx.beginPath();cx.arc(x,y,z,0,TAU);cx.fillStyle="rgba(255,"+(tipo==="volcan"?135:170)+",75,"+(0.1+(i%5)*.045)+")";cx.fill();}
+      for(i=0;i<7;i++){x=W*(.15+i*.12)+Math.sin(phase*.2+i)*22;y=H*.83;g=cx.createRadialGradient(x,y,4,x,y,100+i*18);g.addColorStop(0,"rgba(110,105,105,.09)");g.addColorStop(1,"rgba(90,95,105,0)");cx.fillStyle=g;cx.fillRect(x-130,y-150,260,160);}
+    }
+  }
+  function sLluvia(t){sFenomeno(t,"lluvia");}
+  function sInundacion(t){sFenomeno(t,"inundacion");}
+  function sSequia(t){sFenomeno(t,"sequia");}
+  function sGranizo(t){sFenomeno(t,"granizo");}
+  function sSismo(t){sFenomeno(t,"sismo");}
+  function sDeslizamiento(t){sFenomeno(t,"deslizamiento");}
+  function sCalor(t){sFenomeno(t,"calor");}
+  function sIncendio(t){sFenomeno(t,"incendio");}
+  function sVolcan(t){sFenomeno(t,"volcan");}
+
   /* ---------- composición ---------- */
-  var DIB = {mundo: sMundo, globo: sGlobo, relieve: sRelieve, red: sRed};
+  var DIB = {mundo: sMundo, globo: sGlobo, relieve: sRelieve, red: sRed, lluvia: sLluvia, inundacion: sInundacion, sequia: sSequia, granizo: sGranizo, sismo: sSismo, deslizamiento: sDeslizamiento, calor: sCalor, incendio: sIncendio, volcan: sVolcan};
   function disponibles() { var o = [], i; for (i = 0; i < ESC_TODAS.length; i++) { var e = ESC_TODAS[i]; if ((e === "mundo" && !M.ok) || (e === "globo" && !E.ok)) continue; o.push(e); } return o.length ? o : ["relieve"]; }
   function activa(ms) {
     var lst = disponibles(), N = lst.length, r = {a: null, fa: 1, b: null, fb: 0};
