@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-11-30T14:26:51.482482Z",
+ "actualizado": "2026-12-01T06:12:52.693290Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
-  "candidatos": 18,
-  "consultados": 0,
-  "ajustados": 10,
+  "candidatos": 19,
+  "consultados": 1,
+  "ajustados": 11,
   "sin_via": 7,
   "errores": 1,
   "ultimo_error": "RuntimeError: overpass.private.coffee TimeoutError: The read operation timed out"
@@ -4199,6 +4199,48 @@
    "lat0": -16.169,
    "lon0": -68.09,
    "resuelto": "2026-11-30"
+  },
+  "noticia:nm7qf8": {
+   "lat": -21.49302,
+   "lon": -64.75427,
+   "dist_ajuste_m": 4823,
+   "precision": "texto",
+   "tramo": [
+    [
+     -64.75427,
+     -21.49302
+    ],
+    [
+     -64.75427,
+     -21.49302
+    ],
+    [
+     -64.75443,
+     -21.49286
+    ],
+    [
+     -64.75458,
+     -21.49275
+    ],
+    [
+     -64.75475,
+     -21.49273
+    ],
+    [
+     -64.75558,
+     -21.49279
+    ]
+   ],
+   "via": {
+    "nombre": "Camino Tarija-San Lorenzo",
+    "ref": "F1",
+    "clase": "trunk",
+    "tipo_es": "Troncal (red fundamental)",
+    "osm": "way/1451733689"
+   },
+   "lat0": -21.53,
+   "lon0": -64.73,
+   "resuelto": "2026-12-01"
   }
  }
 }
