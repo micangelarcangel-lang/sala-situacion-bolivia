@@ -315,7 +315,7 @@
 
   /* ---------- fenómenos naturales: escenas ambientales procedurales ---------- */
   function sFenomeno(t, tipo) {
-    var i, x, y, a, z, g, phase = t * 0.001;
+    var i, x, y, a, z, g, phase = t;
     var cold = tipo === "lluvia" || tipo === "granizo";
     var rgb = tipo === "sequia" || tipo === "calor" ? "255,174,74" : tipo === "incendio" || tipo === "volcan" ? "255,112,54" : cold ? "104,190,255" : "92,190,210";
     // Resplandor atmosférico de profundidad.
