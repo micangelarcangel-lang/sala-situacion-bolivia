@@ -362,3 +362,66 @@ html{overflow-x:clip}
 :root[data-theme=light] canvas,
 :root[data-theme=light] svg{filter:none}
 :root[data-theme=light] #fondo{opacity:.22!important}
+
+
+/* ===== Corrección de cascada: tema claro mate en TODOS los estilos ===== */
+/* GlobMaps tenía mayor especificidad y reintroducía el fondo blanco/azulado. */
+:root[data-theme=light][data-estilo=globmaps]{
+ --bg:#cbd3ce!important;--card:#dce2dd!important;--ink:#243943!important;
+ --mut:#52656a!important;--line:#aebdb8!important;--soft:#d1dad5!important;
+ --brand:#356f78!important;--brand2:#356f78!important;
+ --shadow:0 5px 18px rgba(32,49,48,.13)!important;
+ --gl-bg:rgba(218,225,219,.94)!important;--gl-bg2:rgba(205,215,208,.92)!important;
+ --gl-bd:#aebdb8!important;--gl-hi:rgba(244,246,239,.48)!important;
+ --gl-sh:0 7px 20px rgba(32,49,48,.14)!important;
+ --pop:rgba(211,220,214,.985)!important;
+}
+:root[data-theme=light][data-estilo=globmaps] html{background:#cbd3ce!important}
+:root[data-theme=light][data-estilo=globmaps] body{
+ background:rgba(203,211,206,.82)!important;color:#243943!important;
+}
+:root[data-theme=light][data-estilo=globmaps] #fondo{opacity:.12!important;filter:saturate(.72)}
+:root[data-theme=light][data-estilo=globmaps] body .hdr{
+ background:linear-gradient(115deg,#c1ccc7,#b5c4bf)!important;
+ border-bottom:1px solid #9eafaa!important;box-shadow:0 4px 16px rgba(32,49,48,.16)!important;
+}
+:root[data-theme=light][data-estilo=globmaps] body .hdr h1,
+:root[data-theme=light][data-estilo=globmaps] body .hdr .nv-i,
+:root[data-theme=light][data-estilo=globmaps] body .hdr .nx-b,
+:root[data-theme=light][data-estilo=globmaps] body .hdr .ghost{color:#203943!important}
+:root[data-theme=light][data-estilo=globmaps] body .hdr .live{background:#d4ded8!important;color:#31545a!important;border-color:#aabbb4!important}
+:root[data-theme=light][data-estilo=globmaps] body .nx-p{background:rgba(211,220,214,.99)!important;border-color:#aabbb4!important}
+:root[data-theme=light][data-estilo=globmaps] body .nx-i{color:#243943!important}
+:root[data-theme=light][data-estilo=globmaps] body .card,
+:root[data-theme=light][data-estilo=globmaps] body .kpi,
+:root[data-theme=light][data-estilo=globmaps] body .panel,
+:root[data-theme=light][data-estilo=globmaps] body .filtros,
+:root[data-theme=light][data-estilo=globmaps] body .cmd .hp,
+:root[data-theme=light][data-estilo=globmaps] body .cmd .terr,
+:root[data-theme=light][data-estilo=globmaps] body .callout{
+ background:rgba(220,226,221,.96)!important;
+ color:#243943!important;border-color:#aebdb8!important;
+ box-shadow:0 5px 16px rgba(32,49,48,.12)!important;
+}
+:root[data-theme=light][data-estilo=globmaps] body .card h1,
+:root[data-theme=light][data-estilo=globmaps] body .card h2,
+:root[data-theme=light][data-estilo=globmaps] body .card h3,
+:root[data-theme=light][data-estilo=globmaps] body .kpi .v,
+:root[data-theme=light][data-estilo=globmaps] body .tipo-t{color:#243943!important}
+:root[data-theme=light][data-estilo=globmaps] body .cap,
+:root[data-theme=light][data-estilo=globmaps] body .nota,
+:root[data-theme=light][data-estilo=globmaps] body .how,
+:root[data-theme=light][data-estilo=globmaps] body .muted{color:#52656a!important}
+:root[data-theme=light][data-estilo=globmaps] body select,
+:root[data-theme=light][data-estilo=globmaps] body input,
+:root[data-theme=light][data-estilo=globmaps] body textarea{
+ background:#dce3de!important;color:#243943!important;border-color:#aabbb4!important;
+}
+:root[data-theme=light][data-estilo=globmaps] body table th{background:#cbd5cf!important;color:#304a50!important}
+:root[data-theme=light][data-estilo=globmaps] body table td{color:#293f47!important;border-color:#b7c4be!important}
+:root[data-theme=light][data-estilo=globmaps] body .foot{background:#c1ccc6!important;color:#344e53!important}
+:root[data-theme=light][data-estilo=globmaps] body .btn{background:#d0dad4!important;color:#29434a!important;border-color:#aabbb4!important}
+:root[data-theme=light][data-estilo=globmaps] body .btn.p{background:#356f78!important;color:#fff!important;border-color:#356f78!important}
+:root[data-theme=light][data-estilo=globmaps] body img,
+:root[data-theme=light][data-estilo=globmaps] body canvas:not(#fondo),
+:root[data-theme=light][data-estilo=globmaps] body svg{filter:none!important}
