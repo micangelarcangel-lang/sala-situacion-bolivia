@@ -115,3 +115,4 @@
 .glg i.gdr,.gdr{display:inline-block;width:11px!important;height:11px!important;border-radius:2px!important;transform:rotate(45deg);background:linear-gradient(#ffd98a,#b8680a)!important;border:1.6px solid #fff!important;box-sizing:border-box;margin:0 7px 0 3px;flex:none}
 
 .mvac{margin-top:6px;padding:8px 12px;border-radius:10px;background:var(--soft);border:1px solid var(--line);font-size:12.5px;line-height:1.5;max-width:980px}.mvac i{color:var(--mut)}
+.cpul.h5{grid-template-columns:repeat(5,minmax(0,1fr))}@media(max-width:1280px){.cpul.h5{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:800px){.cpul.h5{grid-template-columns:1fr 1fr}}

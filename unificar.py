@@ -26,6 +26,33 @@ def _ms(s):
     return None
 
 
+def _ih():
+    """informe_hecho (extracción de cifras); si no se puede cargar, el sistema sigue sin esa mejora."""
+    try:
+        import informe_hecho
+        return informe_hecho
+    except Exception:
+        return None
+
+
+def desde_reportes(docs, geo=None):
+    """Reportes oficiales registrados a mano en reportes_oficiales.csv (carpeta raíz del repositorio)."""
+    try:
+        import reportes_oficiales as ro
+        return ro.eventos(os.path.join(os.path.dirname(os.path.abspath(docs)), ro.CSV), geo)
+    except Exception as ex:
+        print("Reportes oficiales no leídos: " + type(ex).__name__ + " " + str(ex)[:100])
+        return []
+
+
+def _suma_cifras(a, b):
+    """Al fundir dos notas del mismo hecho se conserva la mayor cifra de cada tipo (sin sumar: es el mismo hecho)."""
+    fa, fb = a["cifras"], b["cifras"]
+    for k in ("fallecidos", "heridos", "familias"):
+        fa[k] = max(fa.get(k, 0) or 0, fb.get(k, 0) or 0)
+    fa["declaratoria"] = bool(fa.get("declaratoria") or fb.get("declaratoria"))
+
+
 def _dep_de_texto(t):
     t = t or ""
     return [d for d in DEPS if d.lower() in t.lower()]
@@ -115,6 +142,10 @@ def desde_prensa(docs, ubicar, geo=None):
              "oficial": oficial, "lugar": e.get("lugar") or "", "departamentos": deps, "lat": e.get("lat"), "lon": e.get("lon"), "detalle": det, "fuente": e.get("fuente", ""),
              "url": e.get("url", ""), "ts_ult": e["ts"], "medios": [e.get("fuente", "")] if origen == "prensa" else [], "cifras": {"fallecidos": e.get("fall") or 0, "heridos": e.get("her") or 0, "notas": e.get("n_notas") or 1}, "metodo": e.get("metodo") or ""}
         if origen == "prensa":
+            _m = _ih()
+            _fm, _dc = _m.afectacion(titulo + " " + det) if _m else (0, False)
+            r["cifras"]["familias"] = _fm; r["cifras"]["declaratoria"] = _dc
+        if origen == "prensa":
             try:
                 import depurar
                 if depurar.revisar(r) is None:   # no es un evento o es del extranjero
@@ -126,8 +157,7 @@ def desde_prensa(docs, ubicar, geo=None):
             if k in vistos and abs(vistos[k]["ts"] - r["ts"]) <= 72 * 3600000:
                 a = vistos[k]
                 a["cifras"]["notas"] = a["cifras"].get("notas", 1) + r["cifras"]["notas"]
-                a["cifras"]["fallecidos"] = max(a["cifras"]["fallecidos"], r["cifras"]["fallecidos"])
-                a["cifras"]["heridos"] = max(a["cifras"]["heridos"], r["cifras"]["heridos"])
+                _suma_cifras(a, r)
                 a["ts_ult"] = max(a.get("ts_ult", a["ts"]), r["ts"])
                 a["ts"] = min(a["ts"], r["ts"])
                 a["medios"] = sorted(set(a.get("medios", [])) | set(r.get("medios", [])))
@@ -210,8 +240,7 @@ def fusion_semantica(evs):
             grupos.append({"ev": r, "tk": set(tk), "es": set(es), "dp": set(dp), "th": _temas(ti)}); res.append(r); continue
         a = destino["ev"]
         a["medios"] = sorted(set(a.get("medios", [])) | set(r.get("medios", [])))
-        a["cifras"]["fallecidos"] = max(a["cifras"]["fallecidos"], r["cifras"]["fallecidos"])
-        a["cifras"]["heridos"] = max(a["cifras"]["heridos"], r["cifras"]["heridos"])
+        _suma_cifras(a, r)
         a["ts_ult"] = max(a.get("ts_ult", a["ts"]), r.get("ts_ult", r["ts"]))
         a["alias"] = sorted(set(a.get("alias", [])) | {r["id"]} | set(r.get("alias", [])))
         a["cifras"]["notas"] = 1 + len(a["alias"])
@@ -352,7 +381,7 @@ def desde_caudales(docs):
     return out
 
 
-FAM = {"eonet": "Internacional", "prensa": "Prensa", "senamhi": "Oficial nacional", "sismo": "Oficial nacional", "epidemiologia": "Oficial nacional", "foco": "Satélite", "gdacs": "Satélite / GDACS",
+FAM = {"eonet": "Internacional", "prensa": "Prensa", "reporte": "Oficial nacional", "senamhi": "Oficial nacional", "sismo": "Oficial nacional", "epidemiologia": "Oficial nacional", "foco": "Satélite", "gdacs": "Satélite / GDACS",
        "usgs": "Internacional", "modelo": "Modelo", "sequia": "Modelo", "caudal": "Modelo"}
 
 
@@ -426,7 +455,7 @@ def fusion_embeddings(evs, docs=None, log=print):
                 continue    # nombres propios distintos: probablemente hechos distintos
             absorbido[j] = i
             a["medios"] = sorted(set(a.get("medios", [])) | set(b.get("medios", [])))
-            a["cifras"]["fallecidos"] = max(fa.get("fallecidos", 0), fb.get("fallecidos", 0)); a["cifras"]["heridos"] = max(fa.get("heridos", 0), fb.get("heridos", 0))
+            _suma_cifras(a, b)
             a["alias"] = sorted(set(a.get("alias", [])) | {b["id"]} | set(b.get("alias", [])))
             a["cifras"]["notas"] = 1 + len(a["alias"])
             a["ts_ult"] = max(a.get("ts_ult", a["ts"]), b.get("ts_ult", b["ts"]))
@@ -468,6 +497,16 @@ def triangular(evs):
     def ventana(e):
         return 15 * 86400000 if e["origen"] in ("sequia", "caudal") else 72 * 3600000
     for e in evs:
+        if e["origen"] == "prensa" and e.get("cifras") is not None:
+            ci = e["cifras"]
+            _m = _ih()
+            if _m:   # también para hechos guardados antes de esta regla: se vuelve a leer el titular
+                _fm, _dc = _m.afectacion(e.get("titulo", "") + " " + (e.get("detalle") or ""))
+                ci["familias"] = max(ci.get("familias", 0) or 0, _fm); ci["declaratoria"] = bool(ci.get("declaratoria") or _dc)
+            n2, mot = _m.nivel_afectacion(ci.get("familias", 0), ci.get("declaratoria", False), e.get("nivel")) if _m else (e.get("nivel"), "")
+            if mot:
+                e["nivel"] = n2; e["nivel_txt"] = NOMNIV[n2] + " (preliminar: " + mot + ")"
+    for e in evs:
         fam = {FAM.get(e["origen"], "Otra")}
         if e["origen"] == "prensa":
             e["medios"] = sorted({canon_medio(m) for m in e.get("medios", []) if canon_medio(m)})
@@ -476,8 +515,8 @@ def triangular(evs):
         for o in evs:
             if o is e or o["categoria"] != e["categoria"] or o.get("internacional") != e.get("internacional"):
                 continue
-            if abs(o["ts"] - e["ts"]) > max(ventana(e), ventana(o)):
-                continue
+            if max(0, max(o["ts"], e["ts"]) - min(o.get("ts_ult", o["ts"]), e.get("ts_ult", e["ts"]))) > max(ventana(e), ventana(o)):
+                continue   # separación entre los intervalos de actividad de ambos hechos (un hecho que sigue activo no «caduca» a las 72 h)
             de, do = set(e["departamentos"]), set(o["departamentos"])
             if de and do and not (de & do):
                 continue
@@ -546,7 +585,9 @@ def actualizar(docs, geo=None, retener_dias=400):
             del previo[k]
     except ImportError:
         pass
-    nuevos = desde_prensa(docs, ubicar, geo) + desde_senamhi(docs) + desde_sismos(docs) + desde_focos(docs) + desde_complejos(docs) + desde_sequia(docs) + desde_caudales(docs) + desde_epi(docs) + desde_extra(docs)
+    for k in [k for k, e in previo.items() if e.get("origen") == "reporte"]:
+        del previo[k]   # los reportes oficiales salen siempre del CSV: si se quita una fila, desaparece también de la base
+    nuevos = desde_prensa(docs, ubicar, geo) + desde_senamhi(docs) + desde_sismos(docs) + desde_focos(docs) + desde_complejos(docs) + desde_sequia(docs) + desde_caudales(docs) + desde_reportes(docs, geo) + desde_epi(docs) + desde_extra(docs)
     for e in nuevos:
         p = previo.get(e["id"])
         if p and e["origen"] == "prensa":   # un hecho que sigue recibiendo notas conserva su última actividad

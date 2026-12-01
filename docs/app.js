@@ -67,7 +67,8 @@
       else if (e.origen === "caudal") s = 70;
       else if (e.origen === "sismo" && e.cifras && e.cifras.magnitud >= 4.5 && e.ts > now - 7 * DIA) s = 65 + e.cifras.magnitud;
       else if (e.origen === "sequia") s = 50;
-      else if (e.origen === "prensa" && e.nivel >= 2 && e.ts > now - 2 * DIA) s = 55 + e.nivel;
+      else if (e.origen === "reporte" && e.nivel >= 2 && (e.ts_ult || e.ts) > now - 4 * DIA) s = 90 + e.nivel;
+      else if (e.origen === "prensa" && e.nivel >= 2 && (e.ts_ult || e.ts) > now - 3 * DIA) s = 55 + e.nivel + Math.min(8, ((e.medios || []).length || 0) / 2);   /* cuenta la última actividad del hecho, no solo la primera nota; más medios, más arriba */
       if (s) pr.push([s, e]);
     });
     /* un mismo asunto aparece una sola vez: se conserva el registro más reciente (p. ej. el mismo complejo de focos en días distintos) */

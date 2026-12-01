@@ -155,6 +155,38 @@ def cifras(texto):
     return fall, her
 
 
+def afectacion(texto):
+    """(familias afectadas, declaratoria de desastre) que menciona una nota de prensa (cifras sin validar).
+    Familias: la mayor cifra «N familias/hogares» (o «N mil») en una frase que diga afectadas, damnificadas, evacuadas o perjudicadas.
+    Declaratoria: «zona de desastre», «declaratoria de desastre», «se declara(ró/rá) en desastre». No cuentan las negaciones
+    («no se declaró»), ni capacitaciones o simulacros sobre cómo declarar un desastre."""
+    t = norm(texto)
+    t = re.sub(r"(?<=\d)\s?[.,]\s?(?=\d{3}(?!\d))", "", t)   # «5.387» o «2 . 795»
+    fam, decl = 0, False
+    for frase in re.split(r"[.;!?\n]+", t):
+        if re.search(r"afectad|damnificad|evacuad|perjudicad", frase):
+            for m in re.finditer(r"\b(\d{1,6})(\s+mil)?\s+(?:familias|hogares)\b|\b(?:familias|hogares)\s+(?:afectadas|damnificadas|evacuadas)?\s*[:\-]?\s*(\d{1,6})\b", frase):
+                v = int(m.group(1) or m.group(3)) * (1000 if m.group(2) else 1)
+                if 0 < v < 1000000:
+                    fam = max(fam, v)
+        if re.search(r"zona de desastre|declaratoria de desastre|ley de desastre|declar(?:a|o|an|aron|ara|aran|ada|ado)\s+(?:\w+\s+){0,2}?(?:en\s+)?(?:zona|estado)?\s*(?:de\s+)?desastre\b", frase) \
+                and not re.search(r"\bno\s+(?:se\s+)?(?:ha\s+)?declar|descart|capacitaci|taller|simulacro|procedimiento|como declarar|para declarar", frase):
+            decl = True
+    return fam, decl
+
+
+def nivel_afectacion(fam, decl, nivel):
+    """Nivel (0-3) tras considerar la afectación: declaratoria de desastre o 100 o más familias afectadas = Naranja (2); 1.000 o más familias = Roja (3).
+    Nunca baja el nivel que ya tenía por víctimas. Devuelve (nivel, motivo o "")."""
+    n, mot = nivel or 0, ""
+    if fam >= 1000 and n < 3:
+        n, mot = 3, f"{fam:,} familias afectadas".replace(",", ".")
+    elif (decl or fam >= 100) and n < 2:
+        n = 2
+        mot = ("declaratoria de desastre" if decl else "") + (" y " if decl and fam >= 100 else "") + (f"{fam:,} familias afectadas".replace(",", ".") if fam >= 100 else "")
+    return n, mot
+
+
 _NEG = {"no", "sin", "ningun", "ninguna", "ni", "descartan", "descarto", "descartaron", "nadie", "cero"}
 
 

@@ -249,6 +249,14 @@ var MAPAZ = (function () {
   var HEX = "M24 3L43 13.5V34.5L24 45L5 34.5V13.5Z";
   /* banda ondulada de 4 unidades de alto, centrada en y0 (glifo de agua) */
   function onda(y0) { var a = [], b = [], i, x, y; for (i = 0; i <= 16; i++) { x = 10 + i * 1.75; y = y0 + 2.4 * Math.sin((x - 10) / 28 * Math.PI * 3); a.push(x.toFixed(1) + " " + y.toFixed(1)); b.unshift(x.toFixed(1) + " " + (y + 4).toFixed(1)); } return "M" + a.concat(b).join("L") + "Z"; }
+  /* peligros tecnológicos: formas que no usa ningún otro tipo (rombo, casa, octágono, gota, escudo) */
+  var ROMBO = "M24 3L45 24L24 45L3 24Z", CASA = "M24 3L44 17V42Q44 45 41 45H7Q4 45 4 42V17Z", OCTO = "M16 3H32L45 16V32L32 45H16L3 32V16Z";
+  var GOTA = "M24 3C24 3 8 22 8 31.5A16 16 0 0 0 40 31.5C40 22 24 3 24 3Z", ESCUDO = "M6 7H42V26Q42 39 24 46Q6 39 6 26Z";
+  function engranaje(cx, cy, r1, r2, n) { var p = [], h = [], k, a, t = Math.PI / n; for (k = 0; k < n; k++) { a = k * 2 * t - Math.PI / 2; [[-.5, r1], [-.28, r2], [.28, r2], [.5, r1]].forEach(function (q) { p.push((cx + q[1] * Math.cos(a + q[0] * t * 1.6)).toFixed(1) + " " + (cy + q[1] * Math.sin(a + q[0] * t * 1.6)).toFixed(1)); }); }
+    for (k = 11; k >= 0; k--) { a = k * Math.PI / 6; h.push((cx + 3.6 * Math.cos(a)).toFixed(1) + " " + (cy + 3.6 * Math.sin(a)).toFixed(1)); }
+    return "M" + p.join("L") + "ZM" + h.join("L") + "Z"; }
+  function rafaga(cx, cy, r1, r2, n) { var p = [], k, a, r; for (k = 0; k < n * 2; k++) { a = (k * Math.PI / n) - Math.PI / 2 + .18; r = k % 2 ? r2 : r1 * (k % 4 === 0 ? 1 : .86); p.push((cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1)); } return "M" + p.join("L") + "Z"; }
+  var GRIETA = "M11 13H23L20 21L26.5 25.5L21 35H11ZM28 13H37V35H27L31.5 26L25.5 21.5Z", ADMIRA = "M21.4 17h5.2l-.9 11.4h-3.4ZM24 31.2a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5Z";
   var ICO = {
     s3: {f: "#1b8a4e", d: PIN, g: CRUZ, gc: "#fff", n: "Hospital de tercer nivel o instituto", pin: 1, w: 4.4},
     hosp: {f: "#1b8a4e", d: PIN, g: CRUZ, gc: "#fff", n: "Hospital (segundo nivel)", pin: 1, w: 3.4},
@@ -257,6 +265,11 @@ var MAPAZ = (function () {
     bom: {f: "#b3261e", d: PIN, g: xf(LLAMA, .62, 19.5), gc: "#fff", n: "Bomberos / rescate", pin: 1, w: 3.4},
     pol: {f: "#1d4ed8", d: PIN, g: estrella(8.4, 3.6, 19.5), gc: "#fff", n: "Policía", pin: 1, w: 3.2},
     sen: {f: "#8e63ff", d: RR, g: "M14 33h6V22h-6ZM21 33h6V13h-6ZM28 33h6V19h-6Z", gc: "#fff", n: "Sensor / estación de aire (PM2,5)"},
+    exp: {f: "#d9480f", d: ROMBO, g: rafaga(24, 24, 15, 6.2, 7), gc: "#fff", n: "Explosión o fuga de gas", w: 3.4},
+    inc: {f: "#c2255c", d: CASA, g: xf(LLAMA, .8, 28), gc: "#fff", n: "Incendio de edificio o instalación", w: 3.4},
+    col: {f: "#5f6b7a", d: OCTO, g: GRIETA, gc: "#fff", n: "Colapso de estructura", w: 3.4},
+    dre: {f: "#0b7285", d: GOTA, g: ADMIRA, gc: "#fff", n: "Derrame o contaminación", w: 3.4},
+    ind: {f: "#9c6b00", d: ESCUDO, g: engranaje(24, 24, 11.5, 14.5, 8), gc: "#fff", n: "Accidente industrial o minero", w: 3.4},
     der: {f: "#8a4b1f", d: TRI, g: ROCAS, gc: "#fff", n: "Derrumbe / deslizamiento", w: 3.6},
     /* fenómenos meteorológicos: hexágonos (forma que no usa ningún otro tipo de hecho) con un glifo y un color por fenómeno */
     vie: {f: "#0f8b8d", d: HEX, g: "M15 15h16a2 2 0 0 1 0 4H15a2 2 0 0 1 0-4ZM13 22h22a2 2 0 0 1 0 4H13a2 2 0 0 1 0-4ZM18 29h10a2 2 0 0 1 0 4H18a2 2 0 0 1 0-4Z", gc: "#fff", n: "Viento"},
@@ -272,7 +285,7 @@ var MAPAZ = (function () {
   /* color mezclado con blanco ("w") o negro ("b") en proporción t */
   function mez(h, c, t) { var n = parseInt(h.slice(1), 16), v = [n >> 16, (n >> 8) & 255, n & 255], d = c === "w" ? 255 : 0; return "rgb(" + v.map(function (x) { return Math.round(x + (d - x) * t); }).join(",") + ")"; }
   /* color del aro de cada clase (más vivo que el relleno, para leerse sobre vidrio oscuro) */
-  var ARO = {sen: "#b79cff", s3: "#34d17a", hosp: "#34d17a", cli: "#5ee0a0", cons: "#a7e8c7", bom: "#ff6b5e", pol: "#6b9bff", der: "#f5a33a", vie: "#2bd4d6", llu: "#6b97ff", fri: "#b197fc", cal: "#ff6fb0", gra: "#a3b1c6", nev: "#8fdcff", otr: "#a3b1c6", fle: "#2bd4d6", ola: "#3fb8f5"};
+  var ARO = {sen: "#b79cff", s3: "#34d17a", hosp: "#34d17a", cli: "#5ee0a0", cons: "#a7e8c7", bom: "#ff6b5e", pol: "#6b9bff", der: "#f5a33a", exp: "#ff8a4c", inc: "#ff5d8f", col: "#9aa7b8", dre: "#2fc6dd", ind: "#f0b429", vie: "#2bd4d6", llu: "#6b97ff", fri: "#b197fc", cal: "#ff6fb0", gra: "#a3b1c6", nev: "#8fdcff", otr: "#a3b1c6", fle: "#2bd4d6", ola: "#3fb8f5"};
   function aro(k) { return ARO[k] || ICO[k].f; }
   /* dibuja un ícono en un contexto 2D (figura de 48 u con 6 u de margen): cuerpo de vidrio oscuro, brillo superior, aro de color con halo y glifo blanco */
   function pinta(g, k, s) {

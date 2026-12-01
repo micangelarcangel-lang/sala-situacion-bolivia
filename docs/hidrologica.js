@@ -92,7 +92,7 @@ var HID = (function () {
     if (st.p === "vig" && !AV.some(vig)) st.p = 30;   /* sin avisos vigentes hoy: se parte de los últimos 30 días para que el mapa no quede vacío */
     ST = ((D.caudales || {}).puntos) || [];
     var R = /río|rio|inundaci|riada|desborde|crecida|mazamorra|cauce|lluvia/i;
-    PR = D.ev.filter(function (e) { return e.categoria === "hidrológica" && e.origen === "prensa" && ((e.departamentos && e.departamentos.length) || e.lat != null) && R.test(e.titulo); });
+    PR = D.ev.filter(function (e) { return e.categoria === "hidrológica" && (e.origen === "prensa" || e.origen === "reporte") && ((e.departamentos && e.departamentos.length) || e.lat != null) && R.test(e.titulo); });
     (T.D.geoDep.features || []).forEach(function (f) { DEPC[f.properties.n] = A.cenPoly(f.geometry); });
   }
 
@@ -173,19 +173,23 @@ var HID = (function () {
     var Q = FX.estado === "ok" ? FX.pts.filter(enP) : [], mq = Q.slice().sort(function (a, b) { return acum(b, 3) - acum(a, 3); })[0], n50 = Q.filter(function (p) { return acum(p, 3) >= 50; }).length;
     h += tarjeta("#2563eb", "water", "Lluvia prevista 72 h (modelo)", FX.estado === "ok" && mq ? fmt(acum(mq, 3), 0) + ' <small>mm, máximo</small>' : '<span style="color:var(--mut)">' + (FX.estado === "error" ? "Sin conexión" : FX.estado === "ok" ? "Sin punto" : "Consultando…") + '</span>',
       FX.estado === "ok" && mq ? esc(M.nombrePunto(mq)) + ' · ' + n50 + ' punto' + (n50 === 1 ? "" : "s") + ' con ≥ 50 mm' : (FX.estado === "error" ? esc(FX.msg) : 'Open-Meteo, puntos de ~1°'), '<div class="sub">Pronóstico del modelo, no es aviso.</div>', "", FX.estado !== "ok");
+    var IM = impL(), tp = IM[0], nmx = IM.filter(function (e) { return (e.medios || []).length >= 3; }).length;
+    h += tarjeta("#3fb8f5", "water", "Inundaciones reportadas · 14 días", IM.length ? IM.length + ' <small>hecho' + (IM.length > 1 ? "s" : "") + '</small>' : '<span style="color:var(--mut)">Ninguna</span>',
+      tp ? '<b>' + esc(tp.titulo.replace(/\s*\(Ministerio[^)]*\)\s*$/, "").slice(0, 90)) + '</b><br>' + esc(tp.lugar || "") + ' · ' + agoE(tp) : 'ninguna nota de prensa ni reporte oficial con inundación en este período y lugar',
+      (tp && resE(tp) ? '<div class="mpar" style="color:#3fb8f5">' + esc(resE(tp)) + '</div>' : "") + '<div class="sub">Prensa y reportes oficiales' + (nmx ? ' · ' + nmx + ' con 3 o más medios' : '') + '. No es aviso.</div>', "", !IM.length);
     $("hPul").innerHTML = h;
   }
 
   /* ---------- página ---------- */
   var GRUPOS = [
     {t: "Base hidrográfica", items: [{id: "cu", t: "Cuencas", on: true, sw: "#22b8cf", h: "Grandes cuencas de Bolivia (HydroBASINS)"}, {id: "rio", t: "Red de ríos", on: true, sw: "#5fd0ff", h: "Ríos con nombre de más de 40 km en Bolivia (OpenStreetMap)"}, {id: "lg", t: "Lagos y salares (referencia)", on: true, sw: "#46b2ff", h: "Contorno de referencia; no es la superficie de agua de hoy"}, {id: "dep", t: "Departamentos", on: true, sw: "#cfe0f7"}]},
-    {t: "Monitoreo de esta vista", items: [{id: "ar", t: "Ríos con aviso", on: true, v: "avisos", sw: "#f26a1b"}, {id: "mn", t: "Municipios nombrados", on: true, v: "avisos", sw: "#f5b700"}, {id: "tr", t: "Tramos y puntos de caudal", on: true, v: "caudal", sw: "#2e9e5b"}, {id: "ca", t: "Cuenca aportante del punto", on: true, v: "caudal", sw: "#ffd166"}, {id: "ll", t: "Lluvia prevista (superficie)", on: true, v: "lluvia", sw: "#2563eb"}]},
-    {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, sw: "#ff6b5e"}, {id: "pr", t: "Prensa (ubicación aproximada)", on: false, sw: "#7fc4ff"}]}
+    {t: "Monitoreo de esta vista", items: [{id: "pr", t: "Inundaciones reportadas (prensa y reportes oficiales)", on: true, sw: "#3fb8f5", h: "Últimos 14 días, sin importar el nivel. La posición es la del lugar nombrado."}, {id: "ar", t: "Ríos con aviso", on: true, v: "avisos", sw: "#f26a1b"}, {id: "mn", t: "Municipios nombrados", on: true, v: "avisos", sw: "#f5b700"}, {id: "tr", t: "Tramos y puntos de caudal", on: true, v: "caudal", sw: "#2e9e5b"}, {id: "ca", t: "Cuenca aportante del punto", on: true, v: "caudal", sw: "#ffd166"}, {id: "ll", t: "Lluvia prevista (superficie)", on: true, v: "lluvia", sw: "#2563eb"}]},
+    {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, sw: "#ff6b5e"}]}
   ];
   function html() {
     return '<nav class="tnav"><a href="index.html">Tablero</a><span class="tsep">›</span><b>Tipo de evento · Hidrológica</b></nav><h1 class="th">Hidrológica <small>crecidas, desbordes e inundaciones</small></h1>' +
       '<div class="cap">Los <b>avisos</b> son oficiales (SENAMHI) y se publican por río y poblado, sin polígono ni municipio: el sistema los ubica por el <b>nombre</b> del poblado. El <b>caudal</b> (GloFAS, 9 puntos de grandes ríos) y la <b>lluvia prevista</b> (Open-Meteo) son modelos, no avisos. Información preliminar.</div>' +
-      '<div class="cpul h4" id="hPul"></div>' +
+      '<div class="cpul h4 h5" id="hPul"></div>' +
       '<div class="xq"><div class="xs1" id="lgBox"></div></div>' +
       '<div class="cvw"><b>Ver en el mapa</b><button type="button" data-v="avisos">' + X.ic("shield") + 'Avisos</button><button type="button" data-v="caudal">' + X.ic("wave") + 'Caudal de ríos</button><button type="button" data-v="lluvia">' + X.ic("water") + 'Lluvia 7 días</button></div>' +
       '<div class="cvc" id="hCtl"></div><div class="xhelp" id="hH"></div>' +
@@ -299,7 +303,7 @@ var HID = (function () {
   }
   function fichaPrensa(e) {
     return '<div class="xc gfi">' + cab(M.ico("ola", 26), COL, esc(e.titulo), esc(new Date(e.ts).toLocaleString("es-BO")) + ' · ' + esc(e.fuente || "prensa")) + '<div class="gpars">' + dato("Lugar", esc(e.lugar || (e.departamentos || []).join(", ") || "—")) + dato("Ubicación en el mapa", esc(e.metodo || "aproximada"), true) + '</div>' +
-      '<p class="nota" style="margin:8px 0 0">Hecho reportado por la prensa: no es un aviso ni está confirmado. El punto marca el lugar nombrado en la nota, no el sitio exacto.</p>' + (e.url ? '<a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">Abrir la nota →</a> ' : '') + (e.id && D.ev.some(function (z) { return z.id === e.id; }) ? '<a class="btn s" href="evento.html?id=' + encodeURIComponent(e.id) + '">Ficha del hecho →</a>' : '') + '</div>';
+      (resE(e) ? '<div class="gpars">' + dato("Afectación informada", esc(resE(e)), true) + '</div>' : "") + '<p class="nota" style="margin:8px 0 0">' + (e.origen === "reporte" ? "Reporte oficial registrado (" + esc(e.fuente || "") + "); cita como fuente: " + esc(e.fuente_citada || "medios de comunicación") + "." : "Hecho reportado por la prensa (" + ((e.medios || []).length || 1) + " medio(s)): no es un aviso ni está confirmado.") + ' El punto marca el lugar nombrado, no el sitio exacto.</p>' + (e.url ? '<a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">Abrir la nota →</a> ' : '') + (e.id && D.ev.some(function (z) { return z.id === e.id; }) ? '<a class="btn s" href="evento.html?id=' + encodeURIComponent(e.id) + '">Ficha del hecho →</a>' : '') + '</div>';
   }
   function hint() {
     if (st.v !== "avisos") return '<div class="xc xhint"><h3>' + (st.v === "caudal" ? "Caudal de ríos" : "Lluvia prevista") + '</h3>' + (st.v === "caudal" ? 'Toque un punto del mapa para ver el caudal modelado frente a lo normal y la lectura de las fuentes.' : (FX.estado === "ok" ? 'Toque un punto para ver la lluvia diaria y acumulada de 7 días.' : 'La lluvia prevista se consulta al modelo Open-Meteo desde su navegador.')) + '</div>';
@@ -317,6 +321,28 @@ var HID = (function () {
   }
 
   /* ---------- datos del mapa ---------- */
+  /* inundaciones y crecidas reportadas (prensa o reportes oficiales): capa esencial, encendida por defecto y sin importar el nivel; cuenta la última actividad del hecho, no solo la primera nota */
+  var RI = /inundaci|riada|desbord|crecida|mazamorra|rebals|rebos|anega|aluvi|damnificad/i;
+  function act(e) { return e.ts_ult || e.ts; }
+  /* se excluyen alertas, pronósticos y acciones de prevención: son riesgo, no un hecho ocurrido (los avisos oficiales van en su vista) */
+  var PREV = /riesgo|posibles?\b|pronostic|pron[oó]stica|proyecta|prevenir|prevenci|alertas? (naranja|amarilla|roja|por|sobre)|emite alerta|activa alerta|activan alerta|rigen|temen|tendr[aá]|podr[ií]a|financiamiento|limpian|inspecci/i;
+  /* un hecho por lugar: prevalece el reporte oficial, luego el nivel y las notas; se suman medios y notas de todo lo registrado en ese lugar */
+  function impL() {
+    var t0 = Date.now() - 14 * DIA, g = {};
+    PR.forEach(function (e) {
+      if (e.lat == null || !RI.test(e.titulo) || PREV.test(e.titulo) || act(e) < t0 || !LUGAR.ev(T, LG, e)) return;
+      var k = e.lugar || (e.departamentos || [])[0] || e.id, c = e.cifras || {}, G = g[k] || (g[k] = {rep: null, med: {}, notas: 0, fam: 0, decl: false, fa: 0, he: 0, ult: 0});
+      (e.medios || []).forEach(function (m) { G.med[m] = 1; }); G.notas += c.notas || 1; G.fam = Math.max(G.fam, c.familias || 0); G.decl = G.decl || !!c.declaratoria; G.fa = Math.max(G.fa, c.fallecidos || 0); G.he = Math.max(G.he, c.heridos || 0); G.ult = Math.max(G.ult, act(e));
+      var pr = function (x) { return (x.origen === "reporte" ? 1e6 : 0) + (x.nivel || 0) * 1e3 + ((x.cifras || {}).notas || 1); };
+      if (!G.rep || pr(e) > pr(G.rep)) G.rep = e;
+    });
+    return Object.keys(g).map(function (k) {
+      var G = g[k], o = {}; for (var q in G.rep) o[q] = G.rep[q];
+      o.cifras = {familias: G.fam, declaratoria: G.decl, fallecidos: G.fa, heridos: G.he, notas: G.notas}; o.medios = Object.keys(G.med); o.ts_ult = G.ult; return o;
+    }).sort(function (a, b) { return act(b) - act(a); });
+  }
+  function agoE(e) { var h = (Date.now() - act(e)) / 36e5; return h < 1 ? "hace menos de 1 h" : h < 48 ? "hace " + Math.round(h) + " h" : "hace " + Math.round(h / 24) + " días"; }
+  function resE(e) { var c = e.cifras || {}, a = []; if (c.familias) a.push(fmt(c.familias, 0) + " familias afectadas"); if (c.declaratoria) a.push("declaratoria de desastre"); if (c.fallecidos) a.push(c.fallecidos + " fallecido(s)"); if (c.heridos) a.push(c.heridos + " herido(s)"); return a.join(" · "); }
   function prensaL() { var t0 = Date.now() - 30 * DIA; return PR.filter(function (e) { return e.lat != null && e.ts >= t0 && LUGAR.ev(T, LG, e); }); }
   function geoDep(L) {
     var o = nivDep(L), vg = {}; AV.forEach(function (a) { if (vig(a)) a._d.forEach(function (d) { vg[d] = 1; }); });
@@ -327,7 +353,7 @@ var HID = (function () {
     if (SEL && SEL.t === "mun" && o[SEL.k] == null && T.M[SEL.k]) f.push({type: "Feature", geometry: T.M[SEL.k].f.geometry, properties: {k: SEL.k, c: SIN, o: 0, s: 1}});
     return M.fc(f);
   }
-  function geoPrensa() { return M.fc(prensaL().map(function (e, i) { return {type: "Feature", geometry: {type: "Point", coordinates: [e.lon, e.lat]}, properties: {i: i, s: SEL && SEL.t === "pn" && SEL.e === e ? 1 : 0}}; })); }
+  function geoPrensa() { return M.fc(impL().map(function (e, i) { return {type: "Feature", geometry: {type: "Point", coordinates: [e.lon, e.lat]}, properties: {i: i, z: 1 + ((e.nivel || 0) >= 2 ? .25 : 0) + (SEL && SEL.t === "pn" && SEL.e.id === e.id ? .25 : 0), s: SEL && SEL.t === "pn" && SEL.e.id === e.id ? 1 : 0}}; })); }
   /* tramo del río y punto de medición de cada punto del modelo de caudal (el tramo es indicativo: ±TRAMO_KM a lo largo del río más cercano) */
   function datosCq() {
     var tr = [], pt = [];
@@ -366,7 +392,7 @@ var HID = (function () {
     var osc = document.documentElement.getAttribute("data-theme") === "dark";
     HMAP.alto(m);
     m.addSource("pn", {type: "geojson", data: geoPrensa()});
-    m.addLayer({id: "pn-c", type: "circle", source: "pn", layout: {visibility: "none"}, paint: {"circle-radius": ["case", ["==", ["get", "s"], 1], 8, 5], "circle-color": "rgba(45,127,184,.35)", "circle-stroke-color": ["case", ["==", ["get", "s"], 1], osc ? "#fff" : "#000", "#7fc4ff"], "circle-stroke-width": ["case", ["==", ["get", "s"], 1], 3, 1.6]}});
+    m.addLayer({id: "pn-c", type: "symbol", source: "pn", layout: {"icon-image": "i-ola", "icon-size": ["interpolate", ["linear"], ["zoom"], 4, ["*", .7, ["get", "z"]], 8, ["*", .95, ["get", "z"]], 11, ["*", 1.2, ["get", "z"]]], "icon-allow-overlap": true, "icon-ignore-placement": true, visibility: "visible"}});
   }
   function tipCb(k, i, p) {
     if (k === "cq") {
@@ -387,9 +413,9 @@ var HID = (function () {
     m.on("mouseleave", "mv-f", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
     m.on("click", "mv-f", function (e) { var q = mun(e); if (!q || st.v !== "avisos" || sobre(e, TOP)) return; SEL = {t: "mun", k: q.k}; selecciona(false); });
     m.on("click", "hd-f", function (e) { if (st.v !== "avisos" || sobre(e, TOP.concat(["mv-f"]))) return; var d = e.features[0].properties.n, L = filtrados().filter(function (a) { return a._d.indexOf(d) >= 0; }), a = topAv(L); if (a) { SEL = {t: "av", i: a._i}; selecciona(false); } });
-    m.on("mousemove", "pn-c", function (e) { var q = prensaL()[e.features[0].properties.i]; if (!q) return; m.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(q.titulo) + '</b>' + esc(q.fuente || "prensa") + ' · ' + esc(new Date(q.ts).toLocaleDateString("es-BO")) + '<br><i>ubicación aproximada · clic para ver la nota</i></div>').addTo(m); });
+    m.on("mousemove", "pn-c", function (e) { var q = impL()[e.features[0].properties.i]; if (!q) return; m.getCanvas().style.cursor = "pointer"; var r = resE(q), nm = (q.medios || []).length, nn = (q.cifras || {}).notas || 1; pop.setLngLat(e.features[0].geometry.coordinates).setHTML('<div class="pop"><b style="margin:0">' + esc(q.titulo) + '</b>' + (q.origen === "reporte" ? '<b style="color:#2e9e5b">Reporte oficial</b> · ' : "") + esc(q.lugar || "") + ' · ' + agoE(q) + (r ? '<br><b>' + esc(r) + '</b>' : "") + (nn > 1 || nm ? '<br>' + nn + ' nota' + (nn > 1 ? "s" : "") + (nm ? ' de ' + nm + ' medio' + (nm > 1 ? "s" : "") : "") : "") + '<br><i>ubicación aproximada · clic para ver el detalle</i></div>').addTo(m); });
     m.on("mouseleave", "pn-c", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
-    m.on("click", "pn-c", function (e) { var q = prensaL()[e.features[0].properties.i]; if (q) { SEL = {t: "pn", e: q}; selecciona(false); } });
+    m.on("click", "pn-c", function (e) { var q = impL()[e.features[0].properties.i]; if (q) { SEL = {t: "pn", e: q}; selecciona(false); } });
     m.on("zoomend", etiquetas);
     LUGAR.ajusta(m, T, LG, false); capasVista(); dibuja();
   }
@@ -418,7 +444,7 @@ var HID = (function () {
       h += g("Lluvia acumulada " + ({1: "24 h", 3: "72 h", 7: "7 días"})[st.ac] + " (mm) · modelo", '<span class="grmp" style="background:' + HMAP.gradLl() + '"></span><span class="grmpt"><i>0</i><i>5</i><i>20</i><i>50</i><i>100</i><i>200+</i></span><small>Interpolación entre puntos del modelo Open-Meteo (~1°); no son estaciones ni un aviso. Pase el cursor para ver el valor.</small>');
     }
     if (on("pob")) h += M.leyendaPob(); if (on("sal") || on("eme")) h += M.legInfra(on("sal"), on("eme"));
-    if (on("pr")) h += g("Prensa", '<span class="gic"><i style="background:rgba(45,127,184,.35);border:1.6px solid #7fc4ff"></i>Reporte de prensa (ubicación aproximada)</span>');
+    if (on("pr")) h += g("Inundaciones reportadas", '<span style="display:inline-flex;align-items:center;gap:6px">' + M.ico("ola", 20) + 'Inundación o crecida con daños, según prensa o reporte oficial</span><small>Más grande = nivel Naranja o Rojo. La posición es la del lugar nombrado, no el sitio exacto. No es un aviso.</small>');
     $("hL").innerHTML = h;
   }
   function listaMapa() { return st.v === "avisos" && SEL && SEL.t === "av" && AV[SEL.i] ? [AV[SEL.i]] : filtrados(); }
