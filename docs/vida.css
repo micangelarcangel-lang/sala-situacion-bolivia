@@ -200,3 +200,13 @@ html{overflow-x:clip}
 @media(max-width:700px){
  :root[data-estilo=globmaps] .tipos{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Corrección de capas: los menús deben quedar por encima del contenido y de las barras sticky. */
+#hdr{position:sticky!important;top:0!important;z-index:10000!important;isolation:isolate;overflow:visible!important}
+#hdr .hdr{position:relative!important;z-index:10000!important;overflow:visible!important}
+#hdr .hdr-row,#hdr .nv,#hdr .util{overflow:visible!important}
+#hdr .nx-g{position:relative;z-index:1}
+#hdr .nx-g.open{z-index:10001}
+#hdr .nx-g.open>.nx-p{z-index:10002!important;position:absolute!important;display:block;pointer-events:auto}
+#hdr .nx-p{max-height:calc(100vh - var(--hh,80px) - 24px);overflow-y:auto;overscroll-behavior:contain}
+#hdr .nx-app{max-height:calc(100vh - 110px);overflow-y:auto}
