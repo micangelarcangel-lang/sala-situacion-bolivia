@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-11-30T12:07:15.199033Z",
+ "actualizado": "2026-12-01T02:59:00.036900Z",
  "dia": "2026-11-30",
  "complejos": [
   {
@@ -73,6 +73,42 @@
     -16.283
    ],
    "id": "2026-11-30:4"
+  },
+  {
+   "n": 10,
+   "frp_mw": 47.0,
+   "lat": -13.32,
+   "lon": -63.733,
+   "departamento": "Beni",
+   "municipio": "Magdalena",
+   "municipios": [
+    "Magdalena"
+   ],
+   "bbox": [
+    -63.736,
+    -13.326,
+    -63.728,
+    -13.313
+   ],
+   "id": "2026-11-30:5"
+  },
+  {
+   "n": 9,
+   "frp_mw": 41.0,
+   "lat": -16.946,
+   "lon": -63.646,
+   "departamento": "Santa Cruz",
+   "municipio": "Santa Rosa",
+   "municipios": [
+    "Santa Rosa"
+   ],
+   "bbox": [
+    -63.656,
+    -16.948,
+    -63.639,
+    -16.943
+   ],
+   "id": "2026-11-30:6"
   }
  ]
 }
