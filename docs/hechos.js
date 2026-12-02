@@ -104,7 +104,7 @@ var HECHOS = (function () {
       try {
         if (window.MAPAZ && MAPAZ.iconos) MAPAZ.iconos(m);
         if (!m.getSource("hx")) m.addSource("hx", {type: "geojson", data: feats()});
-        if (!m.getLayer("hx-c")) m.addLayer({id: "hx-c", type: "symbol", source: "hx", layout: {"icon-image": ["get", "ic"], "icon-size": ["interpolate", ["linear"], ["zoom"], 4, ["*", .6, ["get", "z"]], 8, ["*", .85, ["get", "z"]], 11, ["*", 1.1, ["get", "z"]]], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 100, ["get", "pr"]], visibility: ST.mapa ? "visible" : "none"}});
+        if (!m.getLayer("hx-c")) m.addLayer({id: "hx-c", type: "symbol", source: "hx", layout: {"icon-image": ["get", "ic"], "icon-size": ["interpolate", ["linear"], ["zoom"], 4, ["*", .75, ["get", "z"]], 8, ["*", 1., ["get", "z"]], 11, ["*", 1.3, ["get", "z"]]], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 100, ["get", "pr"]], visibility: ST.mapa ? "visible" : "none"}});
       } catch (e) { /* el mapa aún no tiene estilo: se reintenta en el siguiente evento */ }
     }
     arma(); m.on("styledata", function () { if (!m.getLayer("hx-c")) arma(); });
