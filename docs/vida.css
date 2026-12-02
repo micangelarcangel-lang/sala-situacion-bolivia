@@ -425,3 +425,113 @@ html{overflow-x:clip}
 :root[data-theme=light][data-estilo=globmaps] body img,
 :root[data-theme=light][data-estilo=globmaps] body canvas:not(#fondo),
 :root[data-theme=light][data-estilo=globmaps] body svg{filter:none!important}
+
+
+/* ===== Tema claro mate GLOBAL: prevalece sobre cualquier estilo de botones ===== */
+/* No depende de data-estilo: se aplica a Cristal, GlobMaps, Relieve 3D y Plano. */
+:root[data-theme=light][data-estilo]{
+ --bg:#cbd1cc!important;--card:#dce1dc!important;--ink:#263a43!important;
+ --mut:#53656a!important;--line:#b3bfba!important;--soft:#d1d9d3!important;
+ --brand:#347681!important;--brand2:#347681!important;
+ --shadow:0 5px 18px rgba(31,48,47,.13)!important;
+ --gl-bg:rgba(218,224,218,.96)!important;--gl-bg2:rgba(205,214,207,.94)!important;
+ --gl-bd:#aebbb5!important;--gl-hi:rgba(245,247,240,.42)!important;
+ --gl-sh:0 7px 20px rgba(31,48,47,.14)!important;--pop:rgba(211,219,212,.99)!important;
+ color-scheme:light;
+}
+:root[data-theme=light][data-estilo] html{background:#cbd1cc!important}
+:root[data-theme=light][data-estilo] body{
+ background:transparent!important;color:#263a43!important;
+}
+:root[data-theme=light][data-estilo] #fondo{opacity:.10!important}
+:root[data-theme=light][data-estilo] body .hdr{
+ background:linear-gradient(115deg,#bfcac4,#b2c0ba)!important;
+ border-bottom:1px solid #9eaea7!important;
+ box-shadow:0 4px 16px rgba(31,48,47,.16)!important;
+ color:#263a43!important;
+}
+:root[data-theme=light][data-estilo] body .hdr .ttl h1,
+:root[data-theme=light][data-estilo] body .hdr .ttl .sub,
+:root[data-theme=light][data-estilo] body .hdr .nv-i,
+:root[data-theme=light][data-estilo] body .hdr .nx-b,
+:root[data-theme=light][data-estilo] body .hdr .ghost,
+:root[data-theme=light][data-estilo] body .hdr .nx-lb{color:#263a43!important}
+:root[data-theme=light][data-estilo] body .hdr .util{border-left-color:#a8b7b0!important}
+:root[data-theme=light][data-estilo] body .hdr .live{
+ background:#d2ddd6!important;border:1px solid #aab9b1!important;color:#31565b!important;
+}
+:root[data-theme=light][data-estilo] body .hdr .logo{
+ background:linear-gradient(145deg,#8daaa5,#759894)!important;border:1px solid #6f8f8a!important;
+}
+:root[data-theme=light][data-estilo] body .nx-g.open>.nx-b,
+:root[data-theme=light][data-estilo] body .nx-b:hover,
+:root[data-theme=light][data-estilo] body .ghost:hover{
+ background:#c5d2cb!important;border-color:#a3b4ac!important;color:#203943!important;
+}
+:root[data-theme=light][data-estilo] body .nx-p{
+ background:rgba(213,221,215,.99)!important;border:1px solid #aab8b1!important;
+ box-shadow:0 16px 36px rgba(31,48,47,.2)!important;
+}
+:root[data-theme=light][data-estilo] body .nx-i{color:#263a43!important}
+:root[data-theme=light][data-estilo] body .nx-i:hover{background:rgba(61,112,111,.13)!important}
+:root[data-theme=light][data-estilo] body .nx-tx small,
+:root[data-theme=light][data-estilo] body .nx-aps b,
+:root[data-theme=light][data-estilo] body .nx-aps small{color:#53666a!important}
+:root[data-theme=light][data-estilo] body .nx-seg{background:#c7d1cb!important;border-color:#aebbb4!important}
+:root[data-theme=light][data-estilo] body .nx-seg button{color:#334b50!important}
+:root[data-theme=light][data-estilo] body .nx-seg button.on{
+ background:#477d83!important;color:#fff!important;box-shadow:0 2px 7px rgba(31,65,66,.18)!important;
+}
+
+/* Superficies informativas neutras: mate, con bordes definidos y texto legible. */
+:root[data-theme=light][data-estilo] body .card,
+:root[data-theme=light][data-estilo] body .kpi,
+:root[data-theme=light][data-estilo] body .panel,
+:root[data-theme=light][data-estilo] body .filtros,
+:root[data-theme=light][data-estilo] body .callout,
+:root[data-theme=light][data-estilo] body .ev-p,
+:root[data-theme=light][data-estilo] body .xc,
+:root[data-theme=light][data-estilo] body .xq,
+:root[data-theme=light][data-estilo] body .ayuda,
+:root[data-theme=light][data-estilo] body .cmd .hp,
+:root[data-theme=light][data-estilo] body .cmd .terr{
+ background:#dce1dc!important;color:#263a43!important;
+ border-color:#b3bfba!important;
+ box-shadow:0 5px 16px rgba(31,48,47,.11)!important;
+}
+:root[data-theme=light][data-estilo] body .card h1,
+:root[data-theme=light][data-estilo] body .card h2,
+:root[data-theme=light][data-estilo] body .card h3,
+:root[data-theme=light][data-estilo] body .kpi .v,
+:root[data-theme=light][data-estilo] body .tipo-t,
+:root[data-theme=light][data-estilo] body .hp-eye{color:#263a43!important}
+:root[data-theme=light][data-estilo] body .cap,
+:root[data-theme=light][data-estilo] body .nota,
+:root[data-theme=light][data-estilo] body .how,
+:root[data-theme=light][data-estilo] body .muted{color:#53656a!important}
+:root[data-theme=light][data-estilo] body .how,
+:root[data-theme=light][data-estilo] body .callout{background:#d1dad3!important}
+:root[data-theme=light][data-estilo] body .btn{
+ background:#cbd6cf!important;border-color:#aab9b1!important;color:#29434a!important;
+}
+:root[data-theme=light][data-estilo] body .btn.p{
+ background:#397680!important;border-color:#397680!important;color:#fff!important;
+}
+:root[data-theme=light][data-estilo] body .chip{
+ background:#d2dbd5!important;border-color:#b0bdb6!important;color:#334d52!important;
+}
+:root[data-theme=light][data-estilo] body .chip.on{background:#397680!important;color:#fff!important}
+:root[data-theme=light][data-estilo] body select,
+:root[data-theme=light][data-estilo] body input,
+:root[data-theme=light][data-estilo] body textarea{
+ background:#dce2dc!important;border-color:#aebbb4!important;color:#263a43!important;
+}
+:root[data-theme=light][data-estilo] body table th{background:#c8d2cc!important;color:#334c51!important}
+:root[data-theme=light][data-estilo] body table td{background:transparent!important;color:#2b4148!important;border-color:#bdc8c2!important}
+:root[data-theme=light][data-estilo] body .foot{background:#c2ccc6!important;color:#3c5559!important;border-color:#aebbb4!important}
+:root[data-theme=light][data-estilo] body .tnav{background:rgba(198,209,202,.96)!important}
+:root[data-theme=light][data-estilo] body img,
+:root[data-theme=light][data-estilo] body canvas:not(#fondo),
+:root[data-theme=light][data-estilo] body svg{filter:none!important}
+/* Las tarjetas de amenaza conservan deliberadamente su color categórico. */
+:root[data-theme=light][data-estilo] body .tipo{filter:none!important}
