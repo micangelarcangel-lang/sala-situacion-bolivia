@@ -352,7 +352,7 @@ var MAPAZ = (function () {
   /* id: calles (vectorial) · osm · calles2 · topo · sat · none */
   function baseVis(map, id) {
     BK.forEach(function (k) { map.setLayoutProperty("b-" + k, "visibility", k === id || (!VEC && id === "calles" && k === "osm") ? "visible" : "none"); });
-    if (VEC) VIDS.forEach(function (l) { if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", id === "calles" ? "visible" : "none"); });
+    if (VEC) { VIDS.forEach(function (l) { if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", id === "calles" ? "visible" : "none"); }); if (map._viasTem && id === "calles") viasBase(map, true); }
   }
   /* botones de mapa base + aviso + respaldo en cadena (vectorial → OpenStreetMap → Esri → relieve); o = {av: id del aviso, tool: selector de la barra, msg: qué se muestra igual} */
   function baseControl(map, o) {
@@ -374,12 +374,32 @@ var MAPAZ = (function () {
     return {pon: pon, st: st};
   }
 
-  /* límites con jerarquía visual: país (línea de la base, la más marcada) > departamento (media) > municipio (fina pero visible a toda escala).
-     Requiere las fuentes «dep» y «mun». Devuelve nada; los ids «m-l» y «d-l» son los que alternan los paneles de capas. */
+  /* límites con jerarquía visual y trazos propios (nada más en el mapa va punteado):
+     país = sólida gruesa con halo (la dibuja la base) · departamento = guion-punto · municipio = punteada fina (aparece con el acercamiento).
+     Los ríos son celestes sin trazo, los caminos grises con borde y el ferrocarril «escalerilla»: ver base_vec.js y la leyenda de líneas.
+     Requiere las fuentes «dep» y «mun». Los ids «m-l» y «d-l» son los que alternan los paneles de capas. */
   function limites(map, osc) {
-    var z = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; };
-    if (!map.getLayer("m-l")) map.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": osc ? "#9bb9ee" : "#10233d", "line-width": z(.4, .7, 1.2), "line-opacity": z(.3, .42, .55)}});
-    if (!map.getLayer("d-l")) map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": osc ? "#d4e3ff" : "#10233d", "line-width": z(.8, 1.3, 1.9), "line-opacity": osc ? .62 : .6}});
+    var z = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; }, K = VEC ? BASEVEC.colores(osc) : {limDep: osc ? "#efeaff" : "#1d1440", limMun: osc ? "#c4b8f0" : "#3b2d6b"};
+    if (!map.getLayer("m-l")) map.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": K.limMun, "line-width": z(.8, 1, 1.3), "line-opacity": z(.3, .6, .85), "line-dasharray": [1, 1.9]}});
+    if (!map.getLayer("d-l")) map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": K.limDep, "line-width": z(1, 1.5, 2.1), "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}});
+  }
+  /* leyenda de líneas (bajo los botones de zoom, plegable): cada trazo del mapa con su significado, con los mismos colores del estilo */
+  function leyendaLineas(map, osc) {
+    if (map._leyL || typeof maplibregl === "undefined") return;
+    var K = VEC ? BASEVEC.colores(osc) : null; if (!K) return;
+    if (!document.getElementById("mz-leg-css")) { var st = document.createElement("style"); st.id = "mz-leg-css"; st.textContent = ".mz-leg{font:11.5px/1.25 var(--font,system-ui,sans-serif);background:var(--card,#fff);color:var(--ink,#10233d);border:1px solid var(--line,rgba(120,130,150,.35));border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0;margin:6px 10px 0 0!important;max-width:176px;float:right;clear:both}.mz-leg summary{cursor:pointer;padding:5px 9px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}.mz-leg summary::-webkit-details-marker{display:none}.mz-leg summary:after{content:'\\25BE';opacity:.6}.mz-leg[open] summary:after{content:'\\25B4'}.mz-leg ul{list-style:none;margin:0;padding:0 9px 6px}.mz-leg li{display:flex;align-items:center;gap:8px;padding:2px 0}.mz-leg svg{flex:none;width:36px;height:10px}"; document.head.appendChild(st); }
+    function sv(cuerpo) { return '<svg viewBox="0 0 36 10" aria-hidden="true">' + cuerpo + '</svg>'; }
+    function ln(col, w, da, extra) { return '<line x1="1" y1="5" x2="35" y2="5" stroke="' + col + '" stroke-width="' + w + '"' + (da ? ' stroke-dasharray="' + da + '"' : "") + (extra || "") + '/>'; }
+    var f = [
+      ["País", sv(ln(K.fronteHalo, 5) + ln(K.fronte, 2.4))],
+      ["Departamento", sv(ln(K.limDep, 1.8, "7 2.5 1.6 2.5"))],
+      ["Municipio", sv(ln(K.limMun, 1.2, "1.2 2.4"))],
+      ["Río", sv(ln(K.rio, 2.2, null, ' stroke-linecap="round"'))],
+      ["Carretera", sv(ln(K.cas, 4.2, null, ' stroke-linecap="round"') + ln(K.cPri, 2.4, null, ' stroke-linecap="round"'))],
+      ["Ferrocarril", sv(ln(K.rielBase, 3.6) + ln(K.riel, 1.8, "3.5 3.5"))]
+    ];
+    var ctl = {onAdd: function () { var d = document.createElement("details"); d.className = "maplibregl-ctrl mz-leg"; d.open = window.innerWidth > 760; d.innerHTML = "<summary>Líneas del mapa</summary><ul>" + f.map(function (r) { return "<li>" + r[1] + "<span>" + r[0] + "</span></li>"; }).join("") + "</ul>"; return d; }, onRemove: function () {}};
+    map._leyL = ctl; map.addControl(ctl, "top-right");
   }
   /* o: {id, av, tool, bajo(map), alto(map), listo(map), refInfra} */
   function crear(o) {
@@ -400,7 +420,7 @@ var MAPAZ = (function () {
       map.addLayer({id: "ex-f", type: "fill", source: "ex", paint: {"fill-color": ["case", ["<", ["get", "pob"], 0], "#9aa3b2", ["step", ["get", "pob"], "#c9b8ff", 1000, "#a68cff", 5000, "#8461f0", 20000, "#6338d6", 100000, "#3f1fa3"]], "fill-opacity": .14}});
       capaMalla(map, o.evitar);
       map.addLayer({id: "ex-l", type: "line", source: "ex", paint: {"line-color": osc ? "#ffffff" : "#25165c", "line-width": 1.1, "line-opacity": .75}});
-      limites(map, osc);
+      limites(map, osc); leyendaLineas(map, osc);
       map.addLayer({id: "an-f", type: "fill", source: "an", paint: {"fill-color": "#f26a1b", "fill-opacity": ["match", ["get", "r"], 10, .16, 25, .12, 50, .09, .06]}});
       map.addLayer({id: "an-l", type: "line", source: "an", paint: {"line-color": "#f26a1b", "line-width": 1.6, "line-dasharray": [3, 2]}});
       if (o.alto) o.alto(map);
@@ -483,8 +503,19 @@ var MAPAZ = (function () {
     return {get: function (id) { return !!E[id] && (function () { var r = false; grupos.forEach(function (g) { g.items.forEach(function (i) { if (i.id === id && ok(i)) r = true; }); }); return r; })(); }, raw: function (id) { return !!E[id]; },
       set: function (id, on) { E[id] = !!on; pinta(); }, vista: function (v) { vista = v; pinta(); }, abre: function (a) { ab = !!a; pinta(); }};
   }
+  /* si el módulo dibuja su propia red hídrica o vial, la base no repite esos trazos (era «raya sobre raya») */
+  function riosBase(map, tematicos) {
+    if (!VEC || !map.getLayer) return; var o = BASEVEC.opRios(!!tematicos);
+    if (map.getLayer(BASEVEC.pre + "rio")) map.setPaintProperty(BASEVEC.pre + "rio", "line-opacity", o.rio);
+    if (map.getLayer(BASEVEC.pre + "arroyo")) map.setPaintProperty(BASEVEC.pre + "arroyo", "line-opacity", o.arroyo);
+  }
+  function viasBase(map, tematicas) {
+    if (!VEC) return; map._viasTem = !!tematicas;
+    ["via-sec-c", "via-sec", "via-pri-c", "via-pri", "via-aut-c", "via-aut"].forEach(function (i) { if (map.getLayer(BASEVEC.pre + i)) map.setLayoutProperty(BASEVEC.pre + i, "visibility", tematicas ? "none" : "visible"); });
+  }
   function vis(map, id, on) {
     if (!map) return;
+    if (id === "vc-l") viasBase(map, on);
     if (id === "inf-s" || id === "inf-e") { var q = id === "inf-s" ? "s" : "e"; map._infOn = map._infOn || {s: true, e: true}; if (map._infOn[q] !== !!on) { map._infOn[q] = !!on; infRefresca(map); } return; }
     if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     if (id === "ex-f") { map._pobOn = !!on; if (map.getLayer("pg-f")) map.setLayoutProperty("pg-f", "visibility", on ? "visible" : "none"); }
@@ -498,5 +529,5 @@ var MAPAZ = (function () {
     infData(map, E ? E.C.map(infoFeat) : []);
     pintaMalla(map, E);
   }
-  return {iniciar: iniciar, crear: crear, iconos: iconos, ico: ico, ICO: ICO, pinta: pinta, estiloBase: estiloBase, limites: limites, legInfra: legInfra, notaAvisos: notaAvisos, INFL: INFL, nivelSalud: nivelSalud, NVN: NVN, baseVis: baseVis, baseControl: baseControl, capasInfra: capasInfra, infData: infData, infoFeat: infoFeat, radioEscala: radioEscala, SIG: SIG, ALIAS: ALIAS, expo: expo, malla: malla, mallaMun: mallaMun, hayMalla: hayMalla, capaMalla: capaMalla, pintaMalla: pintaMalla, leyendaPob: leyendaPob, notaPob: notaPob, principales: principales, habX: habX, cabHab: cabHab, cerca: cerca, primero: primero, tablaAn: tablaAn, legendaInfra: legendaInfra, selec: selec, vis: vis, hav: hav, circulo: circulo, fc: fc, cen: cen, fmtP: fmtP, fmt: fmt, esc: esc, pron: pron, PRON: PRON, panelCapas: panelCapas, infTodos: infTodos, MG: function () { return MG; }, CAPS: CAPS, nombrePunto: nombrePunto};
+  return {iniciar: iniciar, crear: crear, iconos: iconos, ico: ico, ICO: ICO, pinta: pinta, estiloBase: estiloBase, limites: limites, leyendaLineas: leyendaLineas, riosBase: riosBase, viasBase: viasBase, legInfra: legInfra, notaAvisos: notaAvisos, INFL: INFL, nivelSalud: nivelSalud, NVN: NVN, baseVis: baseVis, baseControl: baseControl, capasInfra: capasInfra, infData: infData, infoFeat: infoFeat, radioEscala: radioEscala, SIG: SIG, ALIAS: ALIAS, expo: expo, malla: malla, mallaMun: mallaMun, hayMalla: hayMalla, capaMalla: capaMalla, pintaMalla: pintaMalla, leyendaPob: leyendaPob, notaPob: notaPob, principales: principales, habX: habX, cabHab: cabHab, cerca: cerca, primero: primero, tablaAn: tablaAn, legendaInfra: legendaInfra, selec: selec, vis: vis, hav: hav, circulo: circulo, fc: fc, cen: cen, fmtP: fmtP, fmt: fmt, esc: esc, pron: pron, PRON: PRON, panelCapas: panelCapas, infTodos: infTodos, MG: function () { return MG; }, CAPS: CAPS, nombrePunto: nombrePunto};
 })();

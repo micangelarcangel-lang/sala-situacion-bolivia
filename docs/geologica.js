@@ -119,7 +119,7 @@ var GEO = (function () {
       map.addLayer({id: "ex-f", type: "fill", source: "ex", paint: {"fill-color": ["case", ["<", ["get", "pob"], 0], "#9aa3b2", ["step", ["get", "pob"], "#c9b8ff", 1000, "#a68cff", 5000, "#8461f0", 20000, "#6338d6", 100000, "#3f1fa3"]], "fill-opacity": .14}});
       MAPAZ.capaMalla(map, ["sis", "pr"]);
       map.addLayer({id: "ex-l", type: "line", source: "ex", paint: {"line-color": osc ? "#ffffff" : "#25165c", "line-width": 1.1, "line-opacity": .75}});
-      MAPAZ.limites(map, osc);
+      MAPAZ.limites(map, osc); MAPAZ.leyendaLineas(map, osc);
       map.addLayer({id: "an-f", type: "fill", source: "an", paint: {"fill-color": ["case", ["==", ["get", "u"], 1], "#f5a623", sel ? "#f26a1b" : "#7b4a2b"], "fill-opacity": ["case", ["==", ["get", "u"], 1], .2, ["match", ["get", "r"], 25, .13, 50, .1, 100, .07, .05]]}});
       map.addLayer({id: "an-l", type: "line", source: "an", paint: {"line-color": ["case", ["==", ["get", "u"], 1], "#f5a623", "#f26a1b"], "line-width": 1.6, "line-dasharray": [3, 2]}});
       MAPAZ.capasInfra(map, {ref: function () { return sel ? "del epicentro" : "del punto"; }});

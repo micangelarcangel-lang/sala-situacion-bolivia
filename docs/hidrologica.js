@@ -380,7 +380,7 @@ var HID = (function () {
     HMAP.bajo(m);
     m.addSource("hd", {type: "geojson", data: geoDep([])}); m.addSource("mv", {type: "geojson", data: geoMun([])});
     m.addLayer({id: "hd-f", type: "fill", source: "hd", paint: {"fill-color": ["get", "c"], "fill-opacity": ["get", "o"]}});
-    m.addLayer({id: "hd-o", type: "line", source: "hd", layout: {visibility: "none"}, filter: ["==", ["get", "a"], 1], paint: {"line-color": "#f26a1b", "line-width": 2, "line-dasharray": [2, 1.5]}});
+    m.addLayer({id: "hd-o", type: "line", source: "hd", layout: {visibility: "none"}, filter: ["==", ["get", "a"], 1], paint: {"line-color": "#f26a1b", "line-width": 2.4, "line-opacity": .9}});
     m.addLayer({id: "mv-f", type: "fill", source: "mv", paint: {"fill-color": ["get", "c"], "fill-opacity": ["get", "o"]}});
     m.addLayer({id: "mv-s", type: "line", source: "mv", filter: ["==", ["get", "s"], 1], paint: {"line-color": osc ? "#ffffff" : "#10233d", "line-width": 3}});
   }
@@ -417,7 +417,7 @@ var HID = (function () {
   }
   function capasVista() {
     if (!map || !map._ok || !PN) return; var v = st.v, on = function (id) { return PN.get(id); }, mu = SEL && SEL.t === "mun", V = function (ids, x) { ids.forEach(function (i) { M.vis(map, i, x); }); };
-    V(["h-cu-f", "h-cu-l"], on("cu")); V(["h-rio-c", "h-rio-ab", "h-rio-fl", "h-rio-hit", "h-rio-hitc"], on("rio")); V(["h-lg-f", "h-lg-l"], on("lg")); M.vis(map, "d-l", on("dep"));
+    V(["h-cu-f", "h-cu-l"], on("cu")); V(["h-rio-c", "h-rio-ab", "h-rio-fl", "h-rio-hit", "h-rio-hitc"], on("rio")); V(["h-lg-f", "h-lg-l"], on("lg")); M.riosBase(map, on("rio")); M.vis(map, "d-l", on("dep"));
     M.vis(map, "hd-f", v === "avisos"); M.vis(map, "hd-o", v !== "avisos" && on("dep")); V(["mv-f", "mv-s"], v === "avisos" && on("mn"));
     V(["h-ar-k", "h-ar-l", "h-ar-fl"], v === "avisos" && on("ar")); V(["h-tr-w", "h-tr-k", "h-tr-l", "h-tr-fl", "h-pt-p", "h-pt-c", "h-pt-i"], v === "caudal" && on("tr")); V(["h-ca-f", "h-ca-l"], v === "caudal" && on("ca")); M.vis(map, "h-ll", v === "lluvia" && on("ll"));
     M.vis(map, "pn-c", on("pr")); M.vis(map, "ex-f", on("pob")); M.vis(map, "ex-l", mu); M.vis(map, "inf-s", on("sal")); M.vis(map, "inf-e", on("eme"));

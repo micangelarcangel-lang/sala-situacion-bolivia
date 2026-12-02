@@ -115,7 +115,7 @@ var HMAP = (function () {
   }
 
   /* ---------- capas ---------- */
-  function cols(osc) { return {rio: osc ? "#5fd0ff" : "#1d6fb8", flujo: osc ? "#e4f7ff" : "#dff2ff", cuA: "#22b8cf", cuP: "#8b8cff", cuE: "#e0a85c", lago: osc ? "#46b2ff" : "#2377c9", hv: osc ? "#ffffff" : "#0b2a4a"}; }
+  function cols(osc) { return {rio: typeof BASEVEC !== "undefined" ? BASEVEC.colores(osc).rio : osc ? "#5fd0ff" : "#1d6fb8", flujo: osc ? "#e4f7ff" : "#dff2ff", cuA: "#22b8cf", cuP: "#8b8cff", cuE: "#e0a85c", lago: osc ? "#46b2ff" : "#2377c9", hv: osc ? "#ffffff" : "#0b2a4a"}; }
   /* bajo: cuencas, aportante y lagos (debajo de los rellenos del módulo y de la población) */
   function bajo(m) {
     var osc = document.documentElement.getAttribute("data-theme") === "dark", C = cols(osc), G = [], A = [], L = [];
@@ -123,11 +123,11 @@ var HMAP = (function () {
     ((D.lagos && D.lagos.features) || []).forEach(function (f) { L.push(f); });
     m.addSource("h-cu", {type: "geojson", data: fc(G)}); m.addSource("h-ca", {type: "geojson", data: fc(A)}); m.addSource("h-lg", {type: "geojson", data: fc(L)});
     m.addLayer({id: "h-cu-f", type: "fill", source: "h-cu", paint: {"fill-color": ["match", ["get", "n"], "Cuenca del Amazonas", C.cuA, "Cuenca del Plata", C.cuP, C.cuE], "fill-opacity": osc ? .13 : .16}});
-    m.addLayer({id: "h-cu-l", type: "line", source: "h-cu", paint: {"line-color": ["match", ["get", "n"], "Cuenca del Amazonas", C.cuA, "Cuenca del Plata", C.cuP, C.cuE], "line-width": 1.2, "line-opacity": .6}});
+    m.addLayer({id: "h-cu-l", type: "line", source: "h-cu", paint: {"line-color": ["match", ["get", "n"], "Cuenca del Amazonas", C.cuA, "Cuenca del Plata", C.cuP, C.cuE], "line-width": ["interpolate", ["linear"], ["zoom"], 3, 3, 9, 6], "line-blur": 3, "line-opacity": .32}});
     m.addLayer({id: "h-ca-f", type: "fill", source: "h-ca", filter: ["==", ["get", "p"], ""], paint: {"fill-color": "#ffd166", "fill-opacity": .16}});
-    m.addLayer({id: "h-ca-l", type: "line", source: "h-ca", filter: ["==", ["get", "p"], ""], paint: {"line-color": "#ffd166", "line-width": 2, "line-dasharray": [3, 2], "line-opacity": .95}});
+    m.addLayer({id: "h-ca-l", type: "line", source: "h-ca", filter: ["==", ["get", "p"], ""], paint: {"line-color": "#ffd166", "line-width": 2.6, "line-blur": .6, "line-opacity": .95}});
     m.addLayer({id: "h-lg-f", type: "fill", source: "h-lg", paint: {"fill-color": C.lago, "fill-opacity": .34}});
-    m.addLayer({id: "h-lg-l", type: "line", source: "h-lg", paint: {"line-color": C.lago, "line-width": 1.3, "line-dasharray": [3, 2], "line-opacity": .95}});
+    m.addLayer({id: "h-lg-l", type: "line", source: "h-lg", paint: {"line-color": C.lago, "line-width": 1.1, "line-opacity": .95}});
   }
   /* alto: red de ríos, tramos, ríos con aviso y puntos de medición (sobre departamentos y población) */
   function alto(m) {
