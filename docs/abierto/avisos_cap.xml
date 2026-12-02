@@ -2,6 +2,58 @@
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
   <alert>
+    <identifier>senamhi-101-26</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-01T23:53:15-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Viento moderado, temporalmente fuerte</event>
+      <urgency>Expected</urgency>
+      <severity>Severe</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-02T00:00:00-04:00</effective>
+      <expires>2026-12-03T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO METEOROLÓGICO N° 101/26 — Viento moderado, temporalmente fuerte</headline>
+      <description>SE PRONOSTICA, VIENTO MODERADO, TEMPORALMENTE FUERTE DE DIRECCIÓN SUDESTE DESDE LA TARDE DEL DÍA MIÉRCOLES 2 HASTA EL DÍA JUEVES 3 DE DICIEMBRE DE 2026 A OCURRIR EN:</description>
+      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/659</web>
+      <area>
+        <areaDesc>Charagua (Santa Cruz), Pailón (Santa Cruz), Villa Montes (Tarija), San Andrés (Beni), Macharetí (Chuquisaca), El Puente (Santa Cruz), Yapacaní (Santa Cruz), Ascención de Guarayos (Santa Cruz), San José (Santa Cruz), San Julián (Santa Cruz), Cuatro Cañadas (Santa Cruz), San Miguel (Santa Cruz), Cabezas (Santa Cruz), Santa Rosa (Santa Cruz), Yacuiba (Tarija), Urubicha (Santa Cruz), Loreto (Beni), San Pedro (Santa Cruz), San Javier (Beni), San Antonio de Lomerio (Santa Cruz), San Javier (Santa Cruz), Buena Vista (Santa Cruz), Gutiérrez (Santa Cruz), Trinidad (Beni), Boyuibe (Santa Cruz), San Juan (Santa Cruz), Warnes (Santa Cruz), Santa Cruz de la Sierra (Santa Cruz), San Carlos (Santa Cruz), Portachuelo (Santa Cruz), Okinawa Uno (Santa Cruz), Huacaya (Chuquisaca), La Guardia (Santa Cruz), Camiri (Santa Cruz), Porongo (Santa Cruz), El Torno (Santa Cruz), Fernández Alonso (Santa Cruz), Cuevo (Santa Cruz), Cotoca (Santa Cruz), General Saavedra (Santa Cruz), San Ramón (Santa Cruz), Mineros (</areaDesc>
+      </area>
+    </info>
+  </alert>
+  <alert>
+    <identifier>senamhi-100-26</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-01T20:21:47-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Lluvia con tormenta eléctrica </event>
+      <urgency>Expected</urgency>
+      <severity>Severe</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-02T00:00:00-04:00</effective>
+      <expires>2026-12-04T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO METEOROLÓGICO N° 100/26 — Lluvia con tormenta eléctrica </headline>
+      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA TARDE DEL DÍA MARTES 02 HASTA LA MADRUGADA DEL VIERNES 04 DE DICIEMBRE DEL 2026 EN:</description>
+      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/658</web>
+      <area>
+        <areaDesc>Charagua (Santa Cruz), San Ignacio (Santa Cruz), Ixiamas (La Paz), Concepción (Santa Cruz), San Matías (Santa Cruz), San Ignacio (Beni), Exaltación (Beni), Santa Ana (Beni), San José (Santa Cruz), Baures (Beni), Urubicha (Santa Cruz), Apolo (La Paz), Pailón (Santa Cruz), Magdalena (Beni), Puerto Suarez (Santa Cruz), Riberalta (Beni), Reyes (Beni), Filadelfia (Pando), Villa Tunari (Cochabamba), Villa Montes (Tarija), El Carmen Rivero Tórrez (Santa Cruz), San Andrés (Beni), San Rafael (Santa Cruz), San Miguel (Santa Cruz), Yapacaní (Santa Cruz), Santa Rosa (Beni), Ascención de Guarayos (Santa Cruz), San Borja (Beni), San Javier (Beni), San Joaquín (Beni), Macharetí (Chuquisaca), El Puente (Santa Cruz), San Ramón (Beni), Sena (Pando), Roboré (Santa Cruz), Cocapata (Cochabamba), Loreto (Beni), Santos Mercado (Pando), Guayaramerín (Beni), Entre Ríos (Tarija), Huacaraje (Beni), Ingavi (Pando), Puerto Rico (Pando), Cabezas (Santa Cruz), San Julián (Santa Cruz), Bella Flor (Pando), Padcaya (Ta</areaDesc>
+      </area>
+    </info>
+  </alert>
+  <alert>
     <identifier>senamhi-52-2026</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-11-30T21:20:25-04:00</sent>
@@ -50,32 +102,6 @@
       <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1550.pdf</web>
       <area>
         <areaDesc>La Paz, Santa Cruz, Beni, Pando, Potosí, Tarija</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
-    <identifier>senamhi-99-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-11-30T10:11:58-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Viento moderado, temporalmente fuerte</event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-01T00:00:00-04:00</effective>
-      <expires>2026-12-01T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 99/26 — Viento moderado, temporalmente fuerte</headline>
-      <description>SE PRONOSTICAN VIENTOS MODERADOS, TEMPORALMENTE FUERTES, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 Km/h, A REGISTRARSE EL DÍA MARTES 1 DE DICIEMBRE DEL 2026, AFECTANDO A:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/657</web>
-      <area>
-        <areaDesc>Charagua (Santa Cruz), Pailón (Santa Cruz), Yapacaní (Santa Cruz), El Puente (Santa Cruz), San Julián (Santa Cruz), Cuatro Cañadas (Santa Cruz), Santa Rosa (Santa Cruz), San Pedro (Santa Cruz), Cabezas (Santa Cruz), Buena Vista (Santa Cruz), San Juan (Santa Cruz), Warnes (Santa Cruz), Santa Cruz de la Sierra (Santa Cruz), San Carlos (Santa Cruz), Portachuelo (Santa Cruz), Okinawa Uno (Santa Cruz), La Guardia (Santa Cruz), Porongo (Santa Cruz), El Torno (Santa Cruz), Fernández Alonso (Santa Cruz), Cotoca (Santa Cruz), San Antonio de Lomerio (Santa Cruz), General Saavedra (Santa Cruz), Mineros (Santa Cruz), San Ramón (Santa Cruz), Colpa Bélgica (Santa Cruz), Montero (Santa Cruz)</areaDesc>
       </area>
     </info>
   </alert>
