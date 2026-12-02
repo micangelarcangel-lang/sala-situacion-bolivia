@@ -1,0 +1,257 @@
+# -*- coding: utf-8 -*-
+"""Motor único de hechos: convierte la base unificada (prensa, reportes oficiales, avisos, satélite, modelos) en la lista de HECHOS
+que muestran TODOS los módulos con las mismas reglas.
+
+Un hecho es algo que ya ocurrió o está ocurriendo en Bolivia (no una alerta, un pronóstico, una acción de prevención ni una nota
+explicativa). Para cada nota el clasificador (clasificador.py) decide el tipo de peligro y el estado; aquí se hace el resto:
+  · se descartan las notas que no son de riesgo, las que no son un hecho ocurrido y las que no tienen lugar en Bolivia;
+  · las notas del mismo hecho se agrupan (mismo tipo, mismo lugar, actividad cercana, titulares parecidos);
+  · se triangula: ¿lo corrobora un aviso oficial, el satélite, el modelo o un reporte oficial en la misma zona y fechas?;
+  · se calcula la prioridad (0-100): impacto, número de medios, corroboración y actividad reciente;
+  · se listan los hechos dudosos para que una persona los revise (así el modelo aprende).
+Salida: docs/hechos.json
+"""
+import os, re, json, time, hashlib
+import clasificador as C
+
+DIA = 86400000
+DEPS = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"]
+# qué fuentes no periodísticas corroboran cada tipo de hecho
+CORROBORA = {"geológica": ("sismo", "usgs", "gdacs"), "meteorológica": ("senamhi", "modelo", "gdacs"), "hidrológica": ("senamhi", "caudal", "modelo", "gdacs"),
+             "climatológica": ("foco", "sequia", "senamhi", "gdacs"), "biológica": ("epidemiologia",), "tecnológica": ("reporte",), "antropogénica": ("reporte",)}
+ROT = {"sismo": "Sismo observado", "usgs": "Sismo (USGS)", "gdacs": "GDACS", "senamhi": "Aviso SENAMHI", "modelo": "Pronóstico del modelo", "caudal": "Caudal GloFAS sobre lo normal",
+       "foco": "Focos de calor (satélite)", "sequia": "Índice de sequía", "epidemiologia": "Vigilancia epidemiológica", "reporte": "Reporte oficial"}
+
+
+def _j(ruta, defecto):
+    try:
+        return json.load(open(ruta, encoding="utf-8"))
+    except Exception:
+        return defecto
+
+
+def subtipo(tipo, texto):
+    tx = C.cargar_taxonomia().get("tipos", {}).get(tipo, {}).get("subtipos", {})
+    n = C.norm(texto)
+    for nombre, rx in tx.items():
+        if re.search(rx, n):
+            return nombre
+    return ""
+
+
+def _titulo(t):
+    """Titular legible: sin la institución entre paréntesis de los reportes oficiales ni el nombre del medio al final."""
+    return C.limpia_titulo(re.sub(r"\s*\((Ministerio|MSyD)[^)]*\)?\s*$", "", t or ""))
+
+
+def _tokens(t):
+    return set(w for w in C.norm(t).split() if len(w) >= 5)
+
+
+# países y ciudades extranjeras frecuentes en la prensa; si la nota los nombra y no nombra un lugar de Bolivia, el hecho no es de Bolivia
+EXT = re.compile(r"\b(per[uú]|peruan[oa]s?|chile|chilen[oa]s?|argentin[oa]s?|brasil|brasile[ñn][oa]s?|paraguay|paraguay[oa]s?|uruguay|colombia|colombian[oa]s?|ecuador|venezuela|venezolan[oa]s?|"
+                 r"m[eé]xic[oa]|mexican[oa]s?|estados unidos|ee\.? ?uu|eeuu|cuba|haiti|hait[ií]|espa[ñn]a|italia|francia|alemania|reino unido|rusia|ucrania|china|india|jap[oó]n|filipinas|indonesia|"
+                 r"turqu[ií]a|ir[aá]n|israel|gaza|siria|afganist[aá]n|pakist[aá]n|nigeria|sud[aá]n|etiop[ií]a|piura|lima|el cairo|cairo|egipto|bogot[aá]|manizales|buenos aires|santiago de chile|s[aã]o paulo|"
+                 r"madrid|barcelona|nueva york|miami|california|texas|florida)\b")
+BOL = re.compile(r"\b(bolivia|bolivian[oa]s?|la paz|el alto|cochabamba|santa cruz|oruro|potos[ií]|sucre|chuquisaca|tarija|beni|pando|trinidad|cobija|yacuiba|tipuani|chapare|yungas)\b")
+
+
+def extranjero(texto):
+    n = C.norm(texto)
+    return bool(EXT.search(n)) and not BOL.search(n)
+
+
+def _tiene_lugar(e):
+    if extranjero((e.get("titulo") or "")):
+        return False
+    return bool(e.get("departamentos")) or e.get("lat") is not None
+
+
+def clasifica_eventos(eventos, preds):
+    """Para cada nota de prensa o reporte: (tipo, estado, p_tipo, p_estado). Los reportes oficiales se toman tal cual."""
+    out = {}
+    for e in eventos:
+        if e.get("origen") == "reporte":
+            out[e["id"]] = (e.get("categoria") or "ninguno", "ocurrido", 1., 1.)
+        elif e.get("origen") == "prensa":
+            p = preds.get(e["id"])
+            if not p:
+                continue
+            tipo, pt = p["tipo"], p["p_tipo"]
+            if pt < .5 and (e.get("categoria") in C.TIPOS and e.get("categoria") != "otra"):
+                tipo = e["categoria"]          # el modelo duda: se conserva la categoría de las reglas
+            est, pe = p["estado"], p["p_estado"]
+            if pe < .5:
+                est = C.estado_regla(e.get("titulo"))[0]
+            cf = e.get("cifras") or {}
+            if est != "ocurrido" and ((cf.get("fallecidos") or 0) > 0 or (cf.get("heridos") or 0) > 0) and p["estado"] != "prevencion" and pe < .8:
+                est = "ocurrido"                # con víctimas informadas no es solo una alerta
+            out[e["id"]] = (tipo, est, pt, pe)
+    return out
+
+
+def _agrupa(cand):
+    """Une notas del mismo hecho: mismo tipo, mismo lugar (municipio o, si no hay, departamento), actividad a menos de 4 días y titulares parecidos.
+    Un reporte oficial se une a las notas del mismo lugar y tipo sin exigir parecido de titulares."""
+    try:
+        from sklearn.feature_extraction.text import TfidfVectorizer
+        from sklearn.metrics.pairwise import cosine_similarity
+        V = TfidfVectorizer(preprocessor=C.norm, sublinear_tf=True).fit([c["e"].get("titulo", "") for c in cand])
+        M = cosine_similarity(V.transform([c["e"].get("titulo", "") for c in cand]))
+    except Exception:
+        M = None
+    cand = sorted(range(len(cand)), key=lambda i: cand[i]["e"]["ts"]), cand
+    orden, cand = cand
+    grupos = []   # cada grupo: {"idx": [...], "tipo", "lug", "t0", "t1"}
+    for i in orden:
+        c = cand[i]; e = c["e"]
+        lug = e.get("lugar") or (e.get("departamentos") or [""])[0]
+        mejor = None
+        for g in grupos:
+            if g["tipo"] != c["tipo"]:
+                continue
+            ult = max(cand[j]["e"].get("ts_ult", cand[j]["e"]["ts"]) for j in g["idx"]); ini = min(cand[j]["e"]["ts"] for j in g["idx"])
+            if max(0, max(e["ts"], ini) - min(e.get("ts_ult", e["ts"]), ult)) > 4 * DIA:
+                continue
+            mismo_lugar = bool(lug) and lug == g["lug"]
+            dep_ig = bool(set(e.get("departamentos") or []) & g["deps"])
+            sim = max((M[i][j] for j in g["idx"]), default=0) if M is not None else 0
+            oficial = e.get("origen") == "reporte" or g["oficial"]
+            if (mismo_lugar and (sim >= .18 or oficial)) or (dep_ig and sim >= .45):
+                mejor = g; break
+        if mejor is None:
+            mejor = {"idx": [], "tipo": c["tipo"], "lug": lug, "deps": set(), "oficial": False}; grupos.append(mejor)
+        mejor["idx"].append(i); mejor["deps"] |= set(e.get("departamentos") or []); mejor["oficial"] = mejor["oficial"] or e.get("origen") == "reporte"
+        if lug and not mejor["lug"]:
+            mejor["lug"] = lug
+    return [[cand[i] for i in g["idx"]] for g in grupos]
+
+
+def _corrobora(g_tipo, deps, t0, t1, otros):
+    """Fuentes no periodísticas del mismo tipo, en el mismo departamento (o nacionales) y en fechas cercanas."""
+    res, vistos = [], set()
+    ori = CORROBORA.get(g_tipo, ())
+    for o in otros:
+        if o["origen"] not in ori or (o.get("categoria") != g_tipo and o["origen"] not in ("gdacs", "modelo")):
+            continue
+        od = set(o.get("departamentos") or [])
+        if od and deps and not (od & deps):
+            continue
+        ventana = 15 * DIA if o["origen"] in ("sequia", "caudal") else 3 * DIA
+        if o.get("origen") == "senamhi":
+            c = o.get("cifras") or {}
+            if not (o["ts"] - ventana <= t1 and (o.get("ts_ult") or o["ts"]) + ventana >= t0):
+                continue
+        elif not (o["ts"] - ventana <= t1 and o["ts"] + ventana >= t0):
+            continue
+        if o["origen"] in vistos:
+            continue
+        vistos.add(o["origen"]); res.append({"o": o["origen"], "r": ROT.get(o["origen"], o["origen"]), "t": (o.get("titulo") or "")[:90]})
+    return res
+
+
+# icono de mapa según tipo y subtipo (claves de MAPAZ.ICO)
+ICONO = {"geológica": {"sismo": "sis", "derrumbe": "der", "volcán": "der", "": "der"}, "meteorológica": {"lluvia": "llu", "granizo": "gra", "viento": "vie", "frío": "fri", "calor": "cal", "": "otr"},
+         "hidrológica": {"": "inu"}, "climatológica": {"incendio forestal": "fue", "sequía": "seq", "": "seq"}, "biológica": {"": "bio"},
+         "tecnológica": {"explosión": "exp", "incendio": "inc", "colapso": "col", "derrame": "dre", "industrial": "ind", "": "ind"}, "antropogénica": {"": "tra"}}
+
+
+def icono(tipo, sub):
+    d = ICONO.get(tipo, {})
+    return d.get(sub) or d.get("") or "otr"
+
+
+def confirmacion(h):
+    """Triangulación en tres niveles. Confirmado: reporte oficial, o varios medios más una fuente independiente, o muchos medios.
+    Probable: varios medios, o una fuente independiente, o impacto informado. Sin corroborar: un solo medio y nada más."""
+    ind = len(h["co"])
+    if h["of"] or (ind >= 1 and h["m"] >= 2) or h["m"] >= 4:
+        return "confirmado"
+    if h["m"] >= 2 or ind >= 1 or h["fam"] or h["fal"] or h["her"] or h["dec"]:
+        return "probable"
+    return "sin corroborar"
+
+
+def prioridad(h, ahora):
+    horas = max(0, (ahora - h["tu"]) / 3600000)
+    rec = 1. if horas < 12 else .75 if horas < 48 else .4 if horas < 24 * 7 else .1
+    s = 22 * (h["nv"] / 3.) + 22 * min(1., h["m"] / 6.) + 14 * min(1., (h["fam"] or 0) / 200.) + 12 * min(1., ((h["fal"] or 0) * 3 + (h["her"] or 0)) / 10.) + (10 if h["of"] else 0) + 10 * min(1., len(h["co"]) / 2.) + 10 * rec
+    return int(round(min(100, s)))
+
+
+def construir(eventos, preds, ahora=None, dias=30):
+    ahora = ahora or int(time.time() * 1000)
+    cls = clasifica_eventos(eventos, preds)
+    otros = [e for e in eventos if e.get("origen") not in ("prensa", "reporte")]
+    cand = []
+    for e in eventos:
+        if e["id"] not in cls or e["ts"] < ahora - dias * DIA * 2:
+            continue
+        tipo, est, pt, pe = cls[e["id"]]
+        if tipo == "ninguno" or est != "ocurrido" or not _tiene_lugar(e) or (e.get("ts_ult") or e["ts"]) < ahora - dias * DIA:
+            continue
+        cand.append({"e": e, "tipo": tipo, "pt": pt, "pe": pe})
+    hechos = []
+    for g in _agrupa(cand):
+        es = [c["e"] for c in g]; tipo = g[0]["tipo"]
+        rep = [e for e in es if e.get("origen") == "reporte"]
+        base = (rep or sorted(es, key=lambda e: -((e.get("cifras") or {}).get("notas") or 1)))[0]
+        deps = set(d for e in es for d in (e.get("departamentos") or []))
+        medios = sorted({m for e in es for m in (e.get("medios") or [e.get("fuente")]) if m})
+        t0, t1 = min(e["ts"] for e in es), max(e.get("ts_ult") or e["ts"] for e in es)
+        cf = lambda k: max(((e.get("cifras") or {}).get(k) or 0) for e in es)
+        con_lat = [e for e in es if e.get("lat") is not None]
+        loc = (rep or con_lat or es)[0]
+        nivel = max((e.get("nivel") or 0) for e in es)
+        notas = sum(((e.get("cifras") or {}).get("notas") or 1) for e in es if e.get("origen") != "reporte")
+        h = {"id": base["id"], "t": tipo, "s": subtipo(tipo, " ".join(e.get("titulo", "") for e in es)), "ti": _titulo(base.get("titulo")),
+             "lu": loc.get("lugar") or "", "d": sorted(deps), "la": loc.get("lat"), "lo": loc.get("lon"), "ts": t0, "tu": t1, "n": notas, "m": len(medios), "md": medios[:8],
+             "of": bool(rep), "nv": nivel, "nt": base.get("nivel_txt") or "", "fam": cf("familias"), "fal": cf("fallecidos"), "her": cf("heridos"), "dec": any((e.get("cifras") or {}).get("declaratoria") for e in es),
+             "p": [round(min(c["pt"] for c in g), 2), round(min(c["pe"] for c in g), 2)], "u": next((e.get("url") for e in es if e.get("url") and e.get("origen") == "prensa"), ""),
+             "fr": (rep[0].get("fuente_citada") if rep else ""), "ids": [e["id"] for e in es][:12]}
+        h["co"] = _corrobora(tipo, deps, t0, t1, otros)
+        h["cf"] = confirmacion(h); h["ic"] = icono(tipo, h["s"])
+        h["k"] = hashlib.sha1(f'{tipo}|{C.norm(h["lu"] or (h["d"] or [""])[0])}|{time.strftime("%Y-%m-%d", time.gmtime(t0 / 1000 - 4 * 3600))}'.encode()).hexdigest()[:10]
+        h["pr"] = prioridad(h, ahora)
+        hechos.append(h)
+    hechos.sort(key=lambda h: (-h["pr"], -h["tu"]))
+    return hechos
+
+
+def revisar(eventos, preds, ahora, n=40):
+    """Notas recientes en las que el modelo duda (entre dos tipos o entre hecho y alerta): una persona las corrige y el modelo aprende."""
+    cand = []
+    for e in eventos:
+        p = preds.get(e["id"])
+        if not p or e["ts"] < ahora - 10 * DIA or not _tiene_lugar(e):
+            continue
+        if p["tipo"] == "ninguno" and p["alt"] == "ninguno":
+            continue
+        duda = min(p["p_tipo"], p["p_estado"]) if p["tipo"] != "ninguno" else p["p_tipo"] + .15
+        if duda < .62:
+            cand.append((duda, {"id": e["id"], "ti": C.limpia_titulo(e.get("titulo"))[:140], "t": p["tipo"], "alt": p["alt"], "e": p["estado"], "pt": round(p["p_tipo"], 2), "pe": round(p["p_estado"], 2)}))
+    cand.sort(key=lambda x: x[0])
+    return [c[1] for c in cand[:n]]
+
+
+def generar(docs, ahora=None, log=print):
+    """Lee docs/eventos_unificados.json, entrena el clasificador y escribe docs/hechos.json."""
+    ahora = ahora or int(time.time() * 1000)
+    ev = _j(os.path.join(docs, "eventos_unificados.json"), {}).get("eventos", [])
+    if not ev:
+        return "sin eventos"
+    modelo = C.Clasificador().entrenar(ev)
+    preds = C.aplicar(ev, modelo)
+    hechos = construir(ev, preds, ahora)
+    est = _j(os.path.join(docs, "ml_estado.json"), {})
+    meta = {"generado": ahora, "version_modelo": C.VERSION, "entrenamiento": modelo.n, "calidad": {k: est.get(k) for k in ("generado", "n_revisados", "tipo", "estado") if est.get(k) is not None}}
+    json.dump({"generado": ahora, "modelo": meta, "hechos": hechos, "revisar": revisar(ev, preds, ahora)}, open(os.path.join(docs, "hechos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    por = {}
+    for h in hechos:
+        por[h["t"]] = por.get(h["t"], 0) + 1
+    return f"{len(hechos)} hechos ({', '.join(f'{k} {v}' for k, v in sorted(por.items()))})"
+
+
+if __name__ == "__main__":
+    import sys
+    print(generar(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "docs")))

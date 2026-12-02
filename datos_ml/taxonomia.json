@@ -1,0 +1,273 @@
+{
+ "_nota": "Definiciones de cada tipo de evento (clasificación tipo UNDRR/DesInventar adaptada a Bolivia). Es el conocimiento experto del sistema: cada frase es un ejemplo corto de cómo la prensa y las instituciones nombran ese tipo de hecho. Edite o agregue frases y el modelo las usará en la siguiente corrida.",
+ "tipos": {
+  "geológica": {
+   "definicion": "Procesos de la tierra: sismos, deslizamientos, derrumbes, hundimientos, caída de rocas, actividad volcánica.",
+   "frases": [
+    "sismo de magnitud sacude",
+    "temblor se sintió en la ciudad",
+    "terremoto deja daños",
+    "deslizamiento de tierra bloquea la carretera",
+    "derrumbe en la ruta interrumpe el tránsito",
+    "mazamorra arrastra lodo y piedras",
+    "caída de rocas en el camino",
+    "hundimiento del terreno afecta viviendas",
+    "socavón se abre en la calle",
+    "grietas en el cerro amenazan casas",
+    "volcán registra actividad",
+    "ladera inestable obliga a evacuar familias",
+    "deslizamiento sepulta viviendas",
+    "megaderrumbe en el camino a los yungas",
+    "el cerro se desliza sobre la vía",
+    "movimiento en masa del suelo por lluvias",
+    "terreno cede y destruye vivienda"
+   ],
+   "subtipos": {
+    "sismo": "sismo|temblor|terremoto|sacudon|replica",
+    "derrumbe": "derrumb|deslizam|mazamorra|caida de rocas|ladera|talud|socavon|hundimiento",
+    "volcán": "volcan|ceniza volcanica"
+   }
+  },
+  "meteorológica": {
+   "definicion": "Fenómenos del tiempo: lluvias intensas, tormentas, granizo, nevadas, heladas, vientos fuertes, olas de calor o de frío, surazos.",
+   "frases": [
+    "fuerte tormenta eléctrica azota la ciudad",
+    "granizada destruye cultivos y techos",
+    "nevada cubre la carretera y deja incomunicadas comunidades",
+    "helada afecta los cultivos del altiplano",
+    "vendaval levanta techos y derriba árboles",
+    "viento fuerte deja postes caídos",
+    "lluvia intensa colapsa calles",
+    "surazo baja la temperatura",
+    "ola de calor con temperaturas extremas",
+    "frente frío ingresa al país",
+    "rayo mata a una persona",
+    "temporal deja daños en viviendas",
+    "tormenta de granizo afecta barrios",
+    "fuertes lluvias causan emergencia",
+    "tempestad arrasa techos de viviendas"
+   ],
+   "subtipos": {
+    "viento": "viento|vendaval|ventarron|tornado|surazo",
+    "lluvia": "lluvia|tormenta|temporal|aguacero|tempestad",
+    "frío": "helada|frio|nevada|nieve|friaje",
+    "calor": "ola de calor|calor extremo|temperatura",
+    "granizo": "granizo|granizada|rayo|electric"
+   }
+  },
+  "hidrológica": {
+   "definicion": "Agua en exceso en ríos y terreno: inundaciones, riadas, desbordes, crecidas, anegamientos, rebalses.",
+   "frases": [
+    "inundación deja familias damnificadas",
+    "riada arrasa viviendas y cultivos",
+    "desborde del río afecta comunidades",
+    "crecida del río inunda barrios",
+    "se desbordó el río y ingresó agua a las casas",
+    "casas anegadas por la lluvia",
+    "barrio bajo el agua tras el desborde",
+    "agua entra a las viviendas y evacúan familias",
+    "rebalse del río deja aislada a la población",
+    "el río arrastra puentes y caminos",
+    "familias afectadas por las inundaciones",
+    "zona de desastre por inundaciones",
+    "calles convertidas en ríos por el aguacero",
+    "colapso del canal inunda la avenida",
+    "defensivos del río rotos por la riada",
+    "se inunda el barrio y vecinos piden ayuda",
+    "personas arrastradas por la corriente del río"
+   ],
+   "subtipos": {
+    "inundación": "inunda|anega|bajo el agua|agua entra|rebals",
+    "riada": "riada|crecida|desborde|desbord|aluvion|corriente|arrastr"
+   }
+  },
+  "climatológica": {
+   "definicion": "Procesos de larga duración: sequía, incendios forestales y de pastizales, quemas, déficit hídrico, efectos de El Niño y La Niña.",
+   "frases": [
+    "incendio forestal consume hectáreas de bosque",
+    "incendio de pastizales avanza hacia comunidades",
+    "focos de calor y quemas en la chiquitanía",
+    "sequía afecta a miles de familias",
+    "crisis hídrica y falta de agua por sequía",
+    "déficit de lluvias daña la producción",
+    "declaran emergencia por sequía",
+    "humo de los incendios cubre la ciudad",
+    "quema descontrolada amenaza el parque",
+    "El Niño y La Niña alteran la temporada de lluvias",
+    "cultivos perdidos por la falta de lluvia",
+    "se seca la laguna y mueren los animales",
+    "bomberos forestales combaten el fuego en el monte"
+   ],
+   "subtipos": {
+    "incendio forestal": "incendio forestal|quema|pastizal|humo|focos de calor|bosque|monte",
+    "sequía": "sequia|deficit|falta de agua|crisis hidrica|seca"
+   }
+  },
+  "biológica": {
+   "definicion": "Brotes y epidemias, zoonosis, intoxicaciones, plagas y enfermedades que afectan a personas o animales.",
+   "frases": [
+    "brote de dengue en el departamento",
+    "casos de sarampión confirmados",
+    "aumentan los casos de malaria",
+    "epidemia de influenza o infecciones respiratorias",
+    "rabia en perros y casos de mordedura",
+    "intoxicación masiva tras comer alimentos",
+    "fiebre amarilla confirma casos",
+    "proliferación de mosquitos pone en alerta",
+    "alerta epidemiológica del Ministerio de Salud",
+    "vacunación contra el sarampión en la frontera",
+    "casos de leishmaniasis",
+    "gripe aviar o brote animal",
+    "fallece por dengue",
+    "tos convulsiva o coqueluche en niños",
+    "plaga de langostas ataca cultivos"
+   ],
+   "subtipos": {
+    "dengue": "dengue|mosquito|chikungunya|zika|aedes",
+    "sarampión": "sarampion|rubeola",
+    "malaria": "malaria|paludismo",
+    "respiratoria": "influenza|gripe|covid|respirator|neumonia",
+    "intoxicación": "intoxica|envenen",
+    "zoonosis": "rabia|zoonosis|leishmaniasis|fiebre amarilla|aviar"
+   }
+  },
+  "tecnológica": {
+   "definicion": "Fallas y accidentes de origen humano e industrial: explosiones, fugas, incendios de edificios, colapsos de estructuras, derrames y contaminación, accidentes mineros e industriales.",
+   "frases": [
+    "explosión de garrafa deja heridos",
+    "fuga de gas provoca incendio en vivienda",
+    "incendio de edificio o mercado deja daños",
+    "voraz incendio en una fábrica o importadora",
+    "colapsa un puente o una estructura",
+    "se desploma el techo o el muro de una obra",
+    "derrame de combustible o petróleo contamina el río",
+    "contaminación del agua por relaves mineros",
+    "accidente en la mina deja obreros fallecidos",
+    "explota una cisterna de combustible",
+    "intoxicación por gas en planta industrial",
+    "se incendia el mercado y los comerciantes pierden todo",
+    "falla eléctrica provoca incendio en un local",
+    "derrumbe de una construcción",
+    "explosión en laboratorio o fábrica",
+    "incendio en una vivienda deja víctimas",
+    "incendio en tienda o taller causa daños",
+    "se incendia un restaurante o supermercado",
+    "incendio en mercado deja comerciantes sin nada"
+   ],
+   "subtipos": {
+    "explosión": "explosi|explot|fuga de gas|garrafa|cisterna|detona",
+    "incendio": "incendi|llamas|siniestro",
+    "colapso": "colaps|desplom|puente|derrumbe de|se cae",
+    "derrame": "derrame|contamina|relave|vertido|petroleo|mercurio|cianuro",
+    "industrial": "mina|minero|laboral|obrero|planta|fabrica"
+   }
+  },
+  "antropogénica": {
+   "definicion": "Hechos de origen social y de movilidad: accidentes de tránsito, bloqueos y conflictos, disturbios, ataques, hechos de violencia que afectan a la población.",
+   "frases": [
+    "accidente de tránsito deja muertos y heridos",
+    "bus se embarranca en la carretera",
+    "choque frontal en la ruta",
+    "vuelco de minibús deja heridos",
+    "atropello fatal en la avenida",
+    "bloqueo de carreteras paraliza el transporte",
+    "marcha y bloqueo de la COB en la ciudad",
+    "enfrentamientos dejan heridos",
+    "disturbios en el penal dejan un fallecido",
+    "conflicto entre comunidades por terrenos",
+    "linchamiento en la localidad",
+    "motín o ataque armado",
+    "colisión entre camión y vagoneta",
+    "accidente aéreo",
+    "paro de transporte y cerco a la ciudad",
+    "conflicto por terrenos termina en agresiones",
+    "hombre linchado por vecinos"
+   ],
+   "subtipos": {
+    "tránsito": "accident|choque|vuelco|embarranc|atropell|colision|volcad",
+    "bloqueo": "bloqueo|marcha|paro|cerco|piquete",
+    "conflicto": "enfrentamiento|disturbio|conflicto|linch|motin|ataque|balacera"
+   }
+  },
+  "ninguno": {
+   "definicion": "Notas que no son un evento de riesgo: política, economía, deportes, espectáculos, justicia, opinión y servicios.",
+   "frases": [
+    "partido de fútbol campeonato resultado",
+    "bono pago fecha cobro",
+    "gabinete ministro posesiona nuevo",
+    "elecciones candidatos partido político",
+    "precio del dólar y la inflación",
+    "concierto festival espectáculo estreno película",
+    "acuerdo comercial exportaciones",
+    "sentencia fiscal juicio acusado",
+    "reunión de autoridades presenta proyecto",
+    "premio homenaje inauguración",
+    "receta consejos de salud y bienestar",
+    "tecnología celular aplicación",
+    "feria exposición turismo",
+    "universidad estudiantes clases",
+    "entrevista opinión análisis columna",
+    "incautan armas y explosivos en operativo policial",
+    "decomisan mercadería de contrabando",
+    "detenido por robo o estafa",
+    "ataque en Medio Oriente o Ucrania",
+    "atentado en México, Colombia o Argentina",
+    "marcha política o sindical sin hechos violentos",
+    "gabinete anuncia medidas económicas",
+    "equipo de fútbol gana el clásico"
+   ]
+  }
+ },
+ "estados": {
+  "ocurrido": [
+   "deja muertos y heridos",
+   "causa daños en viviendas",
+   "se registra un hecho en la ciudad",
+   "familias afectadas y damnificadas",
+   "se declaró zona de desastre",
+   "fallece una persona",
+   "se produjo una explosión",
+   "se desbordó el río",
+   "arrasó con casas y cultivos",
+   "bomberos controlan el fuego",
+   "rescatan a las víctimas",
+   "evacuan a familias",
+   "colapsó la estructura",
+   "azotó la tormenta",
+   "mueren dos personas",
+   "se incendió el local",
+   "interrumpido el tránsito por el derrumbe"
+  ],
+  "alerta": [
+   "alerta naranja por posibles lluvias",
+   "pronóstico de tormentas para esta semana",
+   "riesgo de desbordes de ríos",
+   "podría afectar a varias regiones",
+   "temen nuevos deslizamientos",
+   "se espera una helada",
+   "Senamhi emite aviso",
+   "advierten sobre el peligro",
+   "habrá lluvias intensas",
+   "tendrá una semana de calor"
+  ],
+  "prevencion": [
+   "limpian canales para prevenir inundaciones",
+   "simulacro de emergencia",
+   "plan de contingencia",
+   "capacitación para enfrentar desastres",
+   "refuerzan defensivos antes de la temporada",
+   "inversión en prevención y financiamiento",
+   "campaña de vacunación preventiva",
+   "proyecto para mitigar riesgos"
+  ],
+  "opinion": [
+   "consejos para evitar accidentes",
+   "qué hacer en caso de sismo",
+   "entrevista a experto",
+   "análisis y opinión sobre la crisis",
+   "a dos meses de la tragedia continúan los reclamos",
+   "interpelación al ministro por el desastre",
+   "explicamos cómo funciona"
+  ]
+ }
+}

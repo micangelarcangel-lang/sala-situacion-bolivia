@@ -173,23 +173,19 @@ var HID = (function () {
     var Q = FX.estado === "ok" ? FX.pts.filter(enP) : [], mq = Q.slice().sort(function (a, b) { return acum(b, 3) - acum(a, 3); })[0], n50 = Q.filter(function (p) { return acum(p, 3) >= 50; }).length;
     h += tarjeta("#2563eb", "water", "Lluvia prevista 72 h (modelo)", FX.estado === "ok" && mq ? fmt(acum(mq, 3), 0) + ' <small>mm, máximo</small>' : '<span style="color:var(--mut)">' + (FX.estado === "error" ? "Sin conexión" : FX.estado === "ok" ? "Sin punto" : "Consultando…") + '</span>',
       FX.estado === "ok" && mq ? esc(M.nombrePunto(mq)) + ' · ' + n50 + ' punto' + (n50 === 1 ? "" : "s") + ' con ≥ 50 mm' : (FX.estado === "error" ? esc(FX.msg) : 'Open-Meteo, puntos de ~1°'), '<div class="sub">Pronóstico del modelo, no es aviso.</div>', "", FX.estado !== "ok");
-    var IM = impL(), tp = IM[0], nmx = IM.filter(function (e) { return (e.medios || []).length >= 3; }).length;
-    h += tarjeta("#3fb8f5", "water", "Inundaciones reportadas · 14 días", IM.length ? IM.length + ' <small>hecho' + (IM.length > 1 ? "s" : "") + '</small>' : '<span style="color:var(--mut)">Ninguna</span>',
-      tp ? '<b>' + esc(tp.titulo.replace(/\s*\(Ministerio[^)]*\)\s*$/, "").slice(0, 90)) + '</b><br>' + esc(tp.lugar || "") + ' · ' + agoE(tp) : 'ninguna nota de prensa ni reporte oficial con inundación en este período y lugar',
-      (tp && resE(tp) ? '<div class="mpar" style="color:#3fb8f5">' + esc(resE(tp)) + '</div>' : "") + '<div class="sub">Prensa y reportes oficiales' + (nmx ? ' · ' + nmx + ' con 3 o más medios' : '') + '. No es aviso.</div>', "", !IM.length);
     $("hPul").innerHTML = h;
   }
 
   /* ---------- página ---------- */
   var GRUPOS = [
     {t: "Base hidrográfica", items: [{id: "cu", t: "Cuencas", on: true, sw: "#22b8cf", h: "Grandes cuencas de Bolivia (HydroBASINS)"}, {id: "rio", t: "Red de ríos", on: true, sw: "#5fd0ff", h: "Ríos con nombre de más de 40 km en Bolivia (OpenStreetMap)"}, {id: "lg", t: "Lagos y salares (referencia)", on: true, sw: "#46b2ff", h: "Contorno de referencia; no es la superficie de agua de hoy"}, {id: "dep", t: "Departamentos", on: true, sw: "#cfe0f7"}]},
-    {t: "Monitoreo de esta vista", items: [{id: "pr", t: "Inundaciones reportadas (prensa y reportes oficiales)", on: true, sw: "#3fb8f5", h: "Últimos 14 días, sin importar el nivel. La posición es la del lugar nombrado."}, {id: "ar", t: "Ríos con aviso", on: true, v: "avisos", sw: "#f26a1b"}, {id: "mn", t: "Municipios nombrados", on: true, v: "avisos", sw: "#f5b700"}, {id: "tr", t: "Tramos y puntos de caudal", on: true, v: "caudal", sw: "#2e9e5b"}, {id: "ca", t: "Cuenca aportante del punto", on: true, v: "caudal", sw: "#ffd166"}, {id: "ll", t: "Lluvia prevista (superficie)", on: true, v: "lluvia", sw: "#2563eb"}]},
+    {t: "Monitoreo de esta vista", items: [{id: "ar", t: "Ríos con aviso", on: true, v: "avisos", sw: "#f26a1b"}, {id: "mn", t: "Municipios nombrados", on: true, v: "avisos", sw: "#f5b700"}, {id: "tr", t: "Tramos y puntos de caudal", on: true, v: "caudal", sw: "#2e9e5b"}, {id: "ca", t: "Cuenca aportante del punto", on: true, v: "caudal", sw: "#ffd166"}, {id: "ll", t: "Lluvia prevista (superficie)", on: true, v: "lluvia", sw: "#2563eb"}]},
     {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, sw: "#ff6b5e"}]}
   ];
   function html() {
     return '<nav class="tnav"><a href="index.html">Tablero</a><span class="tsep">›</span><b>Tipo de evento · Hidrológica</b></nav><h1 class="th">Hidrológica <small>crecidas, desbordes e inundaciones</small></h1>' +
       '<div class="cap">Los <b>avisos</b> son oficiales (SENAMHI) y se publican por río y poblado, sin polígono ni municipio: el sistema los ubica por el <b>nombre</b> del poblado. El <b>caudal</b> (GloFAS, 9 puntos de grandes ríos) y la <b>lluvia prevista</b> (Open-Meteo) son modelos, no avisos. Información preliminar.</div>' +
-      '<div class="cpul h4 h5" id="hPul"></div>' +
+      '<div class="cpul h4" id="hPul"></div>' +
       '<div class="xq"><div class="xs1" id="lgBox"></div></div>' +
       '<div class="cvw"><b>Ver en el mapa</b><button type="button" data-v="avisos">' + X.ic("shield") + 'Avisos</button><button type="button" data-v="caudal">' + X.ic("wave") + 'Caudal de ríos</button><button type="button" data-v="lluvia">' + X.ic("water") + 'Lluvia 7 días</button></div>' +
       '<div class="cvc" id="hCtl"></div><div class="xhelp" id="hH"></div>' +

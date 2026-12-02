@@ -256,6 +256,11 @@ var MAPAZ = (function () {
     for (k = 11; k >= 0; k--) { a = k * Math.PI / 6; h.push((cx + 3.6 * Math.cos(a)).toFixed(1) + " " + (cy + 3.6 * Math.sin(a)).toFixed(1)); }
     return "M" + p.join("L") + "ZM" + h.join("L") + "Z"; }
   function rafaga(cx, cy, r1, r2, n) { var p = [], k, a, r; for (k = 0; k < n * 2; k++) { a = (k * Math.PI / n) - Math.PI / 2 + .18; r = k % 2 ? r2 : r1 * (k % 4 === 0 ? 1 : .86); p.push((cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1)); } return "M" + p.join("L") + "Z"; }
+  var STAD = "M15 11H33A13 13 0 0 1 33 37H15A13 13 0 0 1 15 11Z";
+  var PENT = "M24 3.5L44.5 18.5L36.7 43H11.3L3.5 18.5Z", PENTI = "M6 6H42V28L24 45L6 28Z", TRII = "M24 44L3.8 7.7Q2.4 5 5.6 5H42.4Q45.6 5 44.2 7.7Z", CIRC = "M24 3a21 21 0 1 1 0 42a21 21 0 1 1 0-42Z";
+  var SOL = "M24 14a6 6 0 1 1 0 12a6 6 0 1 1 0-12ZM22.6 7.5h2.8v4h-2.8ZM22.6 28.5h2.8v4h-2.8ZM10.5 18.6h4v2.8h-4ZM33.5 18.6h4v2.8h-4Z";
+  var VIRUS = "M24 15.5a8.5 8.5 0 1 1 0 17a8.5 8.5 0 1 1 0-17ZM22.4 7h3.2v6h-3.2ZM22.4 35h3.2v6h-3.2ZM7 22.4h6v3.2H7ZM35 22.4h6v3.2h-6Z";
+  var ONDAS = "M24 12.5a11.5 11.5 0 1 1 0 23a11.5 11.5 0 1 1 0-23ZM24 17.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13ZM24 21.8a2.2 2.2 0 1 1 0 4.4a2.2 2.2 0 1 1 0-4.4Z";
   var GRIETA = "M11 13H23L20 21L26.5 25.5L21 35H11ZM28 13H37V35H27L31.5 26L25.5 21.5Z", ADMIRA = "M21.4 17h5.2l-.9 11.4h-3.4ZM24 31.2a2.5 2.5 0 1 1 0 5a2.5 2.5 0 1 1 0-5Z";
   var ICO = {
     s3: {f: "#1b8a4e", d: PIN, g: CRUZ, gc: "#fff", n: "Hospital de tercer nivel o instituto", pin: 1, w: 4.4},
@@ -280,12 +285,21 @@ var MAPAZ = (function () {
     nev: {f: "#38bdf8", d: HEX, g: "M9.5 22.1L38.5 22.1L38.5 25.9L9.5 25.9ZM18.4 10.5L32.9 35.6L29.6 37.5L15.1 12.4ZM32.9 12.4L18.4 37.5L15.1 35.6L29.6 10.5Z", gc: "#0c4a6e", n: "Nevada"},
     otr: {f: "#64748b", d: HEX, g: "M21.2 12h5.6l-1 17h-3.6ZM24 31.4a3 3 0 1 1 0 6a3 3 0 1 1 0-6Z", gc: "#fff", n: "Otro fenómeno"},
     fle: {f: "#0f8b8d", d: "M24 3L41 28H29.5V45H18.5V28H7Z", g: "", gc: "#fff", n: "Dirección del viento"},
-    ola: {f: "#0369a1", d: HEX, g: onda(13) + onda(22) + onda(31), gc: "#fff", n: "Aviso hidrológico"}
+    ola: {f: "#0369a1", d: HEX, g: onda(13) + onda(22) + onda(31), gc: "#fff", n: "Aviso hidrológico"},
+    /* hechos de los demás peligros (motor de hechos): cada familia con su forma — pentágono (fuego), pentágono invertido (sequía), cuadrado redondeado (brote),
+       triángulo invertido (accidente, bloqueo o conflicto) y círculo con ondas (sismo) */
+    fue: {f: "#e8590c", d: PENT, g: xf(LLAMA, .8, 27), gc: "#fff", n: "Incendio forestal o quema", w: 3.4},
+    seq: {f: "#b7791f", d: PENTI, g: SOL, gc: "#fff", n: "Sequía", w: 3.4},
+    bio: {f: "#7b2cbf", d: RR, g: VIRUS, gc: "#fff", n: "Brote o alerta epidemiológica", w: 3.4},
+    tra: {f: "#e11d48", d: TRII, g: ADMIRA, gc: "#fff", n: "Accidente, bloqueo o conflicto", w: 3.4},
+    inu: {f: "#0369a1", d: STAD, g: onda(19) + onda(29), gc: "#fff", n: "Inundación o crecida ocurrida", w: 3.4},
+    sis: {f: "#a21caf", d: CIRC, g: ONDAS, gc: "#fff", n: "Sismo", w: 3.4}
   };
   /* color mezclado con blanco ("w") o negro ("b") en proporción t */
   function mez(h, c, t) { var n = parseInt(h.slice(1), 16), v = [n >> 16, (n >> 8) & 255, n & 255], d = c === "w" ? 255 : 0; return "rgb(" + v.map(function (x) { return Math.round(x + (d - x) * t); }).join(",") + ")"; }
   /* color del aro de cada clase (más vivo que el relleno, para leerse sobre vidrio oscuro) */
   var ARO = {sen: "#b79cff", s3: "#34d17a", hosp: "#34d17a", cli: "#5ee0a0", cons: "#a7e8c7", bom: "#ff6b5e", pol: "#6b9bff", der: "#f5a33a", exp: "#ff8a4c", inc: "#ff5d8f", col: "#9aa7b8", dre: "#2fc6dd", ind: "#f0b429", vie: "#2bd4d6", llu: "#6b97ff", fri: "#b197fc", cal: "#ff6fb0", gra: "#a3b1c6", nev: "#8fdcff", otr: "#a3b1c6", fle: "#2bd4d6", ola: "#3fb8f5"};
+  ARO.fue = "#ff922b"; ARO.seq = "#e0a63b"; ARO.bio = "#c084fc"; ARO.tra = "#fb7185"; ARO.sis = "#e879f9"; ARO.inu = "#38bdf8";
   function aro(k) { return ARO[k] || ICO[k].f; }
   /* dibuja un ícono en un contexto 2D (figura de 48 u con 6 u de margen): cuerpo de vidrio oscuro, brillo superior, aro de color con halo y glifo blanco */
   function pinta(g, k, s) {

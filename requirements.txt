@@ -12,3 +12,4 @@ scipy
 
 fastembed
 playwright
+scikit-learn

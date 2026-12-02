@@ -331,6 +331,15 @@ def main():
         log("Base unificada de eventos: " + _u)
     except Exception as ex:
         log("No se pudo actualizar la base unificada (se conserva la anterior): " + type(ex).__name__ + " " + str(ex)[:100])
+    try:  # motor único de hechos (aprendizaje automático): tipo y estado de cada nota, agrupación, triangulación y prioridad
+        import motor_hechos, notificar
+        log("Motor de hechos: " + motor_hechos.generar(DOCS))
+        def _correo_hechos(asunto, html_c, texto):
+            import correo as _c
+            return _c.enviar(asunto, html_c, texto, log=log)
+        log("Notificación de hechos: " + notificar.avisar_nuevos(DOCS, avisar, _correo_hechos, base_url(), log=log))
+    except Exception as ex:
+        log("No se pudo generar la lista de hechos (se conserva la anterior): " + type(ex).__name__ + " " + str(ex)[:160])
     try:
         import leer_textos
         log("Lectura de notas: " + leer_textos.actualizar(DOCS, log, geo=cargar_geo("geo.json")))
