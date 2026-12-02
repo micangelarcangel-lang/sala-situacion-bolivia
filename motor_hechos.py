@@ -61,10 +61,18 @@ def extranjero(texto):
     return bool(EXT.search(n)) and not BOL.search(n)
 
 
+# instituciones y términos propios de Bolivia: una nota sin lugar pero con estas marcas es nacional (p. ej. un reporte de Defensa Civil)
+INST = re.compile(r"\b(defensa civil|senamhi|sedes|sedeges|gobernaci[oó]n|alcald[ií]a|municipio|municipal|viceminist\w+|ministerio de|ministro de|abc|siniestros|uagrm|asamblea|gobierno|comunidad(es)?|el niño|nacional)\b")
+
+
 def _tiene_lugar(e):
-    if extranjero((e.get("titulo") or "")):
+    """Hecho en Bolivia: nombra un lugar o un departamento de Bolivia, o una institución boliviana; nunca un país o ciudad extranjeros."""
+    tit = e.get("titulo") or ""
+    if extranjero(tit):
         return False
-    return bool(e.get("departamentos")) or e.get("lat") is not None
+    if e.get("origen") == "reporte" or e.get("lugar") or BOL.search(C.norm(tit)):
+        return bool(e.get("departamentos")) or e.get("lat") is not None
+    return bool(e.get("departamentos")) and bool(INST.search(C.norm(tit)))
 
 
 def clasifica_eventos(eventos, preds):
