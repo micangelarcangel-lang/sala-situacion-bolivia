@@ -20,7 +20,7 @@ var HECHOS = (function () {
   function chip(t, c, tit) { return '<span class="hx-chip" style="--c:' + c + '"' + (tit ? ' title="' + esc(tit) + '"' : "") + ">" + t + "</span>"; }
   function css() {
     if (document.getElementById("hx-css")) return;
-    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261201a"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261201b"; document.head.appendChild(l);
   }
   function ico(k, px) { try { return window.MAPAZ && MAPAZ.ICO && MAPAZ.ICO[k] ? MAPAZ.ico(k, px) : ""; } catch (e) { return ""; } }
   function lugar(h) { var p = []; if (h.lu) p.push(h.lu); else if (h.d && h.d.length) p.push(h.d.join(", ") + " (departamento)"); return p.join(" · ") || "Bolivia"; }
@@ -124,8 +124,9 @@ var HECHOS = (function () {
   }
   function volar(k) { var h = porK(k); if (!h || !MAP) return; try { MAP.flyTo({center: [h.lo, h.la], zoom: Math.max(MAP.getZoom(), 8.5), duration: 900}); var c = MAP.getContainer(); c.scrollIntoView({behavior: "smooth", block: "center"}); } catch (e) { /* sin mapa */ } }
   function buscaMapa(n) {
+    if (window.HECHOS_SIN_CAPA) return;   // la página ya dibuja sus propios puntos de hechos
     var ms = []; try { ms = window.RVISTA && RVISTA.mapas ? RVISTA.mapas() : []; } catch (e) { ms = []; }
-    var m = ms.filter(function (x) { var id = x.getContainer().id || ""; return /Map$/.test(id) && !x.__hx; })[0];
+    var m = ms.filter(function (x) { var id = x.getContainer().id || ""; return /map$/i.test(id) && !x.__hx; })[0];
     if (m) { MAP = m; if (m.isStyleLoaded && m.isStyleLoaded()) poner(m); else { m.once("load", function () { poner(m); }); setTimeout(function () { poner(m); }, 4000); } return; }
     if (n < 60) setTimeout(function () { buscaMapa(n + 1); }, 500);
   }
@@ -134,8 +135,8 @@ var HECHOS = (function () {
     if (!tipo || tipo === "salud" || PUESTA) return; TIPO = tipo;
     var app = document.getElementById("app"); if (!app) return; PUESTA = true; css();
     var box = document.createElement("section"); box.className = "card hx"; box.id = "hxBox"; box.innerHTML = '<div class="hx-v">Cargando hechos…</div>';
-    var ref = app.querySelector(".cpul") || (app.querySelector("h1") && app.querySelector("h1").nextSibling) || app.firstChild;
-    app.insertBefore(box, ref);
+    var ref = app.querySelector(".cpul") || app.querySelector(".kpis") || app.querySelector(".card") || app.firstChild;   // antes de la primera fila de indicadores, donde esté
+    (ref && ref.parentNode ? ref.parentNode : app).insertBefore(box, ref && ref.parentNode ? ref : app.firstChild);
     fetch("hechos.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       DATA = d; render(); buscaMapa(0); setTimeout(capa, 600);
     }).catch(function () { box.innerHTML = '<div class="hx-v">La lista de hechos aún no está disponible: se genera en la próxima actualización automática.</div>'; });
