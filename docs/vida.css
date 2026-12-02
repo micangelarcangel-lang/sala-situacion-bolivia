@@ -535,3 +535,42 @@ html{overflow-x:clip}
 :root[data-theme=light][data-estilo] body svg{filter:none!important}
 /* Las tarjetas de amenaza conservan deliberadamente su color categórico. */
 :root[data-theme=light][data-estilo] body .tipo{filter:none!important}
+
+
+/* ===== Acabado visual final: fondo ambiental visible y tipografía legible ===== */
+:root[data-theme=light]{
+ background:#bdc9c2!important;
+ --bg:#bdc9c2!important;--card:#d5ddd7!important;--ink:#263b40!important;
+ --mut:#4d6262!important;--line:#aab9b1!important;--soft:#cbd5ce!important;
+}
+:root[data-theme=light] html{background:#bdc9c2!important}
+:root[data-theme=light] body{background:transparent!important;color:#263b40!important}
+:root[data-theme=light] #fondo{
+ opacity:.84!important;mix-blend-mode:normal!important;
+}
+/* Las escenas de amenaza tienen que leerse con su paleta categórica, no con texto oscuro. */
+:root[data-theme=light] body .tipo,
+:root[data-theme=light] body .tipo h2,
+:root[data-theme=light] body .tipo h3,
+:root[data-theme=light] body .tipo .tipo-t,
+:root[data-theme=light] body .tipo .cap,
+:root[data-theme=light] body .tipo p,
+:root[data-theme=light] body .tipo small,
+:root[data-theme=light] body .tipo .tipo-go{
+ color:#f6fafc!important;text-shadow:0 1px 2px rgba(8,24,34,.28);
+}
+:root[data-theme=light] body .tipo .tipo-t{font-weight:800}
+:root[data-theme=light] body .tipo .tipo-go{background:rgba(8,24,34,.3)!important;border-color:rgba(255,255,255,.34)!important}
+:root[data-theme=light] body .sec-t,
+:root[data-theme=light] body .seccion .sec-t,
+:root[data-theme=light] body .sec-t small{
+ color:#263b40!important;text-shadow:none!important;
+}
+:root[data-theme=light] body .hp-eye,
+:root[data-theme=light] body .hp-ln,
+:root[data-theme=light] body .cmd .cap{color:#3c5558!important}
+:root[data-theme=light] body .cmd .hp,
+:root[data-theme=light] body .cmd .terr{
+ background:rgba(213,221,215,.94)!important;
+ border-color:#aab9b1!important;
+}
