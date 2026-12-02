@@ -11,7 +11,7 @@ var HECHOS = (function () {
   var CFT = {"confirmado": "Reporte oficial, o varios medios más una fuente independiente (aviso oficial, sensor, satélite o modelo), o muchos medios.",
              "probable": "Varios medios, o una fuente independiente, o impacto informado.", "sin corroborar": "Un solo medio y ninguna otra fuente por ahora."};
   var NIVC = {"Roja": "#d7263d", "Naranja": "#f26a1b", "Amarilla": "#f5b700", "Verde": "#1b8a4e"};
-  var DATA = null, TIPO = "", MAP = null, ST = {per: 14, cf: "pc", todos: false, mapa: true}, VIS = [], PUESTA = false;
+  var DATA = null, TIPO = "", MAP = null, ST = {per: 14, cf: "pc", todos: true, mapa: true, lista: false}, VIS = [], PUESTA = false;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function dec(t) { var x = document.createElement("textarea"); x.innerHTML = String(t || ""); return x.value.replace(/ /g, " ").replace(/\s+/g, " ").trim(); }
   function hace(ms) { var h = (Date.now() - ms) / 36e5; return h < 1 ? "hace menos de 1 h" : h < 48 ? "hace " + Math.round(h) + " h" : "hace " + Math.round(h / 24) + " días"; }
@@ -20,7 +20,7 @@ var HECHOS = (function () {
   function chip(t, c, tit) { return '<span class="hx-chip" style="--c:' + c + '"' + (tit ? ' title="' + esc(tit) + '"' : "") + ">" + t + "</span>"; }
   function css() {
     if (document.getElementById("hx-css")) return;
-    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261201b"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261202a"; document.head.appendChild(l);
   }
   function ico(k, px) { try { return window.MAPAZ && MAPAZ.ICO && MAPAZ.ICO[k] ? MAPAZ.ico(k, px) : ""; } catch (e) { return ""; } }
   function lugar(h) { var p = []; if (h.lu) p.push(h.lu); else if (h.d && h.d.length) p.push(h.d.join(", ") + " (departamento)"); return p.join(" · ") || "Bolivia"; }
@@ -71,22 +71,29 @@ var HECHOS = (function () {
     return '<div class="hx-f">Detectado por un clasificador de aprendizaje automático entrenado con ' + (m.entrenamiento && m.entrenamiento.gold != null ? fmt(m.entrenamiento.gold + (m.entrenamiento.correcciones || 0)) : "cientos de") + ' titulares revisados' +
       (t != null ? " (acierta el tipo en " + Math.round(t * 100) + " % y el estado en " + Math.round((e || 0) * 100) + " % en validación cruzada)" : "") + '. Información preliminar de prensa y fuentes abiertas: el nivel es estimado y la ubicación es la del lugar nombrado en la nota. Actualizado ' + hace(DATA.generado) + '.</div>';
   }
+  function pastilla(h) {
+    var c = CFC[h.cf] || "#6b7a90", im = impacto(h);
+    return '<button type="button" class="hx-p" data-k="' + esc(h.k) + '" style="--c:' + c + '" title="' + esc(dec(h.ti) + " — " + h.cf) + '"><span class="hx-ic">' + ico(h.ic, 24) + '</span><span class="hx-pt"><b>' + esc(h.lu || (h.d && h.d[0]) || "Bolivia") + '</b><small>' +
+      hace(h.tu).replace("hace ", "") + (im.length ? " · " + esc(im[0]) : "") + "</small></span></button>";
+  }
   function render() {
     var box = document.getElementById("hxBox"); if (!box || !DATA) return;
     VIS = filtra().sort(function (a, b) { return b.pr - a.pr || b.tu - a.tu; });
-    var mostrar = ST.todos ? VIS : VIS.slice(0, 6);
-    box.innerHTML = '<div class="hx-h"><h3>Hechos en curso · ' + (NOMT[TIPO] || "") + '</h3><span class="hx-n">' + VIS.length + (VIS.length === 1 ? " hecho" : " hechos") + ' en los últimos ' + ST.per + ' días</span>' +
+    var nc = VIS.filter(function (h) { return h.cf === "confirmado"; }).length, np = VIS.filter(function (h) { return h.cf === "probable"; }).length;
+    var lista = ST.lista ? VIS : [];
+    box.className = "card hx" + (ST.lista ? " hx-abierta" : "");
+    box.innerHTML = '<div class="hx-h"><span class="hx-tt">' + ico(VIS[0] ? VIS[0].ic : "otr", 20) + ' Hechos en curso · ' + (NOMT[TIPO] || "") + '</span><span class="hx-n"><b>' + VIS.length + '</b> en ' + ST.per + ' días · <span style="color:' + CFC.confirmado + '">' + nc + ' confirmados</span> · <span style="color:' + CFC.probable + '">' + np + ' probables</span></span>' +
       '<div class="hx-ctl"><label>Período <select id="hxPer">' + [7, 14, 30].map(function (d) { return '<option value="' + d + '"' + (d === ST.per ? " selected" : "") + ">" + d + " días</option>"; }).join("") + '</select></label>' +
-      '<label>Mostrar <select id="hxCf"><option value="pc"' + (ST.cf === "pc" ? " selected" : "") + '>Confirmados y probables</option><option value="c"' + (ST.cf === "c" ? " selected" : "") + '>Solo confirmados</option><option value="t"' + (ST.cf === "t" ? " selected" : "") + '>Todos (incluye sin corroborar)</option></select></label>' +
-      '<label class="hx-sw"><input type="checkbox" id="hxMapa"' + (ST.mapa ? " checked" : "") + '> En el mapa</label></div></div>' +
-      '<div class="hx-s">Hechos que ya ocurrieron o están ocurriendo, ordenados por prioridad. No incluye alertas, pronósticos, acciones de prevención ni notas informativas.</div>' +
-      (mostrar.length ? '<ul class="hx-l">' + mostrar.map(fila).join("") + "</ul>" : '<div class="hx-v">No hay hechos de este tipo con este filtro en el período. Pruebe «Todos» o un período más largo.</div>') +
-      (VIS.length > 6 ? '<button type="button" class="hx-mas" id="hxMas">' + (ST.todos ? "Ver menos" : "Ver los " + VIS.length + " hechos") + "</button>" : "") + revisar() + pie();
+      '<label>Mostrar <select id="hxCf"><option value="pc"' + (ST.cf === "pc" ? " selected" : "") + '>Confirmados y probables</option><option value="c"' + (ST.cf === "c" ? " selected" : "") + '>Solo confirmados</option><option value="t"' + (ST.cf === "t" ? " selected" : "") + '>Todos</option></select></label>' +
+      '<label class="hx-sw"><input type="checkbox" id="hxMapa"' + (ST.mapa ? " checked" : "") + '> En el mapa</label><button type="button" class="hx-mas" id="hxLista">' + (ST.lista ? "Ocultar detalle" : "Ver detalle") + '</button></div></div>' +
+      (VIS.length ? '<div class="hx-tira">' + VIS.slice(0, 14).map(pastilla).join("") + "</div>" : '<div class="hx-v">Sin hechos de este tipo con este filtro. Pruebe «Todos» o un período más largo.</div>') +
+      (ST.lista ? '<div class="hx-det"><ul class="hx-l">' + lista.map(fila).join("") + "</ul>" + revisar() + pie() + "</div>" : "");
     var $ = function (i) { return document.getElementById(i); };
     $("hxPer").onchange = function () { ST.per = +this.value; render(); capa(); };
     $("hxCf").onchange = function () { ST.cf = this.value; render(); capa(); };
     $("hxMapa").onchange = function () { ST.mapa = this.checked; vis(); };
-    if ($("hxMas")) $("hxMas").onclick = function () { ST.todos = !ST.todos; render(); };
+    $("hxLista").onclick = function () { ST.lista = !ST.lista; render(); };
+    [].forEach.call(box.querySelectorAll(".hx-p"), function (b) { b.onclick = function () { if (MAP) volar(b.dataset.k); else { ST.lista = true; render(); resalta(b.dataset.k); } }; });
     [].forEach.call(box.querySelectorAll(".hx-ver"), function (b) { b.onclick = function () { volar(b.dataset.k); }; });
   }
 
@@ -135,8 +142,10 @@ var HECHOS = (function () {
     if (!tipo || tipo === "salud" || PUESTA) return; TIPO = tipo;
     var app = document.getElementById("app"); if (!app) return; PUESTA = true; css();
     var box = document.createElement("section"); box.className = "card hx"; box.id = "hxBox"; box.innerHTML = '<div class="hx-v">Cargando hechos…</div>';
-    var ref = app.querySelector(".cpul") || app.querySelector(".kpis") || app.querySelector(".card") || app.firstChild;   // antes de la primera fila de indicadores, donde esté
-    (ref && ref.parentNode ? ref.parentNode : app).insertBefore(box, ref && ref.parentNode ? ref : app.firstChild);
+    /* franja delgada justo debajo de las tarjetas de indicadores y antes del mapa: el mapa y los gráficos siguen siendo lo primero que se ve */
+    var cp = app.querySelector(".cpul") || app.querySelector(".kpis"), mp = app.querySelector('[id$="Map"],[id$="map"]'), top = cp || mp;
+    while (top && top.parentNode !== app) top = top.parentNode;       // bloque de primer nivel que contiene los indicadores (o el mapa)
+    app.insertBefore(box, top ? (cp ? top.nextSibling : top) : app.firstChild);
     fetch("hechos.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       DATA = d; render(); buscaMapa(0); setTimeout(capa, 600);
     }).catch(function () { box.innerHTML = '<div class="hx-v">La lista de hechos aún no está disponible: se genera en la próxima actualización automática.</div>'; });
