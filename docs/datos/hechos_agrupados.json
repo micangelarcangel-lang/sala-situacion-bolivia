@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:1dvvi29",
+  "fecha_hora_local": "2026-12-03 19:29",
+  "ts_ms": 1796340588000,
+  "titulo": "ABC habilita un carril en la ruta nueva Cochabamba–Santa Cruz tras deslizamiento - Red Uno",
+  "tipo_amenaza": "geológica",
+  "nivel_num": 0,
+  "nivel_preliminar": "verde",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 9,
+  "fuentes": "ABI - Agencia Boliviana de Información; El Deber; El Mundo Bolivia; El Potosí; La Voz de Tarija; Red Uno; eju.tv; unitel.bo",
+  "lat": -17.39,
+  "lon": -66.16,
+  "lugar": "Cochabamba, Cochabamba",
+  "departamento": "Cochabamba",
+  "municipio": "Cochabamba",
+  "enlaces": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONUlwMTVYYllqYVJ2bU9DSmVFdmhiMzFCNk9tN2QzMGpoeEI1OVduRGpJRkFxZmpTOVc3TjY0Wkx2UkxOWllqRnRMalA0NUxtYWtnelRnNWlBZzR0S3VrYWxuVl9LeTVRb2Y4WnY4UDJZMHBHV1FCLXB6a1F2ejRjc0NOc2R5NWVzU0VIdXhtZ3FXRkh5U19FNEJHbll6MEFlM3pfZ1Y5MTZVSXBMZUVObEMybEZZZC0tdExmM2FWbTAyQ29SQWF3QQ?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxPT19kNFhHMmNQWGI4WEdSU0xPWGdiRU1kYVlIcWw4RElpUUI1RFZOVkh2VC1ONW1YbXRkQk94T2ZGTVZ1bVZaZmpuWHQ5TDA5QktUVE1QMlF1UFVQRGRMRk1GNDlKWVdsU3FKdHBaRkdFcWpFcWhJejc4a3Vfb0lGdE1ZYm1RSUUxLTZkTEY3MkE2b0t0YmJpNlVtZTFkaVF5T2VkNEItUW1NcFJheGk2V01DRQ?oc=5 | https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdTlzRnZkaG9uZHJFa0tpaTdiVld6cWFHd1RqZmxHTEZ1b2hFdkJFNkZRXzhmRnI1NWJjV0YzMXdtNEN2QUlBSXdDNXN1OHA5ZFhtd0VlTW1NOEptMHJTUTIyMEhTQUZ5RlBPRlBYQ2RGNGxPd0NadWdWTVk0WTh4MURZN1l1R1FjQ3NncVBuNUVyUXV4TG16VjI3MjFKUXhJMWh4bVRGcFpNQQ?oc=5"
+ },
+ {
   "hecho_id": "noticia:17srgjw",
   "fecha_hora_local": "2026-12-03 17:47",
   "ts_ms": 1796334448000,
@@ -590,14 +610,14 @@
   "fallecidos_max": 0,
   "heridos_max": 0,
   "cifras_discrepantes": "no",
-  "n_notas": 8,
-  "fuentes": "El Deber; El Diario - Bolivia; El Mundo Bolivia; Los Tiempos; Red Uno",
+  "n_notas": 5,
+  "fuentes": "El Deber; El Diario - Bolivia; Los Tiempos; Red Uno",
   "lat": -17.781,
   "lon": -63.139,
   "lugar": "Santa Cruz, Santa Cruz",
   "departamento": "Santa Cruz",
   "municipio": "Santa Cruz de la Sierra",
-  "enlaces": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNG83MlJKUVJVUjdZRDhudGRUNVR5VTRUMkV1aDM5YWYyRmlna1VlT2ZLOFlTbWRSSnNLWHV5YU1DSmJvTlI2TmZuZEtfWk5Vem82Wm9qN0FIajBhMmNUMThBRFhSamd5U0gyUmtDbWVwY2FnNWJVSEx0UFdmUVVSNThOWjJFb2FmLUlSS2xKWmJuZUZkZzBPX1M5VWFfQl9YWEJjb3MxRUl2LVdxVlpsUy1MV0t0SnVMSWQtRnVuUUVCVm42OHc?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxPT19kNFhHMmNQWGI4WEdSU0xPWGdiRU1kYVlIcWw4RElpUUI1RFZOVkh2VC1ONW1YbXRkQk94T2ZGTVZ1bVZaZmpuWHQ5TDA5QktUVE1QMlF1UFVQRGRMRk1GNDlKWVdsU3FKdHBaRkdFcWpFcWhJejc4a3Vfb0lGdE1ZYm1RSUUxLTZkTEY3MkE2b0t0YmJpNlVtZTFkaVF5T2VkNEItUW1NcFJheGk2V01DRQ?oc=5 | https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdTlzRnZkaG9uZHJFa0tpaTdiVld6cWFHd1RqZmxHTEZ1b2hFdkJFNkZRXzhmRnI1NWJjV0YzMXdtNEN2QUlBSXdDNXN1OHA5ZFhtd0VlTW1NOEptMHJTUTIyMEhTQUZ5RlBPRlBYQ2RGNGxPd0NadWdWTVk0WTh4MURZN1l1R1FjQ3NncVBuNUVyUXV4TG16VjI3MjFKUXhJMWh4bVRGcFpNQQ?oc=5"
+  "enlaces": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPNG83MlJKUVJVUjdZRDhudGRUNVR5VTRUMkV1aDM5YWYyRmlna1VlT2ZLOFlTbWRSSnNLWHV5YU1DSmJvTlI2TmZuZEtfWk5Vem82Wm9qN0FIajBhMmNUMThBRFhSamd5U0gyUmtDbWVwY2FnNWJVSEx0UFdmUVVSNThOWjJFb2FmLUlSS2xKWmJuZUZkZzBPX1M5VWFfQl9YWEJjb3MxRUl2LVdxVlpsUy1MV0t0SnVMSWQtRnVuUUVCVm42OHc?oc=5 | https://news.google.com/rss/articles/CBMixAFBVV95cUxPZ0dhM1FfNTdlaVcxLUg3UUhCY1JZNzZCX0tERWdSTVpsV2JZMVVFN3pjLTIyVnN1cFJVcXlVN2t2TkpBQkkyUXB4UzByM25leUk0Y1J3TlJIMXJla21ESzU1LW5mVm5NMTh0WDd5RGN4ZmpjZGVSeFZZTHFRcFEweUYxLXktT2g2RUhsZUVmczZyWEVvREpCbk1RajhfUndJTENwcFhoVktuc2JsUjlyc3d2d0RzeUFncmxoVFd1bDMtaFpK?oc=5 | https://news.google.com/rss/articles/CBMitgFBVV95cUxNT29PVW9IYVhUbmFWUEZ6UEpVTldmN0M2UjQ2d1J2OEFoLVFrZjZTeVVGLWI4VXJ3U0JWZUtlbU1IeUkzTHVLalo5ZjlRNWxteUUxODc0S3E5eXJyTDYzMlVuU3FuLXR6ZkVtaWtFRGJVS1JZc2M1V0hHdEdEa09rSldTS09OS20ycXF6QXFIUUlCVG83SENVZnAwemktU2JVcjQtRmdOVGN2cDBSNXdSOXZYZlJtZw?oc=5"
  },
  {
   "hecho_id": "clima:Trinidad:2026-12-03:lluvia:1",
@@ -4038,26 +4058,6 @@
   "departamento": "Cochabamba",
   "municipio": "Cochabamba",
   "enlaces": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNNC1WU1dVcURFVFVvUWNzWm1NSnV5eU5yeVFXZ2FjT2Z6d3RPTkRQVzllRmg5SEZnV1pxYnNJei1uUXpyelNQOUtIZVdMTHAyclFBblZvdGktcG5ISkpxSldwNEhuRHlhb0t5eTU0NHhNTVpzTmV6a1RJaWM5RmNMUHp0N1FPMlZzel9uZmREMVI3Q3RRZ2NMeUxPd1F4UmNnc3FaZEVHblNEYVctUHdud2RURGRJbVZyVzUxS1FndGN6dDRxMHdLYUxTa0d0MThDdlNBSHEzVnJucFRnb3pnM1dFX1BJaEMzSEJNS9IB7AFBVV95cUxNNC1WU1dVcURFVFVvUWNzWm1NSnV5eU5yeVFXZ2FjT2Z6d3RPTkRQVzllRmg5SEZnV1pxYnNJei1uUXpyelNQOUtIZVdMTHAyclFBblZvdGktcG5ISkpxSldwNEhuRHlhb0t5eTU0NHhNTVpzTmV6a1RJaWM5RmNMUHp0N1FPMlZzel9uZmREMVI3Q3RRZ2NMeUxPd1F4UmNnc3FaZEVHblNEYVctUHdud2RURGRJbVZyVzUxS1FndGN6dDRxMHdLYUxTa0d0MThDdlNBSHEzVnJucFRnb3pnM1dFX1BJaEMzSEJNSw?oc=5"
- },
- {
-  "hecho_id": "noticia:1sozb4b",
-  "fecha_hora_local": "2026-11-20 08:53",
-  "ts_ms": 1795179212000,
-  "titulo": "Mazamorra y deslizamientos provocan atasco vehicular en la ruta Cochabamba–Santa Cruz - unitel.bo",
-  "tipo_amenaza": "geológica",
-  "nivel_num": 0,
-  "nivel_preliminar": "verde",
-  "fallecidos_max": 0,
-  "heridos_max": 0,
-  "cifras_discrepantes": "no",
-  "n_notas": 1,
-  "fuentes": "unitel.bo",
-  "lat": -17.39,
-  "lon": -66.16,
-  "lugar": "Cochabamba, Cochabamba",
-  "departamento": "Cochabamba",
-  "municipio": "Cochabamba",
-  "enlaces": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNTUZkZTBHYnliX05oVER0aWZybHkyZEg1XzhNUkQyRDVaci1ITHkxUENxMXRleE1FSkM2R3JpM1VmSVJrcEhaNUZmaDVSbnp4eFpGSE9UZTJJdkEyNGtROWNoYzAyenpsSUNhbDhYQWpERFRPMjJlRzhmTDljYWNPMnYwdGNMZDJONmlZNjRadG0zNjZ0dVBWY3dyNzJSM0dyUzJmOUV0R0RKVEpRa0pBRWR6MjRSUEg3Xy0zRVZqSDZkbDdOc2RKX3FYNkc?oc=5"
  },
  {
   "hecho_id": "gdacs:WF1033977:0",
@@ -8358,26 +8358,6 @@
   "departamento": "Chuquisaca",
   "municipio": "Sucre",
   "enlaces": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNLVJYQVpuTTY3TXlSRWpUOV9vc2NEQkU0VkllNkdCeHpLdmhtc2liTEtJSGdrVmpnb3JuOUFVUERZYUlOZmhvOUg4ZFBEdXJOcHRPWWQ5c2Z1ajUzVUlEeGxKZDlpN1RGTlpLYXpwYk1YYjV0YV9NMzdBRzVIdFFqZGpfSDBlcGdpNUFXQlRpRzVsSzI1eHRSeUgyT0E?oc=5"
- },
- {
-  "hecho_id": "noticia:1961tuh",
-  "fecha_hora_local": "2026-11-03 11:00",
-  "ts_ms": 1793718005000,
-  "titulo": "Santa Cruz: ABC moviliza maquinaria para despejar deslizamiento en la ruta La Angostura – Bermejo - ABI - Agencia Boliviana de Información",
-  "tipo_amenaza": "geológica",
-  "nivel_num": 0,
-  "nivel_preliminar": "verde",
-  "fallecidos_max": 0,
-  "heridos_max": 0,
-  "cifras_discrepantes": "no",
-  "n_notas": 4,
-  "fuentes": "ABI - Agencia Boliviana de Información; El Potosí; La Voz de Tarija; eju.tv",
-  "lat": -17.781,
-  "lon": -63.139,
-  "lugar": "Santa Cruz, Santa Cruz",
-  "departamento": "Santa Cruz",
-  "municipio": "Santa Cruz de la Sierra",
-  "enlaces": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNaFlPZS0zcEg2M2RXVElKUmZreG4zN0JiSHJYc0NpQlUwYUhxMHdXSGhxR29HWTM5d1JSbUFMQThEU3JTaVVxV0F6a0cwRkwwQUFmSGhCVk9kbldVWTN2UmNSd0FIUElNbjFteGM4QmFKXzVsUlFfOHF2SjRDVDF6VXBQWXZ5TktQTlNlbWl2Qlh1MGRoNGRlZUVKNkJnQ1lsMHluLXhlNW14VUFubDJZ?oc=5 | https://news.google.com/rss/articles/CBMizAFBVV95cUxPdnVHRnJQVHBlX2VXdXFLMFZYX3JvN09OazV0eGY3eEJrVzJEZE1aa0VwWjNzLUpSMkRlZHZycVRra0dDZ25jcVVjZmtkaGR3VmtUTDB5M3ZNU3N3WHdWV3dBcE5VSW1vRmJON3dvbVV2UEVRX2ZWc2xKaFU5cUNfY2lvQXdlM3E5cnA5SjYwc2dVMDZOQUpSZFVUZnhzQ3VjdURlbjA5WDFoUnNXVlZyb1pETGI3dHBFQWdPYW1wVm43NE5nZWFwT0t2Mmo?oc=5 | https://news.google.com/rss/articles/CBMi1AFBVV95cUxQRVFIX2lBdTBqUVBWeFhuOWFNYkNWeFAwODkyS1RySjlCeWRjdjNQWVJFZWRHenBLZEdEVko0NVZGMjVhLWVDeThXYm1kVk1ZbHFvNkp1OXBfWTRrb0pTMk1vQXMyZlFzMWdrc0o5dnBoSG5TaTYwdHBfN0NWcjB6ZzE5SUhNeFRHTEVKYVZaQnF3eExxVU03bkdPRGxMYXJuU0FyTThRSS1lTkl4VnBqSHVqTEtUT2wxRndsX3ZTTHJHc1FGcDNZUm45Ql9EdzR5WDRxdg?oc=5"
  },
  {
   "hecho_id": "noticia:9wt63u",
