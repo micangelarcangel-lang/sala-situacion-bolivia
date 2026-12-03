@@ -139,7 +139,7 @@ var HECHOS = (function () {
   }
 
   function montar(tipo) {
-    if (!tipo || tipo === "salud" || PUESTA) return; TIPO = tipo;
+    if (!tipo || tipo === "salud" || PUESTA || window.HECHOS_SIN_PANEL) return; TIPO = tipo;
     var app = document.getElementById("app"); if (!app) return; PUESTA = true; css();
     var box = document.createElement("section"); box.className = "card hx"; box.id = "hxBox"; box.innerHTML = '<div class="hx-v">Cargando hechos…</div>';
     /* franja delgada justo debajo de las tarjetas de indicadores y antes del mapa: el mapa y los gráficos siguen siendo lo primero que se ve */

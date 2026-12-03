@@ -7,7 +7,7 @@
    · La ubicación es la del municipio o departamento nombrado en el titular, no el punto exacto: por eso no se calcula población expuesta.
    Mapa: íconos por tipo (forma propia) con tamaño según víctimas, o hechos por departamento; contexto a pedido; datos solo al pasar el cursor. */
 var TEC = (function () {
-  var S = SALA, X = S2, M = MAPAZ, A, T, D, map = null, PN = null, LG = {d: "", m: ""}, SEL = null, HE = [], DESC = {}, NREV = 0;
+  var S = SALA, X = S2, M = MAPAZ, A, T, D, map = null, PN = null, LG = {d: "", m: ""}, SEL = null, HE = [], MOD = null, NREV = 0;
   var DIA = 864e5, NOW = Date.now();
   var st = {v: "hechos", tipo: "", per: 30, pob: false, sal: false, eme: false};
   var TIPOS = [
@@ -17,18 +17,9 @@ var TEC = (function () {
     ["col", "Colapso de estructura", /colaps|se derrumb|se desplom|desplom|cae (el|un|una) (puente|muro|techo|edificio|losa)|puente.{0,20}(cae|colaps)|sufre (un )?derrumbe|(edificio|construcci[oó]n|obra).{0,40}derrumbe/i],
     ["dre", "Derrame o contaminación", /derrame|fuga de (petr|combustible|crudo|amon|cloro|qu[ií]mic)|relaves?|vertido|cianuro|mercurio|contamina\w+ (del|de|el|la) (r[ií]o|agua|suelo|lago|laguna)|(r[ií]o|agua|suelo|lago).{0,30}contamina/i]
   ];
+  var CFT = {"confirmado": "Confirmado", "probable": "Probable", "sin corroborar": "Sin corroborar"}, CFC = {"confirmado": "#2e9e5b", "probable": "#e08a00", "sin corroborar": "#7b8794"};
   var TN = {}; TIPOS.forEach(function (t) { TN[t[0]] = t[1]; });
   var COL = {exp: "#ff8a4c", inc: "#ff5d8f", col: "#9aa7b8", dre: "#2fc6dd", ind: "#f0b429"};
-  var RX_EXT = /\b(bangkok|tailandia|riad|arabia|el cairo|egipto|nigeria|pakist[aá]n|india|china|rusia|ucrania|gaza|israel|ir[aá]n|irak|siria|l[ií]bano|beirut|turqu[ií]a|m[eé]xico|argentina|chile|per[uú]|brasil|colombia|cali|medell[ií]n|venezuela|ecuador|paraguay|uruguay|cuba|estados unidos|ee\.? ?uu|nueva york|wall street|texas|california|espa[nñ]a|madrid|francia|par[ií]s|londres|reino unido|alemania|italia|jap[oó]n|tokio|corea|filipinas|indonesia|hong kong|sud[aá]frica|kenia|etiop[ií]a|congo|bangladesh|nepal|afganist[aá]n|australia|canad[aá]|lima|buenos aires|s[aã]o paulo|bogot[aá]|caracas|quito|mosc[uú]|kiev|teher[aá]n|nueva delhi|dubai|catar|kuwait|yemen|libia|sud[aá]n|gran breta[nñ]a|europa|asia|[aá]frica|benito ju[aá]rez)\b/i;
-  /* topónimos bolivianos que en realidad son de otro país (México, Puerto Rico, España…): se descartan aunque el titular contenga «Potosí», «Santa Cruz» o «San Juan» */
-  var RX_FALSO = /san luis potos[ií]|viejo san juan|puerto rico|\bcdmx\b|ciudad de m[eé]xico|alcald[ií]a benito|santa cruz atoyac|santa cruz de tenerife|santa cruz de la palma|la paz,? (baja california|b\.?c\.?s)|sucre,? (colombia|venezuela)/i;
-  var RX_BOL = /bolivia|la paz|santa cruz|cochabamba|oruro|potos[ií]|sucre|tarija|\bbeni\b|pando|el alto|trinidad|cobija|montero|quillacollo|sacaba|viacha|huanuni|yacuiba|chuquisaca|villaz[oó]n|riberalta|guayaramer[ií]n|warnes|cotoca|achocalla|caranavi|yungas|chapare|ypfb|fancesa|\bcre\b|cifabol|\bifa\b|comibol|ajam|misicuni|cercado|aiquile|sak.a churu|\bende\b/i;
-  var RX_ESTRUCT = /edificio|mercado|\bmall\b|tienda|vivienda|\bcasas?\b|f[aá]brica|galp[oó]n|dep[oó]sito|almac[eé]n|planta|surtidor|estaci[oó]n de servicio|gasolinera|hospital|colegio|unidad educativa|restaurante|discoteca|local comercial|importadora|taller|cl[ií]nica|hotel|oficina|bodega|inmueble|supermercado|\bcine\b|terminal|cisterna|tanque|refiner[ií]a|ypfb|\bminas?\b|cooperativa|aserradero|ingenio|garrafas/i;
-  var RX_NO_INC = /forestal|chaqueo|\bquemas?\b|quema de|pastizal|bosque|\bmonte\b|\bchaco\b|focos? de calor|parque|reserva|selva|chiquitan/i;
-  var RX_NO = /explosivos?\b(?!.*explosi[oó]n)|dinamita|marcha|bloqueo|detenid|aprehend|incaut|amenaza|supuesto explosivo|simulacro|colapso (energ|econ|del sistema|vial|sanitario|financ|pol[ií]tic|hospitalari|de la salud)|rumbo al colapso|qu[eé] es\b|c[oó]mo (evitar|prevenir|actuar)|consejos|ense[nñ]an|falencias|seguridad contra incendios|prevenci[oó]n|rese[nñ]a|pel[ií]cula|a (casi )?(dos|tres|cuatro|\d+) meses|resarcimiento|reconstruir|reparar|destinan|migratoria|encomienda|explotaci[oó]n (minera|ilegal|sexual|de oro)|precio del|government take|inseguridad|nadie frena|necesita una nueva oportunidad|lucha por salvar|decomis|ilegalmente|as[ií] puedes|puedes identificar|medidas de seguridad|interpelaci[oó]n|alerta de colapso|a m[aá]s de (dos|tres|cuatro|\d+) meses|visita (la )?zona|declara duelo|duelo nacional|nuevos estudios|para descartar|solicitan? informe/i;
-  var RX_TRANS = /accidente de tr[aá]nsito|choque|colisi[oó]n|vuelco|volc[oó]|embarranc|atropell|minib[uú]s|\bbus\b|motociclista/i;
-  var STOP = /^(para|desde|hasta|sobre|entre|tras|este|esta|estos|estas|como|donde|cuando|segun|deja|dejo|dejan|tiene|tienen|habia|hubo|haber|ante|contra|todo|toda|ayer|hoy|nueva|nuevo|santa|cruz|paz|bolivia|incendio|explosion|colapso|derrame|accidente|noticias|video|fotos|imagenes|ultimo|ultima)$/;
-
   function $(i) { return document.getElementById(i); }
   function esc(s) { return S.esc(s == null ? "" : String(s)); }
   function fmt(n, d) { return n == null ? "—" : (d ? Number(n).toFixed(d).replace(".", ",") : Math.round(n).toLocaleString("es-BO")); }
@@ -41,73 +32,23 @@ var TEC = (function () {
   function ahora(ms) { var h = (NOW - ms) / 36e5; return h < 1 ? "hace menos de 1 h" : h < 48 ? "hace " + Math.round(h) + " h" : "hace " + Math.round(h / 24) + " días"; }
   function fch(ms) { return S.diaKey(ms).slice(8, 10) + "/" + S.diaKey(ms).slice(5, 7); }
 
-  /* ---------- clasificación y agrupación de notas ---------- */
-  function clasifica(e) {
-    var ti = e.titulo || "";
-    if (RX_FALSO.test(ti + " " + (e.detalle || ""))) return {k: null, m: "otro país"};
-    if (RX_NO.test(ti)) return {k: null, m: "explicativa o sin hecho"};
-    if (RX_EXT.test(ti) && !RX_BOL.test(ti)) return {k: null, m: "otro país"};
-    for (var i = 0; i < TIPOS.length; i++) if (TIPOS[i][2].test(ti)) {
-      var k = TIPOS[i][0];
-      if (k === "inc" && (RX_NO_INC.test(ti) || !RX_ESTRUCT.test(ti) || RX_TRANS.test(ti))) continue;
-      if (k === "col" && /derrumbe|deslizamiento|carretera|camino|hundimiento/i.test(ti) && !/puente|edificio|muro|plataforma|losa|techo|vivienda|relleno|escenario/i.test(ti)) continue;
-      if (k === "exp" && RX_TRANS.test(ti) && !/gas|cisterna|combust/i.test(ti)) continue;
-      return {k: k};
-    }
-    return {k: null, m: "sin hecho"};
-  }
-  /* palabras sueltas muy comunes que no identifican un hecho (para no juntar hechos distintos) */
-  var GEN = /^(personas?|trabajadores|trabajadoras|afectados|heridos|fallecidos?|vivienda|viviendas|edificio|edificios|explosion|explosiones|incendio|incendios|colapso|derrame|ciudad|departamento|municipio|cochabamba|potosi|oruro|tarija|sucre|chuquisaca|bolivia|reportan|bomberos|policia|momento|danos?|materiales|cuantiosos|graves|lesiones|quemaduras|hospital|dejan|causa|provoca|provocan|mercurio|petroleo|gasolina|combustible|cianuro|familias|vecinos|informe|accidente|accidentes|mineros|empresa|segun|luego|despues|primera|ultimo|ultima|segundo|incendia|explota|colapsa|derrumbe)$/;
-  function largos(a, b) { var n = 0; Object.keys(a).forEach(function (k) { if (b[k] && k.length >= 8 && !GEN.test(k)) n++; }); return n; }
-  /* topónimos ambiguos: el motor toma el nombre de un municipio pequeño cuando el titular habla de un lugar más conocido */
-  function corr(e) {
-    var t = (e.titulo || "") + " " + (e.detalle || "");
-    if (/calacoto/i.test(t) && /edificio|obra|construcci|muro|grupo financiero|torre|zona sur|\bav\.|avenida|calle/i.test(t)) return {lat: -16.5395, lon: -68.0817, d: "La Paz"};
-    if (/bol[ií]var/i.test(t) && /cuartel|regimiento|batall[oó]n/i.test(t)) return {lat: -16.6517, lon: -68.2967, d: "La Paz"};
-    return null;
-  }
-  function tokens(t) { var o = {}; norm(t).replace(/[^a-z0-9ñ ]/g, " ").split(/\s+/).forEach(function (w) { if (w.length >= 4 && !STOP.test(w)) o[w] = 1; }); return o; }
-  function compartidos(a, b) { var n = 0; Object.keys(a).forEach(function (k) { if (b[k]) n++; }); return n; }
-  function prep() {
-    var cand = (D.ev || []).filter(function (e) { return e.origen === "prensa" && (e.categoria === "tecnológica" || e.categoria === "antropogénica" || e.categoria === "otra" || e.categoria === "biológica" || e.categoria === "meteorológica" || e.categoria === "geológica"); });
-    var C = [], dd = {"otro país": 0, "explicativa o sin hecho": 0, "sin vínculo con Bolivia": 0}; NREV = 0;
-    cand.forEach(function (e) {
-      var r = clasifica(e); if (e.categoria === "tecnológica") NREV++;
-      if (!r.k) { if (e.categoria === "tecnológica") dd[r.m === "sin hecho" ? "explicativa o sin hecho" : r.m] = (dd[r.m === "sin hecho" ? "explicativa o sin hecho" : r.m] || 0) + 1; return; }
-      var ti = e.titulo || "", txt = ti + " " + (e.detalle || ""), nm = /^nombre de/.test(e.metodo || "");
-      C.push({e: e, k: r.k, t0: e.ts || 0, t1: Math.max(e.ts || 0, e.ts_ult || 0), tk: tokens(ti), loc: nm || RX_BOL.test(txt), tec: e.categoria === "tecnológica"});
+  /* ---------- hechos: vienen del motor único (motor_hechos.py → hechos.json) ----------
+     Un clasificador de aprendizaje automático decide el tipo y si la nota cuenta un hecho ocurrido; el motor agrupa las notas del mismo hecho,
+     descarta otros países, alertas y opinión, y lo cruza con fuentes no periodísticas. Este módulo solo lo dibuja (no tiene reglas propias). */
+  function prep(HD) {
+    var ev = {}; (D.ev || []).forEach(function (e) { ev[e.id] = e; });
+    var lim = function (t) { return String(t || "").replace(/\s*https?:\/\/\S+/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim(); };
+    MOD = (HD && HD.modelo) || null; NREV = ((HD && HD.revisar) || []).length;
+    HE = ((HD && HD.hechos) || []).filter(function (x) { return x.t === "tecnológica" && TN[x.ic]; }).map(function (x) {
+      var muni = x.la != null && !!x.lu && !/\(departamento\)/.test(x.lu), fa = x.fal || 0, he = x.her || 0, vic = fa + he;
+      var h = {id: x.id, k: x.ic, t0: x.ts, t1: x.tu, titulo: lim(x.ti), url: x.u, nm: x.m || 0, n: x.n || 0, d: (x.d || [])[0] || "", lat: muni ? x.la : null, lon: muni ? x.lo : null, m: muni, lug: x.lu || "", fa: fa, he: he, vic: vic,
+        s: fa > 0 || vic >= 5 ? (vic >= 5 ? 3 : 2) : he > 0 ? 1 : 0, cf: x.cf, pr: x.pr, of: x.of, co: x.co || [], md: x.md || [],
+        enl: (x.ids || []).map(function (i) { return ev[i]; }).filter(Boolean).slice(0, 6).map(function (e) { return {t: lim(e.titulo), f: e.fuente, u: e.url}; })};
+      if (h.m && T.donde) { var mu = T.donde(h.lat, h.lon); if (mu) { h.mn = mu.n; h.d = mu.d || h.d; h.lug = mu.n + (h.d ? ", " + h.d : ""); } }
+      if (!h.lug) h.lug = h.d ? h.d + " (departamento)" : "sin ubicar";
+      return h;
     });
-    C.sort(function (a, b) { return a.t0 - b.t0; });
-    var CL = [];
-    C.forEach(function (c) {
-      var mejor = null, mj = 0;
-      CL.forEach(function (h) {
-        if (h.k !== c.k || c.t0 > h.t1 + 5 * DIA || c.t1 < h.t0 - 5 * DIA) return;
-        var n = h.tk ? compartidos(h.tk, c.tk) : 0, dl = h.tk ? largos(h.tk, c.tk) : 0, dc = (c.e.departamentos || [])[0], cer = Math.abs(c.t0 - h.t1) <= 3 * DIA && (!h.dd || !dc || h.dd === dc), mismo = c.e.lat != null && h.lat != null && Math.abs(c.e.lat - h.lat) < .01 && Math.abs(c.e.lon - h.lon) < .01 && Math.abs(c.t0 - h.t1) <= 2 * DIA;
-        if ((n >= 2 || mismo || (dl >= 1 && cer)) && n + dl + (mismo ? 2 : 0) > mj) { mj = n + dl + (mismo ? 2 : 0); mejor = h; }
-      });
-      if (!mejor) { mejor = {k: c.k, t0: c.t0, t1: c.t1, tk: {}, notas: [], loc: false, med: {}, fa: 0, he: 0, n: 0}; CL.push(mejor); }
-      mejor.notas.push(c.e); mejor.t0 = Math.min(mejor.t0, c.t0); mejor.t1 = Math.max(mejor.t1, c.t1); Object.keys(c.tk).forEach(function (w) { mejor.tk[w] = 1; });
-      mejor.loc = mejor.loc || c.loc; (c.e.medios || [c.e.fuente]).forEach(function (m) { if (m) mejor.med[m] = 1; });
-      mejor.fa = Math.max(mejor.fa, (c.e.cifras || {}).fallecidos || 0); mejor.he = Math.max(mejor.he, (c.e.cifras || {}).heridos || 0); mejor.n += (c.e.cifras || {}).notas || 1;
-      var co = corr(c.e);
-      if (co) { mejor.lat = co.lat; mejor.lon = co.lon; mejor.d = co.d; mejor.m = true; }
-      else if (/^nombre de municipio/.test(c.e.metodo || "") && c.e.lat != null && !mejor.m) { mejor.lat = +c.e.lat; mejor.lon = +c.e.lon; mejor.lug = c.e.lugar; mejor.m = true; }
-      mejor.dd = mejor.dd || (c.e.departamentos || [])[0];
-      var dp = (c.e.departamentos || [])[0]; if (dp && /^nombre de/.test(c.e.metodo || "")) mejor.d = mejor.d || dp;
-    });
-    HE = []; var sv = 0;
-    CL.forEach(function (h) {
-      if (!h.loc) { dd["sin vínculo con Bolivia"] += h.notas.length; return; }
-      h.notas.sort(function (a, b) { return (b.cifras ? b.cifras.notas || 1 : 1) - (a.cifras ? a.cifras.notas || 1 : 1) || a.titulo.length - b.titulo.length; });
-      h.titulo = h.notas[0].titulo.replace(/\s*https?:\/\/\S+/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim(); h.url = h.notas[0].url; h.nm = Object.keys(h.med).length; h.id = "t" + (sv++);
-      h.d = h.d || ((h.notas.map(function (e) { return (e.departamentos || [])[0]; }).filter(Boolean))[0]) || "";
-      if (h.m && T.donde) { var mu = T.donde(h.lat, h.lon); if (mu) { h.mn = mu.n; h.d = mu.d || h.d; } }
-      h.lug = h.mn ? h.mn + (h.d ? ", " + h.d : "") : (h.d ? h.d + " (departamento)" : "sin ubicar");
-      h.vic = h.fa + h.he; h.s = h.fa > 0 || h.vic >= 5 ? (h.vic >= 5 ? 3 : 2) : h.he > 0 ? 1 : 0; h.enl = h.notas.slice(0, 6).map(function (e) { return {t: e.titulo.replace(/\s*https?:\/\/\S+/g, "").replace(/&nbsp;/g, " "), f: e.fuente, u: e.url}; });
-      HE.push(h);
-    });
-    HE.sort(function (a, b) { return b.t1 - a.t1; }); DESC = dd;
+    HE.sort(function (a, b) { return b.t1 - a.t1; });
   }
   function enLugar(h) { return (!LG.d || h.d === LG.d) && (!LG.m || h.mn === LG.m); }
   function enPer(h) { return st.per === 0 || h.t1 >= NOW - st.per * DIA; }
@@ -116,11 +57,11 @@ var TEC = (function () {
   /* ---------- tarjetas ---------- */
   function pulso() {
     var L = lista(true), cv = L.filter(function (h) { return h.vic > 0; }), fa = L.reduce(function (a, h) { return a + h.fa; }, 0), he = L.reduce(function (a, h) { return a + h.he; }, 0), ct = {}; L.forEach(function (h) { ct[h.k] = (ct[h.k] || 0) + 1; });
-    var ul = L.slice().sort(function (a, b) { return b.t1 - a.t1; })[0], c2 = L.filter(function (h) { return h.nm >= 2; }).length, per = st.per ? st.per + " días" : "período disponible", h = "";
+    var ul = L.slice().sort(function (a, b) { return b.t1 - a.t1; })[0], c2 = L.filter(function (h) { return h.cf === "confirmado" || h.cf === "probable"; }).length, per = st.per ? st.per + " días" : "período disponible", h = "";
     h += tarjeta("#ff8a4c", "bolt", "Hechos detectados · " + per, fmt(L.length) + ' <small>hechos</small>', cv.length ? '<b>' + cv.length + ' con víctimas</b>: ' + fa + ' fallecido(s) y ' + he + ' herido(s) según la prensa.' : 'Ninguno con víctimas informadas.', '<div class="nota" style="margin-top:4px">Solo prensa: no hay fuente oficial abierta. Preliminar.</div>');
     h += tarjeta("#c2255c", "list", "Por tipo", top(ct, 1).length ? esc(TN[top(ct, 1)[0]].split(" o ")[0]) + ' <small>' + ct[top(ct, 1)[0]] + '</small>' : "—", top(ct, 5).length ? top(ct, 5).map(function (k) { return '<span style="display:inline-flex;align-items:center;gap:4px;margin:2px 10px 2px 0">' + M.ico(k, 16) + esc(TN[k]) + ' <b>' + ct[k] + '</b></span>'; }).join("") : 'Sin hechos en este período y lugar.', "");
     h += tarjeta("#0b7285", "clock", "Último hecho", ul ? ahora(ul.t1) : "—", ul ? '<b>' + esc(ul.titulo.slice(0, 110)) + '</b><br>' + esc(ul.lug) : 'Sin hechos.', "");
-    h += tarjeta(c2 === L.length && L.length ? "#2e9e5b" : "#e08a00", "check", "Corroboración", fmt(c2) + ' <small>de ' + fmt(L.length) + ' con 2 o más medios</small>', L.length - c2 ? (L.length - c2) + ' hecho(s) con un solo medio: confianza baja hasta que otra fuente lo confirme.' : 'Todos con 2 o más medios.', '<div class="nota" style="margin-top:4px">Notas revisadas de la categoría: ' + NREV + '. Retenidas como hechos: ' + HE.reduce(function (a, x) { return a + (x.notas.filter(function (e) { return e.categoria === "tecnológica"; }).length); }, 0) + '.</div>');
+    h += tarjeta(c2 === L.length && L.length ? "#2e9e5b" : "#e08a00", "check", "Corroboración", fmt(c2) + ' <small>de ' + fmt(L.length) + ' confirmados o probables</small>', L.length - c2 ? (L.length - c2) + ' hecho(s) sin corroborar: un solo medio y ninguna fuente oficial o instrumental que lo respalde.' : 'Todos confirmados o probables.', '<div class="nota" style="margin-top:4px">Confirmado = reporte oficial, 2 o más medios con una fuente independiente, o 4 o más medios; probable = 2 medios, una fuente independiente o víctimas informadas.</div>');
     $("tPul").innerHTML = h;
   }
 
@@ -203,7 +144,7 @@ var TEC = (function () {
     var h = SEL && SEL.id ? HE.filter(function (x) { return x.id === SEL.id; })[0] : null;
     if (h) {
       el.innerHTML = '<div class="xc gfi"><div class="gfi-h"><div style="display:flex;gap:10px;align-items:center">' + M.ico(h.k, 34) + '<div><h3>' + esc(TN[h.k]) + '</h3><div class="nota">' + esc(h.lug) + ' · ' + fch(h.t0) + ' · ' + ahora(h.t1) + '</div></div></div></div>' +
-        '<p style="margin:8px 0"><b>' + esc(h.titulo) + '</b></p><div class="gpars">' + dato("Fallecidos", h.fa ? h.fa : "ninguno informado") + dato("Heridos", h.he ? h.he : "ninguno informado") + dato("Medios", h.nm) + dato("Notas agrupadas", h.n) + '</div>' +
+        '<p style="margin:8px 0"><b>' + esc(h.titulo) + '</b></p><div class="gpars">' + dato("Fallecidos", h.fa ? h.fa : "ninguno informado") + dato("Heridos", h.he ? h.he : "ninguno informado") + dato("Confirmación", CFT[h.cf] || "—") + dato("Medios", h.nm) + dato("Notas agrupadas", h.n) + '</div>' +
         '<div class="gsec">Notas</div>' + h.enl.map(function (e) { return '<div class="nota" style="margin:4px 0"><a href="' + esc(S.urlOk(e.u)) + '" target="_blank" rel="noopener">' + esc(e.t.slice(0, 110)) + '</a> · ' + esc(e.f || "") + '</div>'; }).join("") +
         '<div class="nota" style="margin-top:8px">' + chip(h.nm >= 2 ? "Corroborado por " + h.nm + " medios" : "Un solo medio", h.nm >= 2 ? "#2e9e5b" : "#e08a00") + ' Cifras tomadas de los titulares; la prensa puede variar. <b>Ubicación = ' + (h.m ? 'centro del municipio mencionado' : 'departamento mencionado') + ', no el punto exacto:</b> por eso no se calcula población expuesta.</div></div>';
       return;
@@ -218,9 +159,9 @@ var TEC = (function () {
   function tabla() {
     var L = lista().filter(function (h) { return !SEL || !SEL.d || h.d === SEL.d; });
     $("tTab").innerHTML = '<div class="card" style="margin-top:12px"><h3>Hechos detectados</h3><p class="nota">Cada fila agrupa las notas de prensa del mismo hecho. Sin fuente oficial: confianza según cuántos medios lo reportan.</p>' +
-      (L.length ? '<table class="mlist"><tr><th title="Fecha de la primera nota detectada, no necesariamente del hecho">Fecha (1.ª nota)</th><th>Tipo</th><th>Hecho</th><th>Lugar</th><th>Víctimas</th><th>Medios</th></tr>' + L.map(function (h) {
-        return '<tr data-id="' + h.id + '" style="cursor:pointer"' + (SEL && SEL.id === h.id ? ' class="sel"' : "") + '><td>' + fch(h.t0) + '</td><td>' + M.ico(h.k, 18) + ' ' + esc(TN[h.k]) + '</td><td>' + esc(h.titulo.slice(0, 120)) + '</td><td>' + esc(h.lug) + '</td><td>' + (h.vic ? '<b>' + h.fa + ' fall. / ' + h.he + ' her.</b>' : "—") + '</td><td>' + chip(h.nm + (h.nm === 1 ? " medio" : " medios"), h.nm >= 2 ? "#2e9e5b" : "#7b8794") + '</td></tr>'; }).join("") + '</table>' : '<p class="nota">Sin hechos en este período y lugar.</p>') +
-      '<p class="nota" style="margin-top:8px"><b>Control de calidad del filtro:</b> de ' + NREV + ' notas clasificadas como tecnológicas se descartaron ' + (DESC["otro país"] || 0) + ' de otros países, ' + (DESC["explicativa o sin hecho"] || 0) + ' explicativas, de seguimiento o sin hecho (explosivos incautados, «colapso energético», etc.) y ' + (DESC["sin vínculo con Bolivia"] || 0) + ' sin vínculo claro con Bolivia. También se rescataron hechos de otras categorías (p. ej. incendios de edificios clasificados como antropogénicos).</p></div>';
+      (L.length ? '<table class="mlist"><tr><th title="Fecha de la primera nota detectada, no necesariamente del hecho">Fecha (1.ª nota)</th><th>Tipo</th><th>Hecho</th><th>Lugar</th><th>Víctimas</th><th title="Confirmado, probable o sin corroborar (triangulación del motor)">Confirmación</th></tr>' + L.map(function (h) {
+        return '<tr data-id="' + h.id + '" style="cursor:pointer"' + (SEL && SEL.id === h.id ? ' class="sel"' : "") + '><td>' + fch(h.t0) + '</td><td>' + M.ico(h.k, 18) + ' ' + esc(TN[h.k]) + '</td><td>' + esc(h.titulo.slice(0, 120)) + '</td><td>' + esc(h.lug) + '</td><td>' + (h.vic ? '<b>' + h.fa + ' fall. / ' + h.he + ' her.</b>' : "—") + '</td><td>' + chip(CFT[h.cf] || "—", CFC[h.cf] || "#7b8794", h.nm + (h.nm === 1 ? " medio" : " medios") + (h.co && h.co.length ? " + fuente independiente" : "")) + '</td></tr>'; }).join("") + '</table>' : '<p class="nota">Sin hechos en este período y lugar.</p>') +
+      (function () { var q = MOD && MOD.calidad, c = q && q.tipo ? Math.round(q.tipo.exactitud * 100) : null; return '<p class="nota" style="margin-top:8px"><b>Cómo se decide qué es un hecho:</b> el motor único de la Sala clasifica cada nota con un modelo de aprendizaje automático' + (c ? ' (acierto del tipo ≈ ' + c + ' % en validación cruzada con ' + q.n_revisados + ' titulares revisados; etiquetas aún sin validar por el CCES)' : '') + ', descarta otros países, alertas, prevención y opinión, agrupa las notas del mismo hecho y lo cruza con fuentes no periodísticas. ' + (NREV ? NREV + ' nota(s) de baja confianza quedan en revisión. ' : '') + 'Si un hecho está mal clasificado, use «¿Mal clasificado?» en el panel de Hechos de otro módulo: el modelo aprende de esa corrección.</p></div>'; })();
     [].forEach.call($("tTab").querySelectorAll("tr[data-id]"), function (r) { r.onclick = function () { SEL = {id: r.dataset.id}; var h = HE.filter(function (x) { return x.id === r.dataset.id; })[0]; if (h && h.lat != null && map && map._ok) map.easeTo({center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), 8), duration: 700}); detalle(); tabla(); }; });
   }
   function graficos() {
@@ -253,7 +194,10 @@ var TEC = (function () {
   }
   function iniciar() {
     TERR.cargar().then(function (t) {
-      T = t; A = TERR.api; D = T.D; A.estilos(); X.header("modulo.html"); document.title = "Tecnológica — Sala de Situación Bolivia"; M.iniciar(T); prep();
+      T = t; A = TERR.api; D = T.D; A.estilos(); X.header("modulo.html"); document.title = "Tecnológica — Sala de Situación Bolivia"; M.iniciar(T);
+      return fetch("hechos.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }).then(function (HD) {
+      prep(HD);
       $("app").innerHTML = html(); if (window.EVI) EVI.panel("eviP", "tecnológica", D);
       LUGAR.init(T, $("lgBox"), LG, function () { SEL = null; dibuja(); LUGAR.ajusta(map, T, LG); });
       [].forEach.call(document.querySelectorAll(".cvw button"), function (b) { b.onclick = function () { vista(b.dataset.v); }; b.classList.toggle("on", b.dataset.v === st.v); });
@@ -263,5 +207,5 @@ var TEC = (function () {
       leyenda();
     });
   }
-  return {iniciar: iniciar, clasifica: clasifica, dbg: function () { return {HE: HE, D: D, DESC: DESC}; }};
+  return {iniciar: iniciar, dbg: function () { return {HE: HE, D: D, MOD: MOD}; }};
 })();
