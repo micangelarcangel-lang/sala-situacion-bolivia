@@ -64,6 +64,23 @@ class T(unittest.TestCase):
         self.assertEqual((txt, m, err), ("[]", "gemini-x", ""))
         self.assertEqual(n["c"], 3)
 
+    def test_si_el_modelo_rechaza_thinking_se_repite_sin_el(self):
+        import urllib.request, urllib.error
+        vistos = []
+        class R:
+            def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": "[]"}]}}]}).encode()
+        def abre(req, timeout=0):
+            cfg = json.loads(req.data)["generationConfig"]; vistos.append("thinkingConfig" in cfg)
+            if "thinkingConfig" in cfg:
+                raise urllib.error.HTTPError("u", 400, "x", {}, None)
+            return R()
+        orig = urllib.request.urlopen; urllib.request.urlopen = abre
+        try:
+            txt, m, err = A._llamar("k", "p", modelos=["gemini-x"])
+        finally:
+            urllib.request.urlopen = orig
+        self.assertEqual((txt, err), ("[]", "")); self.assertEqual(vistos, [True, False])
+
     def test_hecho_false_si_tipo_ninguno(self):
         r = A.limpiar(json.dumps([jui("a", tipo="ninguno", hecho=True)]), {"a"})
         self.assertFalse(r["a"]["hecho"])

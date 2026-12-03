@@ -15,7 +15,7 @@ ESTADOS = ["ocurrido", "alerta", "prevencion", "opinion"]
 DEPS = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"]
 AQUI = os.path.dirname(os.path.abspath(__file__))
 _CACHE_MODELOS = {}
-LOTE = 15            # notas por llamada
+LOTE = 10            # notas por llamada
 MAX_NOTAS = 60       # notas nuevas por ejecución (el resto, en la siguiente)
 MAX_CACHE = 4000
 
@@ -58,7 +58,7 @@ def descubrir_modelos(clave, t=30):
     return [n for _, _, n in cand]
 
 
-def _llamar(clave, prompt, modelos=None, t=60):
+def _llamar(clave, prompt, modelos=None, t=90):
     """Una llamada a Gemini. Devuelve (texto_json, modelo, error). Prueba los modelos en orden si uno no existe (404) o está agotado (429)."""
     errs = []
     if modelos is None:
@@ -67,13 +67,17 @@ def _llamar(clave, prompt, modelos=None, t=60):
         modelos = list(dict.fromkeys(_CACHE_MODELOS["lista"]))
     for m in modelos:
         cuerpo = {"systemInstruction": {"parts": [{"text": sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                  "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 4096}}
-        req = urllib.request.Request(URL % m, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": clave})
+                  "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 4096, "thinkingConfig": {"thinkingBudget": 0}}}   # sin «razonamiento»: es clasificar, y así responde en segundos
+        def _req(c):
+            return urllib.request.Request(URL % m, data=json.dumps(c).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": clave})
+        req = _req(cuerpo)
         for intento in range(3):                                # 503/429 = modelo saturado: se espera y se reintenta antes de pasar al siguiente
             try:
                 r = json.loads(urllib.request.urlopen(req, timeout=t).read().decode())
                 return r["candidates"][0]["content"]["parts"][0]["text"], m, ""
             except urllib.error.HTTPError as e:
+                if e.code == 400 and "thinkingConfig" in cuerpo["generationConfig"]:   # el modelo no admite ese parámetro: se repite sin él
+                    cuerpo["generationConfig"].pop("thinkingConfig"); req = _req(cuerpo); continue
                 if e.code in (429, 500, 502, 503, 504) and intento < 2:
                     time.sleep(5 * (intento + 1)); continue
                 errs.append(f"{m}: HTTP {e.code}")
