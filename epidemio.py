@@ -154,6 +154,11 @@ def actualizar(docs, avisar=None):
         conocidos[x["url"]] = {**conocidos.get(x["url"], {}), **x}
     est["internacional"] = sorted(conocidos.values(), key=lambda x: x.get("fecha", ""), reverse=True)[:60]
     est["vistos"] = est["vistos"][-600:]
+    try:   # plataformas institucionales de Bolivia y de fuera (boletines en PDF, alertas, RSS): epidemio_fuentes.py
+        import epidemio_fuentes as ef
+        msg.append(ef.recuperar(est, hoy, avisar, primera=not est.get("documentos")))
+    except Exception as e:
+        msg.append("fuentes epidemiológicas: " + type(e).__name__ + " " + str(e)[:60])
     est["actualizado"] = datetime.datetime.utcnow().isoformat() + "Z"
     json.dump(est, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return f"{len(est['boletines'])} boletines MSyD, {len(nuevos)} ítems internacionales nuevos" + ("; " + "; ".join(msg) if msg else "") + (" (línea base)" if primera else "")

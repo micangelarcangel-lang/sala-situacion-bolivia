@@ -320,6 +320,19 @@ def desde_epi(docs):
         out.append({"id": "epi:" + (x.get("slug") or x.get("titulo", "")[:40]), "origen": "epidemiologia", "categoria": "biológica", "titulo": x.get("titulo", ""), "ts": ts + 12 * 3600000,
                     "nivel": None, "nivel_txt": "Sin nivel (vigilancia internacional)", "oficial": True, "lugar": "Internacional", "departamentos": [], "lat": None, "lon": None,
                     "detalle": x.get("resumen") or "", "fuente": x.get("fuente", ""), "url": x.get("url", ""), "cifras": {}, "menciona_bolivia": bool(x.get("menciona_bolivia")), "internacional": True})
+    ya = {x.get("url") for x in d.get("internacional", [])}
+    sem_msd = {b.get("semana") for b in d.get("boletines", [])}
+    for x in d.get("documentos", [])[:90]:          # plataformas institucionales (epidemio_fuentes.py): boletines en PDF, alertas, RSS
+        ts = _ms(x.get("fecha") or x.get("detectado") or "")
+        if ts is None or x.get("url") in ya or (x.get("fuente_id") == "msd" and x.get("semana") in sem_msd):
+            continue
+        bol = x.get("ambito") == "Bolivia"
+        deps = list(x.get("departamentos") or []) if bol else []
+        out.append({"id": x["id"], "origen": "epidemiologia", "categoria": "biológica", "titulo": x.get("titulo", ""), "ts": ts + 12 * 3600000, "nivel": None,
+                    "nivel_txt": "Sin nivel (fuente oficial)" if bol else "Sin nivel (vigilancia internacional)", "oficial": True,
+                    "lugar": ", ".join(deps[:3]) if deps else ("Bolivia" if bol else "Internacional"), "departamentos": deps, "lat": None, "lon": None,
+                    "detalle": x.get("resumen") or "", "fuente": x.get("fuente", ""), "url": x.get("url", ""), "cifras": {}, "enfermedades": x.get("enfermedades") or [],
+                    "menciona_bolivia": bool(x.get("menciona_bolivia")), "internacional": not bol})
     return out
 
 
