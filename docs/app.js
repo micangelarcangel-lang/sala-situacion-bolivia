@@ -171,7 +171,7 @@
       m.addLayer({id: "mun-fill", type: "fill", source: "mun", layout: {visibility: "none"}, paint: {"fill-color": ["match", ["round", ["get", "niv"]], 0, "#bfe5c9", 1, "#f9dc6b", 2, "#f7a15e", 3, "#e5576a", "rgba(0,0,0,0)"], "fill-opacity": ["case", [">=", ["get", "niv"], 0], .75, 0]}});
       m.addLayer({id: "dep-fill", type: "fill", source: "dep", layout: {visibility: "none"}, paint: {"fill-color": ["step", ["coalesce", ["get", "spi"], 0]].concat(SPICOL), "fill-opacity": .7}});
       HMAP.bajo(m);
-      m.addLayer({id: "dep-line", type: "line", source: "dep", paint: {"line-color": "#4b5a70", "line-width": 1.2}});
+      m.addLayer({id: "dep-line", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": (document.documentElement.getAttribute("data-theme") === "dark" ? "#efeaff" : "#1d1440"), "line-width": 1.5, "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}});
       capasMun(m); HMAP.alto(m); rombo(m);
       capaHeat(m, 3, true);
       m.setPaintProperty("focoPt", "circle-radius", ["interpolate", ["linear"], ["get", "frp"], 0, 2.4, 40, 6]); m.setPaintProperty("focoPt", "circle-stroke-width", .8);
@@ -229,7 +229,7 @@
     P.forEach(function (p) { if (!pd[p[3]]) return; pd[p[3]].n++; pd[p[3]].f += p[2] || 0; tot++; frp += p[2] || 0; var k = p[4] + "|" + p[3]; dd[k] = (dd[k] || 0) + 1; var mk = p[5] + " (" + p[4] + ")"; mm[mk] = (mm[mk] || 0) + 1; });
     var cp = ((D.focos_complejos && D.focos_complejos.complejos) || []), u = dias[dias.length - 1], pu = pd[u] || {n: 0, f: 0};
     $("kInc").innerHTML = kpi("Focos del último día", pu.n.toLocaleString("es-BO"), u || "", "#d7263d", "fire") + kpi("Focos en 10 días", tot.toLocaleString("es-BO"), "NASA FIRMS · VIIRS NOAA-21", "#f26a1b", "fire") + kpi("Potencia total (último día)", Math.round(pu.f).toLocaleString("es-BO") + " MW", "FRP: intensidad del fuego", "#c0392b", "pulse") + kpi("Complejos de incendio", cp.length, cp[0] ? "mayor: " + cp[0].municipio + " (" + cp[0].n + ")" : "", "#8d6e63", "map");
-    var m = MAPS.inc = nuevoMapa("mapaInc", true); m.on("load", function () { m.addSource("dep", {type: "geojson", data: geoCopia(D.geoDep)}); m.addLayer({id: "dep-line", type: "line", source: "dep", paint: {"line-color": "#4b5a70", "line-width": 1.2}}); capaHeat(m, 3, true);
+    var m = MAPS.inc = nuevoMapa("mapaInc", true); m.on("load", function () { m.addSource("dep", {type: "geojson", data: geoCopia(D.geoDep)}); m.addLayer({id: "dep-line", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": (document.documentElement.getAttribute("data-theme") === "dark" ? "#efeaff" : "#1d1440"), "line-width": 1.5, "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}}); capaHeat(m, 3, true);
       var f = cp.map(function (c) { return {type: "Feature", properties: {n: c.n, lugar: c.municipio + ", " + c.departamento, frp: c.frp_mw, id: "complejo:" + c.id + ":" + c.departamento}, geometry: {type: "Point", coordinates: [c.lon, c.lat]}}; });
       m.addSource("comp", {type: "geojson", data: {type: "FeatureCollection", features: f}}); m.addLayer({id: "comp", type: "circle", source: "comp", paint: {"circle-radius": ["interpolate", ["linear"], ["get", "n"], 8, 7, 120, 20], "circle-color": "rgba(215,38,61,.12)", "circle-stroke-color": "#d7263d", "circle-stroke-width": 2.2}});
       popEv(m, "comp", function (p) { return "<b>Complejo de focos</b>" + S.esc(p.lugar) + "<br>" + p.n + " detecciones · " + p.frp + " MW<br><a href='" + fichaUrl(p.id) + "'>Abrir informe →</a>"; }); });
@@ -340,7 +340,7 @@
     $("listaTra").innerHTML = T.length ? T.slice(0, 40).map(trCard).join("") : '<p class="nota">Sin hechos de tránsito registrados todavía.</p>';
     var m = MAPS.tra = nuevoMapa("mapaTra", true);
     m.on("load", function () {
-      m.addSource("dep", {type: "geojson", data: geoCopia(D.geoDep)}); m.addLayer({id: "dep-line", type: "line", source: "dep", paint: {"line-color": "#4b5a70", "line-width": 1.2}});
+      m.addSource("dep", {type: "geojson", data: geoCopia(D.geoDep)}); m.addLayer({id: "dep-line", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": (document.documentElement.getAttribute("data-theme") === "dark" ? "#efeaff" : "#1d1440"), "line-width": 1.5, "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}});
       var f = T.filter(function (h) { return h.lat != null; }).map(function (h) { return {type: "Feature", properties: {t: h.titulo, l: h.lugar, v: vict(h), c: h.confianza.nivel, n: h.n_medios, f: S.fecha(h.ts)}, geometry: {type: "Point", coordinates: [h.lon, h.lat]}}; });
       m.addSource("tra", {type: "geojson", data: {type: "FeatureCollection", features: f}});
       m.addLayer({id: "traHeat", type: "heatmap", source: "tra", maxzoom: 7, paint: {"heatmap-weight": ["interpolate", ["linear"], ["get", "v"], 0, .4, 10, 1], "heatmap-radius": 28, "heatmap-opacity": .55, "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(255,255,255,0)", .3, "#fdd49e", .6, "#fc8d59", 1, "#b30000"]}});
@@ -496,7 +496,7 @@
   }
   function capasMun(m) {
     m.addLayer({id: "mun-hit", type: "fill", source: "mun", paint: {"fill-color": "#000", "fill-opacity": 0.001}});
-    m.addLayer({id: "mun-line", type: "line", source: "mun", minzoom: 4.8, paint: {"line-color": "#6c7d96", "line-width": 0.6, "line-opacity": 0.6}});
+    m.addLayer({id: "mun-line", type: "line", source: "mun", minzoom: 6, paint: {"line-color": (document.documentElement.getAttribute("data-theme") === "dark" ? "#c4b8f0" : "#3b2d6b"), "line-width": .9, "line-opacity": ["interpolate", ["linear"], ["zoom"], 6, .35, 9, .8], "line-dasharray": [1, 1.9]}});
     m.addLayer({id: "mun-sel", type: "fill", source: "mun", filter: ["==", ["get", "n"], "__ninguno__"], paint: {"fill-color": "#1d6fb8", "fill-opacity": 0.16}});
     m.addLayer({id: "mun-sel-l", type: "line", source: "mun", filter: ["==", ["get", "n"], "__ninguno__"], paint: {"line-color": "#0b3b6e", "line-width": 2.4}});
     var pop = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 8});

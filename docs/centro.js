@@ -155,8 +155,8 @@ var CMD = (function () {
     map.on("load", function () {
       map.addSource("mun", {type: "geojson", data: geoMun()}); map.addSource("dep", {type: "geojson", data: T.D.geoDep}); map.addSource("rio", {type: "geojson", data: geoRio()}); map.addSource("sis", {type: "geojson", data: geoSis()}); map.addSource("foc", {type: "geojson", data: geoFoc()});
       map.addLayer({id: "mun-f", type: "fill", source: "mun", paint: {"fill-color": ["get", "c"], "fill-opacity": ["get", "o"]}});
-      map.addLayer({id: "mun-l", type: "line", source: "mun", paint: {"line-color": d ? "#9fb0c8" : "#44546a", "line-width": .35, "line-opacity": .5}});
-      map.addLayer({id: "dep-l", type: "line", source: "dep", paint: {"line-color": d ? "#e8eef7" : "#10233d", "line-width": 1.3, "line-opacity": .85}});
+      map.addLayer({id: "mun-l", type: "line", source: "mun", paint: {"line-color": d ? "#c4b8f0" : "#3b2d6b", "line-width": .8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, .3, 8, .75], "line-dasharray": [1, 1.9]}});
+      map.addLayer({id: "dep-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": d ? "#efeaff" : "#1d1440", "line-width": 1.6, "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}});
       map.addLayer({id: "sel-l", type: "line", source: "mun", filter: ["==", ["get", "s"], 1], paint: {"line-color": "#ffffff", "line-width": 3}});
       map.addLayer({id: "sel-l2", type: "line", source: "mun", filter: ["==", ["get", "s"], 1], paint: {"line-color": "#0b4f94", "line-width": 1.3}});
       map.addLayer({id: "foc", type: "circle", source: "foc", layout: {visibility: "none"}, paint: {"circle-radius": 1.8, "circle-color": "#ff8a3d", "circle-opacity": .75}});
