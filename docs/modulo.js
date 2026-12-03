@@ -29,7 +29,19 @@
   function barDia(id, arr, tsf, n, color) { var ks = dias(n), c = contar(arr, function (x) { return S.diaKey(tsf(x)); }); X.chart(id, {tooltip: {trigger: "axis"}, grid: {left: 34, right: 10, top: 14, bottom: 28}, xAxis: {type: "category", data: ks.map(function (k) { return k.slice(5); })}, yAxis: {type: "value", minInterval: 1}, series: [{type: "bar", data: ks.map(function (k) { return c[k] || 0; }), itemStyle: {color: color, borderRadius: [4, 4, 0, 0]}}]}); }
   function pie(id, o, colors) { X.chart(id, {tooltip: {trigger: "item"}, legend: {bottom: 0}, series: [{type: "pie", radius: ["42%", "70%"], center: ["50%", "44%"], itemStyle: {borderRadius: 5, borderColor: X.css("--card"), borderWidth: 2}, label: {formatter: "{b}: {c}"}, data: Object.keys(o).map(function (k) { return {name: k, value: o[k], itemStyle: colors && colors[k] ? {color: colors[k]} : undefined}; })}]}); }
   function kpi(l, v, d, col, ic) { return '<div class="card kpi" style="--k:' + col + '"><div class="ic" style="color:' + col + '">' + X.ic(ic) + '</div><div class="l">' + l + '</div><div class="v">' + v + '</div><div class="d">' + d + '</div></div>'; }
-  function evs(f) { return D.ev.filter(function (e) { return e.categoria === T && f(e); }); }
+  /* Antropogénica, Tecnológica y Salud leen los hechos del motor único (hechos.json: clasificador de aprendizaje automático + agrupación + triangulación);
+     si ese archivo no está disponible se usa la clasificación anterior de eventos_unificados */
+  function evBase() { return D.hx && (T === "antropogénica" || T === "tecnológica" || T === "salud") ? D.hx : D.ev; }
+  var CFN = {"confirmado": "Alta", "probable": "Media", "sin corroborar": "Baja"}, SUBM = {"tránsito": "Accidente de tránsito", "bloqueo": "Conflicto / bloqueo", "conflicto": "Conflicto / bloqueo"};
+  function adaptarHechos(HD) {
+    if (!HD || !HD.hechos) return null;
+    return HD.hechos.map(function (h) {
+      return {id: h.id, titulo: h.ti, ts: h.ts, ts_ult: h.tu, ultima_nota: h.tu, categoria: h.t, tipo: SUBM[h.s] || undefined, departamentos: h.d || [], lugar: h.lu, lat: h.la, lon: h.lo, url: h.u,
+        cifras: {fallecidos: h.fal || 0, heridos: h.her || 0, familias: h.fam || 0, notas: h.n || 1}, medios: h.md || [], fuente: (h.md || [])[0] || "", origen: "prensa", oficial: !!h.of, nivel: h.nv, nivel_txt: h.nt,
+        confianza: {nivel: CFN[h.cf] || "Baja"}, cf: h.cf, co: h.co || [], pr: h.pr};
+    });
+  }
+  function evs(f) { return evBase().filter(function (e) { return e.categoria === T && f(e); }); }
   function card(t, cap, id, cls, extra) { return '<div class="card"><h2>' + t + '</h2>' + (cap ? '<div class="cap">' + cap + '</div>' : '') + (extra || '') + '<div class="ch ' + (cls || "s") + '" id="' + id + '"></div></div>'; }
   function lista(arr, max) {
     return arr.slice(0, max || 12).map(function (e) { return '<a class="alert" href="evento.html?id=' + encodeURIComponent(e.id) + '" style="--c:' + (e.nivel != null ? COLN[Math.min(3, e.nivel)] : COL) + ';color:inherit;text-decoration:none"><div style="flex:1"><div class="t">' + S.esc(e.titulo) + '</div><div class="m">' + S.fecha(e.ts) + ' · ' + S.esc(e.lugar || (e.departamentos || []).join(", ") || "Bolivia") + ' · ' + S.esc(S.ORIGEN[e.origen] || e.origen) + '</div></div>' + X.confBadge(e) + '</a>'; }).join("") || '<p class="nota">Sin registros en este período.</p>';
@@ -79,7 +91,7 @@
     try {
       if (T === "geológica") ((D.sismos_oficiales || {}).sismos || []).forEach(function (s) { if (s.ts > Date.now() - PER * DIA) P.push([s.lon, s.lat, 1]); });
       if (T === "climatológica") { var fp = D.focos_puntos || {}; (fp.puntos || []).forEach(function (p) { P.push([p[1], p[0], 1]); }); }
-      D.ev.forEach(function (e) { if (e.lat != null && e.lon != null && (e.categoria === T || (T === "salud" && e.cifras && (e.cifras.fallecidos || e.cifras.heridos))) && act(e) > Date.now() - PER * DIA && e.origen !== "modelo" && T !== "geológica" && T !== "climatológica") P.push([e.lon, e.lat, 1]); });
+      evBase().forEach(function (e) { if (e.lat != null && e.lon != null && (e.categoria === T || (T === "salud" && e.cifras && (e.cifras.fallecidos || e.cifras.heridos))) && act(e) > Date.now() - PER * DIA && e.origen !== "modelo" && T !== "geológica" && T !== "climatológica") P.push([e.lon, e.lat, 1]); });
     } catch (x) {}
     return P;
   }
@@ -279,11 +291,13 @@
   }
 
   var HECHO_RX = /muri|muert|fallec|herid|accident|choque|colisi|vuelc|embarranc|atropell|bloque|marcha|paro |protesta|enfrentamient|conflict|asesin|feminicid|homicid|incendi|explosi|robo|atraco|secuestr|detenid|aprehend|rescat|derrumb|intoxic|ahog|derrame|fuga|colaps/i, RUIDO_RX = /econom|\bINE\b|unesco|whatsapp|seguro|artistas|m[uú]sica|pacto global|https?:\/\/|campa[nñ]a|premio|libro|festival|aniversario|impunidad|informe/i;
-  function esHecho(e) { var t = e.titulo || ""; return HECHO_RX.test(t) && !RUIDO_RX.test(t); }
-  function embudo(rev, sen, conf, desc) { return '<span class="emb"><b>' + rev + '</b> notas revisadas</span><span class="emb">→ <b>' + sen + '</b> señales (1 medio)</span><span class="emb">→ <b>' + conf + '</b> hechos triangulados (2+ medios)</span><span class="emb dsc"><b>' + desc + '</b> descartadas (no son un hecho)</span>'; }
+  function esHecho(e) { if (e.cf) return true; /* hecho del motor único: ya decidido por el clasificador */ var t = e.titulo || ""; return HECHO_RX.test(t) && !RUIDO_RX.test(t); }
+  function embudo(rev, sen, conf, desc) {
+    if (D.hx) return '<span class="emb"><b>' + rev + '</b> hechos únicos (motor de aprendizaje)</span><span class="emb">→ <b>' + conf + '</b> confirmados o probables</span><span class="emb">→ <b>' + sen + '</b> sin corroborar (1 medio)</span>';
+    return '<span class="emb"><b>' + rev + '</b> notas revisadas</span><span class="emb">→ <b>' + sen + '</b> señales (1 medio)</span><span class="emb">→ <b>' + conf + '</b> hechos triangulados (2+ medios)</span><span class="emb dsc"><b>' + desc + '</b> descartadas (no son un hecho)</span>'; }
   function filtrosPrensa(ORIG, L, L30, SUB) {
     var deps = {}; ORIG.forEach(function (e) { (e.departamentos || []).forEach(function (d) { deps[d] = 1; }); });
-    return {ctl: [{id: "per", l: "Pertinencia", o: [["h", "Solo hechos concretos"], ["", "Todas las notas"]]}, {id: "sub", l: "Tipo de hecho", o: [["", "Todos"]].concat(SUB.map(function (x) { return [x[0], x[0]]; }))}, {id: "dep", l: "Departamento", o: [["", "Todos"]].concat(Object.keys(deps).sort().map(function (d) { return [d, d]; }))}, {id: "cf", l: "Confianza", o: [["", "Todas"], ["m", "Media o alta (2+ medios)"], ["b", "Una sola fuente"]]}, {id: "vi", l: "Víctimas", o: [["", "Todos"], ["v", "Con víctimas"], ["f", "Con fallecidos"]]}],
+    return {ctl: [].concat(D.hx ? [] : [{id: "per", l: "Pertinencia", o: [["h", "Solo hechos concretos"], ["", "Todas las notas"]]}], [{id: "sub", l: "Tipo de hecho", o: [["", "Todos"]].concat(SUB.map(function (x) { return [x[0], x[0]]; }))}, {id: "dep", l: "Departamento", o: [["", "Todos"]].concat(Object.keys(deps).sort().map(function (d) { return [d, d]; }))}, {id: "cf", l: "Confianza", o: [["", "Todas"], ["m", "Confirmado o probable"], ["b", "Sin corroborar (1 medio)"]]}, {id: "vi", l: "Víctimas", o: [["", "Todos"], ["v", "Con víctimas"], ["f", "Con fallecidos"]]}]),
       lista: function () { return lista(L, 10); },
       aplica: function (v) {
         var base = ORIG.filter(function (e) { return v.per ? esHecho(e) : true; }), now = Date.now();
@@ -609,7 +623,7 @@
     var ORIGL = L.slice();
     return {
       filtros: filtrosPrensa(ORIGL, L, L30, SUB),
-      kpiF: function () { var vic = L30.filter(function (e) { return ((e.cifras || {}).fallecidos || 0) + ((e.cifras || {}).heridos || 0) > 0; }); return kpi("Notas en 30 días", L30.length, "hechos únicos (ya unidos)", COL, "list") + kpi("En 24 horas", L.filter(function (e) { return e.ts > now - DIA; }).length, "prensa boliviana", "#f26a1b", "pulse") + kpi("Con víctimas", vic.length, "fallecidos o heridos reportados", "#d7263d", "heart") + kpi("Con confianza media o alta", L30.filter(function (e) { return e.confianza && e.confianza.nivel !== "Baja"; }).length, "2 o más fuentes independientes", "#2e9e5b", "shield"); },
+      kpiF: function () { var vic = L30.filter(function (e) { return ((e.cifras || {}).fallecidos || 0) + ((e.cifras || {}).heridos || 0) > 0; }); return kpi("Hechos en " + PL, L30.length, "únicos: notas del mismo hecho ya unidas", COL, "list") + kpi("En 24 horas", L.filter(function (e) { return e.ts > now - DIA; }).length, "prensa boliviana", "#f26a1b", "pulse") + kpi("Con víctimas", vic.length, "fallecidos o heridos reportados", "#d7263d", "heart") + kpi("Confirmados o probables", L30.filter(function (e) { return e.confianza && e.confianza.nivel !== "Baja"; }).length, "respaldados por 2 o más medios o una fuente independiente", "#2e9e5b", "shield"); },
       charts: [
         {t: "Hechos por día y tipo", c: "Cada franja es un tipo de hecho; el grosor es cuántos hubo cada día. Se ve cuándo sube un tipo y cuál lo acompaña.", id: "p1", f: function () {
           var ks = dias(Math.min(ND, 90)), tp = Object.keys(contar(L30, sub)), dt = []; if (!tp.length) { $("p1").innerHTML = '<div class="vacio">Sin hechos en el período.</div>'; return; }
@@ -631,7 +645,7 @@
           X.chart("p3", {tooltip: {formatter: function (p) { return S.esc(p.name) + "<br>" + p.value[1] + " víctimas reportadas"; }}, grid: {left: 40, right: 14, top: 14, bottom: 52}, xAxis: {type: "value", min: -.5, max: tp.length - .5, interval: 1, axisLabel: {interval: 0, formatter: function (v) { return tp[Math.round(v)] && Math.abs(v - Math.round(v)) < .01 ? tp[Math.round(v)].replace(/^Tránsito: /, "").slice(0, 18) : ""; }, rotate: tp.length > 4 ? 20 : 0, fontSize: 11}, splitLine: {show: false}}, yAxis: {type: "value", name: "víctimas", minInterval: 1}, series: [{type: "scatter", data: dt, symbolSize: function (v, p) { return p.data.sz; }, itemStyle: {color: COL, opacity: .6, borderColor: "#fff", borderWidth: .6}, emphasis: {focus: "self"}}]});
         }},
         {t: "Medios que reportan", c: "Notas por medio.", id: "p4", f: function () { barH("p4", contar(L30, function (e) { return (e.medios && e.medios.length ? e.medios : [e.fuente]).map(function (m) { return (m || "").replace(/ - .*/, ""); }); }), "#0aa3a3", 10); }},
-        {t: "Confianza (triangulación)", c: "Alta = 3+ fuentes independientes · Media = 2 · Baja = 1.", id: "p5", f: function () { pie("p5", contar(L30, function (e) { return e.confianza ? e.confianza.nivel : "Baja"; }), {Alta: "#2e9e5b", Media: "#f5b700", Baja: "#8896ab"}); }},
+        {t: "Confianza (triangulación)", c: "Alta = confirmado (reporte oficial, 2 o más medios con una fuente independiente, o 4 o más medios) · Media = probable (2 medios, una fuente independiente o víctimas informadas) · Baja = sin corroborar.", id: "p5", f: function () { pie("p5", contar(L30, function (e) { return e.confianza ? e.confianza.nivel : "Baja"; }), {Alta: "#2e9e5b", Media: "#f5b700", Baja: "#8896ab"}); }},
         {t: "Víctimas reportadas por día", c: "Fallecidos y heridos por día con su promedio móvil de 7 días (línea punteada). Máximo reportado por hecho.", id: "p6", f: function () {
           var ks = dias(ND), f = {}, h = {}; L30.forEach(function (e) { var k = S.diaKey(e.ts); f[k] = (f[k] || 0) + ((e.cifras || {}).fallecidos || 0); h[k] = (h[k] || 0) + ((e.cifras || {}).heridos || 0); });
           var F = ks.map(function (k) { return f[k] || 0; }), H = ks.map(function (k) { return h[k] || 0; });
@@ -652,7 +666,7 @@
     /* corrige cifras mal leídas del titular ("tres muertos" no es 30) */
     var NUM = {un: 1, uno: 1, una: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10};
     HO = HO.map(function (h) { var m = /\b(un|uno|una|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)\s+(muertos?|fallecidos?|muertes)/i.exec(h.titulo || ""); if (m && NUM[m[1].toLowerCase()] !== h.fallecidos) { var c = {}; for (var k in h) c[k] = h[k]; c.fallecidos = NUM[m[1].toLowerCase()]; return c; } return h; }); H = HO.slice();
-    var O = D.ev.filter(function (e) { return e.categoria !== "biológica" && e.origen === "prensa" && act(e) > now - PER * DIA && ((e.cifras || {}).fallecidos || 0) + ((e.cifras || {}).heridos || 0) > 0 && !/transito/.test(e.id) && e.lat != null && !/españa|mexican|vocalista|muertos|toledo|estados unidos|texas|pensilvania|china|india|rusia|ucrania|gaza|israel/.test(norm(e.titulo)); });
+    var O = evBase().filter(function (e) { return e.categoria !== "biológica" && e.origen === "prensa" && act(e) > now - PER * DIA && ((e.cifras || {}).fallecidos || 0) + ((e.cifras || {}).heridos || 0) > 0 && !/transito/.test(e.id) && e.lat != null && !/españa|mexican|vocalista|muertos|toledo|estados unidos|texas|pensilvania|china|india|rusia|ucrania|gaza|israel/.test(norm(e.titulo)); });
     function tot() { var fa = H.reduce(function (a, h) { return a + (h.fallecidos || 0); }, 0), he = H.reduce(function (a, h) { return a + (h.heridos || 0); }, 0); return {fa: fa, he: he, l: fa + he ? Math.round(100 * fa / (fa + he)) : 0}; }
     function listas() { var conF = H.filter(function (h) { return h.fallecidos > 0; }), conH = H.filter(function (h) { return h.heridos > 0; }); return (conF.length ? conF.sort(function (a, b) { return b.ts - a.ts; }).slice(0, 8).map(f).join("") : '<p class="nota">Sin fallecidos con esos filtros.</p>') + '<h3 style="margin:14px 0 6px;font-size:14px">Morbilidad: hechos con heridos</h3>' + (conH.length ? conH.sort(function (a, b) { return b.ts - a.ts; }).slice(0, 8).map(f).join("") : '<p class="nota">Sin heridos con esos filtros.</p>'); }
     var T0 = tot();
@@ -688,14 +702,14 @@
   }
   function xmDatos(f) {
     var key = f.properties.n + " (" + f.properties.d + ")", nom = norm(f.properties.n), lim = Date.now() - PER * DIA, R = {key: key, ev: [], sis: [], foc: [], av: []};
-    var base = T === "salud" ? REG : D.ev.filter(function (e) { return e.categoria === T && e.origen !== "modelo" && e.origen !== "sismo" && e.origen !== "foco"; });
+    var base = T === "salud" ? REG : evBase().filter(function (e) { return e.categoria === T && e.origen !== "modelo" && e.origen !== "sismo" && e.origen !== "foco"; });
     R.ev = base.filter(function (e) { return act(e) > lim && enMun(e, key, nom, f.properties.d); }).sort(function (a, b) { return act(b) - act(a); });
     if (T === "geológica") R.sis = (((D.sismos_oficiales || {}).sismos) || []).filter(function (x) { var t = new Date(x.fecha_local.replace(" ", "T") + "-04:00").getTime(); x.ts = t; return t > lim && munDe(x.lon, x.lat) === key; }).sort(function (a, b) { return b.ts - a.ts; });
     if (T === "climatológica") { var d = (D.focos_puntos || {}).dias || [], u = d[d.length - 1], ult = d.slice(-7); R.foc = (((D.focos_puntos || {}).puntos) || []).filter(function (p) { return p[5] === f.properties.n && p[4] === f.properties.d && ult.indexOf(p[3]) >= 0; }); }
     if (T === "meteorológica" || T === "hidrológica") R.av = avisosSen().filter(function (a) { return a._t === T && (a.municipios || []).indexOf(key) >= 0 && (a._v || Date.parse((a.publicada || "").replace(" ", "T")) > lim); }).sort(function (a, b) { return (b._v ? 1 : 0) - (a._v ? 1 : 0) || b._n - a._n; });
     return R;
   }
-  function xmConteos() { var c = {}, lim = Date.now() - PER * DIA, base = T === "salud" ? REG : D.ev.filter(function (e) { return e.categoria === T && e.origen !== "modelo" && e.origen !== "sismo" && e.origen !== "foco"; }); base.forEach(function (e) { if (act(e) > lim && e.lat != null && e.lon != null) { var k = munDe(e.lon, e.lat); if (k) c[k] = (c[k] || 0) + 1; } }); if (T === "geológica") (((D.sismos_oficiales || {}).sismos) || []).forEach(function (x) { var t = new Date(x.fecha_local.replace(" ", "T") + "-04:00").getTime(); if (t > lim) { var k = munDe(x.lon, x.lat); if (k) c[k] = (c[k] || 0) + 1; } }); if (T === "meteorológica" || T === "hidrológica") avisosSen().forEach(function (a) { if (a._t === T && a._v) (a.municipios || []).forEach(function (k) { c[k] = (c[k] || 0) + 1; }); }); return c; }
+  function xmConteos() { var c = {}, lim = Date.now() - PER * DIA, base = T === "salud" ? REG : evBase().filter(function (e) { return e.categoria === T && e.origen !== "modelo" && e.origen !== "sismo" && e.origen !== "foco"; }); base.forEach(function (e) { if (act(e) > lim && e.lat != null && e.lon != null) { var k = munDe(e.lon, e.lat); if (k) c[k] = (c[k] || 0) + 1; } }); if (T === "geológica") (((D.sismos_oficiales || {}).sismos) || []).forEach(function (x) { var t = new Date(x.fecha_local.replace(" ", "T") + "-04:00").getTime(); if (t > lim) { var k = munDe(x.lon, x.lat); if (k) c[k] = (c[k] || 0) + 1; } }); if (T === "meteorológica" || T === "hidrológica") avisosSen().forEach(function (a) { if (a._t === T && a._v) (a.municipios || []).forEach(function (k) { c[k] = (c[k] || 0) + 1; }); }); return c; }
   function xmFicha(f) {
     var R = xmDatos(f), key = R.key, out = $("xmOut"), n = f.properties.n, dep = f.properties.d, pts = [], h = '';
     R.ev.forEach(function (e) { if (e.lat != null) pts.push({lon: e.lon, lat: e.lat, c: COLN[Math.max(0, e.nivel == null ? 1 : e.nivel)], r: 7, t: e.titulo, u: "evento.html?id=" + encodeURIComponent(e.id), f: S.fecha(e.ts, true)}); });
@@ -755,7 +769,7 @@
   function buscarHecho() {
     var L = $("fL").value.trim(), F = $("fF").value, K = $("fK").value.trim(), V = $("fV") ? $("fV").value : "", dados = [L, F, K, V].filter(Boolean).length;
     if (dados < 2) { $("hRes").innerHTML = '<div class="resmsg no">Dé al menos 2 datos (lugar, fecha, palabra clave' + ($("fV") ? " o víctimas" : "") + ').</div>'; return; }
-    var base = T === "salud" ? REG : D.ev.filter(function (e) { return e.categoria === T && e.origen !== "modelo"; }), nl = norm(L), nk = norm(K), tf = F ? new Date(F + "T12:00:00-04:00").getTime() : 0;
+    var base = T === "salud" ? REG : evBase().filter(function (e) { return e.categoria === T && e.origen !== "modelo"; }), nl = norm(L), nk = norm(K), tf = F ? new Date(F + "T12:00:00-04:00").getTime() : 0;
     var peso = {l: L ? 35 : 0, f: F ? 25 : 0, k: K ? 25 : 0, v: V ? 15 : 0}, tot = peso.l + peso.f + peso.k + peso.v;
     var r = base.map(function (e) {
       var tx = norm(e.titulo + " " + (e.lugar || "") + " " + (e.departamentos || []).join(" ") + " " + (e.detalle || "")), pts = 0, ok = [];
@@ -796,7 +810,7 @@
     mapa("mmap", B.map.f); if (B.vig && B.vig.hook) B.vig.hook(B); filtrosInit(B);
     exploradorInit();
     if (CLIM) CLIMA.iniciar(CLIM, {col: COL, geoMun: D.geoMun, colN: COLN, nivT: NIVT, avisos: function (k) { return avisosSen().filter(function (a) { return a._v && (a.municipios || []).indexOf(k) >= 0; }); }});
-    var arrSub = T === "salud" ? B.reg : D.ev.filter(function (e) { return e.categoria === T && e.origen !== "modelo" && act(e) > Date.now() - PER * DIA; });
+    var arrSub = T === "salud" ? B.reg : evBase().filter(function (e) { return e.categoria === T && e.origen !== "modelo" && act(e) > Date.now() - PER * DIA; });
     subNivel("chSub", arrSub);
     if (T === "biológica") bioCharts(B); else B.charts.forEach(function (c) { c.f(); });
     [].forEach.call(document.querySelectorAll("#mbar [data-p]"), function (b) { b.onclick = function () { panel(b.dataset.p); }; });
@@ -824,6 +838,6 @@
   X.datos().then(function (d) {
     D = d; X.live(d.eventos_unificados && d.eventos_unificados.generado);
     var opt = function (u) { return fetch(u + "?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); };
-    Promise.all([opt("declaratorias.json"), opt("fuentes_nuevas.json")]).then(function (r) { D.declaratorias = r[0]; D.nuevas = r[1] ? r[1].datos || {} : {}; render(); });
+    Promise.all([opt("declaratorias.json"), opt("fuentes_nuevas.json"), opt("hechos.json")]).then(function (r) { D.declaratorias = r[0]; D.nuevas = r[1] ? r[1].datos || {} : {}; D.hx = adaptarHechos(r[2]); D.hxModelo = r[2] && r[2].modelo; render(); });
   }).catch(function (e) { $("app").innerHTML = '<div class="card vacio">No se pudieron cargar los datos: ' + S.esc(e.message) + '</div>'; });
 })();
