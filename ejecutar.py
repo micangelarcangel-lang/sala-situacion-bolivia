@@ -302,7 +302,7 @@ def main():
             except Exception as ex_:
                 log("  · GDELT no disponible: " + type(ex_).__name__ + " " + str(ex_)[:80])
             amen = [x for x in amen if relevante(x)]
-            json.dump({"generado": ahora_ms, "eventos": amen[:900]}, open(os.path.join(DOCS, "prensa_medios.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+            json.dump({"generado": ahora_ms, "eventos": amen[:2500]}, open(os.path.join(DOCS, "prensa_medios.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
         except Exception as ex_:
             log("  · prensa por medio no disponible: " + type(ex_).__name__ + " " + str(ex_)[:80])
         vistos_ = set(); todas_ = []

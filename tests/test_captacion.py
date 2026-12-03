@@ -1,0 +1,126 @@
+# -*- coding: utf-8 -*-
+"""Pruebas sin red de la captación ampliada: registro, turnos, puerta del modelo y escritura del estado."""
+import os, sys, json, tempfile, unittest
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+try:
+    import sklearn  # noqa
+    HAY = True
+except Exception:
+    HAY = False
+import captacion as K
+import medios_bolivia as MB
+
+DIA = 86400000
+
+
+class Falso:
+    """Modelo de mentira: dice «hidrológica» si el título trae «crece» y «ninguno» en lo demás."""
+    def predecir(self, textos):
+        return [{"tipo": "hidrológica" if "crece" in t else "ninguno", "p_tipo": .8 if "crece" in t else .9, "alt": "", "estado": "ocurrido", "p_estado": .5} for t in textos]
+
+
+class Registro(unittest.TestCase):
+    def test_sin_repetidos_y_con_categoria(self):
+        p, c = MB.plano()
+        self.assertEqual(len(p), len(c))
+        urls = [u.rstrip("/") for u in p.values()]
+        self.assertEqual(len(urls), len(set(urls)), "dos nombres apuntan al mismo portal")
+        self.assertTrue({"prensa", "television", "radio", "oficial", "gobernacion", "sedes"} <= set(c.values()))
+        self.assertTrue(all(u.startswith("https://") for u in urls))
+
+    def test_el_nucleo_existe_y_los_originales_siguen(self):
+        self.assertFalse(MB.NUCLEO - set(K.PORTALES), "hay portales del núcleo que no están registrados")
+        for n in ("La Razón", "SENAMHI", "SEDES La Paz", "Unitel"):
+            self.assertIn(n, K.PORTALES)
+        self.assertGreater(len(K.PORTALES), 100)
+
+
+class Turnos(unittest.TestCase):
+    def setUp(self):
+        self.P = {"A": "https://a", "B": "https://b", "C": "https://c", "D": "https://d", "E": "https://e"}
+
+    def test_nucleo_siempre_y_los_nunca_leidos_primero(self):
+        previo = {"C": {"ultima": 100}, "D": {"ultima": 50}}
+        sel = K.seleccionar(previo, 1000, self.P, nucleo={"A"}, tope=2)
+        self.assertEqual(sel[0], "A")
+        self.assertEqual(sel[1:], ["B", "E"])          # B y E nunca se leyeron
+
+    def test_luego_los_mas_antiguos(self):
+        previo = {n: {"ultima": u} for n, u in (("B", 300), ("C", 100), ("D", 200), ("E", 400))}
+        self.assertEqual(K.seleccionar(previo, 1000, self.P, nucleo={"A"}, tope=2), ["A", "C", "D"])
+
+    def test_portal_caido_se_reintenta_una_vez_al_dia(self):
+        ahora = 10 * DIA
+        previo = {"B": {"ultima": ahora - 3600000, "fallos": K.FALLOS_PAUSA}, "C": {"ultima": ahora - 2 * DIA, "fallos": K.FALLOS_PAUSA}}
+        sel = K.seleccionar(previo, ahora, self.P, nucleo=set(), tope=10)
+        self.assertNotIn("B", sel)                      # falló hace una hora: se deja descansar
+        self.assertIn("C", sel)                         # hace dos días: se reintenta
+
+
+class Puerta(unittest.TestCase):
+    def test_palabras_clave_pasan_sin_modelo(self):
+        r = K.puerta(["Vuelco de bus deja dos heridos", "Real Oruro empata con Bolívar"], ["a", "b"], None)
+        self.assertEqual(r[0][:2], (True, "regla"))
+        self.assertFalse(r[1][0])
+
+    def test_el_modelo_rescata_lo_que_las_palabras_no_ven(self):
+        t = ["El Mamoré crece sin parar y preocupa a las comunidades", "Real Oruro empata con Bolívar"]
+        r = K.puerta(t, t, Falso())
+        self.assertEqual(r[0], (True, "modelo", "hidrológica"))
+        self.assertFalse(r[1][0])
+
+    def test_umbral(self):
+        t = ["El río crece"]
+        self.assertTrue(K.puerta(t, t, Falso(), umbral=.7)[0][0])
+        self.assertFalse(K.puerta(t, t, Falso(), umbral=.9)[0][0])
+
+    @unittest.skipUnless(HAY, "falta scikit-learn")
+    def test_modelo_real_no_deja_pasar_deportes_y_si_un_incendio(self):
+        m = K._modelo()
+        self.assertIsNotNone(m)
+        r = K.puerta(["Real Oruro empata 1 a 1 con Nacional Potosí", "Bolívar vence a The Strongest en el clásico paceño"] * 2, ["Real Oruro empata 1 a 1 con Nacional Potosí", "Bolívar vence a The Strongest en el clásico paceño"] * 2, m)
+        self.assertFalse(any(x[0] for x in r))
+
+
+class Captar(unittest.TestCase):
+    def setUp(self):
+        self.orig = (K.captar_portal, K.captar_redes, K._modelo, K._navegador)
+        notas = {"Portal1": [("Vuelco de bus deja dos fallecidos en la ruta", "https://p1/a?x=1", 0), ("El Mamoré crece sin parar y preocupa a las comunidades", "https://p1/b", 0),
+                             ("Real Oruro empata con Bolívar", "https://p1/c", 0)],
+                 "Portal2": []}
+        K.captar_portal = lambda n, b, h: (n, notas.get(n, []), "rss /feed" if notas.get(n) else "", 0.1, "" if notas.get(n) else "el portal rechaza la lectura: URLError")
+        K.captar_redes = lambda n, b, h: (n, [], {}, {})
+        K._modelo = lambda: Falso()
+        K._navegador = lambda p, h, tope_s=0: ({}, "navegador (prueba)")
+        self.dir = tempfile.mkdtemp()
+
+    def tearDown(self):
+        K.captar_portal, K.captar_redes, K._modelo, K._navegador = self.orig
+
+    def test_captacion_completa(self):
+        P = {"Portal1": "https://p1", "Portal2": "https://p2"}
+        ev, msg = K.captar(self.dir, None, 72, log=lambda *a: None, portales=P)
+        self.assertEqual(len(ev), 2, msg)
+        por_via = {e["filtro"] for e in ev}
+        self.assertEqual(por_via, {"regla", "modelo"})
+        rescatada = [e for e in ev if e["filtro"] == "modelo"][0]
+        self.assertEqual(rescatada["tipo"], "hidrológica")          # las palabras daban «otra»; el modelo le pone tipo
+        st = json.load(open(os.path.join(self.dir, "captacion_estado.json"), encoding="utf-8"))
+        self.assertEqual(st["ejecucion"]["rescatadas_por_modelo"], 1)
+        self.assertEqual(st["portales"]["Portal1"]["por_modelo"], 1)
+        self.assertEqual(st["portales"]["Portal1"]["fallos"], 0)
+        self.assertEqual(st["portales"]["Portal2"]["fallos"], 1)
+        # segunda ejecución: el portal caído suma otro fallo y el estado previo se conserva
+        K.captar(self.dir, None, 72, log=lambda *a: None, portales=P)
+        st2 = json.load(open(os.path.join(self.dir, "captacion_estado.json"), encoding="utf-8"))
+        self.assertEqual(st2["portales"]["Portal2"]["fallos"], 2)
+
+    def test_notas_repetidas_entre_portales_cuentan_una_vez(self):
+        notas = [("Incendio forestal arrasa 300 hectáreas", "https://x/n?utm=1", 0)]
+        K.captar_portal = lambda n, b, h: (n, notas, "rss", 0.1, "")
+        ev, _ = K.captar(self.dir, None, 72, log=lambda *a: None, portales={"A": "https://a", "B": "https://b"})
+        self.assertEqual(len(ev), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -18,6 +18,19 @@ PORTALES = {
 PELIGRO = re.compile(r"accident|chocq|choc[oó]|vuelc|colisi|incendi|inunda|riada|granizad|helada|nevad|sism|temblor|deslizam|derrumb|bloque|explosi|dengue|brote|sequ[ií]a|emergencia|desastre|alerta|aviso|lluvia|tormenta|desborde|mazamorra|muert|fallec|herid|rescat|evacu|sarampi|fiebre|chikun|rabia|gripe|aviar|incendio forestal|quema", re.I)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; SalaSituacionBolivia/1.0)", "Accept-Language": "es"}
 
+# Registro ampliado por categoría (televisión, radio, prensa regional, agencias, instituciones, gobernaciones, SEDES, alcaldías): medios_bolivia.py
+CATEGORIA, NUCLEO = {}, set()
+try:
+    import medios_bolivia as _MB
+    _plano, _cat = _MB.plano()
+    _urls = {v.rstrip("/") for v in PORTALES.values()}
+    for _n, _u in _plano.items():
+        if _n not in PORTALES and _u.rstrip("/") not in _urls:
+            PORTALES[_n] = _u; _urls.add(_u.rstrip("/"))
+    CATEGORIA = dict(_cat); NUCLEO = set(_MB.NUCLEO)
+except Exception:          # sin el registro se sigue con la lista básica
+    NUCLEO = set(PORTALES)
+
 
 import threading
 _DL = threading.local()
@@ -319,62 +332,182 @@ def _navegador(portales, horas, tope_s=150):
     return out, f"navegador: {len(out)} portales con notas"
 
 
-def captar(docs, geo=None, horas=72, log=print):
+
+# ----------------------------------------------------------------------------------------------------------------------
+# Selección por turnos, puerta de aprendizaje automático y captación completa
+# ----------------------------------------------------------------------------------------------------------------------
+TOPE_ROTACION = 40        # portales fuera del núcleo que se leen en cada ejecución (los menos recientes primero)
+TOPE_TOTAL_S = 420        # presupuesto de tiempo de toda la captación
+UMBRAL_MODELO = 0.5       # probabilidad mínima del modelo para rescatar una nota que las palabras clave no detectan
+FALLOS_PAUSA = 4          # tras tantos fallos seguidos, el portal se reintenta una vez al día (no se retira: puede volver)
+
+
+def _estado_previo(docs):
+    try:
+        return json.load(open(os.path.join(docs, "captacion_estado.json"), encoding="utf-8")).get("portales") or {}
+    except Exception:
+        return {}
+
+
+def seleccionar(previo, ahora_ms, portales=None, nucleo=None, tope=TOPE_ROTACION):
+    """Qué portales se leen en esta ejecución: el núcleo siempre; del resto, los nunca leídos y luego los leídos hace más tiempo.
+    Un portal con FALLOS_PAUSA fallos seguidos se reintenta solo si pasó un día. Devuelve la lista de nombres."""
+    portales = PORTALES if portales is None else portales
+    nucleo = NUCLEO if nucleo is None else nucleo
+    sel = [n for n in portales if n in nucleo]
+    resto = []
+    for n in portales:
+        if n in nucleo:
+            continue
+        p = previo.get(n) or {}
+        if (p.get("fallos") or 0) >= FALLOS_PAUSA and ahora_ms - (p.get("ultima") or 0) < 86400000:
+            continue
+        resto.append((p.get("ultima") or 0, n))
+    resto.sort()
+    return sel + [n for _, n in resto[:tope]]
+
+
+_MODELO = {}
+
+
+def _modelo():
+    """Clasificador entrenado con las definiciones por tipo y los ejemplos revisados (taxonomía, gold, correcciones). None si no hay scikit-learn."""
+    if "m" not in _MODELO:
+        try:
+            import clasificador as C
+            m = C.Clasificador().entrenar([])
+            _MODELO["m"] = m; _MODELO["n"] = m.n.get("tipo", 0)
+        except Exception as e:
+            _MODELO["m"] = None; _MODELO["err"] = type(e).__name__ + " " + str(e)[:80]
+    return _MODELO["m"]
+
+
+def puerta(textos, titulos, modelo=None, umbral=UMBRAL_MODELO):
+    """Decide qué notas pasan a los módulos. Pasa si las palabras clave (PELIGRO) la detectan O el modelo cree que es un peligro
+    (tipo distinto de «ninguno» con probabilidad ≥ umbral). Devuelve [(pasa, vía, tipo_modelo)], vía = «regla» | «modelo» | ""."""
+    out = [None] * len(textos)
+    dudosas = []
+    for i, t in enumerate(textos):
+        if PELIGRO.search(t):
+            out[i] = (True, "regla", "")
+        else:
+            dudosas.append(i)
+    if dudosas and modelo is not None:
+        try:
+            import clasificador as C
+            pr = modelo.predecir([C.limpia_titulo(titulos[i]) for i in dudosas])
+            for i, p in zip(dudosas, pr):
+                ok = p["tipo"] != "ninguno" and p["p_tipo"] >= umbral
+                out[i] = (ok, "modelo" if ok else "", p["tipo"] if ok else "")
+        except Exception:
+            pass
+    return [o or (False, "", "") for o in out]
+
+
+def captar(docs, geo=None, horas=72, log=print, portales=None):
     import busqueda
     import informe_hecho as ih
-    ahora = int(time.time() * 1000)
+    t_ini = time.time()
+    fin_global = t_ini + TOPE_TOTAL_S
+    ahora = int(t_ini * 1000)
+    allp = PORTALES if portales is None else portales
+    previo = _estado_previo(docs)
+    sel = seleccionar(previo, ahora, allp)
+    P = {n: allp[n] for n in sel}
     estado, eventos, vistos = {}, [], set()
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        res = list(ex.map(lambda kv: captar_portal(kv[0], kv[1], horas), PORTALES.items()))
-    pobres = [(r[0], PORTALES[r[0]]) for r in res if len(r[1]) < 8]
-    if pobres:
+
+    def _leer(kv):
+        if time.time() > fin_global:
+            return kv[0], [], "", 0.0, "omitido: se agotó el presupuesto de tiempo de la ejecución"
+        return captar_portal(kv[0], kv[1], horas)
+
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        res = list(ex.map(_leer, P.items()))
+    pobres = [(r[0], P[r[0]]) for r in res if len(r[1]) < 8 and not r[4].startswith("omitido")]
+    if pobres and time.time() < fin_global - 60:
         try:
-            nv, msg_nav = _navegador(pobres, horas)
+            nv, msg_nav = _navegador(pobres, horas, tope_s=min(150, max(30, int(fin_global - time.time() - 30))))
         except Exception as e:
             nv, msg_nav = {}, "navegador falló: " + type(e).__name__
         log("  · " + msg_nav)
         res = [(n, (nv[n] if n in nv else L), (m + " + navegador" if n in nv else m) if (n in nv or m) else m, s, ("" if n in nv else er)) for n, L, m, s, er in res]
         res = [(n, L, (m.strip(" +") or ("navegador" if L else "")), s, er) for n, L, m, s, er in res]
-    with ThreadPoolExecutor(max_workers=8) as ex:
-        rr = list(ex.map(lambda kv: captar_redes(kv[0], kv[1], horas), PORTALES.items()))
-    redes_estado = {}
+
+    def _red(kv):
+        if time.time() > fin_global:
+            return kv[0], [], {}, {}
+        return captar_redes(kv[0], kv[1], horas)
+
+    with ThreadPoolExecutor(max_workers=12) as ex:
+        rr = list(ex.map(_red, P.items()))
+
+    # candidatos: primero las publicaciones de redes (llevan detalle), luego las notas de los portales
+    cand, leidas_por = [], {}
     for nombre, L, redes, est in rr:
-        redes_estado[nombre] = {"cuentas": redes, "lectura": est}
         for tit, link, ts, det, red in L:
-            if not PELIGRO.search(tit + " " + det):
-                continue
-            k = link.split("?")[0]
-            if k in vistos:
-                continue
-            vistos.add(k)
-            fa, he = ih.cifras(tit + ". " + det if len(det) <= 280 else tit)   # un detalle largo suele mezclar titulares ajenos
-            nivel = 3 if (fa >= 10 or he >= 30) else 2 if (fa >= 3 or he >= 10) else 1
-            lat = lon = None; lugar, metodo = "", "sin ubicar"
-            if geo:
-                lat, lon, lugar, metodo = busqueda.ubicar_por_nombre(geo, tit + " " + det)
-            eventos.append({"id": "noticia:vivo:" + hashlib.md5(link.encode()).hexdigest()[:12], "ts": ts or ahora, "fuente": nombre, "tipo": busqueda.tipo_por_texto(tit + " " + det),
-                            "nivel": nivel, "titulo": tit, "detalle": det, "url": link, "fall": fa, "her": he, "lat": lat, "lon": lon, "lugar": lugar, "metodo": metodo, "via": red})
+            cand.append({"portal": nombre, "tit": tit, "det": det, "link": link, "ts": ts, "via": red, "txt": tit + " " + det})
     for nombre, L, met, seg, err in res:
-        nuevas = 0
+        leidas_por[nombre] = len(L)
         for tit, link, ts in L:
-            if not PELIGRO.search(tit):
-                continue
-            k = link.split("?")[0]
-            if k in vistos:
-                continue
-            vistos.add(k)
-            fa, he = ih.cifras(tit)
-            nivel = 3 if (fa >= 10 or he >= 30) else 2 if (fa >= 3 or he >= 10) else 1
-            lat = lon = None; lugar, metodo = "", "sin ubicar"
-            if geo:
-                lat, lon, lugar, metodo = busqueda.ubicar_por_nombre(geo, tit)
-            eventos.append({"id": "noticia:vivo:" + hashlib.md5(link.encode()).hexdigest()[:12], "ts": ts or ahora, "fuente": nombre, "tipo": busqueda.tipo_por_texto(tit),
-                            "nivel": nivel, "titulo": tit, "detalle": "", "url": link, "fall": fa, "her": he, "lat": lat, "lon": lon, "lugar": lugar, "metodo": metodo})
-            nuevas += 1
-        estado[nombre] = {"metodo": met or "ninguno", "leidas": len(L), "con_peligro": nuevas, "segundos": seg, "error": err}
+            cand.append({"portal": nombre, "tit": tit, "det": "", "link": link, "ts": ts, "via": "", "txt": tit})
+    modelo = _modelo()
+    pg = puerta([c["txt"] for c in cand], [c["tit"] for c in cand], modelo)
+    n_regla = n_modelo = 0
+    nuevas, rescat = {}, {}
+    for c, (pasa, via_f, tipo_m) in zip(cand, pg):
+        if not pasa:
+            continue
+        k = c["link"].split("?")[0]
+        if k in vistos:
+            continue
+        vistos.add(k)
+        tit, det, link = c["tit"], c["det"], c["link"]
+        fa, he = ih.cifras(tit + ". " + det if det and len(det) <= 280 else tit)   # un detalle largo suele mezclar titulares ajenos
+        nivel = 3 if (fa >= 10 or he >= 30) else 2 if (fa >= 3 or he >= 10) else 1
+        lat = lon = None; lugar, metodo = "", "sin ubicar"
+        if geo:
+            lat, lon, lugar, metodo = busqueda.ubicar_por_nombre(geo, tit + " " + det)
+        tipo = busqueda.tipo_por_texto(tit + " " + det)
+        if tipo == "otra" and tipo_m:
+            tipo = tipo_m                      # las palabras clave no lo ven; el modelo sí (lo confirma después el clasificador del motor)
+        e = {"id": "noticia:vivo:" + hashlib.md5(link.encode()).hexdigest()[:12], "ts": c["ts"] or ahora, "fuente": c["portal"], "tipo": tipo,
+             "nivel": nivel, "titulo": tit, "detalle": det, "url": link, "fall": fa, "her": he, "lat": lat, "lon": lon, "lugar": lugar, "metodo": metodo,
+             "canal": CATEGORIA.get(c["portal"], ""), "filtro": via_f}
+        if c["via"]:
+            e["via"] = c["via"]
+        eventos.append(e)
+        nuevas[c["portal"]] = nuevas.get(c["portal"], 0) + 1
+        if via_f == "modelo":
+            rescat[c["portal"]] = rescat.get(c["portal"], 0) + 1; n_modelo += 1
+        else:
+            n_regla += 1
+    for nombre, L, met, seg, err in res:
+        p = previo.get(nombre) or {}
+        omitido = err.startswith("omitido")
+        ok = bool(L)
+        estado[nombre] = {"categoria": CATEGORIA.get(nombre, "prensa"), "metodo": met or "ninguno", "leidas": len(L), "con_peligro": nuevas.get(nombre, 0),
+                          "por_modelo": rescat.get(nombre, 0), "segundos": seg, "error": err,
+                          "ultima": p.get("ultima", 0) if omitido else ahora, "ultima_ok": ahora if ok else p.get("ultima_ok", 0),
+                          "fallos": p.get("fallos", 0) if omitido else (0 if ok else (p.get("fallos") or 0) + 1)}
+    for nombre, p in previo.items():                     # los portales que no tocaron turno conservan su última lectura
+        if nombre in allp and nombre not in estado:
+            estado[nombre] = dict(p, categoria=CATEGORIA.get(nombre, p.get("categoria", "prensa")), en_turno=False)
+    redes_estado = {}
     try:
-        json.dump({"generado": ahora, "portales": estado, "redes": redes_estado}, open(os.path.join(docs, "captacion_estado.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+        redes_estado = json.load(open(os.path.join(docs, "captacion_estado.json"), encoding="utf-8")).get("redes") or {}
     except Exception:
         pass
-    ok = sum(1 for v in estado.values() if v["metodo"] != "ninguno")
-    return eventos, f"{len(eventos)} notas de peligros en {ok}/{len(PORTALES)} portales leídos directamente"
+    for nombre, L, redes, est in rr:
+        if redes or est:
+            redes_estado[nombre] = {"cuentas": redes, "lectura": est}
+    seg_total = round(time.time() - t_ini, 1)
+    ejec = {"portales_en_turno": len(P), "portales_registrados": len(allp), "notas_leidas": sum(leidas_por.values()), "publicaciones_redes": sum(len(r[1]) for r in rr),
+            "pasan_por_palabras": n_regla, "rescatadas_por_modelo": n_modelo, "umbral_modelo": UMBRAL_MODELO,
+            "modelo": ("entrenado con %d ejemplos" % _MODELO.get("n", 0)) if modelo is not None else ("sin modelo: " + _MODELO.get("err", "no disponible")), "segundos": seg_total}
+    try:
+        json.dump({"generado": ahora, "ejecucion": ejec, "portales": estado, "redes": redes_estado}, open(os.path.join(docs, "captacion_estado.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    except Exception:
+        pass
+    ok = sum(1 for v in estado.values() if v.get("metodo") not in (None, "ninguno"))
+    return eventos, (f"{len(eventos)} notas de peligros ({n_regla} por palabras clave, {n_modelo} rescatadas por el modelo) · {len(P)} portales leídos en esta ejecución "
+                     f"({ok}/{len(estado)} con lectura vigente) de {len(allp)} registrados · {seg_total}s")
