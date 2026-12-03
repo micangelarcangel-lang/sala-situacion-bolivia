@@ -414,16 +414,16 @@
   "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631"
  ],
- "actualizado": "2026-12-03T22:35:18.072267Z",
+ "actualizado": "2026-12-03T22:54:19.995611Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
    "ambito": "Bolivia",
    "metodo": "enlaces de la página",
-   "leidos": 3,
+   "leidos": 1,
    "error": "",
-   "ultima": 1796337311817,
-   "segundos": 1.1,
+   "ultima": 1796338338503,
+   "segundos": 1.2,
    "fallos": 0
   },
   "msd-ale": {
@@ -432,9 +432,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "",
-   "ultima": 1796337311818,
+   "ultima": 1796338338504,
    "segundos": 0.7,
-   "fallos": 2
+   "fallos": 3
   },
   "sedes-scz": {
    "nombre": "SEDES Santa Cruz",
@@ -442,9 +442,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796337311818,
-   "segundos": 0.3,
-   "fallos": 2
+   "ultima": 1796338338504,
+   "segundos": 17.9,
+   "fallos": 3
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz",
@@ -452,18 +452,18 @@
    "metodo": "rss descubierto",
    "leidos": 8,
    "error": "",
-   "ultima": 1796337311818,
-   "segundos": 6.0,
+   "ultima": 1796338338504,
+   "segundos": 10.5,
    "fallos": 0
   },
   "sedes-cbba": {
    "nombre": "SEDES Cochabamba",
    "ambito": "Bolivia",
    "metodo": "enlaces de la página",
-   "leidos": 2,
+   "leidos": 1,
    "error": "",
-   "ultima": 1796337311818,
-   "segundos": 1.1,
+   "ultima": 1796338338505,
+   "segundos": 1.3,
    "fallos": 0
   },
   "sedes-tja": {
@@ -472,9 +472,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796337311819,
-   "segundos": 0.3,
-   "fallos": 2
+   "ultima": 1796338339247,
+   "segundos": 3.2,
+   "fallos": 3
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -482,9 +482,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796337312071,
-   "segundos": 0.2,
-   "fallos": 2
+   "ultima": 1796338339677,
+   "segundos": 0.6,
+   "fallos": 3
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -492,27 +492,27 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796337312103,
-   "segundos": 0.1,
-   "fallos": 2
+   "ultima": 1796338339848,
+   "segundos": 0.2,
+   "fallos": 3
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
    "ambito": "Bolivia",
    "metodo": "enlaces de la página",
-   "leidos": 9,
+   "leidos": 7,
    "error": "",
-   "ultima": 1796337312221,
-   "segundos": 2.4,
+   "ultima": 1796338340066,
+   "segundos": 0.1,
    "fallos": 0
   },
   "ops-ale": {
    "nombre": "OPS/OMS — alertas y actualizaciones epidemiológicas",
    "ambito": "Región",
    "metodo": "enlaces de la página",
-   "leidos": 21,
+   "leidos": 17,
    "error": "",
-   "ultima": 1796337312267,
+   "ultima": 1796338340129,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -520,11 +520,11 @@
    "nombre": "OMS — Disease Outbreak News",
    "ambito": "Mundial",
    "metodo": "enlaces de la página",
-   "leidos": 0,
+   "leidos": 1,
    "error": "",
-   "ultima": 1796337312319,
-   "segundos": 0.5,
-   "fallos": 2
+   "ultima": 1796338340224,
+   "segundos": 0.4,
+   "fallos": 0
   },
   "cdc-han": {
    "nombre": "CDC — Health Alert Network",
@@ -532,9 +532,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796337312506,
-   "segundos": 0.1,
-   "fallos": 2
+   "ultima": 1796338340276,
+   "segundos": 0.2,
+   "fallos": 3
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -542,7 +542,7 @@
    "metodo": "rss",
    "leidos": 10,
    "error": "",
-   "ultima": 1796337312597,
+   "ultima": 1796338340499,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -552,8 +552,8 @@
    "metodo": "rss",
    "leidos": 7,
    "error": "",
-   "ultima": 1796337312656,
-   "segundos": 0.3,
+   "ultima": 1796338340592,
+   "segundos": 0.2,
    "fallos": 0
   },
   "promed": {
@@ -562,9 +562,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
-   "ultima": 1796337312792,
-   "segundos": 5.2,
-   "fallos": 2
+   "ultima": 1796338340667,
+   "segundos": 1.2,
+   "fallos": 3
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -572,9 +572,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · página: HTTP 404",
-   "ultima": 1796337312900,
-   "segundos": 0.2,
-   "fallos": 2
+   "ultima": 1796338340804,
+   "segundos": 0.5,
+   "fallos": 3
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -582,18 +582,18 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 404",
-   "ultima": 1796337312968,
-   "segundos": 0.2,
-   "fallos": 2
+   "ultima": 1796338341339,
+   "segundos": 1.7,
+   "fallos": 3
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
    "ambito": "Región",
    "metodo": "enlaces de la página",
-   "leidos": 4,
+   "leidos": 2,
    "error": "",
-   "ultima": 1796337312985,
-   "segundos": 1.5,
+   "ultima": 1796338341885,
+   "segundos": 1.7,
    "fallos": 0
   },
   "per-cdc": {
@@ -602,9 +602,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796337313144,
-   "segundos": 2.4,
-   "fallos": 2
+   "ultima": 1796338342463,
+   "segundos": 2.3,
+   "fallos": 3
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -612,8 +612,8 @@
    "metodo": "rss descubierto",
    "leidos": 5,
    "error": "",
-   "ultima": 1796337313144,
-   "segundos": 3.5,
+   "ultima": 1796338343059,
+   "segundos": 3.3,
    "fallos": 0
   },
   "chl-epi": {
@@ -622,9 +622,19 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796337314446,
-   "segundos": 0.2,
-   "fallos": 2
+   "ultima": 1796338343603,
+   "segundos": 0.3,
+   "fallos": 3
+  },
+  "snis-ve": {
+   "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
+   "ambito": "Bolivia",
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: URLError: <urlopen error timed out>",
+   "ultima": 1796338338504,
+   "segundos": 121.3,
+   "fallos": 1
   }
  },
  "documentos": [
@@ -1029,6 +1039,38 @@
    "menciona_bolivia": true,
    "enfermedades": [
     "sarampión"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:msd:ttps-www-minsalud-gob-bo-centro-de-prensa-enlaces-educativas-sarampion",
+   "fuente": "Ministerio de Salud y Deportes — boletines epidemiológicos",
+   "fuente_id": "msd",
+   "ambito": "Bolivia",
+   "titulo": "Sarampión",
+   "fecha": "",
+   "url": "https://www.minsalud.gob.bo/centro-de-prensa/enlaces-educativas/sarampion",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [
+    "sarampión"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:oms-don:https-www-who-int-mega-menu-health-topics-popular-dengue",
+   "fuente": "OMS — Disease Outbreak News",
+   "fuente_id": "oms-don",
+   "ambito": "Mundial",
+   "titulo": "Dengue",
+   "fecha": "",
+   "url": "https://www.who.int/mega-menu/health-topics/popular/dengue",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "dengue"
    ],
    "departamentos": [],
    "detectado": "2026-12-03"
