@@ -93,6 +93,14 @@ def main(docs):
     if r.get("tipo"):
         hist.append({"t": ahora, "n": r["n_revisados"], "tipo": r["tipo"]["exactitud"], "estado": r["estado"]["exactitud"]})
     r.update({"generado": ahora, "version": C.VERSION, "correcciones_nuevas": n, "historial": hist[-60:]})
+    try:   # medición de la puerta de captación (palabras clave + modelo)
+        import captacion
+        pm = captacion.evaluar_puerta()
+        if pm:
+            pm["generado"] = ahora
+            json.dump(pm, open(os.path.join(docs, "puerta_metricas.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    except Exception:
+        pass
     json.dump(r, open(ruta, "w", encoding="utf-8"), ensure_ascii=False)
     return f"{len(filas)} corrección(es) leída(s), {n} nueva(s); ejemplos revisados {r.get('n_revisados')}; exactitud tipo {r.get('tipo', {}).get('exactitud')}, estado {r.get('estado', {}).get('exactitud')}"
 

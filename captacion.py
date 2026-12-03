@@ -511,3 +511,29 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
     ok = sum(1 for v in estado.values() if v.get("metodo") not in (None, "ninguno"))
     return eventos, (f"{len(eventos)} notas de peligros ({n_regla} por palabras clave, {n_modelo} rescatadas por el modelo) · {len(P)} portales leídos en esta ejecución "
                      f"({ok}/{len(estado)} con lectura vigente) de {len(allp)} registrados · {seg_total}s")
+
+
+def evaluar_puerta(k=5, semilla=7):
+    """Qué tanto mejora la puerta (palabras clave O modelo) sobre las palabras clave solas, medido con validación cruzada sobre los titulares revisados:
+    sensibilidad = proporción de peligros reales que pasan; falsos positivos = proporción de no-peligros que pasan. Los «no peligro» del conjunto revisado son casos difíciles
+    (titulares cercanos a un peligro), por eso los falsos positivos de esta medida son más altos que en el flujo real de noticias."""
+    import random
+    import clasificador as C
+    rev = C.cargar_gold() + C.cargar_correcciones()
+    if len(rev) < 50:
+        return {}
+    idx = list(range(len(rev))); random.Random(semilla).shuffle(idx)
+    pos = neg = rp = rg = fp = fg = 0
+    for f in range(k):
+        prueba = [rev[i] for i in idx[f::k]]
+        m = C.Clasificador().entrenar([], excluir={C.norm(r["titulo"]) for r in prueba})
+        g = puerta([r["titulo"] for r in prueba], [r["titulo"] for r in prueba], m)
+        for r, (ok, _, _) in zip(prueba, g):
+            kw = bool(PELIGRO.search(r["titulo"]))
+            if r["tipo"] != "ninguno":
+                pos += 1; rp += kw; rg += ok
+            else:
+                neg += 1; fp += kw; fg += ok
+    return {"n_revisados": len(rev), "umbral": UMBRAL_MODELO, "sensibilidad_palabras": round(rp / pos, 3), "sensibilidad_puerta": round(rg / pos, 3),
+            "falsos_positivos_palabras": round(fp / neg, 3), "falsos_positivos_puerta": round(fg / neg, 3), "peligros": pos, "no_peligros": neg,
+            "nota": "Validación cruzada de 5 vueltas con titulares etiquetados por Claude (no validados por el CCES)."}

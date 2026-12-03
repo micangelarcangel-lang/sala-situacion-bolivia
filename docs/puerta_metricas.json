@@ -1,0 +1,1 @@
+{"n_revisados": 816, "umbral": 0.5, "sensibilidad_palabras": 0.889, "sensibilidad_puerta": 0.973, "falsos_positivos_palabras": 0.575, "falsos_positivos_puerta": 0.595, "peligros": 515, "no_peligros": 301, "nota": "Validación cruzada de 5 vueltas con titulares etiquetados por Claude (no validados por el CCES).", "generado": 1796330050992}
