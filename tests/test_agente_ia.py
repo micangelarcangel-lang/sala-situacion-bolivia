@@ -33,6 +33,18 @@ class T(unittest.TestCase):
         self.assertEqual(set(A.limpiar("Aquí va: " + json.dumps([jui("a")]) + " listo", {"a"})), {"a"})
         self.assertEqual(A.limpiar("no es json", {"a"}), {})
 
+    def test_descubre_modelos_flash_estables_primero(self):
+        import urllib.request
+        lst = {"models": [{"name": "models/" + n, "supportedGenerationMethods": ["generateContent"]} for n in ("gemini-2.5-flash", "gemini-3-flash-preview", "gemini-3-flash", "gemini-2.5-flash-lite", "gemini-2.5-flash-image")]}
+        orig = urllib.request.urlopen
+        class R:
+            def read(s): return json.dumps(lst).encode()
+        urllib.request.urlopen = lambda *a, **k: R()
+        try:
+            self.assertEqual(A.descubrir_modelos("k"), ["gemini-3-flash", "gemini-2.5-flash", "gemini-3-flash-preview"])
+        finally:
+            urllib.request.urlopen = orig
+
     def test_hecho_false_si_tipo_ninguno(self):
         r = A.limpiar(json.dumps([jui("a", tipo="ninguno", hecho=True)]), {"a"})
         self.assertFalse(r["a"]["hecho"])

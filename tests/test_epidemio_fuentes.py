@@ -59,6 +59,10 @@ class T(unittest.TestCase):
         self.assertEqual(r["semana"], 47)
         self.assertIn("Santa Cruz", r["departamentos"])
 
+    def test_items_de_menu_no_son_boletines(self):
+        h = '<a href="/m">Epidemiológica</a><a href="/c">Comunicados Oficiales del MSyD</a><a href="/d/b.pdf">Boletín epidemiológico SE 47</a>'
+        self.assertEqual([x[0] for x in EF.items_pagina(h, "https://x.bo/")], ["Boletín epidemiológico SE 47"])
+
     def test_pdf_sin_texto_no_inventa(self):
         self.assertIsNone(EF.resumir_pdf(pdf_de_prueba(["x"])))
 
@@ -107,7 +111,7 @@ class T(unittest.TestCase):
         ids = [f["id"] for f in EF.FUENTES]
         self.assertEqual(len(ids), len(set(ids)))
         for f in EF.FUENTES:
-            self.assertTrue(f.get("pagina") or f.get("feed")); self.assertIn(f["ambito"], ("Bolivia", "Región", "Mundial"))
+            self.assertTrue(f.get("pagina") or f.get("feed") or f.get("paginas")); self.assertIn(f["ambito"], ("Bolivia", "Región", "Mundial"))
 
 
 if __name__ == "__main__":

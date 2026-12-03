@@ -28,11 +28,12 @@ MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6
 FUENTES = [
     {"id": "msd", "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos", "ambito": "Bolivia", "pagina": "https://www.minsalud.gob.bo/9104-boletines-epidemiologicos-2026"},
     {"id": "msd-ale", "nombre": "Ministerio de Salud y Deportes — alertas y comunicados", "ambito": "Bolivia", "pagina": "https://www.minsalud.gob.bo/", "feed": "https://www.minsalud.gob.bo/?format=feed&type=rss"},
-    {"id": "sedes-scz", "nombre": "SEDES Santa Cruz", "ambito": "Bolivia", "pagina": "https://www.sedessantacruz.gob.bo/"},
+    {"id": "snis-ve", "nombre": "SNIS-VE — boletines de vigilancia epidemiológica", "ambito": "Bolivia", "paginas": ["https://snis.minsalud.gob.bo/publicaciones/98-vigilancia-epidemiologica", "https://snis.minsalud.gob.bo/publicaciones", "https://snis.minsalud.gob.bo/"]},
+    {"id": "sedes-scz", "nombre": "SEDES Santa Cruz", "ambito": "Bolivia", "paginas": ["https://sedes.santacruz.gob.bo/", "https://www.sedessantacruz.gob.bo/"]},
     {"id": "sedes-lp", "nombre": "SEDES La Paz", "ambito": "Bolivia", "pagina": "https://sedeslapaz.gob.bo/"},
     {"id": "sedes-cbba", "nombre": "SEDES Cochabamba", "ambito": "Bolivia", "pagina": "https://www.sedescochabamba.gob.bo/"},
-    {"id": "sedes-tja", "nombre": "SEDES Tarija", "ambito": "Bolivia", "pagina": "https://www.sedestarija.gob.bo/"},
-    {"id": "sedes-ben", "nombre": "SEDES Beni", "ambito": "Bolivia", "pagina": "https://www.sedesbeni.gob.bo/"},
+    {"id": "sedes-tja", "nombre": "SEDES Tarija", "ambito": "Bolivia", "paginas": ["https://sedes.tarija.gob.bo/", "https://www.sedestarija.gob.bo/"]},
+    {"id": "sedes-ben", "nombre": "SEDES Beni", "ambito": "Bolivia", "paginas": ["https://sedes.beni.gob.bo/", "https://www.sedesbeni.gob.bo/"]},
     {"id": "senasag", "nombre": "SENASAG — sanidad animal", "ambito": "Bolivia", "pagina": "https://www.senasag.gob.bo/"},
     {"id": "ops-bol", "nombre": "OPS/OMS — oficina de Bolivia", "ambito": "Bolivia", "pagina": "https://www.paho.org/es/bolivia"},
     {"id": "ops-ale", "nombre": "OPS/OMS — alertas y actualizaciones epidemiológicas", "ambito": "Región", "pagina": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas"},
@@ -123,9 +124,11 @@ def items_pagina(html, base):
         txt = _limpia(inner)
         h = urllib.parse.urljoin(base, href.replace("&amp;", "&"))
         es_doc = bool(re.search(r"\.pdf($|\?)|jdownloads/send|/download|/documentos/|/documents?/", h, re.I))
-        if not (RX_DOC.search(txt) or (es_doc and RX_DOC.search(h))) or len(txt) < 12 and not es_doc:
-            continue
         if not txt or h in vistos or not h.startswith("http"):
+            continue
+        # un boletín o alerta real es un documento descargable, lleva fecha o número, o tiene un título largo; un ítem de menú («Epidemiológica», «Comunicados») no
+        concreto = es_doc or bool(fecha_de(txt)) or bool(re.search(r"\d", txt)) or len(txt) >= 45 or bool(RX_ENF.search(txt))
+        if not concreto or not (RX_DOC.search(txt) or (es_doc and RX_DOC.search(h))):
             continue
         vistos.add(h)
         out.append((txt[:220], h, fecha_de(txt) or fecha_de(urllib.parse.unquote(h)), ""))
@@ -163,13 +166,15 @@ def leer_fuente(f, previos):
             L = items_rss(_get(f["feed"], t=20)); est["metodo"] = "rss"
         except Exception as e:
             pag_err = "rss: " + str(e)[:50]
-    if not L and f.get("pagina"):
-        try:
-            html = _get(f["pagina"], t=20)
-        except Exception as e:
-            est["error"] = (pag_err + " · " if pag_err else "") + "página: " + str(e)[:60]
+    if not L and (f.get("pagina") or f.get("paginas")):
+        for pg in ([f["pagina"]] if f.get("pagina") else []) + list(f.get("paginas") or []):
+            try:
+                html = _get(pg, t=20); f = dict(f, pagina=pg); est["error"] = ""
+                break
+            except Exception as e:
+                est["error"] = (pag_err + " · " if pag_err else "") + "página: " + str(e)[:60]
         if html:
-            if not f.get("feed"):
+            if True:
                 fd = _descubrir_feed(html, f["pagina"])
                 if fd:
                     try:

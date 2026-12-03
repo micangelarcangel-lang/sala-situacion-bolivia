@@ -14,6 +14,7 @@ TIPOS = ["geológica", "meteorológica", "hidrológica", "climatológica", "biol
 ESTADOS = ["ocurrido", "alerta", "prevencion", "opinion"]
 DEPS = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"]
 AQUI = os.path.dirname(os.path.abspath(__file__))
+_CACHE_MODELOS = {}
 LOTE = 15            # notas por llamada
 MAX_NOTAS = 60       # notas nuevas por ejecución (el resto, en la siguiente)
 MAX_CACHE = 4000
@@ -37,10 +38,34 @@ def sistema():
             "id, hecho (true/false: es un evento de peligro ocurrido en Bolivia), tipo, estado, departamento (uno de: " + ", ".join(DEPS) + " o \"\"), municipio, fallecidos, heridos, motivo (máx. 100 caracteres).")
 
 
+def descubrir_modelos(clave, t=30):
+    """Pregunta a la API qué modelos «flash» admiten generateContent y los ordena del más nuevo al más viejo (estables antes que «preview»). Así no se rompe cuando Google retira un nombre."""
+    try:
+        req = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": clave})
+        lista = json.loads(urllib.request.urlopen(req, timeout=t).read().decode()).get("models", [])
+    except Exception:
+        return []
+    cand = []
+    for m in lista:
+        n = m.get("name", "").replace("models/", "")
+        if "generateContent" not in (m.get("supportedGenerationMethods") or []) or "flash" not in n:
+            continue
+        if re.search(r"lite|image|tts|audio|live|embed|vision|exp|robotics|computer|thinking|customtools", n):
+            continue
+        v = tuple(int(x) for x in re.findall(r"(\d+)(?:\.(\d+))?", n.split("flash")[0])[0] if x) if re.search(r"\d", n.split("flash")[0]) else (0,)
+        cand.append((0 if "preview" in n else 1, v, n))
+    cand.sort(reverse=True)
+    return [n for _, _, n in cand]
+
+
 def _llamar(clave, prompt, modelos=None, t=60):
     """Una llamada a Gemini. Devuelve (texto_json, modelo, error). Prueba los modelos en orden si uno no existe (404) o está agotado (429)."""
-    err = ""
-    for m in (modelos or MODELOS):
+    errs = []
+    if modelos is None:
+        if "lista" not in _CACHE_MODELOS:
+            _CACHE_MODELOS["lista"] = (descubrir_modelos(clave) or [])[:3] + [m for m in MODELOS] + ["gemini-flash-latest"]
+        modelos = list(dict.fromkeys(_CACHE_MODELOS["lista"]))
+    for m in modelos:
         cuerpo = {"systemInstruction": {"parts": [{"text": sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                   "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 4096}}
         req = urllib.request.Request(URL % m, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": clave})
@@ -48,12 +73,12 @@ def _llamar(clave, prompt, modelos=None, t=60):
             r = json.loads(urllib.request.urlopen(req, timeout=t).read().decode())
             return r["candidates"][0]["content"]["parts"][0]["text"], m, ""
         except urllib.error.HTTPError as e:
-            err = f"{m}: HTTP {e.code}"
-            if e.code in (400, 401, 403):                       # clave inválida o sin permiso: probar otro modelo no ayuda
+            errs.append(f"{m}: HTTP {e.code}")
+            if e.code in (401, 403):                            # clave inválida o sin permiso: probar otro modelo no ayuda
                 break
         except Exception as e:
-            err = f"{m}: {type(e).__name__} {str(e)[:60]}"
-    return "", "", err
+            errs.append(f"{m}: {type(e).__name__} {str(e)[:60]}")
+    return "", "", " · ".join(errs[-4:])
 
 
 def limpiar(j, ids):
