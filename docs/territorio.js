@@ -283,6 +283,7 @@ var TERR = (function () {
     ["alf", "Alfabetismo (%)", function (m, T) { var x = T.ed && T.ed.municipios[m.k]; return x ? x.alf24 : null; }, "lin", "%"],
     ["est", "Años de estudio", function (m, T) { var x = T.ed && T.ed.municipios[m.k]; return x ? x.est24 : null; }, "lin", "años"]
   ];
+  var BASEVEC_GLYPHS = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
   function mapaCapas(T, o) {
     var osc = document.documentElement.getAttribute("data-theme") === "dark", B = pad(o.bb, o.margen), uid = "m" + Math.random().toString(36).slice(2, 6);
     function en(lat, lon) { return lon >= B[0] && lon <= B[2] && lat >= B[1] && lat <= B[3]; }
@@ -307,12 +308,19 @@ var TERR = (function () {
       '<div class="sec">Incendios (NASA FIRMS)</div><label><input type="checkbox" data-c="heat" checked> Mapa de calor de focos</label><label><input type="checkbox" data-c="comp" checked>' + ico("complejo", 18) + ' Complejos de incendio <span class="nota">(' + cap.comp.features.length + ')</span></label><div class="nota" id="' + uid + 'D">Últimos ' + Math.min(3, T.dias.length) + ' días</div><input type="range" id="' + uid + 'R" min="1" max="' + Math.max(1, T.dias.length) + '" value="' + Math.min(3, Math.max(1, T.dias.length)) + '">' +
       '<div class="sec">Otros eventos</div><label><input type="checkbox" data-c="sis" checked> Sismos <span class="nota">(' + cap.sis.features.length + ')</span></label><label><input type="checkbox" data-c="rio">' + ico("rio0", 18) + ' Estaciones de ríos (GloFAS) <span class="nota">(' + cap.rio.features.length + ')</span></label><label><input type="checkbox" data-c="evs"> Otros eventos con ubicación <span class="nota">(' + cap.evs.features.length + ')</span></label>' +
       '<div class="sec">Rótulos</div><label><input type="checkbox" data-c="nom"> Nombres de municipios (fijos)</label><div class="sec">Colorear ' + o.unidad + ' por</div>' + VARS.map(function (v, i) { return '<label><input type="radio" name="' + uid + 'F" value="' + v[0] + '"' + (i === 0 ? " checked" : "") + '> ' + v[1] + '</label>'; }).join("") +
-      '<div class="sec">Mapa base</div><label><input type="radio" name="' + uid + 'B" value="osm" checked> Calles y relieve (OSM)</label><label><input type="radio" name="' + uid + 'B" value="sat"> Imagen satelital (Esri)</label><label><input type="radio" name="' + uid + 'B" value="none"> Sin mapa base</label>' +
-      '<p class="nota">Red vial y ríos del mapa topográfico: siguiente fase.</p></div>';
+      '<div class="sec">Mapa base</div><label><input type="radio" name="' + uid + 'B" value="osm" checked> ' + (typeof BASEVEC !== "undefined" ? "Calles, ríos y caminos" : "Calles y relieve (OSM)") + '</label><label><input type="radio" name="' + uid + 'B" value="sat"> Imagen satelital (Esri)</label><label><input type="radio" name="' + uid + 'B" value="none"> Sin mapa base</label>' +
+      '' + (typeof BASEVEC !== "undefined" ? '<div class="sec">Líneas del mapa</div>' + BASEVEC.leyenda(osc) : '<p class="nota">Red vial y ríos del mapa topográfico: siguiente fase.</p>') + '</div>';
     var html = '<div class="maplayout">' + panel + '<div class="card" style="padding:10px;position:relative"><div class="map" id="' + uid + 'M" style="height:' + o.alto + 'px"></div><div class="mleg" id="' + uid + 'G"></div></div></div>';
     o.el.innerHTML = html;
-    var m = new maplibregl.Map({container: uid + "M", style: {version: 8, sources: {osm: {type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 20, attribution: "© OpenStreetMap contributors"}, sat: {type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 17, attribution: "Imagen © Esri, Maxar, Earthstar Geographics"}}, layers: [{id: "bg", type: "background", paint: {"background-color": X.css("--soft")}}, {id: "osm", type: "raster", source: "osm", paint: {"raster-opacity": 1, "raster-brightness-min": .22, "raster-brightness-max": .88, "raster-contrast": .08, "raster-saturation": -.48}}, {id: "sat", type: "raster", source: "sat", layout: {visibility: "none"}}]}, bounds: [[o.bb[0], o.bb[1]], [o.bb[2], o.bb[3]]], fitBoundsOptions: {padding: 30}});
+    var VEC = typeof BASEVEC !== "undefined", VID = VEC ? BASEVEC.capas(osc).map(function (l) { return l.id; }) : [];
+    var srcs = {osm: {type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 20, attribution: "© OpenStreetMap contributors"}, sat: {type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 17, attribution: "Imagen © Esri, Maxar, Earthstar Geographics"}};
+    var caps = [{id: "bg", type: "background", paint: {"background-color": X.css("--soft")}}, {id: "osm", type: "raster", source: "osm", layout: {visibility: VEC ? "none" : "visible"}, paint: {"raster-opacity": 1, "raster-brightness-min": .22, "raster-brightness-max": .88, "raster-contrast": .08, "raster-saturation": -.48}}, {id: "sat", type: "raster", source: "sat", layout: {visibility: "none"}}];
+    /* base vectorial (ríos, caminos y nombres nítidos; sin límites propios de OSM): evita «raya sobre raya» con los límites de la Sala */
+    if (VEC) { srcs.ofm = BASEVEC.fuente; BASEVEC.capas(osc).forEach(function (l) { if (l.type === "background") return; l.layout = l.layout || {}; l.layout.visibility = "visible"; caps.push(l); }); }
+    var m = new maplibregl.Map({container: uid + "M", style: {version: 8, glyphs: BASEVEC_GLYPHS, sources: srcs, layers: caps}, bounds: [[o.bb[0], o.bb[1]], [o.bb[2], o.bb[3]]], fitBoundsOptions: {padding: 30}});
+    (window.__mapas = window.__mapas || {}).terr = m;
     m.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right"); m.addControl(new maplibregl.ScaleControl({unit: "metric"}), "bottom-left");
+    if (VEC) m.on("error", function (e) { if (e && e.sourceId === "ofm" && !e.tile && !m._vecFalla) { m._vecFalla = 1; VID.forEach(function (l) { if (m.getLayer(l)) m.setLayoutProperty(l, "visibility", "none"); }); m.setLayoutProperty("osm", "visibility", "visible"); } });
     var geo = {type: "FeatureCollection", features: o.munis.map(function (x) { return {type: "Feature", geometry: x.f.geometry, properties: {n: x.n, d: x.d, sel: o.sel && x.k === o.sel ? 1 : 0, v: null, txt: ""}}; })};
     var popup = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 8});
     function ver(id, on) { if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", on ? "visible" : "none"); }
@@ -330,7 +338,7 @@ var TERR = (function () {
       var a = v[3] === "raiz" ? mn * mn : mn, b = v[3] === "raiz" ? mx * mx : mx; g.innerHTML = tit + '<span><i style="width:70px;background:linear-gradient(90deg,#e8eef7,#08306b)"></i>' + fmt(a, v[3] === "lin" ? 1 : 0) + ' → ' + fmt(b, v[3] === "lin" ? 1 : 0) + ' ' + v[4] + '</span><span><i style="background:#cfd6df"></i>sin dato</span>';
     }
     m.on("load", function () {
-      var lab = document.createElement("div"); lab.className = "mlab"; m.getContainer().appendChild(lab);
+      var lab = document.createElement("div"); lab.className = "tlab"; m.getContainer().appendChild(lab);
       var cents = o.munis.map(function (x) { var c = cenPoly(x.f.geometry); return {n: x.n, x: c[0], y: c[1], a: x.km2 || 0, sel: o.sel && x.k === o.sel ? 1 : 0}; }).sort(function (a, b) { return b.sel - a.sel || b.a - a.a; }), nomOn = false, rq = 0;
       function rotular() { if (!nomOn) { lab.innerHTML = ""; return; } var W = m.getContainer().clientWidth, H = m.getContainer().clientHeight, cj = [], out = "", n = 0; cents.forEach(function (it) { if (n > 80) return; var p = m.project([it.x, it.y]); if (p.x < 24 || p.y < 14 || p.x > W - 24 || p.y > H - 14) return; var w = it.n.length * 6.4 + 10, h = 15, b = [p.x - w / 2, p.y - h / 2, p.x + w / 2, p.y + h / 2]; for (var i = 0; i < cj.length; i++) { var q = cj[i]; if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) return; } cj.push(b); n++; out += '<span' + (it.sel ? ' class="sel"' : "") + ' style="left:' + p.x.toFixed(0) + 'px;top:' + p.y.toFixed(0) + 'px">' + S.esc(it.n) + '</span>'; }); lab.innerHTML = out; }
       function pedir() { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; rotular(); }); }
@@ -338,7 +346,11 @@ var TERR = (function () {
       m._nom = function (on) { nomOn = on; rotular(); };
       m.addSource("mun", {type: "geojson", data: geo});
       m.addLayer({id: "mun-f", type: "fill", source: "mun", paint: {"fill-color": "#1d6fb8", "fill-opacity": ["case", ["==", ["get", "sel"], 1], .14, .025]}});
-      m.addLayer({id: "mun-l", type: "line", source: "mun", paint: {"line-color": "#0b3b6e", "line-width": ["case", ["==", ["get", "sel"], 1], 3, .8], "line-opacity": .85}});
+      /* límites con la misma jerarquía de trazos que los demás mapas: departamento guion-punto, municipio punteado; el municipio elegido, sólido y grueso */
+      if (VEC && D.geoDep) { var dn = {}; o.munis.forEach(function (x) { dn[x.d] = 1; }); m.addSource("dep", {type: "geojson", data: {type: "FeatureCollection", features: (D.geoDep.features || []).filter(function (f) { return dn[f.properties.n]; })}}); }
+      if (VEC) BASEVEC.limites(m, osc);
+      else m.addLayer({id: "mun-l", type: "line", source: "mun", paint: {"line-color": "#0b3b6e", "line-width": .8, "line-opacity": .85}});
+      m.addLayer({id: "mun-sel", type: "line", source: "mun", filter: ["==", ["get", "sel"], 1], layout: {"line-join": "round"}, paint: {"line-color": osc ? "#ffffff" : "#10233d", "line-width": 2.6, "line-opacity": .95}});
       m.addSource("focos", {type: "geojson", data: focosGeo(Math.min(3, T.dias.length) || 1)});
       m.addLayer({id: "heat", type: "heatmap", source: "focos", paint: {"heatmap-weight": ["interpolate", ["linear"], ["get", "frp"], 0, .35, 50, 1], "heatmap-intensity": 1.2, "heatmap-radius": 22, "heatmap-opacity": .8, "heatmap-color": ["interpolate", ["linear"], ["heatmap-density"], 0, "rgba(255,120,0,0)", .15, "rgba(255,140,0,.55)", .4, "rgba(255,69,0,.8)", .7, "rgba(214,25,25,.92)", 1, "rgba(122,0,38,1)"]}});
       m.addLayer({id: "focoHalo", type: "circle", source: "focos", minzoom: 7, paint: {"circle-radius": 10, "circle-color": "rgba(255,60,0,.34)", "circle-blur": 1, "circle-opacity": .9}});
@@ -371,7 +383,7 @@ var TERR = (function () {
       P.querySelectorAll("input[data-c]").forEach(function (i) { i.onchange = function () { var c = i.dataset.c; if (c === "nom") { m._nom(i.checked); } else if (c === "heat") { ver("heat", i.checked); ver("focoPt", i.checked); ver("focoHalo", i.checked); } else { ver("c-" + c, i.checked); if (c === "comp") ver("c-comp-h", i.checked); if (c === "sis") ver("c-sis-h", i.checked); } }; });
       P.querySelectorAll("input[data-c]").forEach(function (i) { i.onchange(); });
       P.querySelectorAll("input[name=" + uid + "F]").forEach(function (r) { r.onchange = function () { colorear(r.value); }; });
-      P.querySelectorAll("input[name=" + uid + "B]").forEach(function (r) { r.onchange = function () { ver("osm", r.value === "osm"); ver("sat", r.value === "sat"); }; });
+      P.querySelectorAll("input[name=" + uid + "B]").forEach(function (r) { r.onchange = function () { if (VEC && !m._vecFalla) { VID.forEach(function (l) { ver(l, r.value === "osm"); }); ver("osm", false); } else ver("osm", r.value === "osm"); ver("sat", r.value === "sat"); }; });
       var R = document.getElementById(uid + "R"); R.oninput = function () { document.getElementById(uid + "D").textContent = this.value == 1 ? "Último día" : "Últimos " + this.value + " días"; m.getSource("focos").setData(focosGeo(+this.value)); };
       ["salud", "policía"].forEach(function (k) { ver("c-" + k, false); });
       var v0 = o.unidad === "municipios" ? "riesgo" : "none"; P.querySelector("input[name=" + uid + "F][value=" + v0 + "]").checked = true; colorear(v0);

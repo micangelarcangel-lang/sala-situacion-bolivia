@@ -379,7 +379,8 @@ var MAPAZ = (function () {
      Los ríos son celestes sin trazo, los caminos grises con borde y el ferrocarril «escalerilla»: ver base_vec.js y la leyenda de líneas.
      Requiere las fuentes «dep» y «mun». Los ids «m-l» y «d-l» son los que alternan los paneles de capas. */
   function limites(map, osc) {
-    var z = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; }, K = VEC ? BASEVEC.colores(osc) : {limDep: osc ? "#efeaff" : "#1d1440", limMun: osc ? "#c4b8f0" : "#3b2d6b"};
+    if (VEC) { BASEVEC.limites(map, osc); return; }
+    var z = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; }, K = {limDep: osc ? "#efeaff" : "#1d1440", limMun: osc ? "#c4b8f0" : "#3b2d6b"};
     if (!map.getLayer("m-l")) map.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": K.limMun, "line-width": z(.8, 1, 1.3), "line-opacity": z(.3, .6, .85), "line-dasharray": [1, 1.9]}});
     if (!map.getLayer("d-l")) map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": K.limDep, "line-width": z(1, 1.5, 2.1), "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}});
   }
@@ -387,18 +388,8 @@ var MAPAZ = (function () {
   function leyendaLineas(map, osc) {
     if (map._leyL || typeof maplibregl === "undefined") return;
     var K = VEC ? BASEVEC.colores(osc) : null; if (!K) return;
-    if (!document.getElementById("mz-leg-css")) { var st = document.createElement("style"); st.id = "mz-leg-css"; st.textContent = ".mz-leg{font:11.5px/1.25 var(--font,system-ui,sans-serif);background:var(--card,#fff);color:var(--ink,#10233d);border:1px solid var(--line,rgba(120,130,150,.35));border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0;margin:6px 10px 0 0!important;max-width:176px;float:right;clear:both}.mz-leg summary{cursor:pointer;padding:5px 9px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}.mz-leg summary::-webkit-details-marker{display:none}.mz-leg summary:after{content:'\\25BE';opacity:.6}.mz-leg[open] summary:after{content:'\\25B4'}.mz-leg ul{list-style:none;margin:0;padding:0 9px 6px}.mz-leg li{display:flex;align-items:center;gap:8px;padding:2px 0}.mz-leg svg{flex:none;width:36px;height:10px}"; document.head.appendChild(st); }
-    function sv(cuerpo) { return '<svg viewBox="0 0 36 10" aria-hidden="true">' + cuerpo + '</svg>'; }
-    function ln(col, w, da, extra) { return '<line x1="1" y1="5" x2="35" y2="5" stroke="' + col + '" stroke-width="' + w + '"' + (da ? ' stroke-dasharray="' + da + '"' : "") + (extra || "") + '/>'; }
-    var f = [
-      ["País", sv(ln(K.fronteHalo, 5) + ln(K.fronte, 2.4))],
-      ["Departamento", sv(ln(K.limDep, 1.8, "7 2.5 1.6 2.5"))],
-      ["Municipio", sv(ln(K.limMun, 1.2, "1.2 2.4"))],
-      ["Río", sv(ln(K.rio, 2.2, null, ' stroke-linecap="round"'))],
-      ["Carretera", sv(ln(K.cas, 4.2, null, ' stroke-linecap="round"') + ln(K.cPri, 2.4, null, ' stroke-linecap="round"'))],
-      ["Ferrocarril", sv(ln(K.rielBase, 3.6) + ln(K.riel, 1.8, "3.5 3.5"))]
-    ];
-    var ctl = {onAdd: function () { var d = document.createElement("details"); d.className = "maplibregl-ctrl mz-leg"; d.open = window.innerWidth > 760; d.innerHTML = "<summary>Líneas del mapa</summary><ul>" + f.map(function (r) { return "<li>" + r[1] + "<span>" + r[0] + "</span></li>"; }).join("") + "</ul>"; return d; }, onRemove: function () {}};
+    if (!document.getElementById("mz-leg-css")) { var st = document.createElement("style"); st.id = "mz-leg-css"; st.textContent = ".mz-leg{font:11.5px/1.25 var(--font,system-ui,sans-serif);background:var(--card,#fff);color:var(--ink,#10233d);border:1px solid var(--line,rgba(120,130,150,.35));border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0;margin:6px 10px 0 0!important;max-width:176px;float:right;clear:both}.mz-leg summary{cursor:pointer;padding:5px 9px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}.mz-leg summary::-webkit-details-marker{display:none}.mz-leg summary:after{content:'\\25BE';opacity:.6}.mz-leg[open] summary:after{content:'\\25B4'}.mz-leg ul{padding:0 9px 6px!important}"; document.head.appendChild(st); }
+    var ctl = {onAdd: function () { var d = document.createElement("details"); d.className = "maplibregl-ctrl mz-leg"; d.open = window.innerWidth > 760; d.innerHTML = "<summary>Líneas del mapa</summary>" + BASEVEC.leyenda(osc); return d; }, onRemove: function () {}};
     map._leyL = ctl; map.addControl(ctl, "top-right");
   }
   /* o: {id, av, tool, bajo(map), alto(map), listo(map), refInfra} */

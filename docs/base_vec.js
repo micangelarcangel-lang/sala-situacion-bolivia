@@ -73,5 +73,26 @@ var BASEVEC = (function () {
     txt("t-pais", "place", 2, 8, cls(["country"]), "Noto Sans Bold", lin([2, 10, 7, 16]), c.tPais, null, {"text-transform": "uppercase", "text-letter-spacing": .12});
     return L;
   }
-  return {fuente: FUENTE, glyphs: GLYPHS, pre: PRE, capas: capas, colores: function (osc) { return osc ? P.osc : P.cla; }, opRios: opRios};
+  /* leyenda de líneas (lista HTML con los mismos colores del estilo); la usan los mapas de MAPAZ y los de territorio */
+  function leyenda(osc) {
+    var K = osc ? P.osc : P.cla;
+    function sv(c) { return '<svg viewBox="0 0 36 10" aria-hidden="true" style="width:36px;height:10px;flex:none">' + c + '</svg>'; }
+    function ln(col, w, da, cap) { return '<line x1="1" y1="5" x2="35" y2="5" stroke="' + col + '" stroke-width="' + w + '"' + (da ? ' stroke-dasharray="' + da + '"' : "") + (cap ? ' stroke-linecap="round"' : "") + '/>'; }
+    var f = [
+      ["País", ln(K.fronteHalo, 5) + ln(K.fronte, 2.4)],
+      ["Departamento", ln(K.limDep, 1.8, "7 2.5 1.6 2.5")],
+      ["Municipio", ln(K.limMun, 1.2, "1.2 2.4")],
+      ["Río", ln(K.rio, 2.2, null, 1)],
+      ["Carretera", ln(K.cas, 4.2, null, 1) + ln(K.cPri, 2.4, null, 1)],
+      ["Ferrocarril", ln(K.rielBase, 3.6) + ln(K.riel, 1.8, "3.5 3.5")]
+    ];
+    return '<ul class="bv-leg" style="list-style:none;margin:0;padding:0">' + f.map(function (r) { return '<li style="display:flex;align-items:center;gap:8px;padding:2px 0">' + sv(r[1]) + '<span>' + r[0] + '</span></li>'; }).join("") + "</ul>";
+  }
+  /* límites con trazos propios (los mismos de MAPAZ.limites) para mapas que no usan MAPAZ; requiere fuentes geojson «dep» y «mun» */
+  function limites(map, osc, antes) {
+    var K = osc ? P.osc : P.cla, z = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; };
+    if (!map.getLayer("m-l")) map.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": K.limMun, "line-width": z(.8, 1, 1.3), "line-opacity": z(.3, .6, .85), "line-dasharray": [1, 1.9]}}, antes);
+    if (map.getSource("dep") && !map.getLayer("d-l")) map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": K.limDep, "line-width": z(1, 1.5, 2.1), "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}}, antes);
+  }
+  return {fuente: FUENTE, glyphs: GLYPHS, pre: PRE, capas: capas, colores: function (osc) { return osc ? P.osc : P.cla; }, opRios: opRios, leyenda: leyenda, limites: limites};
 })();
