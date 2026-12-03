@@ -414,7 +414,7 @@
   "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631"
  ],
- "actualizado": "2026-12-03T22:54:19.995611Z",
+ "actualizado": "2026-12-03T23:16:48.642876Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
@@ -422,8 +422,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796338338503,
-   "segundos": 1.2,
+   "ultima": 1796339536271,
+   "segundos": 1.3,
    "fallos": 0
   },
   "msd-ale": {
@@ -432,9 +432,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "",
-   "ultima": 1796338338504,
-   "segundos": 0.7,
-   "fallos": 3
+   "ultima": 1796339536271,
+   "segundos": 0.9,
+   "fallos": 4
   },
   "sedes-scz": {
    "nombre": "SEDES Santa Cruz",
@@ -442,9 +442,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796338338504,
-   "segundos": 17.9,
-   "fallos": 3
+   "ultima": 1796339536272,
+   "segundos": 20.3,
+   "fallos": 4
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz",
@@ -452,8 +452,8 @@
    "metodo": "rss descubierto",
    "leidos": 8,
    "error": "",
-   "ultima": 1796338338504,
-   "segundos": 10.5,
+   "ultima": 1796339536272,
+   "segundos": 6.0,
    "fallos": 0
   },
   "sedes-cbba": {
@@ -462,8 +462,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796338338505,
-   "segundos": 1.3,
+   "ultima": 1796339536274,
+   "segundos": 1.1,
    "fallos": 0
   },
   "sedes-tja": {
@@ -472,9 +472,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796338339247,
-   "segundos": 3.2,
-   "fallos": 3
+   "ultima": 1796339537206,
+   "segundos": 2.5,
+   "fallos": 4
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -482,9 +482,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796338339677,
+   "ultima": 1796339537328,
    "segundos": 0.6,
-   "fallos": 3
+   "fallos": 4
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -492,9 +492,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796338339848,
+   "ultima": 1796339537601,
    "segundos": 0.2,
-   "fallos": 3
+   "fallos": 4
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
@@ -502,7 +502,7 @@
    "metodo": "enlaces de la página",
    "leidos": 7,
    "error": "",
-   "ultima": 1796338340066,
+   "ultima": 1796339537752,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -512,8 +512,8 @@
    "metodo": "enlaces de la página",
    "leidos": 17,
    "error": "",
-   "ultima": 1796338340129,
-   "segundos": 0.1,
+   "ultima": 1796339537815,
+   "segundos": 0.0,
    "fallos": 0
   },
   "oms-don": {
@@ -522,7 +522,7 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796338340224,
+   "ultima": 1796339537863,
    "segundos": 0.4,
    "fallos": 0
   },
@@ -532,9 +532,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796338340276,
-   "segundos": 0.2,
-   "fallos": 3
+   "ultima": 1796339537966,
+   "segundos": 0.1,
+   "fallos": 4
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -542,7 +542,7 @@
    "metodo": "rss",
    "leidos": 10,
    "error": "",
-   "ultima": 1796338340499,
+   "ultima": 1796339538077,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -552,8 +552,8 @@
    "metodo": "rss",
    "leidos": 7,
    "error": "",
-   "ultima": 1796338340592,
-   "segundos": 0.2,
+   "ultima": 1796339538184,
+   "segundos": 0.4,
    "fallos": 0
   },
   "promed": {
@@ -562,9 +562,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
-   "ultima": 1796338340667,
-   "segundos": 1.2,
-   "fallos": 3
+   "ultima": 1796339538228,
+   "segundos": 1.3,
+   "fallos": 4
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -572,9 +572,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · página: HTTP 404",
-   "ultima": 1796338340804,
-   "segundos": 0.5,
-   "fallos": 3
+   "ultima": 1796339538565,
+   "segundos": 0.2,
+   "fallos": 4
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -582,9 +582,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 404",
-   "ultima": 1796338341339,
-   "segundos": 1.7,
-   "fallos": 3
+   "ultima": 1796339538790,
+   "segundos": 0.2,
+   "fallos": 4
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
@@ -592,8 +592,8 @@
    "metodo": "enlaces de la página",
    "leidos": 2,
    "error": "",
-   "ultima": 1796338341885,
-   "segundos": 1.7,
+   "ultima": 1796339538964,
+   "segundos": 1.4,
    "fallos": 0
   },
   "per-cdc": {
@@ -602,9 +602,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796338342463,
-   "segundos": 2.3,
-   "fallos": 3
+   "ultima": 1796339539492,
+   "segundos": 1.8,
+   "fallos": 4
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -612,8 +612,8 @@
    "metodo": "rss descubierto",
    "leidos": 5,
    "error": "",
-   "ultima": 1796338343059,
-   "segundos": 3.3,
+   "ultima": 1796339539719,
+   "segundos": 3.2,
    "fallos": 0
   },
   "chl-epi": {
@@ -622,9 +622,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796338343603,
-   "segundos": 0.3,
-   "fallos": 3
+   "ultima": 1796339540344,
+   "segundos": 0.1,
+   "fallos": 4
   },
   "snis-ve": {
    "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
@@ -632,68 +632,12 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error timed out>",
-   "ultima": 1796338338504,
-   "segundos": 121.3,
-   "fallos": 1
+   "ultima": 1796339536272,
+   "segundos": 272.4,
+   "fallos": 2
   }
  },
  "documentos": [
-  {
-   "id": "epi:msd:www-minsalud-gob-bo-centro-de-prensa-comunicados-comunicados-oficiales",
-   "fuente": "Ministerio de Salud y Deportes — boletines epidemiológicos",
-   "fuente_id": "msd",
-   "ambito": "Bolivia",
-   "titulo": "Comunicados Oficiales del MSyD",
-   "fecha": "",
-   "url": "https://www.minsalud.gob.bo/centro-de-prensa/comunicados/comunicados-oficiales",
-   "resumen": "",
-   "menciona_bolivia": true,
-   "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:msd:insalud-gob-bo-centro-de-prensa-comunicados-unidad-de-recursos-humanos",
-   "fuente": "Ministerio de Salud y Deportes — boletines epidemiológicos",
-   "fuente_id": "msd",
-   "ambito": "Bolivia",
-   "titulo": "Comunicados de Recursos Humanos",
-   "fecha": "",
-   "url": "https://www.minsalud.gob.bo/centro-de-prensa/comunicados/unidad-de-recursos-humanos",
-   "resumen": "",
-   "menciona_bolivia": true,
-   "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:msd:https-minsalud-gob-bo-9104-boletines-epidemiologicos-2026",
-   "fuente": "Ministerio de Salud y Deportes — boletines epidemiológicos",
-   "fuente_id": "msd",
-   "ambito": "Bolivia",
-   "titulo": "Epidemiológica",
-   "fecha": "",
-   "url": "https://minsalud.gob.bo/9104-boletines-epidemiologicos-2026",
-   "resumen": "",
-   "menciona_bolivia": true,
-   "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:sedes-cbba:https-www-sedescochabamba-gob-bo-boletin-php",
-   "fuente": "SEDES Cochabamba",
-   "fuente_id": "sedes-cbba",
-   "ambito": "Bolivia",
-   "titulo": "Boletín Informativo",
-   "fecha": "",
-   "url": "https://www.sedescochabamba.gob.bo/boletin.php",
-   "resumen": "",
-   "menciona_bolivia": true,
-   "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
   {
    "id": "epi:sedes-cbba:https-www-sedescochabamba-gob-bo-programas-php",
    "fuente": "SEDES Cochabamba",
@@ -710,34 +654,6 @@
     "rabia",
     "tuberculosis"
    ],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:ops-ale:https-www-paho-org-es-alertas-actualizaciones-epidemiologicas",
-   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
-   "fuente_id": "ops-ale",
-   "ambito": "Región",
-   "titulo": "Alertas y Actualizaciones Epidemiológicas",
-   "fecha": "",
-   "url": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas",
-   "resumen": "",
-   "menciona_bolivia": false,
-   "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:ops-ale:https-www-paho-org-es-boletines",
-   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
-   "fuente_id": "ops-ale",
-   "ambito": "Región",
-   "titulo": "Boletines de OPS",
-   "fecha": "",
-   "url": "https://www.paho.org/es/boletines",
-   "resumen": "",
-   "menciona_bolivia": false,
-   "enfermedades": [],
    "departamentos": [],
    "detectado": "2026-12-03"
   },
@@ -825,34 +741,6 @@
    "titulo": "Alerta - Intentos de estafa en nombre de la OPS/OMS",
    "fecha": "",
    "url": "https://www.paho.org/es/alerta-intentos-estafa-nombre-opsoms",
-   "resumen": "",
-   "menciona_bolivia": false,
-   "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:ops-ale:https-iris-paho-org-handle-10665-2-49735",
-   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
-   "fuente_id": "ops-ale",
-   "ambito": "Región",
-   "titulo": "Boletin de Emergencias en Salud",
-   "fecha": "",
-   "url": "https://iris.paho.org/handle/10665.2/49735",
-   "resumen": "",
-   "menciona_bolivia": false,
-   "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:ops-ale:https-www-who-int-es-emergencies-disease-outbreak-news",
-   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
-   "fuente_id": "ops-ale",
-   "ambito": "Región",
-   "titulo": "Brotes epidémicos de la OMS",
-   "fecha": "",
-   "url": "https://www.who.int/es/emergencies/disease-outbreak-news",
    "resumen": "",
    "menciona_bolivia": false,
    "enfermedades": [],
@@ -968,20 +856,6 @@
    "detectado": "2026-12-03"
   },
   {
-   "id": "epi:bra-bol:t-br-centrais-de-conteudo-publicacoes-boletins-epidemiologicos-ultimos",
-   "fuente": "Brasil — boletins epidemiológicos",
-   "fuente_id": "bra-bol",
-   "ambito": "Región",
-   "titulo": "Últimos Boletins Epidemiológicos",
-   "fecha": "",
-   "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/ultimos",
-   "resumen": "",
-   "menciona_bolivia": false,
-   "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
    "id": "epi:bra-bol:-br-centrais-de-conteudo-publicacoes-boletins-epidemiologicos-covid-19",
    "fuente": "Brasil — boletins epidemiológicos",
    "fuente_id": "bra-bol",
@@ -994,20 +868,6 @@
    "enfermedades": [
     "covid"
    ],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:bra-bol:br-centrais-de-conteudo-publicacoes-boletins-epidemiologicos-especiais",
-   "fuente": "Brasil — boletins epidemiológicos",
-   "fuente_id": "bra-bol",
-   "ambito": "Región",
-   "titulo": "Boletins Epidemiológicos Especiais",
-   "fecha": "",
-   "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/especiais",
-   "resumen": "",
-   "menciona_bolivia": false,
-   "enfermedades": [],
    "departamentos": [],
    "detectado": "2026-12-03"
   },
