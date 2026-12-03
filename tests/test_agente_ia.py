@@ -45,6 +45,25 @@ class T(unittest.TestCase):
         finally:
             urllib.request.urlopen = orig
 
+    def test_reintenta_si_el_modelo_esta_saturado(self):
+        import urllib.request, urllib.error
+        n = {"c": 0}
+        class R:
+            def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": "[]"}]}}]}).encode()
+        def abre(req, timeout=0):
+            n["c"] += 1
+            if n["c"] < 3:
+                raise urllib.error.HTTPError("u", 503, "x", {}, None)
+            return R()
+        orig, ts = urllib.request.urlopen, A.time.sleep
+        urllib.request.urlopen = abre; A.time.sleep = lambda s: None
+        try:
+            txt, m, err = A._llamar("k", "p", modelos=["gemini-x"])
+        finally:
+            urllib.request.urlopen = orig; A.time.sleep = ts
+        self.assertEqual((txt, m, err), ("[]", "gemini-x", ""))
+        self.assertEqual(n["c"], 3)
+
     def test_hecho_false_si_tipo_ninguno(self):
         r = A.limpiar(json.dumps([jui("a", tipo="ninguno", hecho=True)]), {"a"})
         self.assertFalse(r["a"]["hecho"])

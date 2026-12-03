@@ -85,6 +85,12 @@ class T(unittest.TestCase):
         self.assertEqual(len(avisos), 1)                                   # ni se avisa dos veces
         self.assertEqual(est["fuentes"]["caida"]["fallos"], 2)
 
+    def test_se_purgan_restos_sin_fecha_de_fuentes_leidas(self):
+        est = {"documentos": [{"id": "x", "url": "https://m/menu", "fuente_id": "msd", "ambito": "Bolivia", "titulo": "Epidemiológica", "fecha": "", "detectado": "2026-12-01"}]}
+        lector = lambda f, p: ([{"id": "epi:msd:1", "fuente": "M", "fuente_id": "msd", "ambito": "Bolivia", "titulo": "Boletín SE 47", "fecha": "2026-11-24", "url": "https://m/b.pdf", "resumen": "", "menciona_bolivia": True, "enfermedades": [], "departamentos": []}], {"leidos": 1, "error": "", "fallos": 0})
+        EF.recuperar(est, datetime.date(2026, 12, 3), None, primera=True, fuentes=[{"id": "msd", "nombre": "M", "ambito": "Bolivia"}], lector=lector)
+        self.assertEqual([d["url"] for d in est["documentos"]], ["https://m/b.pdf"])
+
     def test_primera_carga_no_avisa(self):
         avisos = []
         lector = lambda f, p: ([{"id": "epi:a:1", "fuente": "A", "fuente_id": "a", "ambito": "Bolivia", "titulo": "t", "fecha": "2026-11-24", "url": "https://x/1", "resumen": "", "menciona_bolivia": True,

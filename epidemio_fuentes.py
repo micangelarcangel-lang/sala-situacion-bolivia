@@ -28,7 +28,7 @@ MESES = {"enero": 1, "febrero": 2, "marzo": 3, "abril": 4, "mayo": 5, "junio": 6
 FUENTES = [
     {"id": "msd", "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos", "ambito": "Bolivia", "pagina": "https://www.minsalud.gob.bo/9104-boletines-epidemiologicos-2026"},
     {"id": "msd-ale", "nombre": "Ministerio de Salud y Deportes — alertas y comunicados", "ambito": "Bolivia", "pagina": "https://www.minsalud.gob.bo/", "feed": "https://www.minsalud.gob.bo/?format=feed&type=rss"},
-    {"id": "snis-ve", "nombre": "SNIS-VE — boletines de vigilancia epidemiológica", "ambito": "Bolivia", "paginas": ["https://snis.minsalud.gob.bo/publicaciones/98-vigilancia-epidemiologica", "https://snis.minsalud.gob.bo/publicaciones", "https://snis.minsalud.gob.bo/"]},
+    {"id": "snis-ve", "nombre": "SNIS-VE — boletines de vigilancia epidemiológica", "ambito": "Bolivia", "t": 45, "paginas": ["https://snis.minsalud.gob.bo/publicaciones/98-vigilancia-epidemiologica", "https://snis.minsalud.gob.bo/publicaciones", "https://snis.minsalud.gob.bo/"]},
     {"id": "sedes-scz", "nombre": "SEDES Santa Cruz", "ambito": "Bolivia", "paginas": ["https://sedes.santacruz.gob.bo/", "https://www.sedessantacruz.gob.bo/"]},
     {"id": "sedes-lp", "nombre": "SEDES La Paz", "ambito": "Bolivia", "pagina": "https://sedeslapaz.gob.bo/"},
     {"id": "sedes-cbba", "nombre": "SEDES Cochabamba", "ambito": "Bolivia", "pagina": "https://www.sedescochabamba.gob.bo/"},
@@ -169,7 +169,7 @@ def leer_fuente(f, previos):
     if not L and (f.get("pagina") or f.get("paginas")):
         for pg in ([f["pagina"]] if f.get("pagina") else []) + list(f.get("paginas") or []):
             try:
-                html = _get(pg, t=20); f = dict(f, pagina=pg); est["error"] = ""
+                html = _get(pg, t=f.get("t", 20)); f = dict(f, pagina=pg); est["error"] = ""
                 break
             except Exception as e:
                 est["error"] = (pag_err + " · " if pag_err else "") + "página: " + str(e)[:60]
@@ -254,6 +254,10 @@ def recuperar(est, hoy=None, avisar=None, primera=False, fuentes=None, lector=le
             if avisar and not primera and (it["menciona_bolivia"] and f["ambito"] != "Mundial" or (f["ambito"] == "Mundial" and RX_BOL.search(it["titulo"] + " " + it.get("resumen", "")))):
                 deps = (" · " + ", ".join(it["departamentos"][:4])) if it["departamentos"] else ""
                 avisar(f":microscope: *{it['fuente']}*: {it['titulo']}{deps}\n{it['url']}")
+    leidas_ok = {f["id"] for f, items, e in res if e.get("leidos")}
+    ahora_urls = {it["url"] for _, items, _ in res for it in items}
+    for u in [u for u, d in docs.items() if not d.get("fecha") and not d.get("leido_pdf") and d.get("fuente_id") in leidas_ok and u not in ahora_urls]:
+        docs.pop(u)                                     # restos de lecturas anteriores sin fecha (ítems de menú) que la fuente ya no devuelve
     est["documentos"] = sorted(docs.values(), key=lambda d: (d.get("fecha") or d.get("detectado") or ""), reverse=True)[:160]
     ok = sum(1 for _, _, e in res if e.get("leidos"))
     return f"{ok}/{len(fuentes)} fuentes epidemiológicas con lectura, {nuevos} documentos nuevos"

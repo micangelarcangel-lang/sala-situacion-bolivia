@@ -69,15 +69,20 @@ def _llamar(clave, prompt, modelos=None, t=60):
         cuerpo = {"systemInstruction": {"parts": [{"text": sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                   "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 4096}}
         req = urllib.request.Request(URL % m, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": clave})
-        try:
-            r = json.loads(urllib.request.urlopen(req, timeout=t).read().decode())
-            return r["candidates"][0]["content"]["parts"][0]["text"], m, ""
-        except urllib.error.HTTPError as e:
-            errs.append(f"{m}: HTTP {e.code}")
-            if e.code in (401, 403):                            # clave inválida o sin permiso: probar otro modelo no ayuda
+        for intento in range(3):                                # 503/429 = modelo saturado: se espera y se reintenta antes de pasar al siguiente
+            try:
+                r = json.loads(urllib.request.urlopen(req, timeout=t).read().decode())
+                return r["candidates"][0]["content"]["parts"][0]["text"], m, ""
+            except urllib.error.HTTPError as e:
+                if e.code in (429, 500, 502, 503, 504) and intento < 2:
+                    time.sleep(5 * (intento + 1)); continue
+                errs.append(f"{m}: HTTP {e.code}")
+                if e.code in (401, 403):                        # clave inválida o sin permiso: probar otro modelo no ayuda
+                    return "", "", " · ".join(errs[-4:])
                 break
-        except Exception as e:
-            errs.append(f"{m}: {type(e).__name__} {str(e)[:60]}")
+            except Exception as e:
+                errs.append(f"{m}: {type(e).__name__} {str(e)[:60]}")
+                break
     return "", "", " · ".join(errs[-4:])
 
 
