@@ -1,8 +1,20 @@
 {
- "actualizado": "2026-12-02T16:40:04.465460Z",
+ "actualizado": "2026-12-03T18:48:24.004173Z",
  "fuente": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
  "criterio_slack": "M>=4.0 y prof<=100 km, o M>=6.0",
  "sismos": [
+  {
+   "id": "20261202T222759_-17.699_-68.563",
+   "fecha_local": "2026-12-02 22:27:59",
+   "lat": -17.699,
+   "lon": -68.563,
+   "prof_km": 207.7,
+   "mag": 3.0,
+   "provincia": "Pacajes",
+   "departamento": "La Paz",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false
+  },
   {
    "id": "20261201T193213_-22.306_-67.401",
    "fecha_local": "2026-12-01 19:32:13",
@@ -264,6 +276,18 @@
    "mag": 3.1,
    "provincia": "Nor Lipez",
    "departamento": "Potosí",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false
+  },
+  {
+   "id": "20261116T024727_-14.594_-68.36",
+   "fecha_local": "2026-11-16 02:47:27",
+   "lat": -14.594,
+   "lon": -68.36,
+   "prof_km": 696.2,
+   "mag": 4.5,
+   "provincia": "Franz Tamayo",
+   "departamento": "La Paz",
    "fuente": "Observatorio San Calixto",
    "probable_sentido": false
   },

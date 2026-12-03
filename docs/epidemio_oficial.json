@@ -54,6 +54,15 @@
  "internacional": [
   {
    "fuente": "OMS (Disease Outbreak News)",
+   "titulo": "Arboviral diseases (chikungunya, dengue, Zika) - Global",
+   "fecha": "2026-12-03",
+   "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631",
+   "resumen": "Arboviral diseases, particularly dengue, chikungunya and Zika virus disease, pose a growing and evolving public health threat worldwide. While the epidemiology and burden of these diseases vary by location, recent increases in their transmission have been reported in several WHO Regions, including in previously unaffected areas. The expanded distribution of competent Aedes mosquito vectors is also creating conditions favourable for the spread of these diseases across a wider geographic area. In ",
+   "slug": "2026-DON631",
+   "menciona_bolivia": false
+  },
+  {
+   "fuente": "OMS (Disease Outbreak News)",
    "titulo": "Influenza A(H5N1) - United States of America",
    "fecha": "2026-11-24",
    "url": "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON629",
@@ -402,7 +411,1218 @@
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON629",
   "https://www.paho.org/es/documentos/alerta-epidemiologica-mpox-region-americas-24-noviembre-2026",
   "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-aviar-ah5n1-region-americas-24-noviembre-2026",
-  "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas"
+  "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
+  "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631"
  ],
- "actualizado": "2026-12-02T16:40:07.058438Z"
+ "actualizado": "2026-12-03T18:48:33.542550Z",
+ "fuentes": {
+  "msd": {
+   "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
+   "ambito": "Bolivia",
+   "metodo": "enlaces de la página",
+   "leidos": 3,
+   "error": "",
+   "ultima": 1796323707376,
+   "segundos": 1.6,
+   "fallos": 0
+  },
+  "msd-ale": {
+   "nombre": "Ministerio de Salud y Deportes — alertas y comunicados",
+   "ambito": "Bolivia",
+   "metodo": "rss",
+   "leidos": 0,
+   "error": "",
+   "ultima": 1796323707376,
+   "segundos": 0.9,
+   "fallos": 1
+  },
+  "sedes-scz": {
+   "nombre": "SEDES Santa Cruz",
+   "ambito": "Bolivia",
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
+   "ultima": 1796323707377,
+   "segundos": 0.4,
+   "fallos": 1
+  },
+  "sedes-lp": {
+   "nombre": "SEDES La Paz",
+   "ambito": "Bolivia",
+   "metodo": "rss descubierto",
+   "leidos": 8,
+   "error": "",
+   "ultima": 1796323707377,
+   "segundos": 4.6,
+   "fallos": 0
+  },
+  "sedes-cbba": {
+   "nombre": "SEDES Cochabamba",
+   "ambito": "Bolivia",
+   "metodo": "enlaces de la página",
+   "leidos": 2,
+   "error": "",
+   "ultima": 1796323707377,
+   "segundos": 1.7,
+   "fallos": 0
+  },
+  "sedes-tja": {
+   "nombre": "SEDES Tarija",
+   "ambito": "Bolivia",
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
+   "ultima": 1796323707382,
+   "segundos": 0.3,
+   "fallos": 1
+  },
+  "sedes-ben": {
+   "nombre": "SEDES Beni",
+   "ambito": "Bolivia",
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
+   "ultima": 1796323707718,
+   "segundos": 0.3,
+   "fallos": 1
+  },
+  "senasag": {
+   "nombre": "SENASAG — sanidad animal",
+   "ambito": "Bolivia",
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: HTTP 403",
+   "ultima": 1796323707742,
+   "segundos": 0.2,
+   "fallos": 1
+  },
+  "ops-bol": {
+   "nombre": "OPS/OMS — oficina de Bolivia",
+   "ambito": "Bolivia",
+   "metodo": "enlaces de la página",
+   "leidos": 8,
+   "error": "",
+   "ultima": 1796323707937,
+   "segundos": 3.4,
+   "fallos": 0
+  },
+  "ops-ale": {
+   "nombre": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "ambito": "Región",
+   "metodo": "enlaces de la página",
+   "leidos": 21,
+   "error": "",
+   "ultima": 1796323708050,
+   "segundos": 0.1,
+   "fallos": 0
+  },
+  "oms-don": {
+   "nombre": "OMS — Disease Outbreak News",
+   "ambito": "Mundial",
+   "metodo": "enlaces de la página",
+   "leidos": 0,
+   "error": "",
+   "ultima": 1796323708142,
+   "segundos": 0.3,
+   "fallos": 1
+  },
+  "cdc-han": {
+   "nombre": "CDC — Health Alert Network",
+   "ambito": "Mundial",
+   "metodo": "rss",
+   "leidos": 0,
+   "error": "página: HTTP 403",
+   "ultima": 1796323708252,
+   "segundos": 0.2,
+   "fallos": 1
+  },
+  "cdc-viaje": {
+   "nombre": "CDC — avisos de salud para viajeros",
+   "ambito": "Mundial",
+   "metodo": "rss",
+   "leidos": 10,
+   "error": "",
+   "ultima": 1796323708404,
+   "segundos": 0.1,
+   "fallos": 0
+  },
+  "ecdc": {
+   "nombre": "ECDC — amenazas de enfermedades transmisibles",
+   "ambito": "Mundial",
+   "metodo": "rss",
+   "leidos": 7,
+   "error": "",
+   "ultima": 1796323708439,
+   "segundos": 0.6,
+   "fallos": 0
+  },
+  "promed": {
+   "nombre": "ProMED (ISID)",
+   "ambito": "Mundial",
+   "metodo": "",
+   "leidos": 0,
+   "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
+   "ultima": 1796323708523,
+   "segundos": 1.1,
+   "fallos": 1
+  },
+  "cidrap": {
+   "nombre": "CIDRAP — noticias de enfermedades infecciosas",
+   "ambito": "Mundial",
+   "metodo": "",
+   "leidos": 0,
+   "error": "rss: HTTP 404 · página: HTTP 404",
+   "ultima": 1796323708980,
+   "segundos": 0.8,
+   "fallos": 1
+  },
+  "arg-ben": {
+   "nombre": "Argentina — Boletín Epidemiológico Nacional",
+   "ambito": "Región",
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: HTTP 404",
+   "ultima": 1796323709024,
+   "segundos": 2.2,
+   "fallos": 1
+  },
+  "bra-bol": {
+   "nombre": "Brasil — boletins epidemiológicos",
+   "ambito": "Región",
+   "metodo": "enlaces de la página",
+   "leidos": 4,
+   "error": "",
+   "ultima": 1796323709031,
+   "segundos": 2.1,
+   "fallos": 0
+  },
+  "per-cdc": {
+   "nombre": "Perú — CDC/MINSA alertas epidemiológicas",
+   "ambito": "Región",
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: HTTP 403",
+   "ultima": 1796323709620,
+   "segundos": 2.5,
+   "fallos": 1
+  },
+  "pry-dgvs": {
+   "nombre": "Paraguay — Vigilancia de la Salud",
+   "ambito": "Región",
+   "metodo": "rss descubierto",
+   "leidos": 5,
+   "error": "",
+   "ultima": 1796323709779,
+   "segundos": 3.8,
+   "fallos": 0
+  },
+  "chl-epi": {
+   "nombre": "Chile — Departamento de Epidemiología",
+   "ambito": "Región",
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: HTTP 403",
+   "ultima": 1796323711115,
+   "segundos": 0.2,
+   "fallos": 1
+  }
+ },
+ "documentos": [
+  {
+   "id": "epi:msd:www-minsalud-gob-bo-centro-de-prensa-comunicados-comunicados-oficiales",
+   "fuente": "Ministerio de Salud y Deportes — boletines epidemiológicos",
+   "fuente_id": "msd",
+   "ambito": "Bolivia",
+   "titulo": "Comunicados Oficiales del MSyD",
+   "fecha": "",
+   "url": "https://www.minsalud.gob.bo/centro-de-prensa/comunicados/comunicados-oficiales",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:msd:insalud-gob-bo-centro-de-prensa-comunicados-unidad-de-recursos-humanos",
+   "fuente": "Ministerio de Salud y Deportes — boletines epidemiológicos",
+   "fuente_id": "msd",
+   "ambito": "Bolivia",
+   "titulo": "Comunicados de Recursos Humanos",
+   "fecha": "",
+   "url": "https://www.minsalud.gob.bo/centro-de-prensa/comunicados/unidad-de-recursos-humanos",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:msd:https-minsalud-gob-bo-9104-boletines-epidemiologicos-2026",
+   "fuente": "Ministerio de Salud y Deportes — boletines epidemiológicos",
+   "fuente_id": "msd",
+   "ambito": "Bolivia",
+   "titulo": "Epidemiológica",
+   "fecha": "",
+   "url": "https://minsalud.gob.bo/9104-boletines-epidemiologicos-2026",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-cbba:https-www-sedescochabamba-gob-bo-boletin-php",
+   "fuente": "SEDES Cochabamba",
+   "fuente_id": "sedes-cbba",
+   "ambito": "Bolivia",
+   "titulo": "Boletín Informativo",
+   "fecha": "",
+   "url": "https://www.sedescochabamba.gob.bo/boletin.php",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-cbba:https-www-sedescochabamba-gob-bo-programas-php",
+   "fuente": "SEDES Cochabamba",
+   "fuente_id": "sedes-cbba",
+   "ambito": "Bolivia",
+   "titulo": "Otros Aquí encontrará información de los programas Chagas, VIH, Rabia, Tuberculosis, Leishmaniasis y otros.",
+   "fecha": "",
+   "url": "https://www.sedescochabamba.gob.bo/programas.php",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [
+    "chagas",
+    "leishmaniasis",
+    "rabia",
+    "tuberculosis"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:https-www-paho-org-es-alertas-actualizaciones-epidemiologicas",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alertas y Actualizaciones Epidemiológicas",
+   "fecha": "",
+   "url": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:https-www-paho-org-es-boletines",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Boletines de OPS",
+   "fecha": "",
+   "url": "https://www.paho.org/es/boletines",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-bol:-es-historias-peru-bolivia-fortalecen-cooperacion-para-enfrentar-rabia",
+   "fuente": "OPS/OMS — oficina de Bolivia",
+   "fuente_id": "ops-bol",
+   "ambito": "Bolivia",
+   "titulo": "Perú y Bolivia fortalecen la cooperación para enfrentar la rabia",
+   "fecha": "",
+   "url": "https://www.paho.org/es/historias/peru-bolivia-fortalecen-cooperacion-para-enfrentar-rabia",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [
+    "rabia"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-bol:-parecia-imposible-respuesta-al-sarampion-comunidades-aisladas-bolivia",
+   "fuente": "OPS/OMS — oficina de Bolivia",
+   "fuente_id": "ops-bol",
+   "ambito": "Bolivia",
+   "titulo": "Vacunar donde parecía imposible: la respuesta al sarampión en comunidades aisladas de Bolivia",
+   "fecha": "",
+   "url": "https://www.paho.org/es/historias/vacunar-donde-parecia-imposible-respuesta-al-sarampion-comunidades-aisladas-bolivia",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [
+    "sarampión"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-bol:ara-volver-empezar-bolivia-frente-al-mayor-brote-sarampion-dos-decadas",
+   "fuente": "OPS/OMS — oficina de Bolivia",
+   "fuente_id": "ops-bol",
+   "ambito": "Bolivia",
+   "titulo": "Vacunar para volver a empezar: Bolivia frente al mayor brote de sarampión en dos décadas",
+   "fecha": "",
+   "url": "https://www.paho.org/es/historias/vacunar-para-volver-empezar-bolivia-frente-al-mayor-brote-sarampion-dos-decadas",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [
+    "sarampión"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-bol:https-iris-paho-org-handle-10665-2-72221",
+   "fuente": "OPS/OMS — oficina de Bolivia",
+   "fuente_id": "ops-bol",
+   "ambito": "Bolivia",
+   "titulo": "Boletín de Inmunización; v.48, n.2, agosto 2026",
+   "fecha": "",
+   "url": "https://iris.paho.org/handle/10665.2/72221",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-bol:https-iris-paho-org-handle-10665-2-62114",
+   "fuente": "OPS/OMS — oficina de Bolivia",
+   "fuente_id": "ops-bol",
+   "ambito": "Bolivia",
+   "titulo": "Boletín de Inmunización, v.46, n.3, Sep. 2024",
+   "fecha": "",
+   "url": "https://iris.paho.org/handle/10665.2/62114",
+   "resumen": "",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:https-www-paho-org-es-alerta-intentos-estafa-nombre-opsoms",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta - Intentos de estafa en nombre de la OPS/OMS",
+   "fecha": "",
+   "url": "https://www.paho.org/es/alerta-intentos-estafa-nombre-opsoms",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:https-iris-paho-org-handle-10665-2-49735",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Boletin de Emergencias en Salud",
+   "fecha": "",
+   "url": "https://iris.paho.org/handle/10665.2/49735",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:https-www-who-int-es-emergencies-disease-outbreak-news",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Brotes epidémicos de la OMS",
+   "fecha": "",
+   "url": "https://www.who.int/es/emergencies/disease-outbreak-news",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:ogica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica - Emergencia de Enterobacterales productores de múltiples carbapenemasas en Latinoamérica y el Caribe - 30 de noviembre del 2026",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:ica-recoleccion-consumo-hongos-silvestres-region-americas-17-noviembre",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica: Recolección y consumo de hongos silvestres en la Región de las Américas, 17 de noviembre del 2026",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-recoleccion-consumo-hongos-silvestres-region-americas-17-noviembre",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:gica-influenza-estacional-otros-virus-respiratorios-inicio-temporada-0",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica - Influenza estacional y otros virus respiratorios: inicio temporada hemisferio norte - 17 de noviembre del 2026",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-estacional-otros-virus-respiratorios-inicio-temporada-0",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "influenza"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:aho-org-es-documentos-informe-regional-no-13-sarampion-region-americas",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Informe Regional No 13 Sarampión en la Región de las Américas",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/informe-regional-no-13-sarampion-region-americas",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "sarampión"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:logica-influenza-estacional-otros-virus-respiratorios-hemisferio-sur-1",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica Influenza estacional y otros virus respiratorios en el hemisferio sur - 1 de julio del 2026",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-estacional-otros-virus-respiratorios-hemisferio-sur-1",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "influenza"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:epidemiologica-enfermedad-ebola-causada-por-virus-bundibugyo-republica",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica - Enfermedad del Ébola causada por el virus Bundibugyo en la República Democrática del Congo y Uganda - 21 de mayo del 2026",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-enfermedad-ebola-causada-por-virus-bundibugyo-republica",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "ébola"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:logica-influenza-estacional-otros-virus-respiratorios-inicio-temporada",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica: Influenza estacional y otros virus respiratorios - inicio temporada hemisferio Sur - 27 de abril del 2026",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-estacional-otros-virus-respiratorios-inicio-temporada",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "influenza"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:bra-bol:t-br-centrais-de-conteudo-publicacoes-boletins-epidemiologicos-ultimos",
+   "fuente": "Brasil — boletins epidemiológicos",
+   "fuente_id": "bra-bol",
+   "ambito": "Región",
+   "titulo": "Últimos Boletins Epidemiológicos",
+   "fecha": "",
+   "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/ultimos",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:bra-bol:-br-centrais-de-conteudo-publicacoes-boletins-epidemiologicos-covid-19",
+   "fuente": "Brasil — boletins epidemiológicos",
+   "fuente_id": "bra-bol",
+   "ambito": "Región",
+   "titulo": "Boletins Epidemiológicos Covid-19",
+   "fecha": "",
+   "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/covid-19",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "covid"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:bra-bol:br-centrais-de-conteudo-publicacoes-boletins-epidemiologicos-especiais",
+   "fuente": "Brasil — boletins epidemiológicos",
+   "fuente_id": "bra-bol",
+   "ambito": "Región",
+   "titulo": "Boletins Epidemiológicos Especiais",
+   "fecha": "",
+   "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/especiais",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:bra-bol:s-de-conteudo-publicacoes-boletins-epidemiologicos-variola-dos-macacos",
+   "fuente": "Brasil — boletins epidemiológicos",
+   "fuente_id": "bra-bol",
+   "ambito": "Región",
+   "titulo": "Boletins Epidemiológicos Mpox",
+   "fecha": "",
+   "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos/variola-dos-macacos",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "mpox"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:pry-dgvs:uestra-nacional-de-epidemiologia-convoco-a-mas-de-1-300-participantes-",
+   "fuente": "Paraguay — Vigilancia de la Salud",
+   "fuente_id": "pry-dgvs",
+   "ambito": "Región",
+   "titulo": "Tres días que marcaron huellas: la Muestra Nacional de Epidemiología convocó a más de 1.300 participantes",
+   "fecha": "2026-11-28",
+   "url": "https://dgvs.mspbs.gov.py/tres-dias-que-marcaron-huellas-la-muestra-nacional-de-epidemiologia-convoco-a-mas-de-1-300-participantes/",
+   "resumen": "Epidemiólogos, investigadores, estudiantes y otros profesionales de salud transformaron el encuentro en un espacio de aprendizaje e innovación, conectando la evidencia científica con la acción en salud pública. El premio en la categoría de fotografía fue para Gabriela Flores por su obra «Donde el camino se detiene, el compromiso con la salud continúa»; asimismo, se […]",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:pry-dgvs:ud-publica-intensifica-la-vigilancia-ante-el-aumento-de-casos-de-mpox-",
+   "fuente": "Paraguay — Vigilancia de la Salud",
+   "fuente_id": "pry-dgvs",
+   "ambito": "Región",
+   "titulo": "Mpox: Salud Pública intensifica vigilancia ante aumento de casos",
+   "fecha": "2026-11-27",
+   "url": "https://dgvs.mspbs.gov.py/salud-publica-intensifica-la-vigilancia-ante-el-aumento-de-casos-de-mpox/",
+   "resumen": "Paraguay registra 30 casos confirmados en lo que va de este año y la OPS/OMS alerta sobre por el incremento regional de casos y la circulación del clado Ib. Se insiste, ante la aparición de erupciones en la piel, en genitales, fiebre u otros síntomas, acudir de inmediato a la consulta médica.     Al […]",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "mpox"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:pry-dgvs:nes-de-sospecha-de-dengue-pero-sin-casos-confirmados-hasta-el-momento-",
+   "fuente": "Paraguay — Vigilancia de la Salud",
+   "fuente_id": "pry-dgvs",
+   "ambito": "Región",
+   "titulo": "Siguen subiendo las notificaciones de sospecha de dengue, pero sin casos confirmados hasta el momento",
+   "fecha": "2026-11-27",
+   "url": "https://dgvs.mspbs.gov.py/siguen-subiendo-las-notificaciones-de-sospecha-de-dengue-pero-sin-casos-confirmados-hasta-el-momento/",
+   "resumen": "Teniendo en cuenta el pronóstico de lluvias para estos días, se recuerda a la ciudadanía vaciar, tapar y desechar cualquier recipiente con agua estancada para prevenir los criaderos.     Las notificaciones de casos sospechosos de dengue en el país, muestran un comportamiento ascendente desde hace varias semanas, sin evidencia de circulación del virus. Actualmente, […]",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "dengue"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:pry-dgvs:s-gov-py-apertura-oficial-a-la-xvii-muestra-nacional-de-epidemiologia-",
+   "fuente": "Paraguay — Vigilancia de la Salud",
+   "fuente_id": "pry-dgvs",
+   "ambito": "Región",
+   "titulo": "Apertura oficial a la XVII Muestra Nacional de Epidemiología",
+   "fecha": "2026-11-26",
+   "url": "https://dgvs.mspbs.gov.py/apertura-oficial-a-la-xvii-muestra-nacional-de-epidemiologia/",
+   "resumen": "Así se vivió el inicio del encuentro científico del año, marcado con reconocimientos, premiaciones y homenajes. En la gala se otorgó el tradicional Búho de la Epidemiología en cuatro categorías (trayectoria local, regional, nacional y profesional), junto con cuatro distinciones al mérito operativo. Además, incluyó un homenaje a exdirectores generales de Vigilancia de la Salud […]",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level2-chikungunya-honduras",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 2 - Chikungunya in Honduras",
+   "fecha": "2026-11-25",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level2/chikungunya-honduras",
+   "resumen": "There is an outbreak of chikungunya in El Paraíso, Honduras. You can protect yourself by preventing mosquito bites.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "chikungunya"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:pry-dgvs:a-la-atencion-y-el-seguimiento-de-pacientes-a-traves-de-teleconsultas-",
+   "fuente": "Paraguay — Vigilancia de la Salud",
+   "fuente_id": "pry-dgvs",
+   "ambito": "Región",
+   "titulo": "Mpox: Salud refuerza atención y seguimiento de pacientes a través de teleconsultas",
+   "fecha": "2026-11-25",
+   "url": "https://dgvs.mspbs.gov.py/mpox-salud-refuerza-la-atencion-y-el-seguimiento-de-pacientes-a-traves-de-teleconsultas/",
+   "resumen": "Las personas con diagnóstico confirmado de Mpox (viruela símica) podrán acceder a teleconsultas con profesionales de salud, mediante un sistema de agendamiento por WhatsApp, que permitirá realizar el seguimiento clínico oportuno desde sus hogares.     Ante la confirmación de casos de Mpox (monkeypox o viruela símica) en Paraguay y la detección de casos en […]",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "mpox",
+    "viruela símica"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:ocumentos-alerta-epidemiologica-mpox-region-americas-24-noviembre-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica - Mpox en la Región de las Américas - 24 de noviembre del 2026",
+   "fecha": "2026-11-24",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-mpox-region-americas-24-noviembre-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "mpox"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:epidemiologica-influenza-aviar-ah5n1-region-americas-24-noviembre-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta epidemiológica Influenza aviar A(H5N1) en la Región de las Américas - 24 de noviembre del 2026",
+   "fecha": "2026-11-24",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-aviar-ah5n1-region-americas-24-noviembre-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "h5n1",
+    "influenza"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-lp:https-www-sedeslapaz-gob-bo-boletin-epidemiologico-semana-45-",
+   "fuente": "SEDES La Paz",
+   "fuente_id": "sedes-lp",
+   "ambito": "Bolivia",
+   "titulo": "BOLETÍN EPIDEMIOLÓGICO SEMANA 45",
+   "fecha": "2026-11-19",
+   "url": "https://www.sedeslapaz.gob.bo/boletin-epidemiologico-semana-45/",
+   "resumen": "SEDES LA PAZ BOLETIN EPIDEMIOLOGICO SEM. 45.. Descarga",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level2-malaria-panama",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 2 - Malaria in Panama",
+   "fecha": "2026-11-17",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level2/malaria-panama",
+   "resumen": "Increased cases of malaria have been reported in areas of Panama that were previously considered no-risk.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "malaria"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-lp:https-www-sedeslapaz-gob-bo-boletin-epidemiologico-semana-44-",
+   "fuente": "SEDES La Paz",
+   "fuente_id": "sedes-lp",
+   "ambito": "Bolivia",
+   "titulo": "BOLETÍN EPIDEMIOLÓGICO SEMANA 44",
+   "fecha": "2026-11-12",
+   "url": "https://www.sedeslapaz.gob.bo/boletin-epidemiologico-semana-44/",
+   "resumen": "SEDES LA PAZ BOLETIN EPIDEMIOLOGICO SEM. 44. Descarga",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level1-dengue-global",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 1 - Global Dengue",
+   "fecha": "2026-11-10",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level1/dengue-global",
+   "resumen": "Dengue is a year-round risk in many parts of the world, with outbreaks commonly occurring every 2–5 years. Travelers to risk areas should prevent mosquito bites. Country List : Colombia, Vietnam, Maldives, Bolivia, Cambodia, Kenya, Malaysia, Sri Lanka, Bangladesh, Costa Rica, Marshall Islands, Vanuatu Country List : Colombia, Vietnam, Maldives, Bolivia, Cambodia, Kenya, Malaysia, Sri Lanka, Bangladesh, Costa Rica, Marshall Islands, Vanuatu Country List : Colombia, Vietnam, Maldives, Bolivia, Cambodia, Kenya, Malaysia, Sri Lanka, Bangladesh, Costa Rica, Marshall Islands, Vanuatu, Cuba, Ecua Cou",
+   "menciona_bolivia": true,
+   "enfermedades": [
+    "dengue"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-lp:https-www-sedeslapaz-gob-bo-boletin-epidemiologico-semana-43-",
+   "fuente": "SEDES La Paz",
+   "fuente_id": "sedes-lp",
+   "ambito": "Bolivia",
+   "titulo": "BOLETÍN EPIDEMIOLÓGICO SEMANA 43",
+   "fecha": "2026-11-05",
+   "url": "https://www.sedeslapaz.gob.bo/boletin-epidemiologico-semana-43/",
+   "resumen": "SEDES LA PAZ BOLETIN EPIDEMIOLOGICO SEM 43 Descarga",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-lp:https-www-sedeslapaz-gob-bo-boletin-epidemiologico-semana-42-",
+   "fuente": "SEDES La Paz",
+   "fuente_id": "sedes-lp",
+   "ambito": "Bolivia",
+   "titulo": "BOLETÍN EPIDEMIOLÓGICO SEMANA 42",
+   "fecha": "2026-11-03",
+   "url": "https://www.sedeslapaz.gob.bo/boletin-epidemiologico-semana-42/",
+   "resumen": "SEDES LA PAZ BOLETIN EPIDEMIOLOGICO SEM N°42. Descarga",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-lp:https-www-sedeslapaz-gob-bo-boletin-epidemiologico-semana-41-",
+   "fuente": "SEDES La Paz",
+   "fuente_id": "sedes-lp",
+   "ambito": "Bolivia",
+   "titulo": "BOLETÍN EPIDEMIOLÓGICO SEMANA 41",
+   "fecha": "2026-10-21",
+   "url": "https://www.sedeslapaz.gob.bo/boletin-epidemiologico-semana-41/",
+   "resumen": "SEDES LA PAZ BOLETIN EPIDEMIOLOGICO SEM N° 41 Descarga",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:cion-epidemiologica-dengue-chikungunya-region-americas-20-octubre-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Actualización Epidemiológica: Dengue y chikungunya en la Región de las Américas - 20 de octubre del 2026.",
+   "fecha": "2026-10-20",
+   "url": "https://www.paho.org/es/documentos/actualizacion-epidemiologica-dengue-chikungunya-region-americas-20-octubre-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "chikungunya",
+    "dengue"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-lp:https-www-sedeslapaz-gob-bo-alerta-epidemiologica-por-chikungunya-",
+   "fuente": "SEDES La Paz",
+   "fuente_id": "sedes-lp",
+   "ambito": "Bolivia",
+   "titulo": "ALERTA EPIDEMIOLÓGICA POR CHIKUNGUNYA",
+   "fecha": "2026-10-16",
+   "url": "https://www.sedeslapaz.gob.bo/alerta-epidemiologica-por-chikungunya/",
+   "resumen": "CamScanner 16-10-26 12.16 Descarga",
+   "menciona_bolivia": true,
+   "enfermedades": [
+    "chikungunya"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:ica-miasis-por-cochliomyia-hominivorax-region-americas-16-octubre-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica: Miasis por Cochliomyia hominivorax en la Región de las Américas, 16 de octubre del 2026.",
+   "fecha": "2026-10-16",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-miasis-por-cochliomyia-hominivorax-region-americas-16-octubre-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "miasis"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-lp:https-www-sedeslapaz-gob-bo-boletin-epidemiologico-semana-40-",
+   "fuente": "SEDES La Paz",
+   "fuente_id": "sedes-lp",
+   "ambito": "Bolivia",
+   "titulo": "BOLETÍN EPIDEMIOLÓGICO SEMANA 40",
+   "fecha": "2026-10-15",
+   "url": "https://www.sedeslapaz.gob.bo/boletin-epidemiologico-semana-40/",
+   "resumen": "SEDES LA PAZ BOLETIN EPIDEMIOLOGICO SEM N° 40 (1) Descarga",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:sedes-lp:https-www-sedeslapaz-gob-bo-boletin-epidemiologico-semana-39-",
+   "fuente": "SEDES La Paz",
+   "fuente_id": "sedes-lp",
+   "ambito": "Bolivia",
+   "titulo": "BOLETÍN EPIDEMIOLÓGICO SEMANA 39",
+   "fecha": "2026-10-08",
+   "url": "https://www.sedeslapaz.gob.bo/boletin-epidemiologico-semana-39/",
+   "resumen": "SEDES LA PAZ BOLETIN EPIDEMIOLOGICO SEM. 39 Descarga",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ecdc:https-www-ecdc-europa-eu-en-chikungunya-monthly",
+   "fuente": "ECDC — amenazas de enfermedades transmisibles",
+   "fuente_id": "ecdc",
+   "ambito": "Mundial",
+   "titulo": "Chikungunya virus disease worldwide overview",
+   "fecha": "2026-10-05",
+   "url": "https://www.ecdc.europa.eu/en/chikungunya-monthly",
+   "resumen": "Every month ECDC provides detailed epidemiological overview of the worldwide transmission of chikungunya virus disease in its weekly threat report (Communicable Diseases Threat Report).",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "chikungunya"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ecdc:https-www-ecdc-europa-eu-en-dengue-monthly",
+   "fuente": "ECDC — amenazas de enfermedades transmisibles",
+   "fuente_id": "ecdc",
+   "ambito": "Mundial",
+   "titulo": "Dengue worldwide overview",
+   "fecha": "2026-09-28",
+   "url": "https://www.ecdc.europa.eu/en/dengue-monthly",
+   "resumen": "Every month ECDC provides detailed epidemiological overview of the worldwide transmission of dengue in its weekly threat report (Communicable Diseases Threat Report).",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "dengue"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level1-hepatitis-a-costa-rica",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 1 - Hepatitis A in Costa Rica",
+   "fecha": "2026-09-18",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level1/hepatitis-a-costa-rica",
+   "resumen": "There is an outbreak of hepatitis A (HAV) in Costa Rica. Most cases have been reported in San José province.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "hepatitis"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level2-chikungunya-nicaragua",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 2 - Chikungunya in Nicaragua",
+   "fecha": "2026-09-03",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level2/chikungunya-nicaragua",
+   "resumen": "There is an outbreak of chikungunya in Nicaragua. You can protect yourself by preventing mosquito bites.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "chikungunya"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:cion-epidemiologica-influenza-aviar-ah5-region-americas-26-agosto-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Actualización epidemiológica Influenza aviar A(H5) en la Región de las Américas - 26 de agosto del 2026",
+   "fecha": "2026-08-26",
+   "url": "https://www.paho.org/es/documentos/actualizacion-epidemiologica-influenza-aviar-ah5-region-americas-26-agosto-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "influenza"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ecdc:emiological-update-11-august-2026-imported-case-andes-hantavirus-eueea",
+   "fuente": "ECDC — amenazas de enfermedades transmisibles",
+   "fuente_id": "ecdc",
+   "ambito": "Mundial",
+   "titulo": "Epidemiological update – 11 August 2026: Imported case of Andes hantavirus in the EU/EEA",
+   "fecha": "2026-08-20",
+   "url": "https://www.ecdc.europa.eu/en/news-events/epidemiological-update-11-august-2026-imported-case-andes-hantavirus-eueea",
+   "resumen": "On 6 August 2026, French public health authorities reported an imported case of Andes hantavirus infection in a traveller from Argentina. ",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "hantavirus"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:cumentos-alerta-epidemiologica-sarampion-region-americas-7-agosto-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica Sarampión en la Región de las Américas - 7 de agosto del 2026",
+   "fecha": "2026-08-07",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-sarampion-region-americas-7-agosto-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "sarampión"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level2-zika-indonesia",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 2 - Zika in Indonesia",
+   "fecha": "2026-08-07",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level2/zika-indonesia",
+   "resumen": "Cases of Zika are being reported in returning travelers from Bali, Indonesia. All travelers to Bali should take steps to prevent mosquito bites and sexual transmission of Zika virus during and after travel.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "zika"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level2-chikungunya-costa-rica",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 2 - Chikungunya in Costa Rica",
+   "fecha": "2026-07-30",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level2/chikungunya-costa-rica",
+   "resumen": "There is an outbreak of chikungunya in northwest Costa Rica. You can protect yourself by preventing mosquito bites.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "chikungunya"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:idemiologica-dermatofilosis-por-dermatophilus-congolensis-9-julio-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica: Dermatofilosis por Dermatophilus congolensis - 9 de julio del 2026",
+   "fecha": "2026-07-09",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-dermatofilosis-por-dermatophilus-congolensis-9-julio-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:ocumentos-alerta-epidemiologica-difteria-region-americas-11-junio-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica: Difteria en la Región de las Américas - 11 junio del 2026",
+   "fecha": "2026-06-11",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-difteria-region-americas-11-junio-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "difteria"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level1-hepatitis-a-canada",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 1 - Hepatitis A in Canada",
+   "fecha": "2026-06-04",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level1/hepatitis-a-canada",
+   "resumen": "Manitoba, Canada is currently experiencing a hepatitis A virus (HAV) outbreak. HAV is contagious and spreads through close person-to-person contact and by eating contaminated food or drink.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "hepatitis"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level2-chikungunya-french-guiana",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 2 - Chikungunya in French Guiana",
+   "fecha": "2026-06-04",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level2/chikungunya-french-guiana",
+   "resumen": "There is an outbreak of chikungunya in French Guiana. You can protect yourself by preventing mosquito bites.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "chikungunya"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:cdc-viaje:https-wwwnc-cdc-gov-travel-notices-level2-malaria-mayotte",
+   "fuente": "CDC — avisos de salud para viajeros",
+   "fuente_id": "cdc-viaje",
+   "ambito": "Mundial",
+   "titulo": "Level 2 - Malaria in Mayotte",
+   "fecha": "2026-06-02",
+   "url": "https://wwwnc.cdc.gov/travel/notices/level2/malaria-mayotte",
+   "resumen": "Increased cases of malaria have been reported in Mayotte. Malaria is spread by the bite of infected mosquitoes.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "malaria"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ops-ale:ocumentos-alerta-epidemiologica-sarampion-region-americas-29-mayo-2026",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica: Sarampión en la Región de las Américas - 29 mayo del 2026.",
+   "fecha": "2026-05-29",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-sarampion-region-americas-29-mayo-2026",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "sarampión"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ecdc:antavirus-infection-surveillance-and-updates-andes-hantavirus-outbreak",
+   "fuente": "ECDC — amenazas de enfermedades transmisibles",
+   "fuente_id": "ecdc",
+   "ambito": "Mundial",
+   "titulo": "Andes hantavirus outbreak in cruise ship",
+   "fecha": "2026-05-26",
+   "url": "https://www.ecdc.europa.eu/en/infectious-disease-topics/hantavirus-infection/surveillance-and-updates/andes-hantavirus-outbreak",
+   "resumen": "ECDC was notified on 2 May 2026 of a cluster of severe respiratory illness on MV Hondius, a Dutch-flagged cruise ship with passengers and crew from 23 countries, including nine EU/EEA countries. The virus has been identified as Andes hantavirus.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "hantavirus"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ecdc:https-www-ecdc-europa-eu-en-mpox-worldwide-overview",
+   "fuente": "ECDC — amenazas de enfermedades transmisibles",
+   "fuente_id": "ecdc",
+   "ambito": "Mundial",
+   "titulo": "Mpox worldwide overview",
+   "fecha": "2026-05-13",
+   "url": "https://www.ecdc.europa.eu/en/mpox-worldwide-overview",
+   "resumen": "Every month ECDC provides detailed epidemiological overview of the worldwide transmission of mpox in its weekly threat report.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "mpox"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ecdc:s-seasonal-influenza-vaccine-effectiveness-against-influenza-requiring",
+   "fuente": "ECDC — amenazas de enfermedades transmisibles",
+   "fuente_id": "ecdc",
+   "ambito": "Mundial",
+   "titulo": "Early estimates of seasonal influenza vaccine effectiveness against influenza requiring medical attention at primary care level in Europe, week 41 - 49, 2025",
+   "fecha": "2025-12-19",
+   "url": "https://www.ecdc.europa.eu/en/news-events/early-estimates-seasonal-influenza-vaccine-effectiveness-against-influenza-requiring",
+   "resumen": "The 2025/26 influenza season has begun earlier than the previous two seasons, driven by the recently-emerged influenza virus A(H3N2) subclade K.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "influenza"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  },
+  {
+   "id": "epi:ecdc:cases-middle-east-respiratory-syndrome-coronavirus-mers-cov-travellers",
+   "fuente": "ECDC — amenazas de enfermedades transmisibles",
+   "fuente_id": "ecdc",
+   "ambito": "Mundial",
+   "titulo": "Two cases of Middle East respiratory syndrome (MERS) in travellers returning to France from the Arabian Peninsula",
+   "fecha": "2025-12-05",
+   "url": "https://www.ecdc.europa.eu/en/news-events/cases-middle-east-respiratory-syndrome-coronavirus-mers-cov-travellers",
+   "resumen": "On 3 December 2025, the French Ministry of Health reported two imported human Middle East respiratory syndrome (MERS) cases with travel history to the Arabian Peninsula.",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "rabia"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-03"
+  }
+ ]
 }

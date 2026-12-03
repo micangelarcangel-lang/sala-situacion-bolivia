@@ -1,4 +1,5 @@
 ﻿id,fecha_local,lat,lon,prof_km,mag,provincia,departamento,fuente
+20261202T222759_-17.699_-68.563,2026-12-02 22:27:59,-17.699,-68.563,207.7,3.0,Pacajes,La Paz,Observatorio San Calixto
 20261201T193213_-22.306_-67.401,2026-12-01 19:32:13,-22.306,-67.401,149.8,3.7,Sud Lipez,Potosí,Observatorio San Calixto
 20261130T161457_-21.987_-67.204,2026-11-30 16:14:57,-21.987,-67.204,159.5,3.1,Sud Lipez,Potosí,Observatorio San Calixto
 20261130T102450_-21.513_-66.756,2026-11-30 10:24:50,-21.513,-66.756,201.3,3.4,Sud Lipez,Potosí,Observatorio San Calixto
@@ -21,6 +22,7 @@
 20261117T164541_-20.461_-64.06,2026-11-17 16:45:41,-20.461,-64.06,29.9,3.3,Hernando Siles,Chuquisaca,Observatorio San Calixto
 20261117T110019_-21.518_-66.734,2026-11-17 11:00:19,-21.518,-66.734,219.6,4.1,Sud Lipez,Potosí,Observatorio San Calixto
 20261116T053116_-21.37_-68.055,2026-11-16 05:31:16,-21.37,-68.055,150.3,3.1,Nor Lipez,Potosí,Observatorio San Calixto
+20261116T024727_-14.594_-68.36,2026-11-16 02:47:27,-14.594,-68.36,696.2,4.5,Franz Tamayo,La Paz,Observatorio San Calixto
 20261116T024726_-14.414_-68.336,2026-11-16 02:47:26,-14.414,-68.336,700.0,5.0,Franz Tamayo,La Paz,Observatorio San Calixto
 20261115T213858_-21.406_-67.772,2026-11-15 21:38:58,-21.406,-67.772,152.6,3.4,Nor Lipez,Potosí,Observatorio San Calixto
 20261115T170213_-21.588_-68.07,2026-11-15 17:02:13,-21.588,-68.07,104.7,3.4,Nor Lipez,Potosí,Observatorio San Calixto
