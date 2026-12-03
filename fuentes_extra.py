@@ -101,6 +101,53 @@ def prensa_amenazas(geo=None, horas=72):
     return notas, f"{len(notas)} notas de amenazas en {ok} medios consultados ({fallos} fallidos)"
 
 
+FAMILIAS = {
+    "geológica": "sismo OR temblor OR deslizamiento OR derrumbe OR mazamorra OR hundimiento OR caída de rocas",
+    "hidrometeorológica": "inundación OR riada OR desborde OR crecida OR granizada OR helada OR tormenta OR vendaval OR nevada",
+    "climatológica": "incendio forestal OR chaqueo OR sequía OR quema OR ola de calor OR friaje OR surazo",
+    "biológica": "dengue OR sarampión OR brote OR epidemia OR intoxicación OR rabia OR influenza OR chikungunya OR fiebre amarilla OR paludismo OR leishmaniasis",
+    "tecnológica y antropogénica": "accidente OR choque OR vuelco OR explosión OR derrame OR colapso OR bloqueo OR linchamiento OR enfrentamiento",
+}
+DEPARTAMENTOS = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"]
+EPIDEMIO = ["dengue Bolivia casos", "sarampión Bolivia", "alerta epidemiológica Bolivia", "SEDES brote", "influenza aviar Bolivia", "fiebre amarilla Bolivia", "rabia Bolivia casos",
+            "chikungunya Bolivia", "leishmaniasis Bolivia", "tos ferina Bolivia", "hepatitis A Bolivia brote", "Ministerio de Salud Bolivia vigilancia epidemiológica", "intoxicación masiva Bolivia",
+            "Chagas Bolivia casos", "malaria paludismo Bolivia", "SENASAG alerta fiebre aftosa"]
+
+
+def consultas_regionales():
+    """Una consulta por departamento y familia de amenaza (así aparecen hechos que los 28 medios consultados por nombre no traen) + consultas epidemiológicas nacionales."""
+    q = [(f'({fam}) "{d}" Bolivia', d) for d in DEPARTAMENTOS for fam in FAMILIAS.values()]
+    return q + [(e, "") for e in EPIDEMIO]
+
+
+def prensa_regional(geo=None, horas=72, buscar=None, workers=4):
+    """Google Noticias por departamento × familia de amenaza y por enfermedad: cubre medios regionales, radios y TV locales que Google indexa y no están en la lista de medios."""
+    from concurrent.futures import ThreadPoolExecutor
+    buscar = buscar or busqueda.buscar_en_vivo
+    C = consultas_regionales()
+
+    def uno(qd):
+        time.sleep(0.4)
+        try:
+            return buscar(qd[0], horas, geo=geo, max_items=25)
+        except Exception as ex:
+            return [], "búsqueda en vivo no disponible (" + type(ex).__name__ + ")"
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        res = list(ex.map(uno, C))
+    notas, vistos, ok, fallos = [], set(), 0, 0
+    for ev, msg in res:
+        if msg.startswith("búsqueda en vivo no disponible"):
+            fallos += 1
+        else:
+            ok += 1
+        for e in ev:
+            k = busqueda.norm(re.sub(r" - [^-]+$", "", e["titulo"]))[:70] + "|" + e["fuente"]
+            if k not in vistos:
+                vistos.add(k); notas.append(e)
+    return notas, f"{len(notas)} notas regionales en {ok} consultas por departamento y enfermedad ({fallos} fallidas)"
+
+
 def gdelt_bolivia(geo=None, horas=72):
     """GDELT (gratis, sin clave): notas de medios con sede en Bolivia, ya reunidas por GDELT. Complementa a Google Noticias."""
     import hashlib, json, urllib.parse, urllib.request, datetime

@@ -216,7 +216,7 @@ def construir(eventos, preds, ahora=None, dias=30):
              "lu": loc.get("lugar") or "", "d": sorted(deps), "la": loc.get("lat"), "lo": loc.get("lon"), "ts": t0, "tu": t1, "n": notas, "m": len(medios), "md": medios[:8],
              "of": bool(rep), "nv": nivel, "nt": base.get("nivel_txt") or "", "fam": cf("familias"), "fal": cf("fallecidos"), "her": cf("heridos"), "dec": any((e.get("cifras") or {}).get("declaratoria") for e in es),
              "p": [round(min(c["pt"] for c in g), 2), round(min(c["pe"] for c in g), 2)], "u": next((e.get("url") for e in es if e.get("url") and e.get("origen") == "prensa"), ""),
-             "fr": (rep[0].get("fuente_citada") if rep else ""), "ids": [e["id"] for e in es][:12]}
+             "fr": (rep[0].get("fuente_citada") if rep else ""), "ids": [e["id"] for e in es][:12], "ia": any(e.get("ia") for e in es)}
         h["co"] = _corrobora(tipo, deps, t0, t1, otros)
         h["cf"] = confirmacion(h); h["ic"] = icono(tipo, h["s"])
         h["k"] = hashlib.sha1(f'{tipo}|{C.norm(h["lu"] or (h["d"] or [""])[0])}|{time.strftime("%Y-%m-%d", time.gmtime(t0 / 1000 - 4 * 3600))}'.encode()).hexdigest()[:10]
@@ -250,6 +250,13 @@ def generar(docs, ahora=None, log=print):
         return "sin eventos"
     modelo = C.Clasificador().entrenar(ev)
     preds = C.aplicar(ev, modelo)
+    ia = ""
+    try:   # agente de IA: segunda lectura de las notas dudosas (solo con GEMINI_API_KEY; si falla, el sistema sigue con el modelo)
+        import agente_ia
+        jui = agente_ia.juzgar(docs, ev, preds, ahora)
+        ia = f" · IA revisó {len(jui)} notas, cambió {agente_ia.aplicar(ev, preds, jui)}" if jui else ""
+    except Exception as e:
+        ia = " · agente IA: " + type(e).__name__
     hechos = construir(ev, preds, ahora)
     est = _j(os.path.join(docs, "ml_estado.json"), {})
     meta = {"generado": ahora, "version_modelo": C.VERSION, "entrenamiento": modelo.n, "calidad": {k: est.get(k) for k in ("generado", "n_revisados", "tipo", "estado") if est.get(k) is not None}}
@@ -257,7 +264,7 @@ def generar(docs, ahora=None, log=print):
     por = {}
     for h in hechos:
         por[h["t"]] = por.get(h["t"], 0) + 1
-    return f"{len(hechos)} hechos ({', '.join(f'{k} {v}' for k, v in sorted(por.items()))})"
+    return f"{len(hechos)} hechos ({', '.join(f'{k} {v}' for k, v in sorted(por.items()))}){ia}"
 
 
 if __name__ == "__main__":

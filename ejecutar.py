@@ -295,6 +295,12 @@ def main():
                 amen = amen + cd
             except Exception as ex_:
                 log("  · captación directa falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
+            try:   # Google Noticias por departamento × amenaza y por enfermedad: medios regionales, radios y TV locales
+                rg, mr = fuentes_extra.prensa_regional(geo_t)
+                log("  · " + mr)
+                amen = amen + rg
+            except Exception as ex_:
+                log("  · consultas regionales fallaron: " + type(ex_).__name__ + " " + str(ex_)[:80])
             try:
                 gd, mg = fuentes_extra.gdelt_bolivia(geo_t)
                 log("  · " + mg)

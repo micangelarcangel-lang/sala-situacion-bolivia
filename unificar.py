@@ -140,7 +140,8 @@ def desde_prensa(docs, ubicar, geo=None):
         txt = {"prensa": " (preliminar)", "modelo": " (pronóstico de modelo)", "gdacs": " (GDACS)", "usgs": " (USGS)"}[origen]
         r = {"id": e["id"], "origen": origen, "categoria": e.get("tipo") or "otra", "titulo": titulo, "ts": e["ts"], "nivel": n, "nivel_txt": NOMNIV[n] + txt,
              "oficial": oficial, "lugar": e.get("lugar") or "", "departamentos": deps, "lat": e.get("lat"), "lon": e.get("lon"), "detalle": det, "fuente": e.get("fuente", ""),
-             "url": e.get("url", ""), "ts_ult": e["ts"], "medios": [e.get("fuente", "")] if origen == "prensa" else [], "cifras": {"fallecidos": e.get("fall") or 0, "heridos": e.get("her") or 0, "notas": e.get("n_notas") or 1}, "metodo": e.get("metodo") or ""}
+             "url": e.get("url", ""), "ts_ult": e["ts"], "medios": [e.get("fuente", "")] if origen == "prensa" else [], "cifras": {"fallecidos": e.get("fall") or 0, "heridos": e.get("her") or 0, "notas": e.get("n_notas") or 1}, "metodo": e.get("metodo") or "",
+             "canal": e.get("canal") or "", "filtro": e.get("filtro") or ""}
         if origen == "prensa":
             _m = _ih()
             _fm, _dc = _m.afectacion(titulo + " " + det) if _m else (0, False)

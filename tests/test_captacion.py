@@ -124,3 +124,22 @@ class Captar(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Regional(unittest.TestCase):
+    def test_consultas_cubren_departamentos_familias_y_enfermedades(self):
+        import fuentes_extra as F
+        q = F.consultas_regionales()
+        self.assertEqual(len(q), 9 * 5 + len(F.EPIDEMIO))
+        self.assertEqual(len({x[0] for x in q}), len(q))
+        self.assertTrue(any('"Beni"' in x[0] and "dengue" in x[0] for x in q))
+
+    def test_prensa_regional_une_sin_repetir_y_cuenta_fallos(self):
+        import fuentes_extra as F
+        def buscar(q, h, geo=None, max_items=0):
+            if "Pando" in q:
+                return [], "búsqueda en vivo no disponible (Timeout)"
+            return [{"titulo": "Desborde en el Mamoré - Unitel", "fuente": "Unitel"}], "ok"
+        notas, msg = F.prensa_regional(None, 72, buscar=buscar, workers=2)
+        self.assertEqual(len(notas), 1)                      # la misma nota de la misma fuente cuenta una vez
+        self.assertIn("5 fallidas", msg)
