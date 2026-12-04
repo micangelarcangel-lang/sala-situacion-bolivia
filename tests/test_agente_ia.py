@@ -81,6 +81,17 @@ class T(unittest.TestCase):
             urllib.request.urlopen = orig
         self.assertEqual((txt, err), ("[]", "")); self.assertEqual(vistos, [True, False])
 
+    def test_presupuesto_de_tiempo_corta_las_llamadas(self):
+        import urllib.request
+        orig = urllib.request.urlopen
+        def no(*a, **k): raise AssertionError("no debe llamar con el presupuesto agotado")
+        urllib.request.urlopen = no
+        try:
+            txt, m, err = A._llamar("k", "p", modelos=["a", "b"], fin=A.time.time() - 1)
+        finally:
+            urllib.request.urlopen = orig
+        self.assertEqual(txt, ""); self.assertIn("presupuesto", err)
+
     def test_hecho_false_si_tipo_ninguno(self):
         r = A.limpiar(json.dumps([jui("a", tipo="ninguno", hecho=True)]), {"a"})
         self.assertFalse(r["a"]["hecho"])

@@ -252,9 +252,15 @@ def generar(docs, ahora=None, log=print):
     preds = C.aplicar(ev, modelo)
     ia = ""
     try:   # agente de IA: segunda lectura de las notas dudosas (solo con GEMINI_API_KEY; si falla, el sistema sigue con el modelo)
-        import agente_ia
-        jui = agente_ia.juzgar(docs, ev, preds, ahora)
-        ia = f" · IA revisó {len(jui)} notas, cambió {agente_ia.aplicar(ev, preds, jui)}" if jui else ""
+        import agente_ia, threading
+        _r = {}
+        _th = threading.Thread(target=lambda: _r.update(j=agente_ia.juzgar(docs, ev, preds, ahora)), daemon=True)
+        _th.start(); _th.join(agente_ia.TOPE_S + 40)      # tope duro: si Google se cuelga, el sistema sigue sin el agente
+        jui = _r.get("j")
+        if jui is None:
+            jui = agente_ia._cargar(docs).get("juicios") or {}
+            ia = " · agente IA: sin respuesta a tiempo"
+        ia = (ia or "") + (f" · IA revisó {len(jui)} notas, cambió {agente_ia.aplicar(ev, preds, jui)}" if jui else "")
     except Exception as e:
         ia = " · agente IA: " + type(e).__name__
     hechos = construir(ev, preds, ahora)

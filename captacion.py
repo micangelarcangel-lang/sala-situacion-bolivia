@@ -259,10 +259,10 @@ def captar_redes(nombre, base, horas):
     return nombre, notas, redes, est
 
 
-def captar_portal(nombre, base, horas):
+def captar_portal(nombre, base, horas, tope=90):
     """Combina TODOS los métodos que respondan (un RSS trae solo ~10 notas; el sitemap y Bing traen más) y quita repetidas."""
     t0 = time.time()
-    _DL.fin = t0 + 90
+    _DL.fin = t0 + tope
     lim = int(time.time() * 1000) - horas * 3600000
     todas, usados, vistos, errores = [], [], set(), []
     for fn in (_rss, _wp, _sitemap, _bing, _portada):
@@ -367,7 +367,7 @@ def candidatos_dominio(nombre, items):
             o = f"{p.scheme or 'https'}://{p.netloc}"
             if o not in out:
                 out.append(o)
-    return out[:3]
+    return out[:2]
 
 
 def _buscar_enlaces(consulta):
@@ -381,7 +381,7 @@ def descubrir_dominio(nombre, horas=72, buscar=None, leer=None):
     """Busca el sitio real de un portal cuyo dominio registrado no existe y lo da por bueno SOLO si la lectura posterior trae al menos 3 notas.
     Devuelve (url, notas) o (None, [])."""
     buscar = buscar or _buscar_enlaces
-    leer = leer or captar_portal
+    leer = leer or (lambda n, u, h: captar_portal(n, u, h, tope=25))      # verificación corta: el descubrimiento no puede comerse el tiempo de la corrida
     try:
         cands = candidatos_dominio(nombre, buscar(f"{nombre} Bolivia sitio oficial"))
     except Exception:
@@ -506,7 +506,7 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
     with ThreadPoolExecutor(max_workers=12) as ex:
         rr = list(ex.map(_red, P.items()))
 
-    # portales cuyo dominio registrado no existe: el sistema busca el sitio real y lo verifica (máx. 6 por ejecución, cada portal una vez por semana)
+    # portales cuyo dominio registrado no existe: el sistema busca el sitio real y lo verifica (máx. 3 por ejecución, cada portal una vez por semana)
     nuevos_dom = 0
     if time.time() < fin_global - 45:
         cola = []
@@ -519,7 +519,7 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
             return n, descubrir_dominio(n, horas)
         if cola:
             with ThreadPoolExecutor(max_workers=3) as ex:
-                for n, (u, L) in ex.map(_desc, cola[:6]):
+                for n, (u, L) in ex.map(_desc, cola[:3]):
                     desc.setdefault("intentos", {})[n] = ahora
                     if u:
                         desc.setdefault("urls", {})[n] = u; allp[n] = u; nuevos_dom += 1

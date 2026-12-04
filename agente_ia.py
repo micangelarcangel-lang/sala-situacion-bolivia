@@ -15,6 +15,7 @@ ESTADOS = ["ocurrido", "alerta", "prevencion", "opinion"]
 DEPS = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"]
 AQUI = os.path.dirname(os.path.abspath(__file__))
 _CACHE_MODELOS = {}
+TOPE_S = 100         # tiempo máximo de TODO el agente en una ejecución (si Google está lento o saturado, se sigue sin él)
 LOTE = 10            # notas por llamada
 MAX_NOTAS = 60       # notas nuevas por ejecución (el resto, en la siguiente)
 MAX_CACHE = 4000
@@ -58,7 +59,7 @@ def descubrir_modelos(clave, t=30):
     return [n for _, _, n in cand]
 
 
-def _llamar(clave, prompt, modelos=None, t=90):
+def _llamar(clave, prompt, modelos=None, t=40, fin=None):
     """Una llamada a Gemini. Devuelve (texto_json, modelo, error). Prueba los modelos en orden si uno no existe (404) o está agotado (429)."""
     errs = []
     if modelos is None:
@@ -66,6 +67,8 @@ def _llamar(clave, prompt, modelos=None, t=90):
             _CACHE_MODELOS["lista"] = (descubrir_modelos(clave) or [])[:4] + [m for m in MODELOS] + ["gemini-flash-latest"]
         modelos = list(dict.fromkeys(_CACHE_MODELOS["lista"]))
     for m in modelos:
+        if fin and time.time() > fin:
+            errs.append("presupuesto de tiempo del agente agotado"); break
         cuerpo = {"systemInstruction": {"parts": [{"text": sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
                   "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 4096, "thinkingConfig": {"thinkingBudget": 0}}}   # sin «razonamiento»: es clasificar, y así responde en segundos
         def _req(c):
@@ -78,8 +81,8 @@ def _llamar(clave, prompt, modelos=None, t=90):
             except urllib.error.HTTPError as e:
                 if e.code == 400 and "thinkingConfig" in cuerpo["generationConfig"]:   # el modelo no admite ese parámetro: se repite sin él
                     cuerpo["generationConfig"].pop("thinkingConfig"); req = _req(cuerpo); continue
-                if e.code in (429, 500, 502, 503, 504) and intento < 2:
-                    time.sleep(5 * (intento + 1)); continue
+                if e.code in (429, 500, 502, 503, 504) and intento < 1 and not (fin and time.time() + 6 > fin):
+                    time.sleep(5); continue
                 try:
                     cuerpo_err = json.loads(e.read().decode()).get("error", {}).get("message", "")[:140]
                 except Exception:
@@ -158,13 +161,16 @@ def juzgar(docs, eventos, preds, ahora, clave=None, llamar=_llamar, log=print):
     cache = est.get("juicios") or {}
     estado = {"clave": bool(clave), "modelo": est.get("estado", {}).get("modelo", ""), "error": "", "nuevas": 0, "pendientes": 0, "ultima": ahora}
     if clave:
+        fin_ia = time.time() + TOPE_S
         pend = [e for e in candidatas(eventos, preds, ahora) if e["id"] not in cache]
         estado["pendientes"] = max(0, len(pend) - MAX_NOTAS)
         for i in range(0, min(len(pend), MAX_NOTAS), LOTE):
             lote = [{"id": e["id"], "medio": e.get("fuente", ""), "titulo": e.get("titulo", ""), "detalle": e.get("detalle", "")} for e in pend[i:i + LOTE][:MAX_NOTAS - i]]
             if not lote:
                 break
-            jui, modelo, err = juzgar_lote(clave, lote, llamar)
+            if time.time() > fin_ia:
+                break
+            jui, modelo, err = juzgar_lote(clave, lote, lambda c, p, fin=fin_ia: llamar(c, p, fin=fin) if llamar is _llamar else llamar(c, p))
             if err and not jui:
                 estado["error"] = err; break
             for k, v in jui.items():
