@@ -219,3 +219,30 @@ body{background:var(--bg)!important;color:var(--ink)!important}
 :root[data-theme=dark] .foot{background:#0a1420!important}
 @media(max-width:1050px){.xg{grid-template-columns:1fr!important}.cpul{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:650px){.wrap{padding:14px 12px 60px!important}.cpul{grid-template-columns:1fr!important}.th small{display:block;margin:4px 0 0}.xmap{min-height:380px!important}}
+
+
+/* IDENTIDAD VISUAL — Sala de Situación, no panel genérico.
+   Alta especificidad para neutralizar las reglas antiguas de vida.css. */
+:root[data-theme=light] #fondo{opacity:.075!important;filter:saturate(.34) brightness(1.04)!important;mix-blend-mode:normal!important}
+:root[data-theme=dark] #fondo{opacity:.17!important;filter:saturate(.8) brightness(.7)!important;mix-blend-mode:screen!important}
+:root[data-theme=light] body{background:#dfe7ee!important;color:#1a2c40!important}
+:root[data-theme=dark] body{background:#091522!important;color:#edf4fb!important}
+:root[data-theme=light] body #hdr,:root[data-theme=light] body .hdr{background:linear-gradient(105deg,#102c48 0%,#17466a 58%,#126b78 100%)!important;color:#f5f9fc!important;border-bottom:1px solid #2d6784!important;box-shadow:0 5px 22px rgba(12,35,57,.24)!important}
+:root[data-theme=light] body .hdr *{color:inherit}
+:root[data-theme=light] body .wrap{background:transparent!important}
+:root[data-theme=light] body .cpc{background:linear-gradient(145deg,#fff,#f1f5f8)!important;border-color:#c4d2de!important;box-shadow:0 7px 20px rgba(24,51,76,.10),inset 0 1px 0 #fff!important}
+:root[data-theme=dark] body .cpc{background:linear-gradient(145deg,#1b3043,#142638)!important;border-color:#34516a!important;box-shadow:0 8px 24px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.045)!important}
+:root[data-theme=light] body .xq,:root[data-theme=light] body .xc,:root[data-theme=light] body .wrap>.card{background:#f7f9fb!important;border-color:#c5d2de!important;box-shadow:0 7px 22px rgba(24,51,76,.09)!important}
+:root[data-theme=dark] body .xq,:root[data-theme=dark] body .xc,:root[data-theme=dark] body .wrap>.card{background:#15283a!important;border-color:#304a60!important;box-shadow:0 8px 25px rgba(0,0,0,.24)!important}
+:root[data-theme=light] body .th{color:#173653!important}
+:root[data-theme=light] body .cap,:root[data-theme=light] body .xhelp{color:#52677c!important}
+:root[data-theme] body .cpc .big{letter-spacing:-.045em!important;font-weight:850!important}
+:root[data-theme] body .cpc .eye{font-weight:850!important;letter-spacing:.11em!important}
+:root[data-theme] body .cvw button,:root[data-theme] body .cvc button{min-height:36px!important;font-weight:650!important}
+:root[data-theme] body .xmap{border:1px solid #7893a9!important;box-shadow:0 10px 30px rgba(9,27,45,.17)!important}
+:root[data-theme] body .xc h3{display:flex;align-items:center;gap:9px}
+:root[data-theme] body .cpc{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease!important}
+:root[data-theme] body .cpc:hover{transform:translateY(-3px)!important;box-shadow:0 13px 27px rgba(14,43,69,.16)!important;border-color:#6b9cba!important}
+:root[data-theme] body .cvw button,:root[data-theme] body .xtool button,:root[data-theme] body .xtabs button{transition:transform .18s ease,background .18s ease,border-color .18s ease!important}
+:root[data-theme] body .cvw button:hover,:root[data-theme] body .xtool button:hover,:root[data-theme] body .xtabs button:hover{transform:translateY(-2px)!important}
+@media(prefers-reduced-motion:reduce){:root[data-theme] body .cpc,:root[data-theme] body .cvw button{transition:none!important}}
