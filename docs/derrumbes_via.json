@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-04T15:19:43.131088Z",
+ "actualizado": "2026-12-04T22:43:21.919501Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
   "candidatos": 23,
-  "consultados": 1,
-  "ajustados": 13,
+  "consultados": 2,
+  "ajustados": 15,
   "sin_via": 9,
-  "errores": 2,
-  "ultimo_error": "RuntimeError: overpass.private.coffee JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  "errores": 0,
+  "ultimo_error": ""
  },
  "items": {
   "noticia:vivo:3303ded091fe": {
@@ -7503,6 +7503,166 @@
    "resuelto": "2026-12-04",
    "precision": "sin_via",
    "motivo": "la nota no habla de una carretera o camino"
+  },
+  "noticia:vivo:77d0bca7f5f7": {
+   "lat": -17.41017,
+   "lon": -66.16836,
+   "dist_ajuste_m": 1079,
+   "precision": "cercana",
+   "tramo": [
+    [
+     -66.16718,
+     -17.41036
+    ],
+    [
+     -66.16749,
+     -17.41029
+    ],
+    [
+     -66.16769,
+     -17.41025
+    ],
+    [
+     -66.16777,
+     -17.41024
+    ],
+    [
+     -66.1678,
+     -17.41023
+    ],
+    [
+     -66.16792,
+     -17.41021
+    ],
+    [
+     -66.16813,
+     -17.41019
+    ],
+    [
+     -66.16836,
+     -17.41017
+    ],
+    [
+     -66.16836,
+     -17.41017
+    ],
+    [
+     -66.16905,
+     -17.41016
+    ],
+    [
+     -66.16942,
+     -17.41016
+    ],
+    [
+     -66.16974,
+     -17.41015
+    ]
+   ],
+   "via": {
+    "nombre": "Avenida Guillermo Killman",
+    "ref": "F7",
+    "clase": "trunk",
+    "tipo_es": "Troncal (red fundamental)",
+    "osm": "way/315707949"
+   },
+   "lat0": -17.4005,
+   "lon0": -66.16774,
+   "resuelto": "2026-12-04"
+  },
+  "noticia:13pbr68": {
+   "lat": -17.77724,
+   "lon": -63.14055,
+   "dist_ajuste_m": 449,
+   "precision": "cercana",
+   "tramo": [
+    [
+     -63.14119,
+     -17.77748
+    ],
+    [
+     -63.14107,
+     -17.77744
+    ],
+    [
+     -63.14055,
+     -17.77724
+    ],
+    [
+     -63.14041,
+     -17.77719
+    ],
+    [
+     -63.14021,
+     -17.77712
+    ],
+    [
+     -63.13973,
+     -17.77694
+    ],
+    [
+     -63.13969,
+     -17.77692
+    ],
+    [
+     -63.13957,
+     -17.77688
+    ],
+    [
+     -63.1382,
+     -17.77637
+    ],
+    [
+     -63.13794,
+     -17.77627
+    ],
+    [
+     -63.13634,
+     -17.77567
+    ],
+    [
+     -63.13534,
+     -17.7753
+    ],
+    [
+     -63.13517,
+     -17.77523
+    ],
+    [
+     -63.13326,
+     -17.77452
+    ],
+    [
+     -63.13316,
+     -17.77448
+    ],
+    [
+     -63.13299,
+     -17.77442
+    ],
+    [
+     -63.13067,
+     -17.77355
+    ],
+    [
+     -63.13057,
+     -17.77351
+    ],
+    [
+     -63.12988,
+     -17.77326
+    ]
+   ],
+   "via": {
+    "nombre": "Doble Vía Santa Cruz de la Sierra-Cotoca",
+    "ref": "F4",
+    "clase": "trunk",
+    "tipo_es": "Troncal (red fundamental)",
+    "osm": "way/458136738"
+   },
+   "lat0": -17.781,
+   "lon0": -63.139,
+   "resuelto": "2026-12-04"
   }
  }
 }
