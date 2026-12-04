@@ -140,7 +140,9 @@ def _llamar_cadena(clave, prompt, modelos=None, t=40, fin=None):
     """Proveedores en cadena: Gemini y, si no responde, GitHub Models. Una caída o una cuota agotada de uno no detiene al agente."""
     txt, m, err = ("", "", "")
     if clave:
-        txt, m, err = _llamar(clave, prompt, modelos=modelos, t=t, fin=fin)
+        # Gemini no puede gastar todo el presupuesto: si está lento, el respaldo (GitHub Models) todavía alcanza a responder
+        tope_g = time.time() + 25
+        txt, m, err = _llamar(clave, prompt, modelos=modelos, t=min(t, 15), fin=min(fin, tope_g) if fin else tope_g)
         if txt:
             return txt, m, ""
     tok = _token_github()
