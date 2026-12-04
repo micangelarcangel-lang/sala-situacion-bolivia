@@ -1,0 +1,25 @@
+# -*- coding: utf-8 -*-
+"""Diagnóstico (solo manual): ¿responden los proveedores de IA desde Actions? Imprime el resultado; no modifica datos."""
+import os, json, time, urllib.request
+import agente_ia as A
+
+NOTAS = [{"id": "a", "medio": "Unitel", "titulo": "Pobladores de Coroico claman por ayuda ante las riadas que dejaron familias aisladas", "detalle": ""},
+         {"id": "b", "medio": "Deportes", "titulo": "Bolívar vence a The Strongest en el clásico paceño", "detalle": ""},
+         {"id": "c", "medio": "La Razón", "titulo": "Mazamorra en el D-8 deja familias sin vivienda en Santa Cruz", "detalle": ""}]
+tok = A._token_github()
+print("token GitHub:", bool(tok))
+try:
+    r = json.loads(urllib.request.urlopen(urllib.request.Request("https://models.github.ai/catalog/models", headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}), timeout=30).read().decode())
+    ids = [m.get("id") for m in r][:80]
+    print("catálogo GitHub Models:", len(r), [i for i in ids if i and any(k in i for k in ("gpt-4", "llama", "mistral", "deepseek", "phi"))][:25])
+except Exception as e:
+    print("catálogo: error", type(e).__name__, str(e)[:200])
+for nombre, f in (("GitHub Models", lambda p: A._llamar_github(tok, p, t=40)), ("Gemini", lambda p: A._llamar(os.environ.get("GEMINI_API_KEY", ""), p, t=20, fin=time.time() + 60))):
+    t0 = time.time()
+    try:
+        prompt = "Notas:\n" + "\n".join(json.dumps(n, ensure_ascii=False) for n in NOTAS)
+        txt, m, err = f(prompt)
+        print(nombre, "→ modelo:", m, "| error:", err, "| %.1f s" % (time.time() - t0))
+        print("   juicios:", json.dumps(A.limpiar(txt, {"a", "b", "c"}), ensure_ascii=False)[:700] if txt else "(sin respuesta)")
+    except Exception as e:
+        print(nombre, "excepción", type(e).__name__, str(e)[:200])
