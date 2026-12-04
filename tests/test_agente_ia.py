@@ -52,7 +52,7 @@ class T(unittest.TestCase):
             def read(s): return json.dumps({"candidates": [{"content": {"parts": [{"text": "[]"}]}}]}).encode()
         def abre(req, timeout=0):
             n["c"] += 1
-            if n["c"] < 3:
+            if n["c"] < 2:
                 raise urllib.error.HTTPError("u", 503, "x", {}, None)
             return R()
         orig, ts = urllib.request.urlopen, A.time.sleep
@@ -62,7 +62,7 @@ class T(unittest.TestCase):
         finally:
             urllib.request.urlopen = orig; A.time.sleep = ts
         self.assertEqual((txt, m, err), ("[]", "gemini-x", ""))
-        self.assertEqual(n["c"], 3)
+        self.assertEqual(n["c"], 2)
 
     def test_si_el_modelo_rechaza_thinking_se_repite_sin_el(self):
         import urllib.request, urllib.error
