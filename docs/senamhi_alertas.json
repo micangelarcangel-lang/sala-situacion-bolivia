@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03T23:36:01.877504Z",
+ "actualizado": "2026-12-04T02:14:36.939208Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -69,7 +69,7 @@
    "n_municipios": 45,
    "texto": "SE PRONOSTICA, VIENTO MODERADO, TEMPORALMENTE FUERTE DE DIRECCIÓN SUDESTE DESDE LA TARDE DEL DÍA MIÉRCOLES 2 HASTA EL DÍA JUEVES 3 DE DICIEMBRE DE 2026 A OCURRIR EN:",
    "numero": "101/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {

@@ -2,32 +2,6 @@
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
   <alert>
-    <identifier>senamhi-101-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-12-01T23:53:15-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Viento moderado, temporalmente fuerte</event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-02T00:00:00-04:00</effective>
-      <expires>2026-12-03T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 101/26 — Viento moderado, temporalmente fuerte</headline>
-      <description>SE PRONOSTICA, VIENTO MODERADO, TEMPORALMENTE FUERTE DE DIRECCIÓN SUDESTE DESDE LA TARDE DEL DÍA MIÉRCOLES 2 HASTA EL DÍA JUEVES 3 DE DICIEMBRE DE 2026 A OCURRIR EN:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/659</web>
-      <area>
-        <areaDesc>Charagua (Santa Cruz), Pailón (Santa Cruz), Villa Montes (Tarija), San Andrés (Beni), Macharetí (Chuquisaca), El Puente (Santa Cruz), Yapacaní (Santa Cruz), Ascención de Guarayos (Santa Cruz), San José (Santa Cruz), San Julián (Santa Cruz), Cuatro Cañadas (Santa Cruz), San Miguel (Santa Cruz), Cabezas (Santa Cruz), Santa Rosa (Santa Cruz), Yacuiba (Tarija), Urubicha (Santa Cruz), Loreto (Beni), San Pedro (Santa Cruz), San Javier (Beni), San Antonio de Lomerio (Santa Cruz), San Javier (Santa Cruz), Buena Vista (Santa Cruz), Gutiérrez (Santa Cruz), Trinidad (Beni), Boyuibe (Santa Cruz), San Juan (Santa Cruz), Warnes (Santa Cruz), Santa Cruz de la Sierra (Santa Cruz), San Carlos (Santa Cruz), Portachuelo (Santa Cruz), Okinawa Uno (Santa Cruz), Huacaya (Chuquisaca), La Guardia (Santa Cruz), Camiri (Santa Cruz), Porongo (Santa Cruz), El Torno (Santa Cruz), Fernández Alonso (Santa Cruz), Cuevo (Santa Cruz), Cotoca (Santa Cruz), General Saavedra (Santa Cruz), San Ramón (Santa Cruz), Mineros (</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
     <identifier>senamhi-100-26</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-12-01T20:21:47-04:00</sent>
