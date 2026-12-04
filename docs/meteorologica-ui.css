@@ -87,3 +87,51 @@ html{background:var(--meteo-bg)!important}
 }
 @media(max-width:420px){#app .cpul.c6{grid-template-columns:1fr!important}}
 @media(prefers-reduced-motion:reduce){#app .cpc.mf{transition:none!important}#app .cpc.mf:hover{transform:none!important}}
+
+
+/* CORRECCIÓN DE IDENTIDAD: quitar la capa ambiental que contamina el fondo.
+   Meteorológica necesita una superficie estable y legible; la animación queda
+   reservada a la portada, no detrás de mapas y paneles de análisis. */
+html,body,:root[data-theme] body{background:#e7edf2!important}
+#fondo{display:none!important;opacity:0!important;visibility:hidden!important}
+:root[data-theme=dark] html,
+:root[data-theme=dark] body,
+:root[data-theme=dark] body{background:#0b1724!important}
+:root[data-theme=light] body #app{color:#172b40!important}
+:root[data-theme=dark] body #app{color:#eaf2f8!important}
+:root[data-theme=light] body .wrap{background:#e7edf2!important}
+:root[data-theme=dark] body .wrap{background:#0b1724!important}
+
+/* Paneles de fenómeno: lectura rápida, señal cromática y profundidad real. */
+#app .cpul.c6{gap:16px!important;margin:4px 0 20px!important}
+#app .cpc.mf{
+ min-height:196px!important;padding:19px 21px 16px 25px!important;
+ border-radius:15px!important;border-left-width:6px!important;
+ box-shadow:0 9px 22px rgba(20,43,66,.10),0 2px 4px rgba(20,43,66,.05)!important;
+}
+#app .cpc.mf::after{width:176px;height:176px;right:-48px;top:-70px;opacity:.95}
+#app .cpc.mf .eye{gap:12px!important;margin-bottom:13px!important}
+#app .cpc.mf .eye svg{width:34px!important;height:34px!important;padding:7px!important;border-radius:10px!important}
+#app .cpc.mf .eye span{font-size:11.5px!important;letter-spacing:.12em!important}
+#app .cpc.mf .big{font-size:clamp(31px,2.5vw,40px)!important;margin:2px 0 6px!important}
+#app .cpc.mf .sub{font-size:12.5px!important}
+#app .cpc.mf .mpar{padding:5px 10px!important;border-radius:7px!important}
+#app .cpc.mf .mst{height:26px!important;padding-top:9px!important}
+#app .cpc.mf:hover{transform:translateY(-4px)!important;box-shadow:0 16px 32px rgba(20,43,66,.16)!important}
+:root[data-theme=dark] #app .cpc.mf{
+ background:linear-gradient(145deg,#1a3044,#142537)!important;
+ border-color:#36516a!important;box-shadow:0 10px 28px rgba(0,0,0,.28)!important
+}
+:root[data-theme=dark] #app .cpc.mf::after{opacity:.42}
+:root[data-theme=dark] #app .xq,
+:root[data-theme=dark] #app .xc,
+:root[data-theme=dark] #app>.card{background:#142638!important;border-color:#2d465c!important}
+:root[data-theme=dark] #app .tnav,
+:root[data-theme=dark] #app .cvw{background:#172d40!important;border-color:#304b62!important}
+:root[data-theme=dark] #app .cvc{background:#1a3044!important;border-color:#304b62!important}
+:root[data-theme=light] #app .xq,
+:root[data-theme=light] #app .xc,
+:root[data-theme=light] #app>.card{background:#f8fafc!important;border-color:#c8d5df!important}
+#app .th{font-size:clamp(30px,2.5vw,40px)!important}
+#app .xmap{border-radius:15px!important}
+@media(max-width:650px){#app .cpc.mf{min-height:166px!important;padding:14px 14px 12px 18px!important}}
