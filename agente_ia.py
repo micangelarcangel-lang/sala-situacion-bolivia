@@ -70,7 +70,7 @@ def _llamar(clave, prompt, modelos=None, t=40, fin=None):
         if fin and time.time() > fin:
             errs.append("presupuesto de tiempo del agente agotado"); break
         cuerpo = {"systemInstruction": {"parts": [{"text": sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                  "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 4096, "thinkingConfig": {"thinkingBudget": 0}}}   # sin «razonamiento»: es clasificar, y así responde en segundos
+                  "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 4096, "thinkingConfig": ({"thinkingLevel": "minimal"} if m.startswith("gemini-3") else {"thinkingBudget": 0})}}   # sin «razonamiento»: es clasificar, y así responde en segundos
         def _req(c):
             return urllib.request.Request(URL % m, data=json.dumps(c).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": clave})
         req = _req(cuerpo)
