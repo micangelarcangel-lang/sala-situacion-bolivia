@@ -414,7 +414,7 @@
   "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631"
  ],
- "actualizado": "2026-12-04T02:27:51.264073Z",
+ "actualizado": "2026-12-04T08:17:19.061026Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
@@ -422,8 +422,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796351000110,
-   "segundos": 3.0,
+   "ultima": 1796371968529,
+   "segundos": 1.3,
    "fallos": 0
   },
   "msd-ale": {
@@ -432,9 +432,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "",
-   "ultima": 1796351000110,
-   "segundos": 8.8,
-   "fallos": 6
+   "ultima": 1796371968529,
+   "segundos": 0.7,
+   "fallos": 7
   },
   "sedes-scz": {
    "nombre": "SEDES Santa Cruz",
@@ -442,9 +442,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796351000111,
-   "segundos": 17.2,
-   "fallos": 6
+   "ultima": 1796371968530,
+   "segundos": 20.2,
+   "fallos": 7
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz",
@@ -452,8 +452,8 @@
    "metodo": "rss descubierto",
    "leidos": 8,
    "error": "",
-   "ultima": 1796351000111,
-   "segundos": 5.5,
+   "ultima": 1796371968532,
+   "segundos": 5.2,
    "fallos": 0
   },
   "sedes-cbba": {
@@ -462,8 +462,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796351000114,
-   "segundos": 1.4,
+   "ultima": 1796371968534,
+   "segundos": 1.2,
    "fallos": 0
   },
   "sedes-tja": {
@@ -472,9 +472,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796351001496,
-   "segundos": 4.5,
-   "fallos": 6
+   "ultima": 1796371969239,
+   "segundos": 1.3,
+   "fallos": 7
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -482,9 +482,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796351003072,
-   "segundos": 0.5,
-   "fallos": 6
+   "ultima": 1796371969759,
+   "segundos": 0.4,
+   "fallos": 7
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -492,9 +492,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796351003607,
+   "ultima": 1796371969819,
    "segundos": 0.2,
-   "fallos": 6
+   "fallos": 7
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
@@ -502,7 +502,7 @@
    "metodo": "enlaces de la página",
    "leidos": 7,
    "error": "",
-   "ultima": 1796351003826,
+   "ultima": 1796371970005,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -512,7 +512,7 @@
    "metodo": "enlaces de la página",
    "leidos": 17,
    "error": "",
-   "ultima": 1796351003932,
+   "ultima": 1796371970105,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -522,8 +522,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796351004051,
-   "segundos": 0.6,
+   "ultima": 1796371970111,
+   "segundos": 0.1,
    "fallos": 0
   },
   "cdc-han": {
@@ -532,9 +532,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796351004626,
+   "ultima": 1796371970163,
    "segundos": 0.2,
-   "fallos": 6
+   "fallos": 7
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -542,7 +542,7 @@
    "metodo": "rss",
    "leidos": 10,
    "error": "",
-   "ultima": 1796351004786,
+   "ultima": 1796371970218,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -552,8 +552,8 @@
    "metodo": "rss",
    "leidos": 7,
    "error": "",
-   "ultima": 1796351004901,
-   "segundos": 0.5,
+   "ultima": 1796371970354,
+   "segundos": 0.7,
    "fallos": 0
   },
   "promed": {
@@ -562,9 +562,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
-   "ultima": 1796351005365,
-   "segundos": 1.4,
-   "fallos": 6
+   "ultima": 1796371970372,
+   "segundos": 2.0,
+   "fallos": 7
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -572,9 +572,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · página: HTTP 404",
-   "ultima": 1796351005658,
-   "segundos": 0.3,
-   "fallos": 6
+   "ultima": 1796371970567,
+   "segundos": 0.8,
+   "fallos": 7
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -582,9 +582,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 404",
-   "ultima": 1796351005918,
-   "segundos": 1.6,
-   "fallos": 6
+   "ultima": 1796371971020,
+   "segundos": 2.6,
+   "fallos": 7
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
@@ -592,8 +592,8 @@
    "metodo": "enlaces de la página",
    "leidos": 2,
    "error": "",
-   "ultima": 1796351006037,
-   "segundos": 1.7,
+   "ultima": 1796371971394,
+   "segundos": 2.0,
    "fallos": 0
   },
   "per-cdc": {
@@ -602,9 +602,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796351006812,
-   "segundos": 2.0,
-   "fallos": 6
+   "ultima": 1796371972383,
+   "segundos": 2.9,
+   "fallos": 7
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -612,8 +612,8 @@
    "metodo": "rss descubierto",
    "leidos": 5,
    "error": "",
-   "ultima": 1796351007559,
-   "segundos": 3.2,
+   "ultima": 1796371973439,
+   "segundos": 3.8,
    "fallos": 0
   },
   "chl-epi": {
@@ -622,9 +622,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796351007785,
-   "segundos": 0.2,
-   "fallos": 6
+   "ultima": 1796371973598,
+   "segundos": 0.3,
+   "fallos": 7
   },
   "snis-ve": {
    "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
@@ -632,9 +632,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error timed out>",
-   "ultima": 1796351000110,
-   "segundos": 271.2,
-   "fallos": 4
+   "ultima": 1796371968530,
+   "segundos": 270.5,
+   "fallos": 5
   }
  },
  "documentos": [
