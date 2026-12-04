@@ -338,7 +338,7 @@ var MAPAZ = (function () {
   /* «calles» = mapa vectorial de OpenFreeMap (base_vec.js): se redibuja nítido a cada acercamiento, con ríos, caminos y nombres.
      Si no carga, cae a OpenStreetMap en imagen («osm»), luego a Esri y por último a relieve; ninguno necesita clave. */
   var VEC = typeof BASEVEC !== "undefined", VIDS = VEC ? BASEVEC.capas(true).map(function (l) { return l.id; }) : [];
-  var BK = ["osm", "calles2", "topo", "sat"], SIG = VEC ? {calles: "osm", osm: "calles2", calles2: "topo"} : {calles: "osm", osm: "calles2", calles2: "topo"}, ALIAS = {osm: "calles", calles2: "calles"};
+  var BK = ["osm", "calles2", "topo", "sat"], SIG = {calles: "osm"}, ALIAS = {osm: "calles", calles2: "calles"};
   function estiloBase(osc) {
     var B = BASES(osc), src = {}, lay = [{id: "bg", type: "background", paint: {"background-color": X.css("--soft") || "#e6ebf2"}}];
     BK.forEach(function (k) { src["b-" + k] = {type: "raster", tiles: B[k].t, tileSize: 256, maxzoom: B[k].z, attribution: B[k].a}; lay.push({id: "b-" + k, type: "raster", source: "b-" + k, paint: B[k].p, layout: {visibility: !VEC && k === "osm" ? "visible" : "none"}}); });
