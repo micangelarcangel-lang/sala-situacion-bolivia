@@ -121,3 +121,13 @@ class CicloRapido(unittest.TestCase):
         json.dump({"ultimo_completo": ahora - 4 * 3600_000}, open(ruta, "w"))
         self.assertEqual(ejecutar.decidir_ciclo(ahora, ruta, {}), "completo")                      # pasaron 4 h
         self.assertEqual(ejecutar.decidir_ciclo(ahora, ruta, {"CICLO": "rapido"}), "rapido")
+
+
+class Gentilicios(unittest.TestCase):
+    def test_gentilicio_de_lugar_si_y_de_equipo_no(self):
+        import busqueda as B
+        f = lambda t: [n for rx, n in B.GENTILICIOS if rx.search(" " + B.norm(t) + " ")]
+        self.assertEqual(f("Intensa lluvia en la capital cruceña"), ["Santa Cruz"])
+        self.assertEqual(f("Mazamorra afecta a comunidades del valle paceño"), ["La Paz"])
+        self.assertEqual(f("Riada en el valle paceño deja familias afectadas"), ["La Paz"])
+        self.assertEqual(f("Bolívar vence al paceño en el clásico"), [])

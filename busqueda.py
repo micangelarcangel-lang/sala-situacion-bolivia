@@ -33,6 +33,10 @@ def tipo_por_texto(t):
 
 # ------------------------------------------------------------------ ubicación por nombre
 _IDX = {}
+# gentilicio → departamento; solo se usa cuando el titular no nombra ningún municipio ni departamento. Referido a lugares (la capital cruceña), no a personas ni equipos de fútbol
+GENTILICIOS = [(re.compile(r"\b(?:capital|ciudad|zona|region|valle|barrio|municipio|provincia|departamento|carretera|ruta|sector|comunidades|poblaciones)\s+(?:de\s+)?(?:la\s+|el\s+)?" + g + r"\b"), n) for g, n in (
+    (r"crucen[oa]s?", "Santa Cruz"), (r"pacen[oa]s?", "La Paz"), (r"cochabambin[oa]s?", "Cochabamba"), (r"orurens[ea]s?|oruren[oa]s?", "Oruro"), (r"potosin[oa]s?", "Potosí"),
+    (r"chuquisaquen[oa]s?", "Chuquisaca"), (r"tarijen[oa]s?", "Tarija"), (r"benian[oa]s?", "Beni"), (r"pandin[oa]s?", "Pando"))]
 
 
 def _indice(geo):
@@ -72,6 +76,11 @@ def ubicar_por_nombre(geo, texto):
     for nn, lat, lon, nombre in dep:
         if " " + nn + " " in t:
             return lat, lon, nombre + " (departamento)", "nombre de departamento en el titular (aprox.)"
+    for rx, nombre in GENTILICIOS:      # «la capital cruceña», «el valle paceño»…: el titular nombra el lugar por su gentilicio
+        if rx.search(t):
+            for nn, lat, lon, nom in dep:
+                if nom == nombre:
+                    return lat, lon, nombre + " (departamento)", "gentilicio en el titular (aprox.)"
     return None, None, "", "sin ubicar"
 
 
