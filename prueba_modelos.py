@@ -8,9 +8,10 @@ NOTAS = [{"id": "a", "medio": "Unitel", "titulo": "Pobladores de Coroico claman 
          {"id": "c", "medio": "La Razón", "titulo": "Mazamorra en el D-8 deja familias sin vivienda en Santa Cruz", "detalle": ""}]
 tok = A._token_github()
 print("token GitHub:", bool(tok))
-for u, cab in (("https://models.github.ai/catalog/models", {"Accept": "application/vnd.github+json"}), ("https://models.github.ai/inference/chat/completions", {})):
+for u, cab in (("https://models.github.ai/catalog/models", {"Accept": "application/vnd.github+json", "User-Agent": "sala-bot"}), ("https://models.github.ai/inference/chat/completions", {"Accept": "application/json", "User-Agent": "sala-bot"}),
+               ("https://models.inference.ai.azure.com/chat/completions", {"User-Agent": "sala-bot"})):
     try:
-        rq = urllib.request.Request(u, data=(json.dumps({"model": "openai/gpt-4.1-mini", "messages": [{"role": "user", "content": "Responde solo: ok"}], "max_tokens": 5}).encode() if "inference" in u else None),
+        rq = urllib.request.Request(u, data=(json.dumps({"model": ("gpt-4.1-mini" if "azure" in u else "openai/gpt-4.1-mini"), "messages": [{"role": "user", "content": "Responde solo: ok"}], "max_tokens": 5}).encode() if ("inference" in u or "completions" in u) else None),
                                     headers=dict({"Authorization": "Bearer " + tok, "Content-Type": "application/json", "X-GitHub-Api-Version": "2022-11-28"}, **cab))
         rr = urllib.request.urlopen(rq, timeout=30)
         cuerpo = rr.read()
