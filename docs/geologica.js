@@ -395,6 +395,11 @@ var GEO = (function () {
       LUGAR.init(T, $("lgBox"), LG, function () { sel = null; dibuja(); LUGAR.ajusta(map, T, LG); }); $("gP").onchange = function () { st.p = +this.value; dibuja(); }; $("gM").onchange = function () { st.m = +this.value; dibuja(); };
       [].forEach.call(document.querySelectorAll(".xtabs button"), function (b) { b.onclick = function () { [].forEach.call(document.querySelectorAll(".xtabs button"), function (z) { z.classList.toggle("on", z === b); $(z.dataset.s).style.display = z === b ? "" : "none"; }); }; });
       crearMapa(); PN = MAPAZ.panelCapas($("gCapas"), GRUPOS, alPanel, {}); dibuja();
+    }).catch(function (err) {
+      var app = document.getElementById("app");
+      if (window.S2 && S2.header) { try { S2.header("modulo.html"); } catch (e) {} }
+      if (app) app.innerHTML = '<section class="card" role="alert" style="padding:22px;border-left:4px solid #d97706"><h2 style="margin:0 0 8px">No se pudo cargar el módulo Geológica</h2><p style="margin:0 0 8px">Falló la preparación de datos o de un servicio necesario. La página ya no quedará en blanco.</p><p class="nota" style="margin:0">Detalle técnico: ' + esc(err && err.message ? err.message : String(err)) + '</p><button class="btn p" style="margin-top:14px" onclick="location.reload()">Reintentar</button></section>';
+      console.error("Geológica: error de inicialización", err);
     });
   }
   return {iniciar: iniciar};
