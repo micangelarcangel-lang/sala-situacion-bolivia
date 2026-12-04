@@ -62,7 +62,7 @@
   /* ---------- lienzo ---------- */
   function crea() {
     cv = document.createElement("canvas"); cv.id = "fondo"; cv.setAttribute("aria-hidden", "true");
-    cv.style.cssText = "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:0;pointer-events:none;display:block";
+    cv.style.cssText = "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;display:block";
     var b = document.body; if (b.firstChild) b.insertBefore(cv, b.firstChild); else b.appendChild(cv);
     cx = cv.getContext("2d");
     bs = document.createElement("canvas"); bsx = bs.getContext("2d");
@@ -453,6 +453,7 @@
     return modo;
   }
   function inicia() {
+    document.body.style.isolation = "isolate";
     try { var g = localStorage.getItem("sala_fondo"); if (g && MODOS.indexOf(g) >= 0) modo = g; } catch (e) {}
     try { reducido = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); } catch (e) {}
     tema = leeTema(); paleta(); decodifica(); crea(); cargaContexto(); window.setInterval(cargaContexto,900000);
