@@ -8,6 +8,16 @@ NOTAS = [{"id": "a", "medio": "Unitel", "titulo": "Pobladores de Coroico claman 
          {"id": "c", "medio": "La Razón", "titulo": "Mazamorra en el D-8 deja familias sin vivienda en Santa Cruz", "detalle": ""}]
 tok = A._token_github()
 print("token GitHub:", bool(tok))
+for u, cab in (("https://models.github.ai/catalog/models", {"Accept": "application/vnd.github+json"}), ("https://models.github.ai/inference/chat/completions", {})):
+    try:
+        rq = urllib.request.Request(u, data=(json.dumps({"model": "openai/gpt-4.1-mini", "messages": [{"role": "user", "content": "Responde solo: ok"}], "max_tokens": 5}).encode() if "inference" in u else None),
+                                    headers=dict({"Authorization": "Bearer " + tok, "Content-Type": "application/json", "X-GitHub-Api-Version": "2022-11-28"}, **cab))
+        rr = urllib.request.urlopen(rq, timeout=30)
+        cuerpo = rr.read()
+        print("SONDA", u.split("/")[-1], "HTTP", rr.status, "tipo", rr.headers.get("Content-Type"), "url final", rr.geturl(), "bytes", len(cuerpo), cuerpo[:300])
+    except Exception as e:
+        cu = getattr(e, "read", lambda: b"")()
+        print("SONDA", u.split("/")[-1], "error", type(e).__name__, str(e)[:120], cu[:300])
 try:
     r = json.loads(urllib.request.urlopen(urllib.request.Request("https://models.github.ai/catalog/models", headers={"Authorization": "Bearer " + tok, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}), timeout=30).read().decode())
     ids = [m.get("id") for m in r][:80]
