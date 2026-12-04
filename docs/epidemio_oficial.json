@@ -414,7 +414,7 @@
   "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631"
  ],
- "actualizado": "2026-12-04T11:32:03.691584Z",
+ "actualizado": "2026-12-04T14:39:40.592603Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
@@ -422,8 +422,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796383650130,
-   "segundos": 1.9,
+   "ultima": 1796394908721,
+   "segundos": 1.2,
    "fallos": 0
   },
   "msd-ale": {
@@ -432,9 +432,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "",
-   "ultima": 1796383650130,
-   "segundos": 1.4,
-   "fallos": 8
+   "ultima": 1796394908722,
+   "segundos": 0.7,
+   "fallos": 9
   },
   "sedes-scz": {
    "nombre": "SEDES Santa Cruz",
@@ -442,9 +442,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796383650131,
-   "segundos": 15.7,
-   "fallos": 8
+   "ultima": 1796394908722,
+   "segundos": 13.8,
+   "fallos": 9
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz",
@@ -452,8 +452,8 @@
    "metodo": "rss descubierto",
    "leidos": 8,
    "error": "",
-   "ultima": 1796383650131,
-   "segundos": 11.1,
+   "ultima": 1796394908723,
+   "segundos": 8.4,
    "fallos": 0
   },
   "sedes-cbba": {
@@ -462,8 +462,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796383650131,
-   "segundos": 1.7,
+   "ultima": 1796394908723,
+   "segundos": 1.1,
    "fallos": 0
   },
   "sedes-tja": {
@@ -472,9 +472,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796383651484,
-   "segundos": 3.1,
-   "fallos": 8
+   "ultima": 1796394909462,
+   "segundos": 5.8,
+   "fallos": 9
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -482,9 +482,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796383651871,
-   "segundos": 0.7,
-   "fallos": 8
+   "ultima": 1796394909858,
+   "segundos": 0.6,
+   "fallos": 9
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -492,9 +492,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796383651987,
+   "ultima": 1796394909895,
    "segundos": 0.2,
-   "fallos": 8
+   "fallos": 9
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
@@ -502,8 +502,8 @@
    "metodo": "enlaces de la página",
    "leidos": 7,
    "error": "",
-   "ultima": 1796383652212,
-   "segundos": 0.0,
+   "ultima": 1796394910132,
+   "segundos": 2.0,
    "fallos": 0
   },
   "ops-ale": {
@@ -512,7 +512,7 @@
    "metodo": "enlaces de la página",
    "leidos": 17,
    "error": "",
-   "ultima": 1796383652258,
+   "ultima": 1796394910437,
    "segundos": 0.0,
    "fallos": 0
   },
@@ -522,8 +522,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796383652299,
-   "segundos": 0.4,
+   "ultima": 1796394910469,
+   "segundos": 0.6,
    "fallos": 0
   },
   "cdc-han": {
@@ -532,9 +532,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796383652576,
-   "segundos": 0.2,
-   "fallos": 8
+   "ultima": 1796394911051,
+   "segundos": 0.1,
+   "fallos": 9
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -542,7 +542,7 @@
    "metodo": "rss",
    "leidos": 10,
    "error": "",
-   "ultima": 1796383652736,
+   "ultima": 1796394911121,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -552,8 +552,8 @@
    "metodo": "rss",
    "leidos": 7,
    "error": "",
-   "ultima": 1796383652766,
-   "segundos": 0.5,
+   "ultima": 1796394911198,
+   "segundos": 0.3,
    "fallos": 0
   },
   "promed": {
@@ -562,9 +562,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
-   "ultima": 1796383652870,
-   "segundos": 1.4,
-   "fallos": 8
+   "ultima": 1796394911476,
+   "segundos": 1.0,
+   "fallos": 9
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -572,9 +572,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · página: HTTP 404",
-   "ultima": 1796383653251,
-   "segundos": 0.5,
-   "fallos": 8
+   "ultima": 1796394912150,
+   "segundos": 1.4,
+   "fallos": 9
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -582,9 +582,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 404",
-   "ultima": 1796383653736,
+   "ultima": 1796394912464,
    "segundos": 2.3,
-   "fallos": 8
+   "fallos": 9
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
@@ -592,8 +592,8 @@
    "metodo": "enlaces de la página",
    "leidos": 2,
    "error": "",
-   "ultima": 1796383654250,
-   "segundos": 2.0,
+   "ultima": 1796394913572,
+   "segundos": 1.3,
    "fallos": 0
   },
   "per-cdc": {
@@ -602,9 +602,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796383654583,
+   "ultima": 1796394914715,
    "segundos": 2.5,
-   "fallos": 8
+   "fallos": 9
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -612,8 +612,8 @@
    "metodo": "rss descubierto",
    "leidos": 5,
    "error": "",
-   "ultima": 1796383656015,
-   "segundos": 3.6,
+   "ultima": 1796394914832,
+   "segundos": 5.0,
    "fallos": 0
   },
   "chl-epi": {
@@ -622,9 +622,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796383656224,
-   "segundos": 0.8,
-   "fallos": 8
+   "ultima": 1796394915270,
+   "segundos": 0.3,
+   "fallos": 9
   },
   "snis-ve": {
    "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
@@ -632,12 +632,44 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error timed out>",
-   "ultima": 1796383650130,
-   "segundos": 273.6,
-   "fallos": 6
+   "ultima": 1796394908722,
+   "segundos": 271.9,
+   "fallos": 7
   }
  },
  "documentos": [
+  {
+   "id": "epi:pry-dgvs:-dgvs-mspbs-gov-py-mpox-se-confirman-nuevos-casos-en-la-ultima-semana-",
+   "fuente": "Paraguay — Vigilancia de la Salud",
+   "fuente_id": "pry-dgvs",
+   "ambito": "Región",
+   "titulo": "Mpox: se confirman nuevos casos en la última semana",
+   "fecha": "2026-12-04",
+   "url": "https://dgvs.mspbs.gov.py/mpox-se-confirman-nuevos-casos-en-la-ultima-semana/",
+   "resumen": "El total asciende a 47 casos confirmados en lo que va del año, en tanto que 34 se hallan en estudio. Central y Asunción concentran la mayor cantidad de afectados. Ante la aparición de erupciones en la piel, en genitales u otros síntomas, acudir de inmediato a la consulta médica.     De acuerdo […]",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "mpox"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-04"
+  },
+  {
+   "id": "epi:pry-dgvs:ttps-dgvs-mspbs-gov-py-dengue-sin-casos-con-notificaciones-en-ascenso-",
+   "fuente": "Paraguay — Vigilancia de la Salud",
+   "fuente_id": "pry-dgvs",
+   "ambito": "Región",
+   "titulo": "Dengue: sin casos, con notificaciones en ascenso",
+   "fecha": "2026-12-04",
+   "url": "https://dgvs.mspbs.gov.py/dengue-sin-casos-con-notificaciones-en-ascenso/",
+   "resumen": "Aunque no se reporta circulación del virus, se registra un crecimiento de notificaciones de cuadros sospechosos en cinco departamentos, por lo que se insiste en vaciar, tapar y desechar todo recipiente con agua estancada para prevenir criaderos.     El reciente reporte de Vigilancia de la Salud señala que el promedio de notificaciones de sospechas […]",
+   "menciona_bolivia": false,
+   "enfermedades": [
+    "dengue"
+   ],
+   "departamentos": [],
+   "detectado": "2026-12-04"
+  },
   {
    "id": "epi:sedes-cbba:https-www-sedescochabamba-gob-bo-programas-php",
    "fuente": "SEDES Cochabamba",
