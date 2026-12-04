@@ -1,0 +1,35 @@
+name: Relanzar ciclo de la Sala
+
+# El cron de GitHub dejó hasta 26 h sin ejecutar. Cada ciclo de sala.yml, al terminar, lanza este flujo, que espera unos minutos FUERA del
+# turno de sala.yml (así un reporte pedido a mano no queda esperando) y vuelve a lanzar sala.yml si no hay otro ciclo en marcha.
+on:
+  workflow_dispatch:
+    inputs:
+      espera:
+        description: "Segundos de espera antes de lanzar el siguiente ciclo"
+        default: "300"
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  relanzar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Esperar y lanzar el siguiente ciclo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESPERA: ${{ github.event.inputs.espera }}
+        run: |
+          case "$ESPERA" in ''|*[!0-9]*) ESPERA=300;; esac
+          [ "$ESPERA" -gt 600 ] && ESPERA=600
+          sleep "$ESPERA"
+          EN_MARCHA=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/sala.yml/runs?per_page=15" --jq '[.workflow_runs[] | select(.status != "completed")] | length')
+          if [ "${EN_MARCHA:-0}" = "0" ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/sala.yml/dispatches" -f ref="${GITHUB_REF_NAME}" -f 'inputs[modo]=ciclo' -f 'inputs[ciclo]=auto'
+            echo "Siguiente ciclo lanzado"
+          else
+            echo "Ya hay un ciclo en curso o en cola ($EN_MARCHA): no se duplica"
+          fi

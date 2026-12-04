@@ -105,14 +105,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          # espera hasta 15 min desde el inicio del ciclo y lanza el siguiente solo si no hay otro en cola (así no se duplican)
+          # el flujo relanzar.yml espera fuera del turno de este flujo (un reporte pedido a mano no queda detrás de la espera) y lanza el siguiente ciclo
+          # a los 15 min del inicio de este (o ya, si el ciclo duró más)
           INICIO=$(cat "$RUNNER_TEMP/inicio" 2>/dev/null || date +%s)
-          ESPERA=$(( 900 - ($(date +%s) - INICIO) )); [ $ESPERA -gt 600 ] && ESPERA=600
-          [ $ESPERA -gt 0 ] && sleep $ESPERA
-          OTROS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/sala.yml/runs?status=queued" --jq '.total_count' 2>/dev/null || echo 0)
-          PEND=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/sala.yml/runs?status=waiting" --jq '.total_count' 2>/dev/null || echo 0)
-          if [ "${OTROS:-0}" = "0" ] && [ "${PEND:-0}" = "0" ]; then
-            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/sala.yml/dispatches" -f ref="${GITHUB_REF_NAME}" -f 'inputs[modo]=ciclo' -f 'inputs[ciclo]=auto' && echo "Siguiente ciclo lanzado"
-          else
-            echo "Ya hay otro ciclo en cola: no se duplica"
-          fi
+          ESPERA=$(( 900 - ($(date +%s) - INICIO) )); [ $ESPERA -lt 5 ] && ESPERA=5; [ $ESPERA -gt 600 ] && ESPERA=600
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/relanzar.yml/dispatches" -f ref="${GITHUB_REF_NAME}" -f "inputs[espera]=${ESPERA}" && echo "Relanzamiento programado en ${ESPERA} s"
