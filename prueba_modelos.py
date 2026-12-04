@@ -34,3 +34,18 @@ for nombre, f in (("GitHub Models", lambda p: A._llamar_github(tok, p, t=40)), (
         print("   juicios:", json.dumps(A.limpiar(txt, {"a", "b", "c"}), ensure_ascii=False)[:700] if txt else "(sin respuesta)")
     except Exception as e:
         print(nombre, "excepción", type(e).__name__, str(e)[:200])
+
+# latencia por modelo de Gemini (para elegir el más rápido que dé juicios correctos)
+clave = os.environ.get("GEMINI_API_KEY", "")
+lista = (A.descubrir_modelos(clave) or [])
+print("MODELOS descubiertos:", lista)
+prompt = "Notas:\n" + "\n".join(json.dumps(n, ensure_ascii=False) for n in NOTAS)
+for m in list(dict.fromkeys(lista[:8] + ["gemini-flash-lite-latest", "gemini-flash-latest"])):
+    t0 = time.time()
+    try:
+        txt, mm, err = A._llamar(clave, prompt, modelos=[m], t=30, fin=time.time() + 40)
+        j = A.limpiar(txt, {"a", "b", "c"}) if txt else {}
+        ok = (j.get("a", {}).get("tipo") == "hidrológica", j.get("b", {}).get("tipo") == "ninguno", j.get("c", {}).get("tipo") == "geológica")
+        print("MODELO %-34s %5.1f s  correctos=%s  %s" % (m, time.time() - t0, ok, err[:100]))
+    except Exception as e:
+        print("MODELO", m, "excepción", type(e).__name__)
