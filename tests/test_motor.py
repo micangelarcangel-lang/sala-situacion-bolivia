@@ -106,3 +106,18 @@ class Reporte(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class CicloRapido(unittest.TestCase):
+    def test_decidir_ciclo(self):
+        import ejecutar, tempfile, json, os
+        ahora = 1_800_000_000_000
+        d = tempfile.mkdtemp(); ruta = os.path.join(d, "c.json")
+        self.assertEqual(ejecutar.decidir_ciclo(ahora, ruta, {}), "completo")                      # sin registro: completo
+        json.dump({"ultimo_completo": ahora - 3600_000}, open(ruta, "w"))
+        self.assertEqual(ejecutar.decidir_ciclo(ahora, ruta, {}), "rapido")                        # completo hace 1 h
+        self.assertEqual(ejecutar.decidir_ciclo(ahora, ruta, {"MODO": "solicitud"}), "completo")   # pedido manual
+        self.assertEqual(ejecutar.decidir_ciclo(ahora, ruta, {"CICLO": "completo"}), "completo")
+        json.dump({"ultimo_completo": ahora - 4 * 3600_000}, open(ruta, "w"))
+        self.assertEqual(ejecutar.decidir_ciclo(ahora, ruta, {}), "completo")                      # pasaron 4 h
+        self.assertEqual(ejecutar.decidir_ciclo(ahora, ruta, {"CICLO": "rapido"}), "rapido")

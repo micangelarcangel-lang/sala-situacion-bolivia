@@ -166,5 +166,39 @@ class T(unittest.TestCase):
         self.assertEqual(r["n"], 30); self.assertAlmostEqual(r["acuerdo_tipo"], .5, places=2)
 
 
+class Cadena(unittest.TestCase):
+    def test_si_gemini_falla_responde_github_models(self):
+        import urllib.request, urllib.error, io, json
+        A._GH["n"] = 0
+        def abre(req, timeout=0):
+            if "generativelanguage" in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 503, "x", {}, io.BytesIO(b'{"error":{"message":"overloaded"}}'))
+            assert "models.github.ai" in req.full_url and req.headers.get("Authorization") == "Bearer tok"
+            class R:
+                def read(self): return json.dumps({"choices": [{"message": {"content": "[]"}}]}).encode()
+            return R()
+        orig, ts, env = urllib.request.urlopen, A.time.sleep, os.environ.get("GITHUB_TOKEN")
+        urllib.request.urlopen = abre; A.time.sleep = lambda s: None; os.environ["GITHUB_TOKEN"] = "tok"
+        try:
+            txt, m, err = A._llamar_cadena("k", "p", modelos=["gemini-x"])
+        finally:
+            urllib.request.urlopen = orig; A.time.sleep = ts
+            os.environ.pop("GITHUB_TOKEN") if env is None else os.environ.__setitem__("GITHUB_TOKEN", env)
+        self.assertEqual((txt, err), ("[]", "")); self.assertTrue(m.startswith("github:"))
+
+    def test_sin_ningun_proveedor_devuelve_error(self):
+        env = os.environ.pop("GITHUB_TOKEN", None); env2 = os.environ.pop("GH_MODELS_TOKEN", None)
+        try:
+            self.assertEqual(A._llamar_cadena("", "p")[0], "")
+        finally:
+            if env: os.environ["GITHUB_TOKEN"] = env
+            if env2: os.environ["GH_MODELS_TOKEN"] = env2
+
+    def test_tope_de_llamadas_por_ejecucion(self):
+        A._GH["n"] = A.GH_TOPE_LLAMADAS
+        self.assertIn("tope", A._llamar_github("t", "p")[2])
+        A._GH["n"] = 0
+
+
 if __name__ == "__main__":
     unittest.main()

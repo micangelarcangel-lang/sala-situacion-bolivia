@@ -15,7 +15,7 @@ ESTADOS = ["ocurrido", "alerta", "prevencion", "opinion"]
 DEPS = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"]
 AQUI = os.path.dirname(os.path.abspath(__file__))
 _CACHE_MODELOS = {}
-TOPE_S = 100         # tiempo máximo de TODO el agente en una ejecución (si Google está lento o saturado, se sigue sin él)
+TOPE_S = int(os.environ.get("AGENTE_TOPE_S", "100") or 100)         # tiempo máximo de TODO el agente en una ejecución (si Google está lento o saturado, se sigue sin él)
 LOTE = 10            # notas por llamada
 MAX_NOTAS = 60       # notas nuevas por ejecución (el resto, en la siguiente)
 MAX_CACHE = 4000
@@ -97,6 +97,61 @@ def _llamar(clave, prompt, modelos=None, t=40, fin=None):
     return "", "", " · ".join(errs[-4:])
 
 
+GH_URL = "https://models.github.ai/inference/chat/completions"
+GH_MODELOS = ["openai/gpt-4.1-mini", "openai/gpt-4o-mini"]
+GH_TOPE_LLAMADAS = 6        # por ejecución (el plan gratuito de GitHub Models tiene un tope diario de solicitudes)
+_GH = {"n": 0}
+
+
+def _token_github():
+    """GitHub Models se llama con el token del propio Actions (permiso «models: read»): no requiere una clave aparte."""
+    return (os.environ.get("GH_MODELS_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
+
+
+def _llamar_github(token, prompt, t=40, fin=None, modelos=None):
+    """Segundo proveedor de IA, independiente de Google. Devuelve (texto, modelo, error)."""
+    errs = []
+    for m in modelos or GH_MODELOS:
+        if fin and time.time() > fin:
+            errs.append("presupuesto de tiempo del agente agotado"); break
+        if _GH["n"] >= GH_TOPE_LLAMADAS:
+            errs.append("tope de llamadas a GitHub Models por ejecución"); break
+        _GH["n"] += 1
+        cuerpo = {"model": m, "messages": [{"role": "system", "content": sistema()}, {"role": "user", "content": prompt}], "temperature": 0, "max_tokens": 3000}
+        req = urllib.request.Request(GH_URL, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "Authorization": "Bearer " + token,
+                                                                                         "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
+        try:
+            r = json.loads(urllib.request.urlopen(req, timeout=t).read().decode())
+            return r["choices"][0]["message"]["content"], "github:" + m, ""
+        except urllib.error.HTTPError as e:
+            try:
+                msg = (json.loads(e.read().decode()).get("error") or {}).get("message", "")[:120]
+            except Exception:
+                msg = ""
+            errs.append(f"github:{m}: HTTP {e.code} {msg}".strip())
+            if e.code in (401, 403):
+                break
+        except Exception as e:
+            errs.append(f"github:{m}: {type(e).__name__} {str(e)[:60]}")
+    return "", "", " · ".join(errs[-3:])
+
+
+def _llamar_cadena(clave, prompt, modelos=None, t=40, fin=None):
+    """Proveedores en cadena: Gemini y, si no responde, GitHub Models. Una caída o una cuota agotada de uno no detiene al agente."""
+    txt, m, err = ("", "", "")
+    if clave:
+        txt, m, err = _llamar(clave, prompt, modelos=modelos, t=t, fin=fin)
+        if txt:
+            return txt, m, ""
+    tok = _token_github()
+    if tok and not (fin and time.time() > fin):
+        t2, m2, e2 = _llamar_github(tok, prompt, t=t, fin=fin)
+        if t2:
+            return t2, m2, ""
+        err = " · ".join(x for x in (err, e2) if x)
+    return "", "", err
+
+
 def limpiar(j, ids):
     """Valida lo que devolvió el agente: tipos y estados de la lista, departamento de los nueve, cifras enteras. Lo que no cuadra se descarta (no se corrige a ojo)."""
     try:
@@ -157,10 +212,13 @@ def _cargar(docs):
 def juzgar(docs, eventos, preds, ahora, clave=None, llamar=_llamar, log=print):
     """Revisa las notas dudosas nuevas, guarda el caché y devuelve {id: juicio} de TODAS las notas ya juzgadas. Sin clave: solo el caché."""
     clave = clave if clave is not None else os.environ.get("GEMINI_API_KEY", "").strip()
+    if llamar is _llamar:
+        llamar = _llamar_cadena
+    hay = bool(clave) or (llamar is _llamar_cadena and bool(_token_github()))
     est = _cargar(docs)
     cache = est.get("juicios") or {}
-    estado = {"clave": bool(clave), "modelo": est.get("estado", {}).get("modelo", ""), "error": "", "nuevas": 0, "pendientes": 0, "ultima": ahora}
-    if clave:
+    estado = {"clave": bool(clave), "github_models": bool(_token_github()) and llamar is _llamar_cadena, "modelo": est.get("estado", {}).get("modelo", ""), "error": "", "nuevas": 0, "pendientes": 0, "ultima": ahora}
+    if hay:
         fin_ia = time.time() + TOPE_S
         pend = [e for e in candidatas(eventos, preds, ahora) if e["id"] not in cache]
         estado["pendientes"] = max(0, len(pend) - MAX_NOTAS)
@@ -170,7 +228,7 @@ def juzgar(docs, eventos, preds, ahora, clave=None, llamar=_llamar, log=print):
                 break
             if time.time() > fin_ia:
                 break
-            jui, modelo, err = juzgar_lote(clave, lote, lambda c, p, fin=fin_ia: llamar(c, p, fin=fin) if llamar is _llamar else llamar(c, p))
+            jui, modelo, err = juzgar_lote(clave, lote, lambda c, p, fin=fin_ia: llamar(c, p, fin=fin) if llamar is _llamar_cadena else llamar(c, p))
             if err and not jui:
                 estado["error"] = err; break
             for k, v in jui.items():
@@ -179,7 +237,7 @@ def juzgar(docs, eventos, preds, ahora, clave=None, llamar=_llamar, log=print):
     if len(cache) > MAX_CACHE:
         cache = dict(sorted(cache.items(), key=lambda kv: -kv[1].get("ts", 0))[:MAX_CACHE])
     cal = est.get("calidad") or {}
-    if clave and not estado["error"] and time.strftime("%Y-%m-%d", time.gmtime(ahora / 1000)) != (cal.get("fecha") or ""):
+    if hay and not estado["error"] and time.strftime("%Y-%m-%d", time.gmtime(ahora / 1000)) != (cal.get("fecha") or ""):
         try:
             cal = evaluar(clave, ahora, llamar=llamar) or cal
         except Exception as e:

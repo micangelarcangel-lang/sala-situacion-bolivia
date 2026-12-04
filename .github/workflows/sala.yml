@@ -14,9 +14,14 @@ on:
       buscar:
         description: "Opcional: palabras del hecho para un reporte específico (ej: Caranavi accidente). Vacío = reporte general"
         default: ""
+      ciclo:
+        description: "auto (rápido; completo cada 3 h), rapido o completo"
+        default: "auto"
 
 permissions:
   contents: write
+  models: read        # GitHub Models: segundo proveedor de IA (sin clave aparte) para el agente de notas dudosas
+  actions: write      # el ciclo se vuelve a lanzar solo al terminar (el cron de GitHub no es fiable: hubo 26 h sin ejecuciones)
 
 concurrency:
   group: sala
@@ -28,6 +33,7 @@ jobs:
     timeout-minutes: 42
     steps:
       - uses: actions/checkout@v4
+      - run: date +%s > "$RUNNER_TEMP/inicio"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -56,6 +62,8 @@ jobs:
           MODO: ${{ github.event.inputs.modo }}
           HORAS: ${{ github.event.inputs.horas }}
           BUSCAR: ${{ github.event.inputs.buscar }}
+          CICLO: ${{ github.event.inputs.ciclo }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: python ejecutar.py
       - name: Alerta de sismo M>=4,0 (si falla, no detiene el sistema)
         continue-on-error: true
@@ -72,9 +80,16 @@ jobs:
         run: |
           git config user.name "sala-bot"
           git config user.email "sala-bot@users.noreply.github.com"
-          git add docs
+          # El ciclo rápido sube solo lo que cambia con las noticias (no los archivos pesados de descarga ni los PDF): así el repositorio no crece sin control
+          if [ -f "$RUNNER_TEMP/rapido" ]; then
+            git add docs ':!docs/data_completo.json' ':!docs/datos' ':!docs/abierto' ':!docs/reportes'
+          else
+            git add docs
+          fi
           if git diff --staged --quiet; then echo "Sin cambios que guardar"; exit 0; fi
           git commit -m "Actualización automática"
+          git checkout -- . 2>/dev/null || true
+          git clean -fdq docs 2>/dev/null || true
           # Si alguien más subió cambios mientras corría el ciclo, se rebasa y se reintenta;
           # si no se logra, el ciclo falla de forma visible (no se pierde en silencio).
           for intento in 1 2 3 4 5; do
@@ -85,3 +100,19 @@ jobs:
           done
           echo "::error::No se pudieron guardar los resultados tras 5 intentos"
           exit 1
+      - name: Volver a lanzar el ciclo (el cron de GitHub falla por horas; esto mantiene los datos al día)
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # espera hasta 15 min desde el inicio del ciclo y lanza el siguiente solo si no hay otro en cola (así no se duplican)
+          INICIO=$(cat "$RUNNER_TEMP/inicio" 2>/dev/null || date +%s)
+          ESPERA=$(( 900 - ($(date +%s) - INICIO) )); [ $ESPERA -gt 600 ] && ESPERA=600
+          [ $ESPERA -gt 0 ] && sleep $ESPERA
+          OTROS=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/sala.yml/runs?status=queued" --jq '.total_count' 2>/dev/null || echo 0)
+          PEND=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/sala.yml/runs?status=waiting" --jq '.total_count' 2>/dev/null || echo 0)
+          if [ "${OTROS:-0}" = "0" ] && [ "${PEND:-0}" = "0" ]; then
+            gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/sala.yml/dispatches" -f ref="${GITHUB_REF_NAME}" -f 'inputs[modo]=ciclo' -f 'inputs[ciclo]=auto' && echo "Siguiente ciclo lanzado"
+          else
+            echo "Ya hay otro ciclo en cola: no se duplica"
+          fi

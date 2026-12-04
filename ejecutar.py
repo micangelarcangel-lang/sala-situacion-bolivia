@@ -221,9 +221,31 @@ def datetime_hoy():
     return (_d.datetime.utcnow() - _d.timedelta(hours=4)).strftime("%d/%m/%Y")
 
 
+CICLO_COMPLETO_H = 3      # el ciclo completo (epidemiología, focos, sequía, caudales, reportes de fondo) corre cada 3 h; entre medio corre el ciclo rápido de captación y hechos
+
+
+def decidir_ciclo(ahora_ms, estado_ruta=None, entorno=None):
+    """«rapido» = solo captación de noticias, hechos y alertas (≈ 7 min); «completo» = todo (≈ 28 min).
+    Completo si es una solicitud manual, si CICLO=completo, o si pasaron más de CICLO_COMPLETO_H horas desde el último completo."""
+    env = entorno if entorno is not None else os.environ
+    if env.get("MODO", "").strip() == "solicitud" or env.get("CICLO", "").strip() == "completo":
+        return "completo"
+    if env.get("CICLO", "").strip() == "rapido":
+        return "rapido"
+    try:
+        u = json.load(open(estado_ruta or os.path.join(DOCS, "ciclo_estado.json"))).get("ultimo_completo", 0)
+    except Exception:
+        u = 0
+    return "rapido" if ahora_ms - u < CICLO_COMPLETO_H * 3600 * 1000 else "completo"
+
+
 def main():
     os.makedirs(REP, exist_ok=True)
     ahora_ms = int(time.time() * 1000)
+    CICLO = decidir_ciclo(ahora_ms)
+    RAPIDO = CICLO == "rapido"
+    if RAPIDO:   # presupuestos de tiempo más cortos para que el ciclo rápido termine en pocos minutos
+        os.environ["CAPTACION_TOPE_S"] = "170"; os.environ["AGENTE_TOPE_S"] = "50"
     ahora = dt.datetime.fromtimestamp(ahora_ms / 1000, TZ)
     datos = cargar_datos()
     todos = datos["eventos"]
@@ -261,16 +283,19 @@ def main():
     reg("Base de datos descargable", "Sala de Situación", _datos_abiertos)
     reg("Alertas oficiales hidrológicas y meteorológicas", "SENAMHI", _senamhi)
     reg("Sismos", "Observatorio San Calixto", lambda: __import__("sismos").actualizar(DOCS, avisar))
-    reg("Vigilancia epidemiológica (boletín, OPS, OMS)", "Ministerio de Salud y Deportes / OPS / OMS", lambda: __import__("epidemio").actualizar(DOCS, avisar))
-    reg("Pronóstico de propagación de incendios", "SENAMHI", lambda: __import__("focos").actualizar(DOCS, avisar))
-    _r = reg("Focos de calor detectados por satélite", "NASA FIRMS", lambda: __import__("firms").actualizar(DOCS, cargar_geo("geo.json"), avisar))
-    try:
-        open(os.path.join(DOCS, "estado_firms.txt"), "w", encoding="utf-8").write(str(_r) + "\n")
-    except Exception:
-        pass
-    reg("Fuentes adicionales (EMSC, INPE, ECDC, 24 medios por RSS, entidades oficiales)", "Varias (abiertas)", lambda: __import__("fuentes_nuevas").actualizar(DOCS))
-    reg("Sequía: índice SPI (ERA5, método OMM)", "Open-Meteo / Copernicus ERA5", lambda: __import__("sequia").actualizar(DOCS))
-    reg("Caudales de ríos (modelo GloFAS)", "Copernicus EMS / Open-Meteo", lambda: __import__("caudales").actualizar(DOCS))
+    if not RAPIDO:
+        reg("Vigilancia epidemiológica (boletín, OPS, OMS)", "Ministerio de Salud y Deportes / OPS / OMS", lambda: __import__("epidemio").actualizar(DOCS, avisar))
+        reg("Pronóstico de propagación de incendios", "SENAMHI", lambda: __import__("focos").actualizar(DOCS, avisar))
+        _r = reg("Focos de calor detectados por satélite", "NASA FIRMS", lambda: __import__("firms").actualizar(DOCS, cargar_geo("geo.json"), avisar))
+        try:
+            open(os.path.join(DOCS, "estado_firms.txt"), "w", encoding="utf-8").write(str(_r) + "\n")
+        except Exception:
+            pass
+        reg("Fuentes adicionales (EMSC, INPE, ECDC, 24 medios por RSS, entidades oficiales)", "Varias (abiertas)", lambda: __import__("fuentes_nuevas").actualizar(DOCS))
+        reg("Sequía: índice SPI (ERA5, método OMM)", "Open-Meteo / Copernicus ERA5", lambda: __import__("sequia").actualizar(DOCS))
+        reg("Caudales de ríos (modelo GloFAS)", "Copernicus EMS / Open-Meteo", lambda: __import__("caudales").actualizar(DOCS))
+    else:
+        log("Ciclo rápido: se omiten epidemiología, focos, sequía y caudales (corren en el ciclo completo, cada 3 h)")
 
     def _transito():
         import fuentes_extra, transito
@@ -318,7 +343,8 @@ def main():
         return transito.actualizar(DOCS, todas_, geo_t) + f" · {len(extra)} notas de medios adicionales"
 
     reg("Accidentes de tránsito (prensa por medio + GDELT)", "Medios bolivianos / GDELT", _transito)
-    reg("Eventos naturales (NASA EONET)", "NASA", lambda: __import__("fuentes_extra").eonet(DOCS))
+    if not RAPIDO:
+        reg("Eventos naturales (NASA EONET)", "NASA", lambda: __import__("fuentes_extra").eonet(DOCS))
     for nom, inst, why in [
         ("Boletines de Defensa Civil / VIDECI", "Viceministerio de Defensa Civil", "El sitio bloquea el acceso automático. Se cubre por prensa y registro manual."),
         ("Sanidad animal", "SENASAG", "El sitio bloquea el acceso automático. Se cubre por prensa y registro manual."),
@@ -328,9 +354,27 @@ def main():
     FUENTES.append({"nombre": "Prensa boliviana (Google Noticias)", "institucion": "Medios de comunicación", "estado": "ok",
                     "detalle": f"{len(todos)} notas descargadas, {len(evs)} relevantes, {len(tablero)} hechos", "segundos": 0, "ts": ahora_ms})
     try:
+        if RAPIDO:   # el ciclo rápido no vuelve a leer las fuentes pesadas: se conserva su último estado en vez de borrarlo del tablero
+            try:
+                _ant = json.load(open(os.path.join(DOCS, "estado_fuentes.json"), encoding="utf-8")).get("fuentes", [])
+                _hoy = {f["nombre"] for f in FUENTES}
+                FUENTES = [f for f in _ant if f.get("nombre") not in _hoy] + FUENTES
+            except Exception:
+                pass
         json.dump({"generado": ahora_ms, "fuentes": FUENTES}, open(os.path.join(DOCS, "estado_fuentes.json"), "w", encoding="utf-8"), ensure_ascii=False)
     except Exception:
         pass
+    if not RAPIDO:
+        try:
+            json.dump({"ultimo_completo": ahora_ms}, open(os.path.join(DOCS, "ciclo_estado.json"), "w"))
+        except Exception:
+            pass
+    log("Ciclo: " + CICLO)
+    if RAPIDO and os.environ.get("RUNNER_TEMP"):   # el paso que guarda lee esta marca para subir solo lo liviano
+        try:
+            open(os.path.join(os.environ["RUNNER_TEMP"], "rapido"), "w").write("1")
+        except Exception:
+            pass
     try:
         import unificar
         _u = unificar.actualizar(DOCS, cargar_geo("geo.json"))

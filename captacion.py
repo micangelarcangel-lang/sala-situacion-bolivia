@@ -337,7 +337,7 @@ def _navegador(portales, horas, tope_s=150):
 # Selección por turnos, puerta de aprendizaje automático y captación completa
 # ----------------------------------------------------------------------------------------------------------------------
 TOPE_ROTACION = 40        # portales fuera del núcleo que se leen en cada ejecución (los menos recientes primero)
-TOPE_TOTAL_S = 300        # presupuesto de tiempo de toda la captación
+TOPE_TOTAL_S = int(os.environ.get("CAPTACION_TOPE_S", "300") or 300)        # presupuesto de tiempo de toda la captación (el ciclo rápido lo baja)
 UMBRAL_MODELO = 0.5       # probabilidad mínima del modelo para rescatar una nota que las palabras clave no detectan
 FALLOS_PAUSA = 4          # tras tantos fallos seguidos, el portal se reintenta una vez al día (no se retira: puede volver)
 
