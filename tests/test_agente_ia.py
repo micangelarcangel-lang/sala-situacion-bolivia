@@ -41,7 +41,7 @@ class T(unittest.TestCase):
             def read(s): return json.dumps(lst).encode()
         urllib.request.urlopen = lambda *a, **k: R()
         try:
-            self.assertEqual(A.descubrir_modelos("k"), ["gemini-3-flash", "gemini-2.5-flash", "gemini-3-flash-preview"])
+            self.assertEqual(A.descubrir_modelos("k"), ["gemini-3-flash", "gemini-2.5-flash", "gemini-3-flash-preview", "gemini-2.5-flash-lite"])   # estables primero; preview y lite de respaldo
         finally:
             urllib.request.urlopen = orig
 

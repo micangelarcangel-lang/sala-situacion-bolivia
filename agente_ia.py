@@ -50,10 +50,10 @@ def descubrir_modelos(clave, t=30):
         n = m.get("name", "").replace("models/", "")
         if "generateContent" not in (m.get("supportedGenerationMethods") or []) or "flash" not in n:
             continue
-        if re.search(r"lite|image|tts|audio|live|embed|vision|exp|robotics|computer|thinking|customtools", n):
+        if re.search(r"image|tts|audio|live|embed|vision|exp|robotics|computer|thinking|customtools", n):
             continue
         v = tuple(int(x) for x in re.findall(r"(\d+)(?:\.(\d+))?", n.split("flash")[0])[0] if x) if re.search(r"\d", n.split("flash")[0]) else (0,)
-        cand.append((0 if "preview" in n else 1, v, n))
+        cand.append((0 if ("preview" in n or "lite" in n) else 1, v, n))   # estables primero; «lite» y «preview» como respaldo
     cand.sort(reverse=True)
     return [n for _, _, n in cand]
 
@@ -63,7 +63,7 @@ def _llamar(clave, prompt, modelos=None, t=90):
     errs = []
     if modelos is None:
         if "lista" not in _CACHE_MODELOS:
-            _CACHE_MODELOS["lista"] = (descubrir_modelos(clave) or [])[:3] + [m for m in MODELOS] + ["gemini-flash-latest"]
+            _CACHE_MODELOS["lista"] = (descubrir_modelos(clave) or [])[:4] + [m for m in MODELOS] + ["gemini-flash-latest"]
         modelos = list(dict.fromkeys(_CACHE_MODELOS["lista"]))
     for m in modelos:
         cuerpo = {"systemInstruction": {"parts": [{"text": sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -80,7 +80,11 @@ def _llamar(clave, prompt, modelos=None, t=90):
                     cuerpo["generationConfig"].pop("thinkingConfig"); req = _req(cuerpo); continue
                 if e.code in (429, 500, 502, 503, 504) and intento < 2:
                     time.sleep(5 * (intento + 1)); continue
-                errs.append(f"{m}: HTTP {e.code}")
+                try:
+                    cuerpo_err = json.loads(e.read().decode()).get("error", {}).get("message", "")[:140]
+                except Exception:
+                    cuerpo_err = ""
+                errs.append(f"{m}: HTTP {e.code} {cuerpo_err}".strip())
                 if e.code in (401, 403):                        # clave inválida o sin permiso: probar otro modelo no ayuda
                     return "", "", " · ".join(errs[-4:])
                 break

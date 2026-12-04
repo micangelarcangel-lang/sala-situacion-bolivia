@@ -143,3 +143,44 @@ class Regional(unittest.TestCase):
         notas, msg = F.prensa_regional(None, 72, buscar=buscar, workers=2)
         self.assertEqual(len(notas), 1)                      # la misma nota de la misma fuente cuenta una vez
         self.assertIn("5 fallidas", msg)
+
+
+class Descubrimiento(unittest.TestCase):
+    def test_candidatos_exigen_todas_las_palabras_distintivas_y_excluyen_redes(self):
+        r = K.candidatos_dominio("SEDES Beni", ["https://sedeslapaz.gob.bo", "https://www.facebook.com/sedesbeni", "https://sedes.beni.gob.bo/x"])
+        self.assertEqual(r, ["https://sedes.beni.gob.bo"])
+        self.assertEqual(K.candidatos_dominio("Radio Illimani", ["https://onlineradiobox.com/bo/illimani/", "https://www.facebook.com/radioillimani"]), [])
+
+    def test_descubrir_solo_acepta_si_la_lectura_trae_notas(self):
+        buscar = lambda q: ["https://noexiste-x.bo/a", "https://radioilimani.bo/inicio"]
+        def leer(n, u, h):
+            return (n, [("t%d" % i, "https://radioilimani.bo/%d" % i, 0) for i in range(5)], "rss", 0.1, "") if "radioilimani" in u else (n, [], "", 0.1, "x")
+        self.assertEqual(descubrir(K, "Radio Ilimani", buscar, leer)[0], "https://radioilimani.bo")
+        self.assertEqual(descubrir(K, "Radio Ilimani", buscar, lambda n, u, h: (n, [("a", "https://x/1", 0)], "rss", 0.1, ""))[0], None)   # solo 1 nota: no se acepta
+
+    def test_captar_guarda_dominio_descubierto_y_no_repite_en_una_semana(self):
+        orig = (K.captar_portal, K.captar_redes, K._modelo, K._navegador, K.descubrir_dominio, K.CATEGORIA)
+        llam = []
+        try:
+            K.captar_portal = lambda n, b, h: (n, [], "", 0.1, "el portal rechaza la lectura: URLError <urlopen error [Errno -2] Name or service not known>")
+            K.captar_redes = lambda n, b, h: (n, [], {}, {})
+            K._modelo = lambda: None; K._navegador = lambda p, h, tope_s=0: ({}, "")
+            K.CATEGORIA = dict(K.CATEGORIA, Muerto="radio")
+            def desc(n, h):
+                llam.append(n); return "https://vivo.bo", [("Incendio forestal en el Beni", "https://vivo.bo/1", 0), ("Vuelco de bus deja heridos", "https://vivo.bo/2", 0), ("Clima", "https://vivo.bo/3", 0)]
+            K.descubrir_dominio = desc
+            d = tempfile.mkdtemp()
+            ev, _ = K.captar(d, None, 72, log=lambda *a: None, portales={"Muerto": "https://muerto.bo"})
+            self.assertEqual(llam, ["Muerto"])
+            self.assertEqual(json.load(open(os.path.join(d, "portales_descubiertos.json")))["urls"]["Muerto"], "https://vivo.bo")
+            self.assertEqual(len(ev), 2)                                      # las dos notas de peligro del sitio recién descubierto pasan por la puerta
+            st = json.load(open(os.path.join(d, "captacion_estado.json"), encoding="utf-8"))
+            self.assertEqual(st["portales"]["Muerto"]["url"], "https://vivo.bo"); self.assertEqual(st["portales"]["Muerto"]["fallos"], 0)
+            K.captar(d, None, 72, log=lambda *a: None, portales={"Muerto": "https://muerto.bo"})
+            self.assertEqual(llam, ["Muerto"])                                # ya descubierto: no se vuelve a buscar
+        finally:
+            K.captar_portal, K.captar_redes, K._modelo, K._navegador, K.descubrir_dominio, K.CATEGORIA = orig
+
+
+def descubrir(K, n, buscar, leer):
+    return K.descubrir_dominio(n, 72, buscar=buscar, leer=leer)

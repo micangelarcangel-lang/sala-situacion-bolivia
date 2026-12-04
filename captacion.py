@@ -342,6 +342,67 @@ UMBRAL_MODELO = 0.5       # probabilidad mínima del modelo para rescatar una no
 FALLOS_PAUSA = 4          # tras tantos fallos seguidos, el portal se reintenta una vez al día (no se retira: puede volver)
 
 
+GENERICAS = {"radio", "canal", "noticias", "bolivia", "boliviana", "gobierno", "gob", "autonomo", "municipal", "sedes", "gam", "gamea", "digital", "prensa", "agencia", "servicio", "nacional", "red", "tv", "tvu"}
+MALOS = ("facebook.", "twitter.", "x.com", "instagram.", "youtube.", "tiktok.", "wikipedia.", "linkedin.", "bing.", "google.", "tripadvisor.", "wikimedia.", "t.me", "telegram.", "radiosaovivo", "tunein", "radio.garden", "zeno.fm", "onlineradiobox", "mytuner", "emisoras.", "streema")
+CATEGORIAS_DESCUBRIBLES = {"prensa", "television", "radio", "agencia", "oficial", "gobernacion"}
+
+
+def _sin_tilde(t):
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", t.lower()) if unicodedata.category(c) != "Mn")
+
+
+def candidatos_dominio(nombre, items):
+    """De los resultados de una búsqueda (lista de enlaces) devuelve los sitios que parecen ser el del portal: el dominio debe contener TODAS las palabras distintivas del nombre
+    (las genéricas —radio, canal, gob…— no cuentan) y no ser red social, directorio de radios ni enciclopedia."""
+    toks = [w for w in re.findall(r"[a-z0-9]+", _sin_tilde(nombre)) if w not in GENERICAS and len(w) >= 3]
+    out = []
+    for u in items:
+        p = urllib.parse.urlparse(u)
+        dom = p.netloc.lower().replace("www.", "")
+        if not dom or any(m in dom for m in MALOS):
+            continue
+        compacto = re.sub(r"[^a-z0-9]", "", dom.split(":")[0])
+        if toks and all(t in compacto for t in toks):
+            o = f"{p.scheme or 'https'}://{p.netloc}"
+            if o not in out:
+                out.append(o)
+    return out[:3]
+
+
+def _buscar_enlaces(consulta):
+    """Bing (RSS público de resultados web, país Bolivia): lista de enlaces."""
+    x = _get("https://www.bing.com/search?q=" + urllib.parse.quote(consulta) + "&format=rss&setlang=es-BO&cc=BO")
+    root = ET.fromstring(x.encode("utf-8", "replace"))
+    return [(it.findtext("link") or "").strip() for it in root.iter("item")]
+
+
+def descubrir_dominio(nombre, horas=72, buscar=None, leer=None):
+    """Busca el sitio real de un portal cuyo dominio registrado no existe y lo da por bueno SOLO si la lectura posterior trae al menos 3 notas.
+    Devuelve (url, notas) o (None, [])."""
+    buscar = buscar or _buscar_enlaces
+    leer = leer or captar_portal
+    try:
+        cands = candidatos_dominio(nombre, buscar(f"{nombre} Bolivia sitio oficial"))
+    except Exception:
+        return None, []
+    for u in cands:
+        try:
+            _, L, met, seg, err = leer(nombre, u, horas)
+        except Exception:
+            continue
+        if len(L) >= 3:
+            return u, L
+    return None, []
+
+
+def _descubiertos(docs):
+    try:
+        return json.load(open(os.path.join(docs, "portales_descubiertos.json"), encoding="utf-8"))
+    except Exception:
+        return {"urls": {}, "intentos": {}}
+
+
 def _estado_previo(docs):
     try:
         return json.load(open(os.path.join(docs, "captacion_estado.json"), encoding="utf-8")).get("portales") or {}
@@ -410,7 +471,11 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
     t_ini = time.time()
     fin_global = t_ini + TOPE_TOTAL_S
     ahora = int(t_ini * 1000)
-    allp = PORTALES if portales is None else portales
+    allp = dict(PORTALES if portales is None else portales)
+    desc = _descubiertos(docs)
+    for n_, u_ in (desc.get("urls") or {}).items():          # dominios que el sistema ya encontró y verificó
+        if n_ in allp:
+            allp[n_] = u_
     previo = _estado_previo(docs)
     sel = seleccionar(previo, ahora, allp)
     P = {n: allp[n] for n in sel}
@@ -441,6 +506,28 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
     with ThreadPoolExecutor(max_workers=12) as ex:
         rr = list(ex.map(_red, P.items()))
 
+    # portales cuyo dominio registrado no existe: el sistema busca el sitio real y lo verifica (máx. 6 por ejecución, cada portal una vez por semana)
+    nuevos_dom = 0
+    if time.time() < fin_global - 45:
+        cola = []
+        for nombre, L, met, seg, err in res:
+            p = previo.get(nombre) or {}
+            if (not L and ("Errno -2" in err or "Errno -3" in err or "Name or service" in err or "CERTIFICAT" in err) and CATEGORIA.get(nombre, "prensa") in CATEGORIAS_DESCUBRIBLES
+                    and ahora - (desc.get("intentos") or {}).get(nombre, 0) > 7 * 86400000):
+                cola.append(nombre)
+        def _desc(n):
+            return n, descubrir_dominio(n, horas)
+        if cola:
+            with ThreadPoolExecutor(max_workers=3) as ex:
+                for n, (u, L) in ex.map(_desc, cola[:6]):
+                    desc.setdefault("intentos", {})[n] = ahora
+                    if u:
+                        desc.setdefault("urls", {})[n] = u; allp[n] = u; nuevos_dom += 1
+                        res = [(n, L, "descubierto: " + u, 0.0, "") if r[0] == n else r for r in res]
+            try:
+                json.dump(desc, open(os.path.join(docs, "portales_descubiertos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            except Exception:
+                pass
     # candidatos: primero las publicaciones de redes (llevan detalle), luego las notas de los portales
     cand, leidas_por = [], {}
     for nombre, L, redes, est in rr:
@@ -485,7 +572,7 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
         p = previo.get(nombre) or {}
         omitido = err.startswith("omitido")
         ok = bool(L)
-        estado[nombre] = {"categoria": CATEGORIA.get(nombre, "prensa"), "metodo": met or "ninguno", "leidas": len(L), "con_peligro": nuevas.get(nombre, 0),
+        estado[nombre] = {"categoria": CATEGORIA.get(nombre, "prensa"), "url": allp.get(nombre, ""), "metodo": met or "ninguno", "leidas": len(L), "con_peligro": nuevas.get(nombre, 0),
                           "por_modelo": rescat.get(nombre, 0), "segundos": seg, "error": err,
                           "ultima": p.get("ultima", 0) if omitido else ahora, "ultima_ok": ahora if ok else p.get("ultima_ok", 0),
                           "fallos": p.get("fallos", 0) if omitido else (0 if ok else (p.get("fallos") or 0) + 1)}
@@ -502,7 +589,7 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
             redes_estado[nombre] = {"cuentas": redes, "lectura": est}
     seg_total = round(time.time() - t_ini, 1)
     ejec = {"portales_en_turno": len(P), "portales_registrados": len(allp), "notas_leidas": sum(leidas_por.values()), "publicaciones_redes": sum(len(r[1]) for r in rr),
-            "pasan_por_palabras": n_regla, "rescatadas_por_modelo": n_modelo, "umbral_modelo": UMBRAL_MODELO,
+            "pasan_por_palabras": n_regla, "rescatadas_por_modelo": n_modelo, "dominios_descubiertos": nuevos_dom, "dominios_descubiertos_total": len(desc.get("urls") or {}), "umbral_modelo": UMBRAL_MODELO,
             "modelo": ("entrenado con %d ejemplos" % _MODELO.get("n", 0)) if modelo is not None else ("sin modelo: " + _MODELO.get("err", "no disponible")), "segundos": seg_total}
     try:
         json.dump({"generado": ahora, "ejecucion": ejec, "portales": estado, "redes": redes_estado}, open(os.path.join(docs, "captacion_estado.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
