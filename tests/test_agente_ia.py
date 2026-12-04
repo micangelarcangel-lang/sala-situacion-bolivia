@@ -166,6 +166,29 @@ class T(unittest.TestCase):
         self.assertEqual(r["n"], 30); self.assertAlmostEqual(r["acuerdo_tipo"], .5, places=2)
 
 
+class Cuota(unittest.TestCase):
+    def test_cuota_agotada_pasa_al_siguiente_modelo_sin_reintentar_y_lo_recuerda(self):
+        import urllib.request, urllib.error, io
+        A._CACHE_MODELOS.clear()
+        llam = []
+        def abre(req, timeout=0):
+            llam.append(req.full_url)
+            if "m-sin-cuota" in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 429, "x", {}, io.BytesIO(b'{"error":{"message":"You exceeded your current quota"}}'))
+            class R:
+                def read(self): return json.dumps({"candidates": [{"content": {"parts": [{"text": "[]"}]}}]}).encode()
+            return R()
+        orig, ts = urllib.request.urlopen, A.time.sleep
+        urllib.request.urlopen = abre; A.time.sleep = lambda s: None
+        try:
+            txt, m, err = A._llamar("k", "p", modelos=["m-sin-cuota", "m-ok"])
+            self.assertEqual((txt, m), ("[]", "m-ok")); self.assertEqual(len(llam), 2)          # sin reintento en el que no tiene cuota
+            A._llamar("k", "p", modelos=["m-sin-cuota", "m-ok"])
+            self.assertEqual(len(llam), 3)                                                      # la segunda vez ni se prueba el agotado
+        finally:
+            urllib.request.urlopen = orig; A.time.sleep = ts; A._CACHE_MODELOS.clear()
+
+
 class Cadena(unittest.TestCase):
     def test_si_gemini_falla_responde_github_models(self):
         import urllib.request, urllib.error, io, json

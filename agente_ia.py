@@ -17,7 +17,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 _CACHE_MODELOS = {}
 TOPE_S = int(os.environ.get("AGENTE_TOPE_S", "100") or 100)         # tiempo máximo de TODO el agente en una ejecución (si Google está lento o saturado, se sigue sin él)
 LOTE = 10            # notas por llamada
-MAX_NOTAS = 60       # notas nuevas por ejecución (el resto, en la siguiente)
+MAX_NOTAS = 100      # notas nuevas por ejecución (el resto, en la siguiente)
 MAX_CACHE = 4000
 
 
@@ -64,9 +64,12 @@ def _llamar(clave, prompt, modelos=None, t=40, fin=None):
     errs = []
     if modelos is None:
         if "lista" not in _CACHE_MODELOS:
-            _CACHE_MODELOS["lista"] = (descubrir_modelos(clave) or [])[:4] + [m for m in MODELOS] + ["gemini-flash-latest"]
-        modelos = list(dict.fromkeys(_CACHE_MODELOS["lista"]))
+            _CACHE_MODELOS["lista"] = (descubrir_modelos(clave) or [])[:6] + [m for m in MODELOS] + ["gemini-flash-lite-latest", "gemini-flash-latest"]
+        # primero el modelo que respondió bien la última vez (medido: unos modelos nuevos dan «cuota excedida» en el plan gratuito y otros tardan); luego los demás
+        modelos = list(dict.fromkeys(([_CACHE_MODELOS["preferido"]] if _CACHE_MODELOS.get("preferido") else []) + _CACHE_MODELOS["lista"]))
     for m in modelos:
+        if m in _CACHE_MODELOS.setdefault("sin_cuota", set()):
+            errs.append(f"{m}: sin cuota (omitido)"); continue
         if fin and time.time() > fin:
             errs.append("presupuesto de tiempo del agente agotado"); break
         cuerpo = {"systemInstruction": {"parts": [{"text": sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -81,12 +84,15 @@ def _llamar(clave, prompt, modelos=None, t=40, fin=None):
             except urllib.error.HTTPError as e:
                 if e.code == 400 and "thinkingConfig" in cuerpo["generationConfig"]:   # el modelo no admite ese parámetro: se repite sin él
                     cuerpo["generationConfig"].pop("thinkingConfig"); req = _req(cuerpo); continue
-                if e.code in (429, 500, 502, 503, 504) and intento < 1 and not (fin and time.time() + 6 > fin):
-                    time.sleep(5); continue
                 try:
                     cuerpo_err = json.loads(e.read().decode()).get("error", {}).get("message", "")[:140]
                 except Exception:
                     cuerpo_err = ""
+                if e.code == 429 and "quota" in cuerpo_err.lower():    # cuota del plan agotada para este modelo: reintentar no sirve; se pasa al siguiente y no se vuelve a probar en esta ejecución
+                    _CACHE_MODELOS["sin_cuota"].add(m)
+                    errs.append(f"{m}: HTTP 429 cuota"); break
+                if e.code in (429, 500, 502, 503, 504) and intento < 1 and not (fin and time.time() + 6 > fin):
+                    time.sleep(5); continue
                 errs.append(f"{m}: HTTP {e.code} {cuerpo_err}".strip())
                 if e.code in (401, 403):                        # clave inválida o sin permiso: probar otro modelo no ayuda
                     return "", "", " · ".join(errs[-4:])
@@ -219,6 +225,9 @@ def juzgar(docs, eventos, preds, ahora, clave=None, llamar=_llamar, log=print):
     hay = bool(clave) or (llamar is _llamar_cadena and bool(_token_github()))
     est = _cargar(docs)
     cache = est.get("juicios") or {}
+    _pm = (est.get("estado") or {}).get("modelo", "")
+    if _pm and not _pm.startswith("github:"):
+        _CACHE_MODELOS["preferido"] = _pm
     estado = {"clave": bool(clave), "github_models": bool(_token_github()) and llamar is _llamar_cadena, "modelo": est.get("estado", {}).get("modelo", ""), "error": "", "nuevas": 0, "pendientes": 0, "ultima": ahora}
     if hay:
         fin_ia = time.time() + TOPE_S
