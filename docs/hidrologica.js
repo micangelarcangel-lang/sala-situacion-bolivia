@@ -92,7 +92,7 @@ var HID = (function () {
     if (st.p === "vig" && !AV.some(vig)) st.p = 30;   /* sin avisos vigentes hoy: se parte de los últimos 30 días para que el mapa no quede vacío */
     ST = ((D.caudales || {}).puntos) || [];
     var R = /río|rio|inundaci|riada|desborde|crecida|mazamorra|cauce|lluvia/i;
-    PR = D.ev.filter(function (e) { return e.categoria === "hidrológica" && (e.origen === "prensa" || e.origen === "reporte") && ((e.departamentos && e.departamentos.length) || e.lat != null) && R.test(e.titulo); });
+    PR = D.ev.filter(function (e) { return e.categoria === "hidrológica" && (e.origen === "prensa" || e.origen === "reporte") && ((e.departamentos && e.departamentos.length) || e.lat != null) && (e._hx || R.test(e.titulo)); });
     (T.D.geoDep.features || []).forEach(function (f) { DEPC[f.properties.n] = A.cenPoly(f.geometry); });
   }
 

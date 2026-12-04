@@ -18,8 +18,24 @@ var TERR = (function () {
 
   /* ---------- datos (se cargan una sola vez) ---------- */
   function cargar() {
-    return TP || (TP = Promise.all([X.datos(), jget("poblacion_mun.json"), jget("establecimientos_salud.json"), jget("servicios_emergencia.json"), jget("desastres_historicos.json"), jget("indicadores_dep.json"), jget("parque_mun.json"), jget("educ_mun.json"), jget("nbi_mun.json"), jget("linea_base_snis.json")]).then(function (r) {
-      var D = r[0], T = {D: D, pob: r[1], est: (r[2] || {}).puntos || [], emer: (r[3] || {}).puntos || [], dh: r[4], ind: r[5], pa: r[6], ed: r[7], nb: r[8], snis: r[9], M: {}, DEP: {}, lista: []};
+    return TP || (TP = Promise.all([X.datos(), jget("poblacion_mun.json"), jget("establecimientos_salud.json"), jget("servicios_emergencia.json"), jget("desastres_historicos.json"), jget("indicadores_dep.json"), jget("parque_mun.json"), jget("educ_mun.json"), jget("nbi_mun.json"), jget("linea_base_snis.json"), jget("hechos.json")]).then(function (r) {
+      var D = r[0];
+      /* Los módulos de peligros naturales leen los hechos del motor único (hechos.json: clasificador de aprendizaje automático + agrupación + triangulación) en lugar de
+         volver a clasificar cada nota con palabras clave; si hechos.json no está, se queda la clasificación anterior de eventos_unificados */
+      try {
+        var HX = r[10] && r[10].hechos;
+        if (HX && HX.length && D.ev) {
+          var NOM = {}; HX.forEach(function (h) { (h.ids || []).forEach(function (i) { NOM[i] = 1; }); NOM[h.id] = 1; });
+          var AD = HX.map(function (h) {
+            return {id: h.id, titulo: h.ti, ts: h.ts, ts_ult: h.tu, ultima_nota: h.tu, categoria: h.t, tipo: h.s || undefined, departamentos: h.d || [], lugar: h.lu, lat: h.la, lon: h.lo, url: h.u,
+              cifras: {fallecidos: h.fal || 0, heridos: h.her || 0, familias: h.fam || 0, notas: h.n || 1}, medios: h.md || [], fuente: (h.md || [])[0] || "", origen: /^reporte:/.test(h.id) ? "reporte" : "prensa",
+              oficial: !!h.of, nivel: h.nv, nivel_txt: h.nt, confianza: {nivel: {"confirmado": "Alta", "probable": "Media"}[h.cf] || "Baja"}, cf: h.cf, co: h.co || [], pr: h.pr, _hx: 1};
+          });
+          D.ev = D.ev.filter(function (e) { return !NOM[e.id]; }).concat(AD);   /* las notas que no entraron en ningún hecho se conservan: nada se pierde */
+          D.hxMotor = true;
+        }
+      } catch (e) {}
+      var T = {D: D, pob: r[1], est: (r[2] || {}).puntos || [], emer: (r[3] || {}).puntos || [], dh: r[4], ind: r[5], pa: r[6], ed: r[7], nb: r[8], snis: r[9], M: {}, DEP: {}, lista: []};
       T.avisos = ((D.senamhi_alertas && D.senamhi_alertas.alertas) || []).filter(function (a) { return (a.fin || "9999") >= HOY; });
       T.sq = (D.sequia && D.sequia.departamentos) || {};
       T.focos = (D.focos_puntos && D.focos_puntos.puntos) || []; T.dias = (D.focos_puntos && D.focos_puntos.dias) || [];

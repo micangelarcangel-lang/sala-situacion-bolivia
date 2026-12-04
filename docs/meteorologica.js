@@ -90,7 +90,7 @@ var MET = (function () {
     if (st.p === "vig" && !AV.some(vig)) st.p = 30;   /* sin avisos vigentes hoy: se parte de los últimos 30 días para que el mapa no quede vacío */
     FC = D.ev.filter(function (e) { return e.categoria === "meteorológica" && e.origen === "modelo"; }).sort(function (a, b) { return a.ts - b.ts; });
     var R = /granizada|helada|nevada|lluvia|tormenta|vient|temporal|ola de (fr[ií]o|calor)|sequ[ií]a|descenso|ascenso|r[aá]faga/i;
-    PR = D.ev.filter(function (e) { return e.categoria === "meteorológica" && e.origen === "prensa" && ((e.departamentos && e.departamentos.length) || e.lat != null) && R.test(e.titulo); }).map(function (e) { e._k = clasifica(e.titulo); return e; });
+    PR = D.ev.filter(function (e) { return e.categoria === "meteorológica" && e.origen === "prensa" && ((e.departamentos && e.departamentos.length) || e.lat != null) && (e._hx || R.test(e.titulo)); }).map(function (e) { e._k = clasifica(e.titulo); if (e._hx && e._k === "otr") e._k = ({"lluvia": "llu", "granizo": "gra", "calor": "cal", "helada": "fri", "frío": "fri", "nevada": "nev", "viento": "vie"})[e.tipo] || "llu"; return e; });
   }
 
   /* ---------- pronóstico de modelo (Open-Meteo, desde el navegador) ---------- */
