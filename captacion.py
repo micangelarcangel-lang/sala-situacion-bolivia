@@ -72,21 +72,60 @@ def _tag(e):
     return e.tag.rsplit("}", 1)[-1]
 
 
-def _rss(base):
+def _items_feed(x):
+    """Notas (título, enlace, fecha) de un texto RSS/Atom; vacío si no lo es."""
+    if "<item" not in x and "<entry" not in x:
+        return []
     out = []
+    root = ET.fromstring(x.encode("utf-8", "replace"))
+    for it in root.iter():
+        if _tag(it) in ("item", "entry"):
+            d = {_tag(c): (c.text or "") for c in it}
+            link = d.get("link") or next((c.get("href") for c in it if _tag(c) == "link" and c.get("href")), "")
+            out.append((d.get("title", "").strip(), link, _ts(d.get("pubDate") or d.get("published") or d.get("updated") or d.get("date"))))
+    return out
+
+
+_RE_ENLACE_FEED = re.compile(r"""<(?:link|a)\b[^>]*?href=["']([^"']+)["'][^>]*>""", re.I)
+
+
+def _feeds_en_pagina(html, url_pagina, maximo=6):
+    """Direcciones de feeds que declara una página: <link rel=alternate type=application/rss+xml> y enlaces cuyo destino dice feed, rss o .xml."""
+    vistos, out = set(), []
+    base_host = urllib.parse.urlparse(url_pagina).netloc.replace("www.", "")
+    for m in _RE_ENLACE_FEED.finditer(html or ""):
+        etiqueta = m.group(0).lower()
+        h = m.group(1).strip()
+        if not (("application/rss" in etiqueta or "application/atom" in etiqueta) or re.search(r"(?:/feed|rss|\.xml)(?:[/?#]|$)", h.lower())):
+            continue
+        u = urllib.parse.urljoin(url_pagina, h).split("#")[0]
+        if urllib.parse.urlparse(u).netloc.replace("www.", "") != base_host or u in vistos or u.rstrip("/") == url_pagina.rstrip("/"):
+            continue
+        vistos.add(u); out.append(u)
+    return out[:maximo]
+
+
+PAGINAS_DE_FEEDS = {"https://abi.bo": ["/rss-abi/"]}      # páginas que enumeran los feeds de un portal (la dirección la indicó el usuario)
+
+
+def _rss(base):
     for p in ("/rss/listado/", "/feed", "/feed/", "/rss", "/rss.xml", "/feed.xml", "/?feed=rss2", "/index.php/feed", "/rss/portada", "/feeds/posts/default"):
         try:
-            x = _get(base + p)
-            if "<item" not in x and "<entry" not in x:
-                continue
-            root = ET.fromstring(x.encode("utf-8", "replace"))
-            for it in root.iter():
-                if _tag(it) in ("item", "entry"):
-                    d = {_tag(c): (c.text or "") for c in it}
-                    link = d.get("link") or next((c.get("href") for c in it if _tag(c) == "link" and c.get("href")), "")
-                    out.append((d.get("title", "").strip(), link, _ts(d.get("pubDate") or d.get("published") or d.get("updated") or d.get("date"))))
+            out = _items_feed(_get(base + p))
             if out:
                 return out, "rss " + p
+        except Exception:
+            continue
+    # autodescubrimiento: la portada (y las páginas de feeds conocidas) declaran dónde está su RSS
+    for pag in ["/"] + PAGINAS_DE_FEEDS.get(base.rstrip("/"), []):
+        try:
+            for u in _feeds_en_pagina(_get(base + pag), base + pag):
+                try:
+                    out = _items_feed(_get(u))
+                except Exception:
+                    continue
+                if out:
+                    return out, "rss descubierto " + u.replace(base, "")[:40]
         except Exception:
             continue
     return [], ""

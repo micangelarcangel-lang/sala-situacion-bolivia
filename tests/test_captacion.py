@@ -129,6 +129,30 @@ class Captar(unittest.TestCase):
         self.assertEqual(len(ev), 1)
 
 
+class AutodescubrimientoRss(unittest.TestCase):
+    def test_feeds_declarados_en_la_pagina(self):
+        h = ('<html><head><link rel="alternate" type="application/rss+xml" href="/noticias/feed/"></head><body>'
+             '<a href="/rss-abi/feed.xml">RSS ABI</a><a href="https://otro.com/feed">ajeno</a><a href="/contacto">c</a><a href="#">x</a></body></html>')
+        r = K._feeds_en_pagina(h, "https://abi.bo/rss-abi/")
+        self.assertEqual(r, ["https://abi.bo/noticias/feed/", "https://abi.bo/rss-abi/feed.xml"])
+
+    def test_rss_usa_el_feed_descubierto_si_las_rutas_fijas_fallan(self):
+        orig = K._get
+        feed = '<rss><channel><item><title>Incendio en el Beni</title><link>https://abi.bo/n/1</link><pubDate>Fri, 04 Dec 2026 10:00:00 GMT</pubDate></item></channel></rss>'
+        def falso(url, t=10, n=2_500_000):
+            if url == "https://abi.bo/":
+                return '<link rel="alternate" type="application/rss+xml" href="/boletin.xml">'
+            if url == "https://abi.bo/boletin.xml":
+                return feed
+            raise OSError("no")
+        K._get = falso
+        try:
+            out, met = K._rss("https://abi.bo")
+        finally:
+            K._get = orig
+        self.assertEqual(out[0][0], "Incendio en el Beni"); self.assertIn("descubierto", met)
+
+
 if __name__ == "__main__":
     unittest.main()
 
