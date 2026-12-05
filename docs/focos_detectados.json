@@ -386,7 +386,12 @@
    "Beni": 3
   },
   "2026-12-05": {
-   "Cochabamba": 1
+   "Cochabamba": 3,
+   "Potosí": 2,
+   "Chuquisaca": 1,
+   "La Paz": 1,
+   "Santa Cruz": 1,
+   "Beni": 2
   }
  },
  "municipios": {
@@ -1115,12 +1120,19 @@
    "El Puente (Santa Cruz)": 2
   },
   "2026-12-05": {
-   "Capinota (Cochabamba)": 1
+   "Colcha \"K\" (Potosí)": 2,
+   "Reyes (Beni)": 2,
+   "Capinota (Cochabamba)": 1,
+   "Culpina (Chuquisaca)": 1,
+   "Chacarilla (La Paz)": 1,
+   "Cochabamba (Cochabamba)": 1,
+   "Sacaba (Cochabamba)": 1,
+   "Fernández Alonso (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-05T18:49:39.006812Z",
+ "actualizado": "2026-12-05T22:02:47.279879Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 542,
+ "detecciones_fuera_de_limites": 550,
  "slack_dia": "2026-12-04"
 }
