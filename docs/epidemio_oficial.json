@@ -381,6 +381,14 @@
    "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
    "slug": "alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
    "menciona_bolivia": false
+  },
+  {
+   "fuente": "OPS/OMS",
+   "titulo": "Alerta epidemiologica fiebres hemorragicas por arenavirus region americas 4 diciembre",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
+   "slug": "alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
+   "menciona_bolivia": true
   }
  ],
  "vistos": [
@@ -422,9 +430,10 @@
   "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-aviar-ah5n1-region-americas-24-noviembre-2026",
   "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631",
-  "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632"
+  "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
+  "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre"
  ],
- "actualizado": "2026-12-04T20:49:21.477397Z",
+ "actualizado": "2026-12-04T23:56:18.493389Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
@@ -432,19 +441,19 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796417089807,
-   "segundos": 1.4,
+   "ultima": 1796428306218,
+   "segundos": 1.8,
    "fallos": 0
   },
   "msd-ale": {
    "nombre": "Ministerio de Salud y Deportes — alertas y comunicados",
    "ambito": "Bolivia",
    "metodo": "rss",
-   "leidos": 0,
+   "leidos": 1,
    "error": "",
-   "ultima": 1796417089807,
-   "segundos": 2.4,
-   "fallos": 11
+   "ultima": 1796428306218,
+   "segundos": 0.7,
+   "fallos": 0
   },
   "sedes-scz": {
    "nombre": "SEDES Santa Cruz",
@@ -452,9 +461,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796417089807,
-   "segundos": 18.5,
-   "fallos": 11
+   "ultima": 1796428306218,
+   "segundos": 13.4,
+   "fallos": 12
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz",
@@ -462,8 +471,8 @@
    "metodo": "rss descubierto",
    "leidos": 8,
    "error": "",
-   "ultima": 1796417089808,
-   "segundos": 8.0,
+   "ultima": 1796428306221,
+   "segundos": 5.5,
    "fallos": 0
   },
   "sedes-cbba": {
@@ -472,8 +481,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796417089808,
-   "segundos": 1.1,
+   "ultima": 1796428306223,
+   "segundos": 1.5,
    "fallos": 0
   },
   "sedes-tja": {
@@ -482,9 +491,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796417090911,
-   "segundos": 2.7,
-   "fallos": 11
+   "ultima": 1796428306935,
+   "segundos": 2.3,
+   "fallos": 12
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -492,9 +501,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796417091203,
-   "segundos": 0.5,
-   "fallos": 11
+   "ultima": 1796428307702,
+   "segundos": 0.6,
+   "fallos": 12
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -502,9 +511,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796417091740,
-   "segundos": 0.1,
-   "fallos": 11
+   "ultima": 1796428307989,
+   "segundos": 0.2,
+   "fallos": 12
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
@@ -512,8 +521,8 @@
    "metodo": "enlaces de la página",
    "leidos": 7,
    "error": "",
-   "ultima": 1796417091880,
-   "segundos": 3.0,
+   "ultima": 1796428308183,
+   "segundos": 2.0,
    "fallos": 0
   },
   "ops-ale": {
@@ -522,7 +531,7 @@
    "metodo": "enlaces de la página",
    "leidos": 17,
    "error": "",
-   "ultima": 1796417092162,
+   "ultima": 1796428308275,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -532,8 +541,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796417092214,
-   "segundos": 0.4,
+   "ultima": 1796428308332,
+   "segundos": 0.5,
    "fallos": 0
   },
   "cdc-han": {
@@ -542,9 +551,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796417092655,
+   "ultima": 1796428308830,
    "segundos": 0.1,
-   "fallos": 11
+   "fallos": 12
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -552,7 +561,7 @@
    "metodo": "rss",
    "leidos": 10,
    "error": "",
-   "ultima": 1796417092803,
+   "ultima": 1796428308968,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -562,8 +571,8 @@
    "metodo": "rss",
    "leidos": 7,
    "error": "",
-   "ultima": 1796417092900,
-   "segundos": 0.3,
+   "ultima": 1796428309062,
+   "segundos": 0.5,
    "fallos": 0
   },
   "promed": {
@@ -572,9 +581,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
-   "ultima": 1796417093169,
-   "segundos": 1.3,
-   "fallos": 11
+   "ultima": 1796428309270,
+   "segundos": 1.7,
+   "fallos": 12
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -582,9 +591,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · página: HTTP 404",
-   "ultima": 1796417093574,
-   "segundos": 0.8,
-   "fallos": 11
+   "ultima": 1796428309529,
+   "segundos": 0.3,
+   "fallos": 12
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -592,9 +601,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 404",
-   "ultima": 1796417094355,
-   "segundos": 1.2,
-   "fallos": 11
+   "ultima": 1796428309822,
+   "segundos": 0.2,
+   "fallos": 12
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
@@ -602,8 +611,8 @@
    "metodo": "enlaces de la página",
    "leidos": 2,
    "error": "",
-   "ultima": 1796417094490,
-   "segundos": 1.1,
+   "ultima": 1796428310012,
+   "segundos": 2.0,
    "fallos": 0
   },
   "per-cdc": {
@@ -612,9 +621,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796417094879,
-   "segundos": 1.9,
-   "fallos": 11
+   "ultima": 1796428310218,
+   "segundos": 2.0,
+   "fallos": 12
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -622,8 +631,8 @@
    "metodo": "rss descubierto",
    "leidos": 4,
    "error": "",
-   "ultima": 1796417095583,
-   "segundos": 3.8,
+   "ultima": 1796428310930,
+   "segundos": 3.5,
    "fallos": 0
   },
   "chl-epi": {
@@ -632,9 +641,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796417095600,
+   "ultima": 1796428311673,
    "segundos": 0.2,
-   "fallos": 11
+   "fallos": 12
   },
   "snis-ve": {
    "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
@@ -642,9 +651,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error timed out>",
-   "ultima": 1796417089807,
-   "segundos": 271.7,
-   "fallos": 9
+   "ultima": 1796428306218,
+   "segundos": 272.1,
+   "fallos": 10
   }
  },
  "documentos": [
@@ -677,6 +686,36 @@
    "enfermedades": [
     "dengue"
    ],
+   "departamentos": [],
+   "detectado": "2026-12-04"
+  },
+  {
+   "id": "epi:msd-ale:a-fortalece-vigilancia-epidemiologica-y-respuesta-temprana-ante-brotes",
+   "fuente": "Ministerio de Salud y Deportes — alertas y comunicados",
+   "fuente_id": "msd-ale",
+   "ambito": "Bolivia",
+   "titulo": "UNA SALUD: BOLIVIA FORTALECE VIGILANCIA EPIDEMIOLÓGICA Y RESPUESTA TEMPRANA ANTE BROTES",
+   "fecha": "2026-12-04",
+   "url": "https://www.minsalud.gob.bo/9761-una-salud-bolivia-fortalece-vigilancia-epidemiologica-y-respuesta-temprana-ante-brotes",
+   "resumen": "La Paz, 4 de diciembre de 2026 (MSD/UCOM/716).- El Ministerio de Salud y Deportes desarrolló el segundo taller del Programa de Entrenamiento en Epidemiología de Campo (FETP-Frontline Una Salud), correspondiente a la Cohorte 1-Piloto en Bolivia, con el objetivo de consolidar las capacidades técnicas del talento humano en primera línea y optimizar la detección y contención oportuna de emergencias sanitarias. La capacitación intensiva se ejecutó de manera articulada junto a la Red Suramericana de Epidemiología de Campo (REDSUR), la Organización Panamericana de la Salud (OPS/OMS), la red TEPHINET,",
+   "menciona_bolivia": true,
+   "enfermedades": [],
+   "departamentos": [
+    "La Paz"
+   ],
+   "detectado": "2026-12-04"
+  },
+  {
+   "id": "epi:ops-ale:logica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Alerta Epidemiológica Fiebres hemorrágicas por arenavirus en la Región de las Américas - 4 de diciembre del 2026",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
    "departamentos": [],
    "detectado": "2026-12-04"
   },
@@ -877,22 +916,6 @@
    "menciona_bolivia": false,
    "enfermedades": [
     "ébola"
-   ],
-   "departamentos": [],
-   "detectado": "2026-12-03"
-  },
-  {
-   "id": "epi:ops-ale:logica-influenza-estacional-otros-virus-respiratorios-inicio-temporada",
-   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
-   "fuente_id": "ops-ale",
-   "ambito": "Región",
-   "titulo": "Alerta Epidemiológica: Influenza estacional y otros virus respiratorios - inicio temporada hemisferio Sur - 27 de abril del 2026",
-   "fecha": "",
-   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-influenza-estacional-otros-virus-respiratorios-inicio-temporada",
-   "resumen": "",
-   "menciona_bolivia": false,
-   "enfermedades": [
-    "influenza"
    ],
    "departamentos": [],
    "detectado": "2026-12-03"
