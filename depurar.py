@@ -13,7 +13,7 @@ def n(t):
 BO = ("bolivia", "bolivian", "la paz", "el alto", "cochabamba", "santa cruz", "oruro", "potosi", "sucre", "tarija", "beni", "pando", "chuquisaca", "trinidad", "cobija",
       "yungas", "caranavi", "chapare", "quillacollo", "sacaba", "montero", "yacuiba", "villazon", "uyuni", "riberalta", "camiri", "cuatro canadas", "el sillar")
 # ciudades/hechos extranjeros concretos: se descartan aunque aparezca una palabra boliviana (p. ej. «hospitales de La Paz, de Getafe…»)
-EXT_FUERTE = ("getafe", "toledo", "madrid", "adamuz", "urda", "barcelona", "valencia", "sevilla", "bogota", "medellin", "lima peru", "buenos aires", "santiago de chile", "sao paulo",
+EXT_FUERTE = ("viejo san juan", "san juan de puerto rico", "getafe", "toledo", "madrid", "adamuz", "urda", "barcelona", "valencia", "sevilla", "bogota", "medellin", "lima peru", "buenos aires", "santiago de chile", "sao paulo",
               "rio de janeiro", "ciudad de mexico", "el bronco", "texas", "california", "nueva york", "pensilvania", "florida", "kiev", "gaza", "tel aviv", "teheran",
               "damasco", "siria", "corcega", "galapagos", "montevideo", "brooklyn", "praga", "guinea", "los angeles", "eaton", "salomon", "casa blanca", "trump", "gran sabana", "estado bolivar", "caracas", "maracaibo", "ciudad bolivar")
 EXT_PAIS = ("espana", "mexico", "mexican", "chile", "chileno", "argentin", "peru ", "peruano", "brasil ", "colombia", "venezuela", "ecuador", "paraguay", "uruguay", "estados unidos",
@@ -24,7 +24,7 @@ EXT_PAIS = ("espana", "mexico", "mexican", "chile", "chileno", "argentin", "peru
             "canada ", "portugal", "grecia", "suiza", "austria", "holanda", "paises bajos", "suecia", "noruega", "finlandia", "dinamarca", "irlanda", "escocia",
             "inglaterra", "londres", "paris", "berlin", "moscu", "pekin", "washington", "zaporiyia", "cracovia", "frafurt", "francfort", "frankfurt", "marruecos", "argelia",
             "tunez", "libia", "mozambique", "angola", "zimbabue", "uganda", "camerun", "ghana", "costa rica", "panama", "dominicana", "puerto rico", "el salvador", "jamaica")
-NO_EVENTO = re.compile(r" (dia de los muertos|dia del|dia de la|horoscopo|receta|concierto de|sindicad|imputad|acusad|homicidio culposo|aprehension|aprehendid|operativo policial|decomis|"
+NO_EVENTO = re.compile(r" (arbol navideno|encendido del arbol|libre de incendios|libres de incendios|dias sin incendios|dia de los muertos|dia del|dia de la|horoscopo|receta|concierto de|sindicad|imputad|acusad|homicidio culposo|aprehension|aprehendid|operativo policial|decomis|"
                        r"desafian la lluvia|vendedores|candidato|elecciones|campana electoral|aniversario|feria|futbol|partido de|resultados de la loteria|"
                        r"viral|viraliza|viralizan|viralizo|tiktok|ojo de la tormenta|interpol|con rabia|brote psicotico|cumbiera|cumbia|jugaran|jugara|plantel|clasico|seleccion|horoscopo) ")
 
@@ -82,9 +82,39 @@ def _valida(c, t):
     return c == "climatológica" and bool(EL_NINO.search(t)) and bool(NINO_FENOMENO.search(t)) and not NINO_NINO.search(t)
 
 
+# --- titulares que NO son una noticia: texto de menús, direcciones, widgets del clima, botones «en vivo», carteleras (se colaban desde las portadas) ---
+_BASURA = [
+    re.compile(r"&nbsp;|&amp;|&#\d+;|\xa0"),                                                                      # entidades HTML sin decodificar
+    re.compile(r"^\W*(direcci[oó]n|tel[eé]fonos?|tel\.|celular|contactos?|horarios?|correo|e-?mail|copyright|derechos reservados|suscr[ií]bete|s[ií]guenos|escucha|ver m[aá]s|leer m[aá]s|"
+               r"ver todo|publicidad|anuncia|quienes somos|qui[eé]nes somos|pol[ií]tica de|t[eé]rminos|inicio sesi[oó]n)\b", re.I),
+    re.compile(r"\b\d{1,2}\s?[º°]\s?c\b.*\b\d{1,2}\s?[º°]\s?c\b", re.I),                                         # varias temperaturas seguidas = widget del clima
+    re.compile(r"\b(multicine|cine center|cinemark|cine\s+\w+\s+vip)\b|\bs\d{3}\s*$", re.I),                          # cartelera de cines
+    re.compile(r"^\W*[👉➡▶►•|]"),                                                                                   # botón o viñeta
+    re.compile(r"\b(avenida|av\.|calle)\b.*\bn[°º.]\s*\d{2,}", re.I),                                              # dirección postal
+    re.compile(r"\b(aqu[ií] en vivo|en vivo ahora|se[nñ]al en vivo)\b", re.I),
+]
+
+
+def titular_basura(t):
+    """True si el texto no es un titular de noticia (menú, dirección, clima, botón «en vivo», cartelera…)."""
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    if len(t) < 12:
+        return True
+    if any(rx.search(t) for rx in _BASURA):
+        return True
+    p = re.findall(r"[A-Za-zÁÉÍÓÚÑáéíóúñ]+", t)
+    if len(p) <= 4 and re.search(r"\ben vivo\b", t, re.I):                                                          # «La Paz  En vivo»
+        return True
+    if len(p) >= 4 and not t.isupper() and all(w[0].isupper() for w in p if len(w) > 1):                           # «El Sonido De La Vida La Paz»: cada palabra con mayúscula = rótulo, no titular
+        return True
+    return False
+
+
 def revisar(r):
     """r: evento de prensa (dict con titulo, categoria…). Devuelve None si se descarta, o r (posiblemente reclasificado)."""
     t = n(r.get("titulo"))
+    if r.get("titulo") and titular_basura(r.get("titulo")):
+        return None
     if re.match(r"\s*https?://", str(r.get("titulo") or "")):   # un titular que es solo un enlace no dice qué pasó
         return None
     if NO_EVENTO.search(t):

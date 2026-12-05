@@ -547,37 +547,30 @@ def triangular(evs):
     return evs
 
 
-def geo_simplificado(geo, ruta):
-    """Departamentos simplificados (para dibujar mapas SVG en las fichas, sin depender de internet)."""
-    out = []
-    for u in geo["dep"]:
-        s = u["_s"].simplify(0.02, preserve_topology=True)
-        polys = [s] if s.geom_type == "Polygon" else list(s.geoms)
-        anillos = [[[round(x, 3), round(y, 3)] for x, y in p.exterior.coords] for p in polys if not p.is_empty]
-        out.append({"n": u["n"], "r": anillos})
-    json.dump(out, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+GEO_VERSION = "2026-12-topologico-1"       # súbelo para regenerar los límites en el siguiente ciclo
+
+
+def geo_simplificado(geo, ruta, docs=None):
+    """Departamentos simplificados (mapas SVG de las fichas, sin depender de internet): salen de la MISMA topología que el mapa interactivo."""
+    import geo_coherente
+    ft = None
+    try:
+        fc = json.load(open(os.path.join(docs or os.path.dirname(ruta), "geo_dep.geojson"), encoding="utf-8"))
+        ft = fc["features"]
+    except Exception:
+        pass
+    if ft is None:
+        ft = geo_coherente.construir(geo, tol=0.016)[0]
+    json.dump(geo_coherente.anillos_dep(ft), open(ruta, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 def geo_geojson(geo, docs):
-    """GeoJSON simplificado de departamentos y municipios para el mapa interactivo."""
-    from shapely.geometry import mapping
-    def fc(units, tol, props):
-        feats = []
-        for u in units:
-            g = u["_s"].simplify(tol, preserve_topology=True)
-            feats.append({"type": "Feature", "properties": props(u), "geometry": json.loads(json.dumps(mapping(g), separators=(",", ":")))})
-        return {"type": "FeatureCollection", "features": feats}
-    def redondear(o):
-        if isinstance(o, list):
-            return [redondear(x) for x in o]
-        if isinstance(o, float):
-            return round(o, 3)
-        return o
-    for nombre, units, tol, props in (("geo_dep.geojson", geo["dep"], 0.02, lambda u: {"n": u["n"]}), ("geo_mun.geojson", geo["mun"], 0.012, lambda u: {"n": u["n"], "d": u["d"]})):
-        f = fc(units, tol, props)
-        for ft in f["features"]:
-            ft["geometry"]["coordinates"] = redondear(ft["geometry"]["coordinates"])
-        json.dump(f, open(os.path.join(docs, nombre), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    """GeoJSON de departamentos y municipios para el mapa interactivo. Una sola topología: la línea departamental ES una línea municipal
+    (antes cada capa se simplificaba por separado y se montaban una sobre otra)."""
+    import geo_coherente
+    fd, fm = geo_coherente.construir(geo, tol=0.016)
+    for nombre, feats in (("geo_dep.geojson", fd), ("geo_mun.geojson", fm)):
+        json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(docs, nombre), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
 def actualizar(docs, geo=None, retener_dias=400):
@@ -588,9 +581,10 @@ def actualizar(docs, geo=None, retener_dias=400):
             p = Point(lon, lat)
             d = next((u["n"] for u in geo["dep"] if u["_s"].contains(p)), None)
             return d, None
-        geo_simplificado(geo, os.path.join(docs, "geo_dep.json"))
-        if not os.path.exists(os.path.join(docs, "geo_mun.geojson")):
+        if not os.path.exists(os.path.join(docs, "geo_mun.geojson")) or _j(os.path.join(docs, "geo_version.json"), {}).get("v") != GEO_VERSION:
             geo_geojson(geo, docs)
+            json.dump({"v": GEO_VERSION}, open(os.path.join(docs, "geo_version.json"), "w"))
+        geo_simplificado(geo, os.path.join(docs, "geo_dep.json"), docs)
     ruta = os.path.join(docs, "eventos_unificados.json")
     previo = {e["id"]: e for e in _j(ruta, {}).get("eventos", [])}
     try:   # lo ya guardado también se depura (extranjero, no-eventos) y se reclasifica con las reglas vigentes

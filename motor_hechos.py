@@ -39,6 +39,43 @@ def subtipo(tipo, texto):
     return ""
 
 
+def _basura(t):
+    try:
+        import depurar
+        return depurar.titular_basura(t)
+    except Exception:
+        return False
+
+
+def _enlaces(es, n=4):
+    """Notas de prensa del hecho con enlace, un enlace por medio: para que la ficha muestre dónde se informó y para buscar la fotografía del medio."""
+    out, vistos = [], set()
+    for e in sorted(es, key=lambda e: -((e.get("cifras") or {}).get("notas") or 1)):
+        u, med = e.get("url") or "", e.get("fuente") or ""
+        if e.get("origen") == "prensa" and u.startswith("http") and med not in vistos:
+            vistos.add(med); out.append({"m": med, "u": u})
+        if len(out) >= n:
+            break
+    return out
+
+
+def fotos_hechos(docs, hechos, ahora, presupuesto=50, max_hechos=40):
+    """Fotografía principal (og:image) del medio que informa cada hecho reciente; solo se enlaza con su crédito, no se copia. Usa el caché de imagenes.json."""
+    try:
+        import transito
+        cand = [h for h in hechos if h["tu"] > ahora - 5 * DIA and h.get("en")]
+        cand = (cand[:20] + sorted(cand[20:], key=lambda h: -h["tu"]))[:max_hechos]       # los más graves primero; después, los más recientes
+        tmp = [{"enlaces": [{"medio": x["m"], "titulo": "", "url": x["u"]} for x in h["en"][:3]], "_h": h} for h in cand]
+        transito.fotos(docs, tmp, presupuesto, max_hechos)
+        n = 0
+        for t in tmp:
+            if t.get("imagen"):
+                t["_h"]["im"] = t["imagen"]; t["_h"]["imc"] = t.get("imagen_medio") or ""; n += 1
+        return n
+    except Exception:
+        return 0
+
+
 def _titulo(t):
     """Titular legible: sin la institución entre paréntesis de los reportes oficiales ni el nombre del medio al final."""
     return C.limpia_titulo(re.sub(r"\s*\((Ministerio|MSyD)[^)]*\)?\s*$", "", t or ""))
@@ -196,6 +233,10 @@ def construir(eventos, preds, ahora=None, dias=30):
         if e["id"] not in cls or e["ts"] < ahora - dias * DIA * 2:
             continue
         tipo, est, pt, pe = cls[e["id"]]
+        if e.get("origen") == "prensa" and _basura(e.get("titulo")):
+            continue                        # texto de menú, dirección, clima o botón «en vivo»: no es una noticia
+        if e.get("origen") == "prensa" and len(re.findall(r"\w+", e.get("titulo") or "")) <= 4 and not subtipo(tipo, e.get("titulo") or ""):
+            continue                        # rótulo de 4 palabras o menos sin nada que lo identifique como hecho («Concejo de la paz»): no es un titular
         if tipo == "ninguno" or est != "ocurrido" or not _tiene_lugar(e) or (e.get("ts_ult") or e["ts"]) < ahora - dias * DIA:
             continue
         cand.append({"e": e, "tipo": tipo, "pt": pt, "pe": pe})
@@ -216,7 +257,7 @@ def construir(eventos, preds, ahora=None, dias=30):
              "lu": loc.get("lugar") or "", "d": sorted(deps), "la": loc.get("lat"), "lo": loc.get("lon"), "ts": t0, "tu": t1, "n": notas, "m": len(medios), "md": medios[:8],
              "of": bool(rep), "nv": nivel, "nt": base.get("nivel_txt") or "", "fam": cf("familias"), "fal": cf("fallecidos"), "her": cf("heridos"), "dec": any((e.get("cifras") or {}).get("declaratoria") for e in es),
              "p": [round(min(c["pt"] for c in g), 2), round(min(c["pe"] for c in g), 2)], "u": next((e.get("url") for e in es if e.get("url") and e.get("origen") == "prensa"), ""),
-             "fr": (rep[0].get("fuente_citada") if rep else ""), "ids": [e["id"] for e in es][:12], "ia": any(e.get("ia") for e in es)}
+             "fr": (rep[0].get("fuente_citada") if rep else ""), "ids": [e["id"] for e in es][:12], "ia": any(e.get("ia") for e in es), "en": _enlaces(es)}
         h["co"] = _corrobora(tipo, deps, t0, t1, otros)
         h["cf"] = confirmacion(h); h["ic"] = icono(tipo, h["s"])
         h["k"] = hashlib.sha1(f'{tipo}|{C.norm(h["lu"] or (h["d"] or [""])[0])}|{time.strftime("%Y-%m-%d", time.gmtime(t0 / 1000 - 4 * 3600))}'.encode()).hexdigest()[:10]
@@ -264,6 +305,11 @@ def generar(docs, ahora=None, log=print):
     except Exception as e:
         ia = " · agente IA: " + type(e).__name__
     hechos = construir(ev, preds, ahora)
+    try:
+        nf = fotos_hechos(docs, hechos, ahora)
+        ia += f" · {nf} hechos con fotografía del medio"
+    except Exception:
+        pass
     est = _j(os.path.join(docs, "ml_estado.json"), {})
     meta = {"generado": ahora, "version_modelo": C.VERSION, "entrenamiento": modelo.n, "calidad": {k: est.get(k) for k in ("generado", "n_revisados", "tipo", "estado") if est.get(k) is not None}}
     json.dump({"generado": ahora, "modelo": meta, "hechos": hechos, "revisar": revisar(ev, preds, ahora)}, open(os.path.join(docs, "hechos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

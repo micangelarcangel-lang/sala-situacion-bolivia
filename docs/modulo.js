@@ -38,13 +38,16 @@
     return HD.hechos.map(function (h) {
       return {id: h.id, titulo: h.ti, ts: h.ts, ts_ult: h.tu, ultima_nota: h.tu, categoria: h.t, tipo: SUBM[h.s] || undefined, departamentos: h.d || [], lugar: h.lu, lat: h.la, lon: h.lo, url: h.u,
         cifras: {fallecidos: h.fal || 0, heridos: h.her || 0, familias: h.fam || 0, notas: h.n || 1}, medios: h.md || [], fuente: (h.md || [])[0] || "", origen: "prensa", oficial: !!h.of, nivel: h.nv, nivel_txt: h.nt,
-        confianza: {nivel: CFN[h.cf] || "Baja"}, cf: h.cf, co: h.co || [], pr: h.pr};
+        confianza: {nivel: CFN[h.cf] || "Baja"}, cf: h.cf, co: h.co || [], pr: h.pr, imagen: h.im || "", imagen_medio: h.imc || "", enlaces: h.en || []};
     });
   }
   function evs(f) { return evBase().filter(function (e) { return e.categoria === T && f(e); }); }
   function card(t, cap, id, cls, extra) { return '<div class="card"><h2>' + t + '</h2>' + (cap ? '<div class="cap">' + cap + '</div>' : '') + (extra || '') + '<div class="ch ' + (cls || "s") + '" id="' + id + '"></div></div>'; }
   function lista(arr, max) {
-    return arr.slice(0, max || 12).map(function (e) { return '<a class="alert" href="evento.html?id=' + encodeURIComponent(e.id) + '" style="--c:' + (e.nivel != null ? COLN[Math.min(3, e.nivel)] : COL) + ';color:inherit;text-decoration:none"><div style="flex:1"><div class="t">' + S.esc(e.titulo) + '</div><div class="m">' + S.fecha(e.ts) + ' · ' + S.esc(e.lugar || (e.departamentos || []).join(", ") || "Bolivia") + ' · ' + S.esc(S.ORIGEN[e.origen] || e.origen) + '</div></div>' + X.confBadge(e) + '</a>'; }).join("") || '<p class="nota">Sin registros en este período.</p>';
+    return arr.slice(0, max || 12).map(function (e) {
+      var im = e.imagen ? '<img class="alth" loading="lazy" referrerpolicy="no-referrer" src="' + S.esc(e.imagen) + '" alt="" onerror="this.remove()">' : '', nm = (e.medios || []).length;
+      return '<a class="alert" href="evento.html?id=' + encodeURIComponent(e.id) + '" style="--c:' + (e.nivel != null ? COLN[Math.min(3, e.nivel)] : COL) + ';color:inherit;text-decoration:none">' + im + '<div style="flex:1;min-width:0"><div class="t">' + S.esc(e.titulo) + '</div><div class="m">' + S.fecha(act(e)) + ' · ' + S.esc(e.lugar || (e.departamentos || []).join(", ") || "Bolivia") + ' · ' + (nm > 1 ? nm + " medios" : S.esc(S.ORIGEN[e.origen] || e.origen)) + '</div></div>' + X.confBadge(e) + '</a>';
+    }).join("") || '<p class="nota">Sin hechos en este período.</p>';
   }
   function avisosSen() { return (((D.senamhi_alertas || {}).alertas) || []).map(function (a) { a._t = a.tipo || (/HIDROL/i.test(a.titulo || "") ? "hidrológica" : "meteorológica"); a._n = nivN(a.nivel); a._v = (a.fin || "9999") >= HOY; return a; }); }
   /* un solo control plegable para todas las capas y herramientas: el mapa queda despejado */
@@ -298,7 +301,7 @@
   function filtrosPrensa(ORIG, L, L30, SUB) {
     var deps = {}; ORIG.forEach(function (e) { (e.departamentos || []).forEach(function (d) { deps[d] = 1; }); });
     return {ctl: [].concat(D.hx ? [] : [{id: "per", l: "Pertinencia", o: [["h", "Solo hechos concretos"], ["", "Todas las notas"]]}], [{id: "sub", l: "Tipo de hecho", o: [["", "Todos"]].concat(SUB.map(function (x) { return [x[0], x[0]]; }))}, {id: "dep", l: "Departamento", o: [["", "Todos"]].concat(Object.keys(deps).sort().map(function (d) { return [d, d]; }))}, {id: "cf", l: "Confianza", o: [["", "Todas"], ["m", "Confirmado o probable"], ["b", "Sin corroborar (1 medio)"]]}, {id: "vi", l: "Víctimas", o: [["", "Todos"], ["v", "Con víctimas"], ["f", "Con fallecidos"]]}]),
-      lista: function () { return lista(L, 10); },
+      lista: function () { return lista(L30.slice().sort(function (a, b) { return act(b) - act(a); }), 10); },
       aplica: function (v) {
         var base = ORIG.filter(function (e) { return v.per ? esHecho(e) : true; }), now = Date.now();
         var f = base.filter(function (e) { var c = e.cifras || {}, n = e.confianza ? e.confianza.nivel : "Baja"; return (!v.sub || subtipo(e) === v.sub) && (!v.dep || (e.departamentos || []).indexOf(v.dep) >= 0) && (!v.cf || (v.cf === "m" ? n !== "Baja" : n === "Baja")) && (!v.vi || (v.vi === "f" ? (c.fallecidos || 0) > 0 : ((c.fallecidos || 0) + (c.heridos || 0)) > 0)); });
@@ -656,9 +659,22 @@
         }}],
       map: {t: "Mapa de hechos", c: "Punto = hecho con ubicación (color = confianza).", f: function (m) { m.addSource("e", {type: "geojson", data: {type: "FeatureCollection", features: L30.filter(function (e) { return e.lat != null; }).map(function (e) { return {type: "Feature", properties: {t: e.titulo, c: e.confianza ? e.confianza.nivel : "Baja", id: e.id}, geometry: {type: "Point", coordinates: [e.lon, e.lat]}}; })}}); capaMun(m, "me", L30.filter(function (e) { return e.lat != null; }).map(function (e) { return [e.lon, e.lat, 1]; }), "#ef6c00", null); ctrl(m, [{id: "mm", label: "Hechos por municipio (30 d)", layers: ["mef", "mel"]}, {id: "pp", label: "Hechos (puntos)", layers: ["e"]}]);
       m.addLayer({id: "e", type: "circle", source: "e", paint: {"circle-radius": 8, "circle-color": ["match", ["get", "c"], "Alta", "#2e9e5b", "Media", "#f5b700", "#8896ab"], "circle-stroke-color": "#fff", "circle-stroke-width": 1.5}}); m.pop("e", function (p) { return "<b>" + S.esc(p.t) + "</b>Confianza " + p.c.toLowerCase() + "<br><a href='evento.html?id=" + encodeURIComponent(p.id) + "'>Abrir ficha →</a>"; }); }},
-      vig: {t: "Hechos recientes", h: '<div id="aLista">' + lista(L, 10) + '</div>' + (T === "antropogénica" ? '<a class="btn p" style="margin-top:10px" href="index.html#tra">' + X.ic("heart") + 'Ir a Salud humana: accidentes con víctimas</a>' : '')},
+      vig: {t: "Hechos recientes (" + PL + ")", h: '<div id="aLista">' + lista(L30.slice().sort(function (a, b) { return act(b) - act(a); }), 10) + '</div>' + (T === "antropogénica" ? '<a class="btn p" style="margin-top:10px" href="index.html#tra">' + X.ic("heart") + 'Ir a Salud humana: accidentes con víctimas</a>' : '')},
+      extra: galeria(L30),
       reg: L
     };
+  }
+  /* fotografías y notas de los medios que informaron cada hecho (se enlaza la imagen original con crédito; no se copia) */
+  function fotoCardH(h) {
+    var en = (h.enlaces || []).map(function (x) { return '<a href="' + S.esc(S.urlOk(x.u)) + '" target="_blank" rel="noopener">' + S.esc(x.m) + '</a>'; }).join(" · ");
+    return '<div class="fcard"><a href="evento.html?id=' + encodeURIComponent(h.id) + '" style="color:inherit;text-decoration:none;display:block">' + (h.imagen ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + S.esc(h.imagen) + '" alt="" onerror="this.style.display=\'none\'">' : '<div class="nofoto">' + X.ic("pulse") + '</div>') +
+      '<div class="fb"><div class="t">' + S.esc(h.titulo) + '</div><div class="m">' + S.fecha(act(h)) + ' · ' + S.esc(h.lugar || (h.departamentos || []).join(", ") || "Bolivia") + '</div>' + (h.imagen ? '<div class="cred">Foto: ' + S.esc(h.imagen_medio || "medio de prensa") + '</div>' : '') + '</div></a>' + (en ? '<div class="fl">Informan: ' + en + '</div>' : '') + '</div>';
+  }
+  function galeria(L30) {
+    var rec = L30.slice().sort(function (a, b) { return act(b) - act(a); }), con = rec.filter(function (h) { return h.imagen; }), sin = rec.filter(function (h) { return !h.imagen; }), g = con.slice(0, 9);
+    if (g.length < 6) g = g.concat(sin.slice(0, 6 - g.length));
+    if (!g.length) return '';
+    return '<div class="secb" id="s-act" style="--c:' + COL + '">Fotografías y notas de los medios</div><div class="cap" style="margin:-4px 0 10px">Se enlaza la imagen original del medio, con crédito; el sistema no la copia. Cada hecho indica los medios que lo informaron. Si el medio no publica foto, se muestra un recuadro.</div><div class="fgrid">' + g.map(fotoCardH).join("") + '</div>';
   }
 
   function bSalud() {

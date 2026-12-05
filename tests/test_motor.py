@@ -131,3 +131,22 @@ class Gentilicios(unittest.TestCase):
         self.assertEqual(f("Mazamorra afecta a comunidades del valle paceño"), ["La Paz"])
         self.assertEqual(f("Riada en el valle paceño deja familias afectadas"), ["La Paz"])
         self.assertEqual(f("Bolívar vence al paceño en el clásico"), [])
+
+
+class TitularesBasura(unittest.TestCase):
+    """Textos de menús de portales que se colaban como «hechos» antropogénicos (direcciones, clima, «en vivo», carteleras)."""
+    def test_basura_y_noticias(self):
+        import depurar
+        for t in ["&nbsp; Dirección:  Oficina Central La Paz Avenida José Carrasco N° 1391 (Miraflores)", "20ºC Santa Cruz de la Sierra    8ºC La Paz    16ºC Cochabamba",
+                  "La Paz         En vivo   Aquí en VIVO", "El Sonido De La Vida La Paz", "Cine center vip la paz s301", "👉 | La agrupación compartió el lugar y los horarios"]:
+            self.assertTrue(depurar.titular_basura(t), t)
+        for t in ["TRANSPORTISTAS MANTIENEN BLOQUEADA LA RUTA A BENI POR CUARTO DÍA", "Bloquean la ruta Santa Cruz", "Motociclista muere arrastrado por un camión en Santa Cruz",
+                  "Camión cae a barranco en Yungas y deja dos heridos"]:
+            self.assertFalse(depurar.titular_basura(t), t)
+        self.assertIsNone(depurar.revisar({"titulo": "Reportan incendio en un edificio en el Viejo San Juan", "categoria": "antropogénica"}))
+
+    def test_enlaces_un_medio_cada_uno(self):
+        import motor_hechos as M
+        es = [{"origen": "prensa", "fuente": "Unitel", "url": "https://u/1", "cifras": {"notas": 3}}, {"origen": "prensa", "fuente": "Unitel", "url": "https://u/2"},
+              {"origen": "prensa", "fuente": "El Deber", "url": "https://d/1"}, {"origen": "reporte", "fuente": "SENAMHI", "url": "https://s/1"}]
+        self.assertEqual([x["m"] for x in M._enlaces(es)], ["Unitel", "El Deber"])

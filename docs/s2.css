@@ -342,3 +342,7 @@ svg.mapaz{max-height:620px;width:100%;height:auto}
 .hdr .ghost{padding:0 7px;gap:5px;font-size:12px}
 @media(max-width:1900px){.hdr .sub{display:none}}
 @media(max-width:1380px) and (min-width:1101px){.hdr .live{display:none}.hdr h1{font-size:17px}}
+/* miniatura del medio en las listas de hechos y enlaces de medios en las tarjetas de fotografía */
+.alert .alth{width:84px;height:60px;object-fit:cover;border-radius:8px;flex:none;background:var(--soft);align-self:center}
+.fcard .fl{padding:0 12px 10px;font-size:11.5px;color:var(--mut);line-height:1.5}.fcard .fl a{color:var(--brand2);text-decoration:none;font-weight:600}.fcard .fl a:hover{text-decoration:underline}
+.fcard .nofoto{height:76px!important}

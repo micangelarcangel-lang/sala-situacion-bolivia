@@ -298,6 +298,15 @@ def captar_redes(nombre, base, horas):
     return nombre, notas, redes, est
 
 
+def _noticia(t):
+    """False si el texto es de menú, dirección, clima, botón «en vivo» o cartelera (no un titular)."""
+    try:
+        import depurar
+        return not depurar.titular_basura(t)
+    except Exception:
+        return True
+
+
 def captar_portal(nombre, base, horas, tope=90):
     """Combina TODOS los métodos que respondan (un RSS trae solo ~10 notas; el sitemap y Bing traen más) y quita repetidas."""
     t0 = time.time()
@@ -310,7 +319,7 @@ def captar_portal(nombre, base, horas, tope=90):
         except Exception as e:
             L, met = [], ""
             errores.append(type(e).__name__)
-        L = [r for r in L if r[1] and r[0] and (r[2] == 0 or r[2] >= lim)]
+        L = [r for r in L if r[1] and r[0] and _noticia(r[0]) and (r[2] == 0 or r[2] >= lim)]
         if L:
             usados.append(met)
             for r in L:
@@ -356,7 +365,7 @@ def _navegador(portales, horas, tope_s=150):
                             pass
                         for t, h in pg.eval_on_selector_all("a", "els => els.map(e => [(e.innerText||e.getAttribute('aria-label')||e.title||'').trim(), e.href])"):
                             t = re.sub(r"\s+", " ", t)
-                            if len(t) >= 35 and " " in t and h.startswith("http"):
+                            if len(t) >= 35 and " " in t and h.startswith("http") and _noticia(t):
                                 L.append((t, h, 0))
                         pg.close()
                     except Exception:
