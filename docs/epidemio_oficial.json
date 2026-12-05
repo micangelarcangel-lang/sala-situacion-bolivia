@@ -442,7 +442,7 @@
   "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
   "https://www.paho.org/es/documentos/actualizacion-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4"
  ],
- "actualizado": "2026-12-05T09:19:50.107475Z",
+ "actualizado": "2026-12-05T12:35:12.009926Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
@@ -450,7 +450,7 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796462117632,
+   "ultima": 1796473840768,
    "segundos": 1.2,
    "fallos": 0
   },
@@ -460,8 +460,8 @@
    "metodo": "rss",
    "leidos": 2,
    "error": "",
-   "ultima": 1796462117632,
-   "segundos": 0.8,
+   "ultima": 1796473840768,
+   "segundos": 0.7,
    "fallos": 0
   },
   "sedes-scz": {
@@ -470,9 +470,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796462117633,
-   "segundos": 0.8,
-   "fallos": 15
+   "ultima": 1796473840769,
+   "segundos": 0.9,
+   "fallos": 16
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz",
@@ -480,8 +480,8 @@
    "metodo": "rss descubierto",
    "leidos": 8,
    "error": "",
-   "ultima": 1796462117633,
-   "segundos": 5.1,
+   "ultima": 1796473840769,
+   "segundos": 6.0,
    "fallos": 0
   },
   "sedes-cbba": {
@@ -490,8 +490,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796462117637,
-   "segundos": 1.1,
+   "ultima": 1796473840769,
+   "segundos": 1.8,
    "fallos": 0
   },
   "sedes-tja": {
@@ -500,9 +500,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796462118392,
-   "segundos": 4.7,
-   "fallos": 15
+   "ultima": 1796473841515,
+   "segundos": 2.5,
+   "fallos": 16
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -510,9 +510,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796462118439,
-   "segundos": 0.6,
-   "fallos": 15
+   "ultima": 1796473841656,
+   "segundos": 0.5,
+   "fallos": 16
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -520,9 +520,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796462118697,
+   "ultima": 1796473841965,
    "segundos": 0.2,
-   "fallos": 15
+   "fallos": 16
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
@@ -530,7 +530,7 @@
    "metodo": "enlaces de la página",
    "leidos": 7,
    "error": "",
-   "ultima": 1796462118833,
+   "ultima": 1796473842155,
    "segundos": 0.0,
    "fallos": 0
   },
@@ -540,7 +540,7 @@
    "metodo": "enlaces de la página",
    "leidos": 17,
    "error": "",
-   "ultima": 1796462118847,
+   "ultima": 1796473842182,
    "segundos": 0.0,
    "fallos": 0
   },
@@ -550,8 +550,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796462118873,
-   "segundos": 0.4,
+   "ultima": 1796473842190,
+   "segundos": 0.6,
    "fallos": 0
   },
   "cdc-han": {
@@ -560,9 +560,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796462118887,
+   "ultima": 1796473842211,
    "segundos": 0.1,
-   "fallos": 15
+   "fallos": 16
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -570,7 +570,7 @@
    "metodo": "rss",
    "leidos": 10,
    "error": "",
-   "ultima": 1796462119003,
+   "ultima": 1796473842282,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -580,8 +580,8 @@
    "metodo": "rss",
    "leidos": 7,
    "error": "",
-   "ultima": 1796462119023,
-   "segundos": 0.5,
+   "ultima": 1796473842349,
+   "segundos": 0.4,
    "fallos": 0
   },
   "promed": {
@@ -590,9 +590,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
-   "ultima": 1796462119134,
-   "segundos": 1.6,
-   "fallos": 15
+   "ultima": 1796473842526,
+   "segundos": 1.0,
+   "fallos": 16
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -600,9 +600,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · página: HTTP 404",
-   "ultima": 1796462119223,
+   "ultima": 1796473842749,
    "segundos": 0.3,
-   "fallos": 15
+   "fallos": 16
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -610,9 +610,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 404",
-   "ultima": 1796462119475,
-   "segundos": 3.5,
-   "fallos": 15
+   "ultima": 1796473842751,
+   "segundos": 2.9,
+   "fallos": 16
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
@@ -620,8 +620,8 @@
    "metodo": "enlaces de la página",
    "leidos": 2,
    "error": "",
-   "ultima": 1796462119490,
-   "segundos": 1.6,
+   "ultima": 1796473843086,
+   "segundos": 1.5,
    "fallos": 0
   },
   "per-cdc": {
@@ -630,9 +630,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796462120728,
-   "segundos": 2.3,
-   "fallos": 15
+   "ultima": 1796473843488,
+   "segundos": 2.1,
+   "fallos": 16
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -640,8 +640,8 @@
    "metodo": "rss descubierto",
    "leidos": 4,
    "error": "",
-   "ultima": 1796462121078,
-   "segundos": 3.6,
+   "ultima": 1796473844036,
+   "segundos": 4.6,
    "fallos": 0
   },
   "chl-epi": {
@@ -650,9 +650,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796462122704,
+   "ultima": 1796473844580,
    "segundos": 0.2,
-   "fallos": 15
+   "fallos": 16
   },
   "snis-ve": {
    "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
@@ -660,9 +660,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error timed out>",
-   "ultima": 1796462117633,
-   "segundos": 272.5,
-   "fallos": 13
+   "ultima": 1796473840768,
+   "segundos": 271.2,
+   "fallos": 14
   }
  },
  "documentos": [
