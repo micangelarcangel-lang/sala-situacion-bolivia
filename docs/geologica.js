@@ -394,7 +394,7 @@ var GEO = (function () {
       (T.D.geoDep.features || []).forEach(function (f) { DEPC[f.properties.n] = A.cenPoly(f.geometry); });
       LUGAR.init(T, $("lgBox"), LG, function () { sel = null; dibuja(); LUGAR.ajusta(map, T, LG); }); $("gP").onchange = function () { st.p = +this.value; dibuja(); }; $("gM").onchange = function () { st.m = +this.value; dibuja(); };
       [].forEach.call(document.querySelectorAll(".xtabs button"), function (b) { b.onclick = function () { [].forEach.call(document.querySelectorAll(".xtabs button"), function (z) { z.classList.toggle("on", z === b); $(z.dataset.s).style.display = z === b ? "" : "none"; }); }; });
-      crearMapa(); PN = MAPAZ.panelCapas($("gCapas"), GRUPOS, alPanel, {}); dibuja();
+      crearMapa(); PN = MAPAZ.panelCapas($("gCapas"), GRUPOS, alPanel, {mapa: function () { return map; }}); dibuja();
     }).catch(function (err) {
       var app = document.getElementById("app");
       if (window.S2 && S2.header) { try { S2.header("modulo.html"); } catch (e) {} }

@@ -352,7 +352,19 @@ var MAPAZ = (function () {
   /* id: calles (vectorial) · osm · calles2 · topo · sat · none */
   function baseVis(map, id) {
     BK.forEach(function (k) { map.setLayoutProperty("b-" + k, "visibility", k === id || (!VEC && id === "calles" && k === "osm") ? "visible" : "none"); });
-    if (VEC) { VIDS.forEach(function (l) { if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", id === "calles" ? "visible" : "none"); }); if (map._viasTem && id === "calles") viasBase(map, true); }
+    if (VEC) { VIDS.forEach(function (l) { if (map.getLayer(l)) map.setLayoutProperty(l, "visibility", id === "calles" ? "visible" : "none"); }); map._bvNo = id !== "calles"; if (id === "calles") bvAplica(map); }
+  }
+  /* ríos y carreteras de la base vectorial: el usuario los activa o apaga desde «Capas» (como los límites). El módulo que dibuja sus propios ríos/vías
+     (viasBase/riosBase) sigue pudiendo reemplazarlos; la base solo se ve si el mapa base es «calles». */
+  var BVU = {};
+  var BVG = {"bv-rios": ["rio", "arroyo", "t-rio", "t-arroyo"], "bv-vias": ["via-min", "via-sec-c", "via-sec", "via-pri-c", "via-pri", "via-aut-c", "via-aut", "riel-c", "riel", "sendero", "t-via", "t-via-menor"]};
+  function bvAplica(map) {
+    if (!VEC || !map || !map.getLayer) return; var u = BVU;
+    Object.keys(BVG).forEach(function (k) { BVG[k].forEach(function (i) {
+      var id = BASEVEC.pre + i; if (!map.getLayer(id)) return;
+      var tem = k === "bv-vias" && map._viasTem && /^via-(sec|pri|aut)/.test(i);
+      map.setLayoutProperty(id, "visibility", !map._bvNo && u[k] !== false && !tem ? "visible" : "none");
+    }); });
   }
   /* botones de mapa base + aviso + respaldo en cadena (vectorial → OpenStreetMap → Esri → relieve); o = {av: id del aviso, tool: selector de la barra, msg: qué se muestra igual} */
   function baseControl(map, o) {
@@ -393,12 +405,13 @@ var MAPAZ = (function () {
     map._leyL = ctl; map.addControl(ctl, "top-right");
   }
   /* o: {id, av, tool, bajo(map), alto(map), listo(map), refInfra} */
+  var MAPAZ_ULT = null;
   function crear(o) {
     var osc = document.documentElement.getAttribute("data-theme") === "dark", av = document.getElementById(o.av), tool = o.tool;
     var map = new maplibregl.Map({container: o.id, style: estiloBase(osc), bounds: [[-70.2, -23.2], [-56.8, -8.8]], fitBoundsOptions: {padding: 10}, attributionControl: {compact: true}});
     map.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right"); map.addControl(new maplibregl.ScaleControl({unit: "metric"}), "bottom-right");
     var pop = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 10, maxWidth: "300px"}); map._pop = pop;
-    map._bc = baseControl(map, {av: o.av, tool: tool}); map._ref = o.refInfra;
+    map._bc = baseControl(map, {av: o.av, tool: tool}); map._ref = o.refInfra; MAPAZ_ULT = map;
     var arrancado = false;
     function arranca() {
       if (arrancado) return; arrancado = true;
@@ -480,6 +493,13 @@ var MAPAZ = (function () {
      cb(id, activo) se llama al cambiar; devuelve {get, set, vista, abre}. */
   function panelCapas(host, grupos, cb, o) {
     o = o || {}; var E = {}, vista = o.vista || null, ab = o.abierto != null ? o.abierto : (window.innerWidth > 760), SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5" opacity=".55"/></svg>';
+    if (VEC && !grupos._bv) {                                           /* ríos y carreteras opcionales en todos los módulos, junto a departamentos y municipios */
+      grupos._bv = 1; var base = grupos.filter(function (g) { return /^Base/.test(g.t); })[0];
+      var bvi = [{id: "bv-rios", t: "Ríos y arroyos (mapa base)", on: true, sw: "#38c8ff", h: "Red hídrica del mapa base (OpenStreetMap)"}, {id: "bv-vias", t: "Carreteras y ferrocarril (mapa base)", on: true, sw: "#8b95a7", h: "Red vial del mapa base (OpenStreetMap)"}];
+      var propios = grupos.some(function (g) { return g.items.some(function (i) { return i.id === "rio"; }); });      /* el módulo ya ofrece su propia red de ríos: no se repite el botón */
+      if (propios) bvi = bvi.filter(function (i) { return i.id !== "bv-rios"; });
+      if (base) base.items = base.items.concat(bvi); else grupos.unshift({t: "Mapa base", items: bvi});
+    }
     grupos.forEach(function (g) { g.items.forEach(function (i) { E[i.id] = !!i.on; }); });
     function ok(i) { return !i.v || ("|" + i.v + "|").indexOf("|" + vista + "|") >= 0; }
     function pinta() {
@@ -488,7 +508,7 @@ var MAPAZ = (function () {
         grupos.map(function (g) { var it = g.items.filter(ok); return it.length ? '<div class="mzc-g"><div class="mzc-t">' + g.t + '</div>' + it.map(function (i) { return '<label class="mzc-i" title="' + esc(i.h || i.t) + '"><input type="checkbox" data-c="' + i.id + '"' + (E[i.id] ? " checked" : "") + '><span class="mzc-s" style="--sw:' + (i.sw || "#5fd0ff") + '"></span><span>' + i.t + '</span></label>'; }).join("") + '</div>' : ""; }).join("") + '</div>';
       var mp = o.mapa && o.mapa(); if (mp) mp._padL = ab && window.innerWidth > 900 ? host.offsetWidth + 14 : 0;
       host.querySelector(".mzc-h").onclick = function () { ab = !ab; pinta(); };
-      [].forEach.call(host.querySelectorAll("input[data-c]"), function (x) { x.onchange = function () { E[x.dataset.c] = x.checked; pinta(); cb(x.dataset.c, x.checked); }; });
+      [].forEach.call(host.querySelectorAll("input[data-c]"), function (x) { x.onchange = function () { E[x.dataset.c] = x.checked; pinta(); if (BVG[x.dataset.c]) vis((o.mapa && o.mapa()) || MAPAZ_ULT, x.dataset.c, x.checked); cb(x.dataset.c, x.checked); }; });
     }
     pinta();
     return {get: function (id) { return !!E[id] && (function () { var r = false; grupos.forEach(function (g) { g.items.forEach(function (i) { if (i.id === id && ok(i)) r = true; }); }); return r; })(); }, raw: function (id) { return !!E[id]; },
@@ -501,12 +521,12 @@ var MAPAZ = (function () {
     if (map.getLayer(BASEVEC.pre + "arroyo")) map.setPaintProperty(BASEVEC.pre + "arroyo", "line-opacity", o.arroyo);
   }
   function viasBase(map, tematicas) {
-    if (!VEC) return; map._viasTem = !!tematicas;
-    ["via-sec-c", "via-sec", "via-pri-c", "via-pri", "via-aut-c", "via-aut"].forEach(function (i) { if (map.getLayer(BASEVEC.pre + i)) map.setLayoutProperty(BASEVEC.pre + i, "visibility", tematicas ? "none" : "visible"); });
+    if (!VEC) return; map._viasTem = !!tematicas; bvAplica(map);
   }
   function vis(map, id, on) {
     if (!map) return;
     if (id === "vc-l") viasBase(map, on);
+    if (BVG[id]) { BVU[id] = !!on; bvAplica(map); return; }
     if (id === "inf-s" || id === "inf-e") { var q = id === "inf-s" ? "s" : "e"; map._infOn = map._infOn || {s: true, e: true}; if (map._infOn[q] !== !!on) { map._infOn[q] = !!on; infRefresca(map); } return; }
     if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
     if (id === "ex-f") { map._pobOn = !!on; if (map.getLayer("pg-f")) map.setLayoutProperty("pg-f", "visibility", on ? "visible" : "none"); }
@@ -520,5 +540,5 @@ var MAPAZ = (function () {
     infData(map, E ? E.C.map(infoFeat) : []);
     pintaMalla(map, E);
   }
-  return {iniciar: iniciar, crear: crear, iconos: iconos, ico: ico, ICO: ICO, pinta: pinta, estiloBase: estiloBase, limites: limites, leyendaLineas: leyendaLineas, riosBase: riosBase, viasBase: viasBase, legInfra: legInfra, notaAvisos: notaAvisos, INFL: INFL, nivelSalud: nivelSalud, NVN: NVN, baseVis: baseVis, baseControl: baseControl, capasInfra: capasInfra, infData: infData, infoFeat: infoFeat, radioEscala: radioEscala, SIG: SIG, ALIAS: ALIAS, expo: expo, malla: malla, mallaMun: mallaMun, hayMalla: hayMalla, capaMalla: capaMalla, pintaMalla: pintaMalla, leyendaPob: leyendaPob, notaPob: notaPob, principales: principales, habX: habX, cabHab: cabHab, cerca: cerca, primero: primero, tablaAn: tablaAn, legendaInfra: legendaInfra, selec: selec, vis: vis, hav: hav, circulo: circulo, fc: fc, cen: cen, fmtP: fmtP, fmt: fmt, esc: esc, pron: pron, PRON: PRON, panelCapas: panelCapas, infTodos: infTodos, MG: function () { return MG; }, CAPS: CAPS, nombrePunto: nombrePunto};
+  return {iniciar: iniciar, crear: crear, iconos: iconos, ico: ico, ICO: ICO, pinta: pinta, estiloBase: estiloBase, limites: limites, bvAplica: bvAplica, leyendaLineas: leyendaLineas, riosBase: riosBase, viasBase: viasBase, legInfra: legInfra, notaAvisos: notaAvisos, INFL: INFL, nivelSalud: nivelSalud, NVN: NVN, baseVis: baseVis, baseControl: baseControl, capasInfra: capasInfra, infData: infData, infoFeat: infoFeat, radioEscala: radioEscala, SIG: SIG, ALIAS: ALIAS, expo: expo, malla: malla, mallaMun: mallaMun, hayMalla: hayMalla, capaMalla: capaMalla, pintaMalla: pintaMalla, leyendaPob: leyendaPob, notaPob: notaPob, principales: principales, habX: habX, cabHab: cabHab, cerca: cerca, primero: primero, tablaAn: tablaAn, legendaInfra: legendaInfra, selec: selec, vis: vis, hav: hav, circulo: circulo, fc: fc, cen: cen, fmtP: fmtP, fmt: fmt, esc: esc, pron: pron, PRON: PRON, panelCapas: panelCapas, infTodos: infTodos, MG: function () { return MG; }, CAPS: CAPS, nombrePunto: nombrePunto};
 })();

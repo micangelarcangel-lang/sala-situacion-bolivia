@@ -69,13 +69,15 @@
     if (VEC) { srcs.ofm = BASEVEC.fuente; BASEVEC.capas(osc).forEach(function (l) { if (l.type === "background") return; l.layout = l.layout || {}; l.layout.visibility = calles ? "visible" : "none"; caps.push(l); }); caps[1].layout = {visibility: calles ? "none" : "visible"}; }
     var m = new maplibregl.Map({container: id, style: {version: 8, glyphs: VEC ? BASEVEC.glyphs : undefined, sources: srcs, layers: caps}, bounds: [[-69.9, -23.1], [-57.2, -9.4]], fitBoundsOptions: {padding: 8}, attributionControl: {compact: true}});
     m.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right");
-    m.on("load", function () {
+    /* arranca con el estilo cargado (no espera las teselas del mapa base: si el servidor de mapas falla, los límites y capas del módulo se dibujan igual) */
+    (function (go) { var u = 0, f = function () { if (!u) { u = 1; go(); } }; m.on("load", f); m.once("style.load", f); })(function () {
       m.addSource("dep", {type: "geojson", data: D.geoDep || {type: "FeatureCollection", features: []}});
       m.addSource("mun", {type: "geojson", data: D.geoMun || {type: "FeatureCollection", features: []}});
       fn(m);
-      /* departamento = guion-punto; municipio = punteado fino (desde zoom 6,5): nada más en el mapa va con trazo discontinuo */
-      m.addLayer({id: "dep-line", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": sat ? "#ffffff" : osc ? "#efeaff" : "#1d1440", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1, 7, 1.5, 11, 2.1], "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}});
-      m.addLayer({id: "m-l", type: "line", source: "mun", minzoom: 6.5, paint: {"line-color": sat ? "#ffffff" : osc ? "#c4b8f0" : "#3b2d6b", "line-width": ["interpolate", ["linear"], ["zoom"], 6.5, .8, 11, 1.3], "line-opacity": ["interpolate", ["linear"], ["zoom"], 6.5, .4, 9, .8], "line-dasharray": [1, 1.9]}}, "dep-line");
+      /* límites con la jerarquía común del sistema (ver base_vec.js): departamento = sólida media, municipio = sólida fina; ambos desde el zoom inicial */
+      var KL = VEC ? BASEVEC.colores(osc) : {limDep: osc ? "#efeaff" : "#1d1440", limMun: osc ? "#c4b8f0" : "#3b2d6b"}, zz = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; };
+      m.addLayer({id: "dep-line", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": sat ? "#ffffff" : KL.limDep, "line-width": zz(1.3, 1.9, 2.6), "line-opacity": 1}});
+      m.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": sat ? "#ffffff" : KL.limMun, "line-width": zz(.55, .8, 1.2), "line-opacity": zz(.5, .75, .9)}}, "dep-line");
       try { m.addLayer({id: "mun-hit", type: "fill", source: "mun", paint: {"fill-color": "#000", "fill-opacity": 0}}); var hp = new maplibregl.Popup({closeButton: false, closeOnClick: false, className: "hovpop", offset: 6}); m.on("mousemove", "mun-hit", function (e) { var q = e.features[0].properties; hp.setLngLat(e.lngLat).setHTML("<b>" + S.esc(q.n) + "</b> · " + S.esc(q.d)).addTo(m); }); m.on("mouseleave", "mun-hit", function () { hp.remove(); }); } catch (x) { console.error("hover", x); }
       try { herramientas(m, id); } catch (x) { console.error("herramientas", x); }
       try { dock(m); } catch (x) { console.error("dock", x); }
@@ -108,6 +110,16 @@
       if (typeof BASEVEC !== "undefined") { m.getStyle().layers.forEach(function (l) { if (l.id.indexOf(BASEVEC.pre) === 0) m.setLayoutProperty(l.id, "visibility", vec ? "visible" : "none"); }); m.setLayoutProperty("base", "visibility", vec ? "none" : "visible"); }
       var cd = sat ? "#ffffff" : osc ? "#efeaff" : "#1d1440", cm = sat ? "#ffffff" : osc ? "#c4b8f0" : "#3b2d6b";
       if (m.getLayer("dep-line")) m.setPaintProperty("dep-line", "line-color", cd); if (m.getLayer("m-l")) m.setPaintProperty("m-l", "line-color", cm);
+      capasRef(); [].forEach.call(cont.querySelectorAll("input[data-l=rio],input[data-l=via]"), function (x) { x.disabled = !vec; x.parentNode.title = vec ? "" : "Disponible con el mapa base «Calles, ríos y caminos»"; });
+    }
+    /* capas de referencia opcionales (departamentos, municipios, ríos y carreteras); el estado lo guarda la propia casilla */
+    var GR = {rio: ["rio", "arroyo", "t-rio", "t-arroyo"], via: ["via-min", "via-sec-c", "via-sec", "via-pri-c", "via-pri", "via-aut-c", "via-aut", "riel-c", "riel", "sendero", "t-via", "t-via-menor"]};
+    function capasRef() {
+      var q = function (k) { var x = cont.querySelector("input[data-l=" + k + "]"); return !x || x.checked; }, vec = typeof BASEVEC !== "undefined" && cur === "calles";
+      if (m.getLayer("dep-line")) m.setLayoutProperty("dep-line", "visibility", q("dep") ? "visible" : "none");
+      if (m.getLayer("m-l")) m.setLayoutProperty("m-l", "visibility", q("mun") ? "visible" : "none");
+      if (typeof BASEVEC === "undefined") return;
+      ["rio", "via"].forEach(function (k) { GR[k].forEach(function (i) { var id = BASEVEC.pre + i; if (m.getLayer(id)) m.setLayoutProperty(id, "visibility", vec && q(k) ? "visible" : "none"); }); });
     }
     var cnt = null;
     function conteo() {
@@ -120,13 +132,15 @@
       if (!on) return;
       var c = conteo(); m.addSource("mt", {type: "geojson", data: c.g});
       m.addLayer({id: "mt-f", type: "fill", source: "mt", paint: {"fill-color": ["interpolate", ["linear"], ["get", "v"], 0, "rgba(0,0,0,0)", 1, "#ffe9b0", 1 + c.mx * .5, COL, 1 + c.mx, "#3a0a1e"], "fill-opacity": ["case", [">", ["get", "v"], 0], .7, 0]}}, "dep-line");
-      m.addLayer({id: "mt-l", type: "line", source: "mt", paint: {"line-color": "#5b6b82", "line-width": .8, "line-opacity": .8, "line-dasharray": [1, 1.9]}}, "dep-line");
+      m.addLayer({id: "mt-l", type: "line", source: "mt", paint: {"line-color": "#5b6b82", "line-width": .8, "line-opacity": .8}}, "dep-line");
       etiquetas(m, "mt", c.g, "");
       m.on("click", "mt-f", function (e) { var p = e.features[0].properties; new maplibregl.Popup().setLngLat(e.lngLat).setHTML('<div class="pop"><b>' + S.esc(p.n) + '</b>' + S.esc(p.d) + '<br>' + p.v + ' registro(s) en ' + PL + '</div>').addTo(m); });
     }
     var d = document.createElement("div"); d.className = "mtools";
     d.innerHTML = '<label>Mapa base <select data-r="b">' + Object.keys(BASES).map(function (k) { return '<option value="' + k + '"' + (k === cur ? " selected" : "") + '>' + BASES[k].n + '</option>'; }).join("") + '</select></label>';
-    cont.appendChild(d); d.addEventListener("change", function (e) { var r = e.target.dataset.r; if (r === "b") base(e.target.value); });
+    d.innerHTML += '<div class="mck"><b>Capas</b>' + [["dep", "Departamentos"], ["mun", "Municipios"], ["rio", "Ríos"], ["via", "Carreteras"]].map(function (x) { return '<label class="ck"><input type="checkbox" data-l="' + x[0] + '" checked> ' + x[1] + '</label>'; }).join("") + '</div>';
+    cont.appendChild(d); d.addEventListener("change", function (e) { var r = e.target.dataset.r; if (r === "b") base(e.target.value); else if (e.target.dataset.l) capasRef(); });
+    setTimeout(function () { base(cur); }, 0);
 
     if (T === "geológica") {
       var G = document.createElement("div"); G.className = "mtools mctx";

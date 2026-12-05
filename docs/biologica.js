@@ -208,7 +208,27 @@ var BIO = (function () {
     $("bCruce").innerHTML = '<div class="card" style="margin-top:12px"><h3>Cruce de fuentes por enfermedad</h3><p class="nota">Cuatro familias independientes: alertas OPS/OMS (60 d), boletín del Ministerio de Salud (frases de la última semana leída), prensa (30 d) y temporada histórica de este mes (SNIS-VE). Cuantas más coinciden, más peso tiene la señal. <b>Ninguna es una cifra oficial actual de casos.</b></p>' +
       (f.length ? '<table class="mlist"><tr><th>Enfermedad</th><th>OPS / OMS</th><th>Boletín MSyD</th><th>Prensa</th><th>Temporada de ' + MES[sem] + '</th><th>Coinciden</th></tr>' + f.map(fila).join("") + '</table>' : '<p class="nota">Sin señales en este momento.</p>') + '</div>';
   }
-  function dibuja() { ayuda(); controles(); pulso(); refrescaMapa(); detalle(); graficos(); cruce(); leyenda(); }
+  /* ---------- fuentes y cobertura (estado real de cada lectura, no una lista de intenciones) ---------- */
+  function causa(e) {
+    e = e || ""; if (/Name or service|getaddrinfo|Errno -2/i.test(e)) return "La dirección web no responde: hay que confirmar la dirección oficial";
+    if (/HTTP 403/.test(e)) return "El sitio bloquea la lectura automática"; if (/HTTP 404/.test(e)) return "La página cambió o ya no existe";
+    if (/timed out|timeout/i.test(e)) return "No responde (tiempo agotado)"; return e ? e.replace(/^(página|rss): /, "").slice(0, 70) : "";
+  }
+  function fuentesCob() {
+    var O = D.epidemio_oficial || {}, F = O.fuentes || {}, ks = Object.keys(F), docs = O.documentos || [], ult = {};
+    docs.forEach(function (x) { var t = Date.parse(x.fecha); if (t && (!ult[x.fuente_id] || t > ult[x.fuente_id])) ult[x.fuente_id] = t; });
+    var ok = ks.filter(function (k) { return F[k].leidos > 0 && !F[k].error; }), orden = {"Bolivia": 0, "Región": 1, "Mundial": 2};
+    ks.sort(function (a, b) { return (orden[F[a].ambito] || 0) - (orden[F[b].ambito] || 0) || (F[b].leidos > 0) - (F[a].leidos > 0); });
+    var okBol = ks.filter(function (k) { return F[k].ambito === "Bolivia" && F[k].leidos > 0; }).length, totBol = ks.filter(function (k) { return F[k].ambito === "Bolivia"; }).length;
+    var fila = function (k) {
+      var f = F[k], v = f.leidos > 0 && !f.error, dh = ult[k] ? Math.round((NOW - ult[k]) / DIA) : null;
+      return '<tr><td><b>' + esc((f.nombre || k).replace(/^Ministerio de Salud y Deportes/, "Min. de Salud y Deportes")) + '</b></td><td>' + esc(f.ambito || "") + '</td><td>' + (v ? chip("Activa · " + f.leidos + (f.leidos === 1 ? " leído" : " leídos"), "#2e9e5b") : chip("Sin lectura", "#d7263d")) + '</td><td>' + (v ? (dh != null ? "hace " + dh + " d" : "sin fecha") : '<span class="nota">' + esc(causa(f.error)) + '</span>') + '</td></tr>';
+    };
+    $("bFuentes").innerHTML = '<div class="card" style="margin-top:12px"><h3>Fuentes y cobertura</h3>' +
+      '<p class="nota"><b>' + ok.length + ' de ' + ks.length + ' fuentes se leen hoy; de las nacionales, ' + okBol + ' de ' + totBol + '.</b> Lo que entra son alertas, comunicados y boletines (texto), prensa y la línea de base histórica del SNIS-VE (2015–2021, municipal y mensual). <b>No hay una fuente abierta con casos notificados recientes por departamento o municipio</b>: el boletín del Ministerio se publica sin cifras abiertas y el SNIS-VE en línea no responde. Por eso el mapa muestra lo habitual de la temporada y las señales recientes, no un recuento de casos. Para cifras actuales hay que incorporar los reportes que reciba el CCES (SEDES, redes de salud) como archivo.</p>' +
+      '<table class="mlist"><tr><th>Fuente</th><th>Ámbito</th><th>Estado de lectura</th><th>Último dato</th></tr>' + ks.map(fila).join("") + '</table></div>';
+  }
+  function dibuja() { ayuda(); controles(); pulso(); refrescaMapa(); detalle(); graficos(); cruce(); fuentesCob(); leyenda(); }
   function vista(v) {
     st.v = v; SEL = null; [].forEach.call(document.querySelectorAll(".cvw button"), function (b) { b.classList.toggle("on", b.dataset.v === v); });
     if (PN) PN.vista(v); dibuja();
@@ -220,7 +240,7 @@ var BIO = (function () {
       '<div class="cvw"><b>Ver en el mapa</b><button type="button" data-v="temp">' + X.ic("wave") + 'Temporada esperada</button><button type="button" data-v="prensa">' + X.ic("list") + 'Notas de prensa</button></div>' +
       '<div class="cvc" id="bCtl"></div><div class="xhelp" id="bH"></div>' +
       '<div class="xg"><div class="xmw"><div class="xtool" id="bTool"><span class="xtl">Mapa base</span><button type="button" data-b="calles" class="on">Calles</button><button type="button" data-b="topo">Relieve</button><button type="button" data-b="sat">Satélite</button><button type="button" data-b="none">Sin mapa</button></div><div style="position:relative"><div class="xmap" id="bMap"></div><div id="bCapas"></div><div class="xav" id="bAv" style="top:14px" hidden></div></div><div class="xleg" id="bL"></div></div>' +
-      '<div class="xside"><div id="bDet"></div></div></div><div id="bCruce"></div><div id="eviP"></div>' +
+      '<div class="xside"><div id="bDet"></div></div></div><div id="bCruce"></div><div id="bFuentes"></div><div id="eviP"></div>' +
       '<div class="g3" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><h3 id="bGT">Canal endémico estacional</h3><div id="bG1" style="height:300px"></div><p class="nota" id="bG1n"></p></div>' +
       '<div class="card"><h3>Publicaciones OPS / OMS por enfermedad (60 días)</h3><div id="bG2" style="height:300px"></div><p class="nota">Cuenta publicaciones, no casos. Un tema muy citado puede ser regional y no estar en Bolivia.</p></div></div>';
   }
@@ -231,7 +251,7 @@ var BIO = (function () {
       LUGAR.init(T, $("lgBox"), LG, function () { SEL = null; dibuja(); LUGAR.ajusta(map, T, LG); });
       [].forEach.call(document.querySelectorAll(".cvw button"), function (b) { b.onclick = function () { vista(b.dataset.v); }; });
       [].forEach.call(document.querySelectorAll(".cvw button"), function (b) { b.classList.toggle("on", b.dataset.v === st.v); });
-      pulso(); ayuda(); controles(); detalle(); cruce(); graficos();
+      pulso(); ayuda(); controles(); detalle(); cruce(); fuentesCob(); graficos();
       map = M.crear({id: "bMap", av: "bAv", tool: "#bTool", bajo: bajo, alto: function () {}, listo: listo, refInfra: "del punto", evitar: ["bd-f"]});
       PN = M.panelCapas($("bCapas"), GRUPOS, function () { capasVista(); leyenda(); }, {vista: st.v});
       leyenda();

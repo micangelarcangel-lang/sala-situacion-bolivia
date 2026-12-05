@@ -1,7 +1,6 @@
 /* Rediseño de interfaz principal · 04-12-2026
    Capa visual mate: conserva módulos, datos, navegación y controles existentes. */
-:root,
-:root[data-theme=light]{
+:root{
   --bg:#e9edf2;--card:#f7f8fa;--ink:#172536;--mut:#647386;--line:#d4dce5;
   --soft:#e3e9ef;--brand:#153c61;--brand2:#236da8;--acc:#168c91;
   --shadow:0 1px 2px rgba(20,38,58,.05),0 5px 16px rgba(20,38,58,.055);--r:12px;
@@ -130,11 +129,7 @@ body{background:var(--bg)!important;color:var(--ink);padding-bottom:48px}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
-
-/* Extensión transversal a módulos especializados */
-:root[data-theme=light]{--bg:#e8edf1;--card:#f5f7f8;--ink:#1b2a39;--mut:#5d6d7c;--line:#d0d9e1;--soft:#e3e9ee}
 :root[data-theme=dark]{--bg:#101923;--card:#192633;--ink:#edf3f8;--mut:#a8b8c8;--line:#304252;--soft:#223241}
-:root[data-theme=light] #fondo{opacity:.09!important;filter:saturate(.48) brightness(1.04)!important}
 :root[data-theme=dark] #fondo{opacity:.22!important;filter:saturate(.72) brightness(.72)!important}
 .th{font-size:clamp(25px,2.1vw,32px)!important;font-weight:780;letter-spacing:-.035em;color:var(--ink);margin:5px 0 4px!important}
 .th small{display:block;font-size:13px!important;letter-spacing:0;font-weight:500;margin-top:3px;color:var(--mut)}
@@ -152,17 +147,8 @@ body{background:var(--bg)!important;color:var(--ink);padding-bottom:48px}
 .xt2 tr:hover,.xt2 tr.on{background:color-mix(in srgb,var(--brand2) 10%,var(--card))!important}
 .gfi-m,.gl-n b{box-shadow:0 5px 15px color-mix(in srgb,var(--c,#347eb5) 24%,transparent)!important}.gl-n u{border-width:1.5px}
 .gic .gs,.gi{filter:drop-shadow(0 1px 2px rgba(0,0,0,.18))}
-:root[data-theme=light] .foot{background:#e0e7ec!important;color:#405467!important;border-top:1px solid #cbd5de!important}
 :root[data-theme=dark] .foot{background:#111f2c!important;color:#aebdca!important}
 @media(max-width:800px){.gpulso{grid-template-columns:1fr!important}.xmap{min-height:360px!important}.wrap{padding:14px 12px 64px!important}}
-
-/* METEOROLÓGICA — corrección de contraste y jerarquía visual.
-   Esta hoja se carga DESPUÉS de vida.css para evitar que sus reglas translúcidas la anulen. */
-:root[data-theme=light]{
- --bg:#edf2f6!important;--card:#fff!important;--ink:#172b3e!important;
- --mut:#586b7e!important;--line:#cbd6e0!important;--soft:#e8eef3!important;
- --shadow:0 3px 12px rgba(22,45,68,.08)!important;
-}
 :root[data-theme=dark]{
  --bg:#0d1722!important;--card:#172534!important;--ink:#edf4fa!important;
  --mut:#a9bac9!important;--line:#33495c!important;--soft:#203345!important;
@@ -219,19 +205,6 @@ body{background:var(--bg)!important;color:var(--ink)!important}
 :root[data-theme=dark] .foot{background:#0a1420!important}
 @media(max-width:1050px){.xg{grid-template-columns:1fr!important}.cpul{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:650px){.wrap{padding:14px 12px 60px!important}.cpul{grid-template-columns:1fr!important}.th small{display:block;margin:4px 0 0}.xmap{min-height:380px!important}}
-
-
-/* IDENTIDAD VISUAL — Sala de Situación, no panel genérico.
-   Alta especificidad para neutralizar las reglas antiguas de vida.css. */
-:root[data-theme=light] #fondo{opacity:.075!important;filter:saturate(.34) brightness(1.04)!important;mix-blend-mode:normal!important}
-:root[data-theme=light] body{background:#dfe7ee!important;color:#1a2c40!important}
-:root[data-theme=light] body #hdr,:root[data-theme=light] body .hdr{background:linear-gradient(105deg,#102c48 0%,#17466a 58%,#126b78 100%)!important;color:#f5f9fc!important;border-bottom:1px solid #2d6784!important;box-shadow:0 5px 22px rgba(12,35,57,.24)!important}
-:root[data-theme=light] body .hdr *{color:inherit}
-:root[data-theme=light] body .wrap{background:transparent!important}
-:root[data-theme=light] body .cpc{background:linear-gradient(145deg,#fff,#f1f5f8)!important;border-color:#c4d2de!important;box-shadow:0 7px 20px rgba(24,51,76,.10),inset 0 1px 0 #fff!important}
-:root[data-theme=light] body .xq,:root[data-theme=light] body .xc,:root[data-theme=light] body .wrap>.card{background:#f7f9fb!important;border-color:#c5d2de!important;box-shadow:0 7px 22px rgba(24,51,76,.09)!important}
-:root[data-theme=light] body .th{color:#173653!important}
-:root[data-theme=light] body .cap,:root[data-theme=light] body .xhelp{color:#52677c!important}
 :root[data-theme] body .cpc .big{letter-spacing:-.045em!important;font-weight:850!important}
 :root[data-theme] body .cpc .eye{font-weight:850!important;letter-spacing:.11em!important}
 :root[data-theme] body .cvw button,:root[data-theme] body .cvc button{min-height:36px!important;font-weight:650!important}

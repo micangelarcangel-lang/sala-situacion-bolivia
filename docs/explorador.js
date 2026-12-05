@@ -102,7 +102,7 @@ var EXP = (function () {
         map.addSource("dep", {type: "geojson", data: {type: "FeatureCollection", features: (T.D.geoDep || {}).features || []}});
         map.addLayer({id: "u-f", type: "fill", source: "u", paint: {"fill-color": ["get", "c"], "fill-opacity": .78}});
         map.addLayer({id: "u-l", type: "line", source: "u", paint: {"line-color": "#fff", "line-width": .7, "line-opacity": .9}});
-        map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": "#1d1440", "line-width": 1.7, "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}});
+        map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": "#1d1440", "line-width": 1.7, "line-opacity": .95}});
         map.addLayer({id: "u-s", type: "line", source: "u", filter: ["==", ["get", "s"], 1], paint: {"line-color": "#10233d", "line-width": 4}});
         map.on("mousemove", "u-f", function (e) { var p = e.features[0].properties; map.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(p.n) + '</b>' + esc(p.t) + ' · clic para ver el detalle</div>').addTo(map); });
         map.on("mouseleave", "u-f", function () { pop.remove(); map.getCanvas().style.cursor = ""; });

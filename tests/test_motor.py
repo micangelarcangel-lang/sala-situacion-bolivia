@@ -150,3 +150,36 @@ class TitularesBasura(unittest.TestCase):
         es = [{"origen": "prensa", "fuente": "Unitel", "url": "https://u/1", "cifras": {"notas": 3}}, {"origen": "prensa", "fuente": "Unitel", "url": "https://u/2"},
               {"origen": "prensa", "fuente": "El Deber", "url": "https://d/1"}, {"origen": "reporte", "fuente": "SENAMHI", "url": "https://s/1"}]
         self.assertEqual([x["m"] for x in M._enlaces(es)], ["Unitel", "El Deber"])
+
+
+class FotosCobertura(unittest.TestCase):
+    """La foto del medio se recupera para TODOS los hechos recientes (antes solo para 40) y los enlaces fallidos se reintentan."""
+
+    def _hechos(self, n):
+        return [{"enlaces": [{"medio": "M%d" % i, "titulo": "", "url": "https://medio.bo/n%d" % i}]} for i in range(n)]
+
+    def test_cobertura_amplia_y_reintento(self):
+        import tempfile, json, os, time, transito, informe_hecho as ih
+        d = tempfile.mkdtemp(); llamadas = []
+        orig = (ih.resolver, ih.descargar)
+        ih.resolver = lambda u: (u, "")
+        ih.descargar = lambda u, tiempo=15: (llamadas.append(u) or '<meta property="og:image" content="https://cdn.bo/%s.jpg">' % u[-3:], u)
+        try:
+            h = self._hechos(70)
+            n = transito.fotos(d, h, presupuesto=60, max_hechos=len(h), max_urls=80, workers=4)
+            self.assertEqual(n, 70)                                  # los 70, no solo los primeros 40
+            self.assertEqual(len(llamadas), 70)
+            n2 = transito.fotos(d, self._hechos(70), presupuesto=60, max_hechos=70, max_urls=80, workers=4)
+            self.assertEqual((n2, len(llamadas)), (70, 70))          # segunda pasada: todo sale del caché, sin descargas
+            # enlace fallido: no se reintenta antes de 3 h; sí después
+            ih.descargar = lambda u, tiempo=15: (llamadas.append(u) or "<html></html>", u)
+            h2 = [{"enlaces": [{"medio": "X", "titulo": "", "url": "https://medio.bo/falla"}]}]
+            transito.fotos(d, h2, presupuesto=30, max_hechos=1)
+            k = len(llamadas); transito.fotos(d, h2, presupuesto=30, max_hechos=1)
+            self.assertEqual(len(llamadas), k)
+            c = json.load(open(os.path.join(d, "imagenes.json"), encoding="utf-8")); c["https://medio.bo/falla"]["t"] = int(time.time()) - 4 * 3600
+            json.dump(c, open(os.path.join(d, "imagenes.json"), "w", encoding="utf-8"))
+            transito.fotos(d, h2, presupuesto=30, max_hechos=1)
+            self.assertEqual(len(llamadas), k + 1)
+        finally:
+            ih.resolver, ih.descargar = orig

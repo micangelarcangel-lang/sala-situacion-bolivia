@@ -59,14 +59,16 @@ def _enlaces(es, n=4):
     return out
 
 
-def fotos_hechos(docs, hechos, ahora, presupuesto=50, max_hechos=40):
-    """Fotografía principal (og:image) del medio que informa cada hecho reciente; solo se enlaza con su crédito, no se copia. Usa el caché de imagenes.json."""
+def fotos_hechos(docs, hechos, ahora, presupuesto=70, max_urls=80):
+    """Fotografía principal (og:image) del medio que informa cada hecho reciente; solo se enlaza con su crédito, no se copia. Usa el caché de imagenes.json.
+    Todos los hechos de los últimos 5 días son candidatos (los más graves primero, luego los más recientes); en cada ciclo se resuelven los enlaces que aún no están
+    en el caché, así la cobertura crece ciclo a ciclo en lugar de repetir siempre los mismos 40 hechos."""
     try:
         import transito
         cand = [h for h in hechos if h["tu"] > ahora - 5 * DIA and h.get("en")]
-        cand = (cand[:20] + sorted(cand[20:], key=lambda h: -h["tu"]))[:max_hechos]       # los más graves primero; después, los más recientes
+        cand = cand[:20] + sorted(cand[20:], key=lambda h: -h["tu"])
         tmp = [{"enlaces": [{"medio": x["m"], "titulo": "", "url": x["u"]} for x in h["en"][:3]], "_h": h} for h in cand]
-        transito.fotos(docs, tmp, presupuesto, max_hechos)
+        transito.fotos(docs, tmp, presupuesto, max_hechos=len(tmp), max_urls=max_urls, workers=6)
         n = 0
         for t in tmp:
             if t.get("imagen"):

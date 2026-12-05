@@ -316,8 +316,9 @@ def _og_image(html):
     return ""
 
 
-def fotos(docs, hechos, presupuesto=120, max_hechos=30):
-    """Recupera la fotografía principal (og:image) del medio que informa cada hecho reciente. Solo se enlaza la imagen del medio (con su crédito); no se copia."""
+def fotos(docs, hechos, presupuesto=120, max_hechos=30, max_urls=60, workers=4, reintento_h=3, max_intentos=3):
+    """Recupera la fotografía principal (og:image) del medio que informa cada hecho reciente. Solo se enlaza la imagen del medio (con su crédito); no se copia.
+    Los enlaces ya resueltos salen del caché; los que fallaron se reintentan pasadas `reintento_h` horas (hasta `max_intentos` veces)."""
     import concurrent.futures as cf
     ruta = os.path.join(docs, "imagenes.json")
     try:
@@ -325,30 +326,43 @@ def fotos(docs, hechos, presupuesto=120, max_hechos=30):
     except Exception:
         cache = {}
     t0 = time.time()
-    pend = []
+
+    def pendiente(u):
+        c = cache.get(u)
+        if c is None:
+            return True
+        return (not c.get("img")) and c.get("f", 1) < max_intentos and t0 - c.get("t", 0) > reintento_h * 3600
+
+    pend, vistos = [], set()
     for h in hechos[:max_hechos]:
+        if any((cache.get(e["url"]) or {}).get("img") for e in h.get("enlaces", [])[:3]):
+            continue                                                # este hecho ya tiene foto: no se gasta presupuesto en él
         for e in h.get("enlaces", [])[:3]:
-            if e["url"] not in cache:
-                pend.append(e)
+            if e["url"] not in vistos and pendiente(e["url"]):
+                vistos.add(e["url"]); pend.append(e)
+
     def uno(e):
         if time.time() - t0 > presupuesto:
             return
+        previo = cache.get(e["url"]) or {}
+        fallo = {"img": "", "medio": e.get("medio", ""), "t": int(t0), "f": previo.get("f", 0) + 1}
         try:
             import informe_hecho as ih
             real, _m = ih.resolver(e["url"])
             if not real:
-                cache[e["url"]] = {"img": "", "medio": e.get("medio", "")}; return
+                cache[e["url"]] = fallo; return
             html, final = ih.descargar(real, tiempo=15)
-            cache[e["url"]] = {"img": _og_image(html or ""), "medio": e.get("medio", ""), "real": final}
+            img = _og_image(html or "")
+            cache[e["url"]] = {"img": img, "medio": e.get("medio", ""), "real": final} if img else dict(fallo, real=final)
         except Exception:
-            cache[e["url"]] = {"img": "", "medio": e.get("medio", "")}
+            cache[e["url"]] = fallo
     try:
-        with cf.ThreadPoolExecutor(max_workers=4) as ex:
-            list(ex.map(uno, pend[:60]))
+        with cf.ThreadPoolExecutor(max_workers=workers) as ex:
+            list(ex.map(uno, pend[:max_urls]))
     except Exception:
         pass
     n = 0
-    for h in hechos:
+    for h in hechos:                                                # todo hecho con foto en caché la recibe, aunque no haya entrado en el presupuesto de este ciclo
         for e in h.get("enlaces", []):
             c = cache.get(e["url"])
             if c and c.get("img"):
