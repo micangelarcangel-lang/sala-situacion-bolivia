@@ -40,7 +40,7 @@ REGISTRO = {
     },
     "oficial": {
         "SENAMHI": "https://www.senamhi.gob.bo", "Defensa Civil / VIDECI": "https://defensacivil.gob.bo", "Min. Defensa": "https://www.mindef.gob.bo", "ABC": "https://www.abc.gob.bo",
-        "Min. Salud": "https://www.minsalud.gob.bo", "INE": "https://www.ine.gob.bo", "SNGR": "https://www.sngr.gob.bo",
+        "Min. Salud": "https://www.minsalud.gob.bo", "INE": "https://www.ine.gob.bo",
         "Presidencia": "https://www.presidencia.gob.bo", "Min. Gobierno": "https://www.mingobierno.gob.bo", "Policía Boliviana": "https://www.policia.bo",
         "Min. Obras Públicas": "https://www.oopp.gob.bo", "Min. Medio Ambiente y Agua": "https://www.mmaya.gob.bo", "Min. Desarrollo Rural": "https://www.desarrollorural.gob.bo",
         "ABT (incendios)": "https://www.abt.gob.bo", "SERNAP": "https://www.sernap.gob.bo", "SENASAG": "https://www.senasag.gob.bo", "SERGEOMIN": "https://www.sergeomin.gob.bo",
@@ -52,7 +52,7 @@ REGISTRO = {
     },
     "gobernacion": {
         "Gob. La Paz": "https://lapaz.gob.bo", "Gob. Cochabamba": "https://gobernaciondecochabamba.bo", "Gob. Santa Cruz": "https://santacruz.gob.bo", "Gob. Oruro": "https://www.oruro.gob.bo",
-        "Gob. Potosí": "https://potosi.gob.bo", "Gob. Chuquisaca": "https://www.chuquisaca.gob.bo", "Gob. Tarija": "https://tarija.gob.bo", "Gob. Beni": "https://beni.gob.bo",
+        "Gob. Potosí": "https://potosi.gob.bo", "Gob. Chuquisaca": "https://www.chuquisaca.gob.bo", "Gob. Tarija": "https://www.tarija.gob.bo", "Gob. Beni": "https://beni.gob.bo",
         "Gob. Pando": "https://pando.gob.bo",
     },
     "sedes": {
@@ -71,7 +71,7 @@ REGISTRO = {
 # los de lectura más valiosa (agencia estatal, señal oficial y medios nacionales de mayor volumen) se leen en cada ejecución;
 # el resto se lee por turnos (los menos recientes primero) para no pasar el presupuesto de tiempo de la ejecución
 NUCLEO = {"La Razón", "Opinión", "Los Tiempos", "El Deber", "Eju.tv", "Unitel", "Red Uno", "ATB", "Correo del Sur", "El Diario", "Brújula Digital", "Visión 360",
-          "El Nuevo Cambio", "Bolivisión", "PAT", "Gigavisión", "Noticias Fides", "ABI", "Erbol", "Radio Panamericana", "SENAMHI", "Defensa Civil / VIDECI", "Min. Salud", "SNGR", "ABC", "Policía Boliviana", "El Alteño"}
+          "El Nuevo Cambio", "Bolivisión", "PAT", "Gigavisión", "Noticias Fides", "ABI", "Erbol", "Radio Panamericana", "SENAMHI", "Defensa Civil / VIDECI", "Min. Salud", "ABC", "Policía Boliviana", "El Alteño"}
 
 
 def plano():

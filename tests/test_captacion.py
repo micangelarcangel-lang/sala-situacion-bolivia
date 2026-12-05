@@ -153,6 +153,22 @@ class AutodescubrimientoRss(unittest.TestCase):
         self.assertEqual(out[0][0], "Incendio en el Beni"); self.assertIn("descubierto", met)
 
 
+class PortalesBloqueados(unittest.TestCase):
+    def test_los_portales_sin_lectura_se_leen_por_google_con_site(self):
+        import fuentes_extra as F
+        d = tempfile.mkdtemp()
+        json.dump({"portales": {"ABI": {"url": "https://abi.bo", "fallos": 8, "categoria": "agencia"}, "Unitel": {"url": "https://unitel.bo", "fallos": 0},
+                                "Gob. Cochabamba": {"url": "https://gobernaciondecochabamba.bo", "fallos": 3, "categoria": "gobernacion"}}}, open(os.path.join(d, "captacion_estado.json"), "w"))
+        self.assertEqual([h for _, h in F.portales_bloqueados(d)], ["abi.bo", "gobernaciondecochabamba.bo"])
+        qs = []
+        def buscar(q, h, geo=None, max_items=0):
+            qs.append(q)
+            return ([{"titulo": "ABI informa de lluvias en Beni - ABI", "fuente": "ABI"}] if "abi.bo" in q else []), "ok"
+        notas, msg = F.prensa_bloqueada(d, None, 72, buscar=buscar, workers=1)
+        self.assertEqual(sorted(qs), ["site:abi.bo", "site:gobernaciondecochabamba.bo"])
+        self.assertEqual(len(notas), 1); self.assertTrue(notas[0]["via"].startswith("google-site:")); self.assertIn("1/2", msg)
+
+
 if __name__ == "__main__":
     unittest.main()
 

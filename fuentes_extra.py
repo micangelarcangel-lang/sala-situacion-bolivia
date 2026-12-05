@@ -148,6 +148,58 @@ def prensa_regional(geo=None, horas=72, buscar=None, workers=4):
     return notas, f"{len(notas)} notas regionales en {ok} consultas por departamento y enfermedad ({fallos} fallidas)"
 
 
+def portales_bloqueados(docs, min_fallos=2, tope=36):
+    """Portales que la captación directa no logra leer (bloqueo de las IP de GitHub, caída o dirección mala), según captacion_estado.json.
+    Devuelve [(nombre, host)] con el núcleo y las instituciones primero."""
+    import json, os, urllib.parse
+    try:
+        est = json.load(open(os.path.join(docs, "captacion_estado.json"), encoding="utf-8")).get("portales", {})
+        import captacion
+        nucleo = captacion.NUCLEO
+    except Exception:
+        return []
+    cand = []
+    for n, v in est.items():
+        if (v.get("fallos") or 0) >= min_fallos and v.get("url"):
+            host = urllib.parse.urlparse(v["url"]).netloc.replace("www.", "")
+            if host:
+                cand.append((0 if n in nucleo else 1 if v.get("categoria") in ("oficial", "gobernacion", "sedes", "prensa", "television") else 2, v.get("fallos") or 0, n, host))
+    cand.sort()
+    return [(n, h) for _, _, n, h in cand[:tope]]
+
+
+def prensa_bloqueada(docs, geo=None, horas=72, buscar=None, workers=3):
+    """Lo que un portal bloquea o no responde a los servidores de GitHub se lee igual por Google Noticias con «site:dominio» (Google sí lo indexa).
+    Las notas conservan el nombre del portal como fuente."""
+    from concurrent.futures import ThreadPoolExecutor
+    buscar = buscar or busqueda.buscar_en_vivo
+    P = portales_bloqueados(docs)
+    if not P:
+        return [], "sin portales bloqueados que reforzar"
+
+    def uno(p):
+        time.sleep(0.4)
+        try:
+            ev, msg = buscar("site:" + p[1], horas, geo=geo, max_items=20)
+        except Exception as ex:
+            return p, [], "falló"
+        return p, ev, msg
+
+    with ThreadPoolExecutor(max_workers=workers) as ex:
+        res = list(ex.map(uno, P))
+    notas, vistos, con = [], set(), 0
+    for (nombre, host), ev, msg in res:
+        n0 = len(notas)
+        for e in ev:
+            k = busqueda.norm(re.sub(r" - [^-]+$", "", e["titulo"]))[:70]
+            if k in vistos:
+                continue
+            vistos.add(k); e = dict(e); e["fuente"] = e.get("fuente") or nombre; e["via"] = "google-site:" + host
+            notas.append(e)
+        con += 1 if len(notas) > n0 else 0
+    return notas, f"{len(notas)} notas de {con}/{len(P)} portales bloqueados o caídos, leídas por Google Noticias (site:dominio)"
+
+
 def gdelt_bolivia(geo=None, horas=72):
     """GDELT (gratis, sin clave): notas de medios con sede en Bolivia, ya reunidas por GDELT. Complementa a Google Noticias."""
     import hashlib, json, urllib.parse, urllib.request, datetime

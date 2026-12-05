@@ -13,7 +13,7 @@ PORTALES = {
     "Correo del Sur": "https://correodelsur.com", "El Día": "https://eldia.com.bo", "Erbol": "https://erbol.com.bo", "ABI": "https://abi.bo", "Bolivia.com": "https://www.bolivia.com",
     "Oxígeno": "https://oxigeno.bo", "Urgente.bo": "https://urgente.bo", "Infodeinteres": "https://infodeinteres.com",
     "SENAMHI": "https://www.senamhi.gob.bo", "Defensa Civil / VIDECI": "https://www.defensacivil.gob.bo", "Min. Defensa": "https://www.mindef.gob.bo", "ABC": "https://www.abc.gob.bo",
-    "Min. Salud": "https://www.minsalud.gob.bo", "SEDES La Paz": "https://sedeslapaz.gob.bo", "Gob. La Paz": "https://lapaz.gob.bo", "INE": "https://www.ine.gob.bo", "SNGR": "https://www.sngr.gob.bo",
+    "Min. Salud": "https://www.minsalud.gob.bo", "SEDES La Paz": "https://sedeslapaz.gob.bo", "Gob. La Paz": "https://lapaz.gob.bo", "INE": "https://www.ine.gob.bo",
 }
 PELIGRO = re.compile(r"accident|chocq|choc[oó]|vuelc|colisi|incendi|inunda|riada|granizad|helada|nevad|sism|temblor|deslizam|derrumb|bloque|explosi|dengue|brote|sequ[ií]a|emergencia|desastre|alerta|aviso|lluvia|tormenta|desborde|mazamorra|muert|fallec|herid|rescat|evacu|sarampi|fiebre|chikun|rabia|gripe|aviar|incendio forestal|quema", re.I)
 UA = {"User-Agent": "Mozilla/5.0 (compatible; SalaSituacionBolivia/1.0)", "Accept-Language": "es"}

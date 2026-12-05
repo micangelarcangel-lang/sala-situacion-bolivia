@@ -326,6 +326,12 @@ def main():
                 amen = amen + rg
             except Exception as ex_:
                 log("  · consultas regionales fallaron: " + type(ex_).__name__ + " " + str(ex_)[:80])
+            try:   # portales que bloquean a GitHub o no responden (ABI, gobernaciones…): se leen por Google Noticias con site:dominio
+                bl, mb = fuentes_extra.prensa_bloqueada(DOCS, geo_t)
+                log("  · " + mb)
+                amen = amen + bl
+            except Exception as ex_:
+                log("  · lectura de portales bloqueados falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
             try:
                 gd, mg = fuentes_extra.gdelt_bolivia(geo_t)
                 log("  · " + mg)
