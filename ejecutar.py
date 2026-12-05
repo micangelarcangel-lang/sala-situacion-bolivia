@@ -5,7 +5,7 @@
 3) Avisa a Slack con el enlace al PDF
 Variables: DATOS_URL (secreto), SLACK_WEBHOOK (secreto), MODO/HORAS (solo ejecución manual), DATOS_FILE (pruebas)
 """
-import os, sys, json, time, urllib.request, urllib.parse, datetime as dt
+import os, sys, json, time, re, urllib.request, urllib.parse, datetime as dt
 from reporte_pdf import cargar_geo, build, agrupar_hechos
 
 DOCS = "docs"
@@ -262,8 +262,14 @@ def main():
         t0 = time.time()
         try:
             r = fn()
-            FUENTES.append({"nombre": nombre, "institucion": inst, "estado": "ok", "detalle": str(r)[:200], "segundos": round(time.time() - t0, 1), "ts": ahora_ms})
-            log(f"{nombre}: {str(r)[:300]}")
+            detalle = str(r)
+            parcial = bool(re.search(r"\b[1-9]\d*\s+(?:PDF\s+)?con error\b|\bfuentes con error\b", detalle, re.I))
+            m = re.search(r"\b(\d+)\s*/\s*(\d+)\s+fuentes?\b", detalle, re.I)
+            if m and int(m.group(1)) < int(m.group(2)):
+                parcial = True
+            estado = "parcial" if parcial else "ok"
+            FUENTES.append({"nombre": nombre, "institucion": inst, "estado": estado, "detalle": detalle[:200], "segundos": round(time.time() - t0, 1), "ts": ahora_ms})
+            log(f"{nombre}{' (parcial)' if parcial else ''}: {detalle[:300]}")
             return r
         except Exception as ex:
             msg = type(ex).__name__ + " " + str(ex)[:140]
