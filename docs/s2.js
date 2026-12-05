@@ -114,11 +114,16 @@ var S2 = (function () {
     var h = '<div class="hdr"><div class="hdr-row"><a class="logo" href="index.html" aria-label="Inicio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>' +
       '<div class="ttl"><h1>Sala de Situación · Bolivia</h1><div class="sub">Vigilancia de eventos con datos abiertos · actualización automática cada 30 min</div></div><span class="live off" id="live"><i></i><span id="liveT">cargando…</span></span><span class="sp"></span>' +
       '<nav class="nv" aria-label="Menú principal">' + nvh + '</nav>' +
-      '<span class="util">' + ap + '<button class="ghost" id="btnTour" type="button" data-tip="Recorrido guiado de esta página (1 minuto)">' + ic("help") + '<span class="nx-lb">Guía de uso</span></button></span></div>';
+      '<span class="util">' + ap + '<button class="ghost" id="btnRefreshData" type="button" data-tip="Volver a cargar datos y reconstruir la vista actual">' + ic("refresh") + '<span class="nx-lb">Actualizar datos</span></button><button class="ghost" id="btnTour" type="button" data-tip="Recorrido guiado de esta página (1 minuto)">' + ic("help") + '<span class="nx-lb">Guía de uso</span></button></span></div>';
     document.getElementById("hdr").innerHTML = h + '</div>'; (function () { var e = document.getElementById("hdr"); function hh() { document.documentElement.style.setProperty("--hh", e.offsetHeight + "px"); } hh(); setTimeout(hh, 250); setTimeout(hh, 1200); window.addEventListener("resize", hh); if (window.ResizeObserver) new ResizeObserver(hh).observe(e); var mn = false; window.addEventListener("scroll", function () { var v = window.scrollY > 160; if (v !== mn) { mn = v; e.classList.toggle("min", v); } }, {passive: true}); })(); if (!window.__tips) { window.__tips = 1; tips(); }
     menus();
     /* indicador de actualización en todas las páginas, aunque no usen el cargador común */
     setTimeout(function () { try { S.cargar("eventos_unificados.json").then(function (d) { if (d && d.generado) live(d.generado); }).catch(function () {}); } catch (e) {} }, 0);
+    var br = document.getElementById("btnRefreshData"); if (br) br.onclick = function () {
+      if (br.disabled) return; br.disabled = true; br.setAttribute("aria-busy", "true");
+      var label = br.querySelector(".nx-lb"); if (label) label.textContent = "Actualizando…";
+      var u = new URL(location.href); u.searchParams.set("_actualizar", String(Date.now())); location.replace(u.href);
+    };
     var bg = document.getElementById("btnTour"); if (bg) bg.onclick = function () { (window.SALA_GUIA || guiaPagina)(); };
   }
   /* menús desplegables del encabezado y panel de apariencia */
