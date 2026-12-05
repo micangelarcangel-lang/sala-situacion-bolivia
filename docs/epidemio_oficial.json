@@ -389,6 +389,14 @@
    "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
    "slug": "alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
    "menciona_bolivia": true
+  },
+  {
+   "fuente": "OPS/OMS",
+   "titulo": "Actualizacion epidemiologica fiebres hemorragicas por arenavirus region americas 4",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/actualizacion-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4",
+   "slug": "actualizacion-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4",
+   "menciona_bolivia": true
   }
  ],
  "vistos": [
@@ -431,9 +439,10 @@
   "https://www.paho.org/es/documentos/alerta-epidemiologica-emergencia-enterobacterales-productores-multiples-carbapenemasas",
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON631",
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON632",
-  "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre"
+  "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
+  "https://www.paho.org/es/documentos/actualizacion-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4"
  ],
- "actualizado": "2026-12-04T23:56:18.493389Z",
+ "actualizado": "2026-12-05T03:00:25.813623Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
@@ -441,18 +450,18 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796428306218,
-   "segundos": 1.8,
+   "ultima": 1796439353930,
+   "segundos": 1.3,
    "fallos": 0
   },
   "msd-ale": {
    "nombre": "Ministerio de Salud y Deportes — alertas y comunicados",
    "ambito": "Bolivia",
    "metodo": "rss",
-   "leidos": 1,
+   "leidos": 2,
    "error": "",
-   "ultima": 1796428306218,
-   "segundos": 0.7,
+   "ultima": 1796439353930,
+   "segundos": 0.9,
    "fallos": 0
   },
   "sedes-scz": {
@@ -461,9 +470,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796428306218,
-   "segundos": 13.4,
-   "fallos": 12
+   "ultima": 1796439353930,
+   "segundos": 1.1,
+   "fallos": 13
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz",
@@ -471,8 +480,8 @@
    "metodo": "rss descubierto",
    "leidos": 8,
    "error": "",
-   "ultima": 1796428306221,
-   "segundos": 5.5,
+   "ultima": 1796439353931,
+   "segundos": 7.7,
    "fallos": 0
   },
   "sedes-cbba": {
@@ -481,7 +490,7 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796428306223,
+   "ultima": 1796439353934,
    "segundos": 1.5,
    "fallos": 0
   },
@@ -491,9 +500,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796428306935,
-   "segundos": 2.3,
-   "fallos": 12
+   "ultima": 1796439354849,
+   "segundos": 2.9,
+   "fallos": 13
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -501,9 +510,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796428307702,
+   "ultima": 1796439354993,
    "segundos": 0.6,
-   "fallos": 12
+   "fallos": 13
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -511,9 +520,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796428307989,
+   "ultima": 1796439355219,
    "segundos": 0.2,
-   "fallos": 12
+   "fallos": 13
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
@@ -521,8 +530,8 @@
    "metodo": "enlaces de la página",
    "leidos": 7,
    "error": "",
-   "ultima": 1796428308183,
-   "segundos": 2.0,
+   "ultima": 1796439355446,
+   "segundos": 1.5,
    "fallos": 0
   },
   "ops-ale": {
@@ -531,7 +540,7 @@
    "metodo": "enlaces de la página",
    "leidos": 17,
    "error": "",
-   "ultima": 1796428308275,
+   "ultima": 1796439355455,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -541,8 +550,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796428308332,
-   "segundos": 0.5,
+   "ultima": 1796439355579,
+   "segundos": 1.0,
    "fallos": 0
   },
   "cdc-han": {
@@ -551,9 +560,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796428308830,
-   "segundos": 0.1,
-   "fallos": 12
+   "ultima": 1796439355633,
+   "segundos": 0.4,
+   "fallos": 13
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -561,8 +570,8 @@
    "metodo": "rss",
    "leidos": 10,
    "error": "",
-   "ultima": 1796428308968,
-   "segundos": 0.1,
+   "ultima": 1796439356068,
+   "segundos": 0.2,
    "fallos": 0
   },
   "ecdc": {
@@ -571,8 +580,8 @@
    "metodo": "rss",
    "leidos": 7,
    "error": "",
-   "ultima": 1796428309062,
-   "segundos": 0.5,
+   "ultima": 1796439356240,
+   "segundos": 1.9,
    "fallos": 0
   },
   "promed": {
@@ -581,9 +590,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
-   "ultima": 1796428309270,
-   "segundos": 1.7,
-   "fallos": 12
+   "ultima": 1796439356618,
+   "segundos": 2.1,
+   "fallos": 13
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -591,9 +600,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · página: HTTP 404",
-   "ultima": 1796428309529,
-   "segundos": 0.3,
-   "fallos": 12
+   "ultima": 1796439356991,
+   "segundos": 0.8,
+   "fallos": 13
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -601,9 +610,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 404",
-   "ultima": 1796428309822,
-   "segundos": 0.2,
-   "fallos": 12
+   "ultima": 1796439357741,
+   "segundos": 3.5,
+   "fallos": 13
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
@@ -611,8 +620,8 @@
    "metodo": "enlaces de la página",
    "leidos": 2,
    "error": "",
-   "ultima": 1796428310012,
-   "segundos": 2.0,
+   "ultima": 1796439357780,
+   "segundos": 1.9,
    "fallos": 0
   },
   "per-cdc": {
@@ -621,9 +630,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796428310218,
-   "segundos": 2.0,
-   "fallos": 12
+   "ultima": 1796439358188,
+   "segundos": 2.9,
+   "fallos": 13
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -631,8 +640,8 @@
    "metodo": "rss descubierto",
    "leidos": 4,
    "error": "",
-   "ultima": 1796428310930,
-   "segundos": 3.5,
+   "ultima": 1796439358749,
+   "segundos": 4.1,
    "fallos": 0
   },
   "chl-epi": {
@@ -641,9 +650,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796428311673,
-   "segundos": 0.2,
-   "fallos": 12
+   "ultima": 1796439359677,
+   "segundos": 0.3,
+   "fallos": 13
   },
   "snis-ve": {
    "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
@@ -651,12 +660,26 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error timed out>",
-   "ultima": 1796428306218,
-   "segundos": 272.1,
-   "fallos": 10
+   "ultima": 1796439353930,
+   "segundos": 271.6,
+   "fallos": 11
   }
  },
  "documentos": [
+  {
+   "id": "epi:ops-ale:n-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4",
+   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
+   "fuente_id": "ops-ale",
+   "ambito": "Región",
+   "titulo": "Actualización Epidemiológica Fiebres hemorrágicas por arenavirus en la Región de las Américas - 4 de diciembre del 2026",
+   "fecha": "",
+   "url": "https://www.paho.org/es/documentos/actualizacion-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4",
+   "resumen": "",
+   "menciona_bolivia": false,
+   "enfermedades": [],
+   "departamentos": [],
+   "detectado": "2026-12-05"
+  },
   {
    "id": "epi:pry-dgvs:-dgvs-mspbs-gov-py-mpox-se-confirman-nuevos-casos-en-la-ultima-semana-",
    "fuente": "Paraguay — Vigilancia de la Salud",
@@ -706,18 +729,20 @@
    "detectado": "2026-12-04"
   },
   {
-   "id": "epi:ops-ale:logica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
-   "fuente": "OPS/OMS — alertas y actualizaciones epidemiológicas",
-   "fuente_id": "ops-ale",
-   "ambito": "Región",
-   "titulo": "Alerta Epidemiológica Fiebres hemorrágicas por arenavirus en la Región de las Américas - 4 de diciembre del 2026",
-   "fecha": "",
-   "url": "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
-   "resumen": "",
-   "menciona_bolivia": false,
+   "id": "epi:msd-ale:pidemiologica-para-prevenir-la-mortalidad-materna-neonatal-y-perinatal",
+   "fuente": "Ministerio de Salud y Deportes — alertas y comunicados",
+   "fuente_id": "msd-ale",
+   "ambito": "Bolivia",
+   "titulo": "SALUD ACTUALIZA NORMA NACIONAL DE VIGILANCIA EPIDEMIOLÓGICA PARA PREVENIR LA MORTALIDAD MATERNA, NEONATAL Y PERINATAL",
+   "fecha": "2026-12-04",
+   "url": "https://www.minsalud.gob.bo/9763-salud-actualiza-norma-nacional-de-vigilancia-epidemiologica-para-prevenir-la-mortalidad-materna-neonatal-y-perinatal",
+   "resumen": "Cochabamba, 4 de diciembre de 2026 (MSD/UCOM/718).- El Ministerio de Salud y Deportes realizó el taller nacional de Revisión de la Norma de Vigilancia Epidemiológica de Morbilidad y Mortalidad Materna, Neonatal y Perinatal, con el propósito de fortalecer la rectoría sanitaria y optimizar la respuesta oportuna en todo el territorio nacional. El encuentro técnico tuvo como finalidad generar insumos especializados para la actualización de la normativa nacional vigente, mediante la identificación de brechas normativas y operativas, la mejora continua de los procesos de monitoreo y la construcción ",
+   "menciona_bolivia": true,
    "enfermedades": [],
-   "departamentos": [],
-   "detectado": "2026-12-04"
+   "departamentos": [
+    "Cochabamba"
+   ],
+   "detectado": "2026-12-05"
   },
   {
    "id": "epi:sedes-cbba:https-www-sedescochabamba-gob-bo-programas-php",

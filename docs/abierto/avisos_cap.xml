@@ -2,32 +2,6 @@
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
   <alert>
-    <identifier>senamhi-100-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-12-01T20:21:47-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Lluvia con tormenta eléctrica </event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-02T00:00:00-04:00</effective>
-      <expires>2026-12-04T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 100/26 — Lluvia con tormenta eléctrica </headline>
-      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA TARDE DEL DÍA MARTES 02 HASTA LA MADRUGADA DEL VIERNES 04 DE DICIEMBRE DEL 2026 EN:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/658</web>
-      <area>
-        <areaDesc>Charagua (Santa Cruz), San Ignacio (Santa Cruz), Ixiamas (La Paz), Concepción (Santa Cruz), San Matías (Santa Cruz), San Ignacio (Beni), Exaltación (Beni), Santa Ana (Beni), San José (Santa Cruz), Baures (Beni), Urubicha (Santa Cruz), Apolo (La Paz), Pailón (Santa Cruz), Magdalena (Beni), Puerto Suarez (Santa Cruz), Riberalta (Beni), Reyes (Beni), Filadelfia (Pando), Villa Tunari (Cochabamba), Villa Montes (Tarija), El Carmen Rivero Tórrez (Santa Cruz), San Andrés (Beni), San Rafael (Santa Cruz), San Miguel (Santa Cruz), Yapacaní (Santa Cruz), Santa Rosa (Beni), Ascención de Guarayos (Santa Cruz), San Borja (Beni), San Javier (Beni), San Joaquín (Beni), Macharetí (Chuquisaca), El Puente (Santa Cruz), San Ramón (Beni), Sena (Pando), Roboré (Santa Cruz), Cocapata (Cochabamba), Loreto (Beni), Santos Mercado (Pando), Guayaramerín (Beni), Entre Ríos (Tarija), Huacaraje (Beni), Ingavi (Pando), Puerto Rico (Pando), Cabezas (Santa Cruz), San Julián (Santa Cruz), Bella Flor (Pando), Padcaya (Ta</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
     <identifier>senamhi-52-2026</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-11-30T21:20:25-04:00</sent>
