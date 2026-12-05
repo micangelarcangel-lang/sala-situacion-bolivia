@@ -71,7 +71,7 @@ REGISTRO = {
 # los de lectura más valiosa (agencia estatal, señal oficial y medios nacionales de mayor volumen) se leen en cada ejecución;
 # el resto se lee por turnos (los menos recientes primero) para no pasar el presupuesto de tiempo de la ejecución
 NUCLEO = {"La Razón", "Opinión", "Los Tiempos", "El Deber", "Eju.tv", "Unitel", "Red Uno", "ATB", "Correo del Sur", "El Diario", "Brújula Digital", "Visión 360",
-          "Noticias Fides", "ABI", "Erbol", "Radio Panamericana", "SENAMHI", "Defensa Civil / VIDECI", "Min. Salud", "SNGR", "ABC", "Policía Boliviana", "El Alteño"}
+          "El Nuevo Cambio", "Bolivisión", "PAT", "Gigavisión", "Noticias Fides", "ABI", "Erbol", "Radio Panamericana", "SENAMHI", "Defensa Civil / VIDECI", "Min. Salud", "SNGR", "ABC", "Policía Boliviana", "El Alteño"}
 
 
 def plano():
