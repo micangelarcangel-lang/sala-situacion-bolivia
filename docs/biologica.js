@@ -14,7 +14,7 @@ var BIO = (function () {
   var PRC = [[0, "rgba(0,0,0,0)"], [1, "#bdb2ff"], [2, "#9b8cff"], [4, "#6a4cff"]];
   var RX_HECHO = /brote|\bcasos?\b|muert|fallec|confirm|epidemia|contagi|intoxic|alerta|emergencia sanitaria|infecci|diarre|rabia|sarampi|dengue|tosferina|coqueluche|influenza|gripe|chikungunya|fiebre|ebola|malaria|neumon|hantavirus|carbunco|leptospirosis|colera|vacunaci/i;
   var RX_EXPL = /qu[eé] es\b|c[oó]mo se transmite|paso a paso|gu[ií]a pr[aá]ctica|mitos|todo lo que|consejos|preguntas frecuentes|c[oó]mo prevenir/i;
-  var st = {v: "temp", e: "dengue", m: 0, pob: false, sal: false, eme: false, dep: true};
+  var st = {v: "temp", e: "dengue", m: 0, pob: false, sal: false, eme: false, dep: true, mv: "none"};
   var DIA = 864e5, NOW = Date.now();
 
   function $(i) { return document.getElementById(i); }
@@ -99,6 +99,16 @@ var BIO = (function () {
     m.addSource("bd", {type: "geojson", data: geoDeps()});
     m.addLayer({id: "bd-f", type: "fill", source: "bd", paint: {"fill-color": ["get", "c"], "fill-opacity": st.v === "temp" ? .74 : .66}});
     m.addLayer({id: "bd-o", type: "line", source: "bd", filter: ["==", ["get", "n"], ""], paint: {"line-color": osc ? "#ffffff" : "#000000", "line-width": 3}});
+    /* determinantes municipales (población, pobreza, agua y saneamiento, servicios…): se pinta debajo de las líneas de límites */
+    m.addSource("mv", {type: "geojson", data: {type: "FeatureCollection", features: []}});
+    m.addLayer({id: "mv-f", type: "fill", source: "mv", layout: {visibility: "none"}, paint: {"fill-color": "#cfd6df", "fill-opacity": .62}});
+  }
+  var MVL = null;
+  function aplicaMv() {
+    if (!map || !map._ok || !map.getSource("mv")) return;
+    MVL = st.mv !== "none" ? A.colorMun(T, st.mv) : null;
+    if (MVL) { map.getSource("mv").setData(MVL.fc); map.setPaintProperty("mv-f", "fill-color", MVL.fill); map.setPaintProperty("mv-f", "fill-opacity", MVL.op); }
+    capasVista(); leyenda();
   }
   function listo(m) {
     var pop = m._pop; m._pobOn = false; setTimeout(capasVista, 0);
@@ -108,6 +118,12 @@ var BIO = (function () {
       pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(p.n) + '</b>' + cuerpo + '<br>clic para ver el detalle</div>').addTo(m);
     });
     m.on("mouseleave", "bd-f", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
+    m.on("mousemove", "mv-f", function (e) {
+      var p = e.features[0].properties; m.getCanvas().style.cursor = "pointer";
+      pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(p.n) + '</b>' + esc(p.d) + '<br>' + esc(MVL ? MVL.nombre : "") + ': <b>' + esc(p.txt) + '</b><br>Población: ' + (p.pob ? fmt(p.pob) : "s/d") + ' · Establecimientos de salud: ' + p.ne + '</div>').addTo(m);
+    });
+    m.on("mouseleave", "mv-f", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
+    setTimeout(aplicaMv, 0);
     m.on("click", "bd-f", function (e) { SEL = {d: e.features[0].properties.n}; refrescaMapa(); detalle(); graficos(); });
   }
   function refrescaMapa() {
@@ -115,30 +131,35 @@ var BIO = (function () {
     map.setFilter("bd-o", ["==", ["get", "n"], SEL ? SEL.d : ""]); capasVista();
   }
   var GRUPOS = [
-    {t: "Base", items: [{id: "dep", t: "Departamentos", on: true, sw: "#cfe0f7"}, {id: "mun", t: "Límites municipales", on: true, sw: "#9db4d4", h: "Se ven al acercar el mapa"}]},
+    {t: "Base", items: [{id: "dep", t: "Departamentos", on: true, sw: "#cfe0f7"}, {id: "mun", t: "Límites municipales", on: true, sw: "#9db4d4", h: "339 municipios, trazo fino"}]},
     {t: "Vigilancia", items: [{id: "bd", t: "Temporada esperada por departamento", on: true, v: "temp", sw: "#fb8c00"}, {id: "bp", t: "Notas de prensa por departamento", on: true, v: "prensa", sw: "#6a4cff"}]},
     {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, sw: "#ff6b5e"}]}
   ];
   function capasVista() {
     if (!map || !map._ok || !PN) return; var on = function (id) { return PN.get(id); };
-    M.vis(map, "bd-f", st.v === "temp" ? on("bd") : on("bp")); M.vis(map, "bd-o", st.v === "temp" ? on("bd") : on("bp"));
+    var mv = !!MVL; M.vis(map, "bd-f", !mv && (st.v === "temp" ? on("bd") : on("bp"))); M.vis(map, "bd-o", !mv && (st.v === "temp" ? on("bd") : on("bp"))); M.vis(map, "mv-f", mv);
     M.vis(map, "d-l", on("dep")); M.vis(map, "m-l", on("mun"));
     M.vis(map, "ex-f", on("pob")); M.vis(map, "ex-l", on("pob")); M.vis(map, "inf-s", on("sal")); M.vis(map, "inf-s2", on("sal")); M.vis(map, "inf-s1", on("sal")); M.vis(map, "inf-e", on("eme")); M.vis(map, "inf-p", on("eme"));
   }
   function leyenda() {
     var h = "", on = function (id) { return PN && PN.get(id); };
-    if (st.v === "temp") h += g("Índice estacional · " + esc(nomEnf(st.e)) + " · " + MES[st.m], '<span class="gesc">' + IDXC.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[2] + '</span>'; }).join("") + '<span><i style="background:#6b7585"></i>sin línea de base</span></span><small>Casos del mes ÷ promedio mensual del año, promedio de 2015–2021 en cada departamento. Mide cuánto sube la temporada, no cuántos casos hay hoy.</small>');
+    if (MVL) h += g("Municipios · " + esc(MVL.nombre), '<span class="gesc">' + MVL.leyenda + '</span>');
+    else if (st.v === "temp") h += g("Índice estacional · " + esc(nomEnf(st.e)) + " · " + MES[st.m], '<span class="gesc">' + IDXC.map(function (x) { return '<span><i style="background:' + x[1] + '"></i>' + x[2] + '</span>'; }).join("") + '<span><i style="background:#6b7585"></i>sin línea de base</span></span><small>Casos del mes ÷ promedio mensual del año, promedio de 2015–2021 en cada departamento. Mide cuánto sube la temporada, no cuántos casos hay hoy.</small>');
     else h += g("Notas de prensa sobre brotes y casos (30 días)", '<span class="gesc">' + [["#bdb2ff", "1"], ["#9b8cff", "2–3"], ["#6a4cff", "4 o más"]].map(function (x) { return '<span><i style="background:' + x[0] + '"></i>' + x[1] + '</span>'; }).join("") + '</span><small>Solo cuenta notas con departamento identificado. Preliminar: la prensa no confirma casos.</small>');
     if (on("pob")) h += M.leyendaPob(); if (on("sal") || on("eme")) h += M.legInfra(on("sal"), on("eme"));
     $("bL").innerHTML = h;
   }
 
   /* ---------- controles, detalle, gráficos y cruce ---------- */
+  /* determinantes de interés para la vigilancia epidemiológica (mismas variables y fuentes que la ficha municipal) */
+  function MVAR() { var ok = ["pob", "dens", "nbi", "agua", "alf", "est", "estab", "vul", "cap"]; return ok.map(function (k) { return (A.VARS || []).filter(function (v) { return v[0] === k; })[0]; }).filter(Boolean); }
   function controles() {
     var h = "", ch = function (t, k, val, cur) { return '<button type="button" data-k="' + k + '" data-v="' + val + '"' + (String(cur) === String(val) ? ' class="on"' : "") + '>' + t + '</button>'; };
     if (st.v === "temp") h = '<div class="cg"><b>Enfermedad</b>' + DIS.map(function (d) { return ch(d[1].replace(/ \(IRA\)/, ""), "e", d[0], st.e); }).join("") + '</div><div class="cg"><b>Mes</b><select id="bMes" aria-label="Mes">' + MES.map(function (m, i) { return '<option value="' + i + '"' + (i === st.m ? " selected" : "") + '>' + m + '</option>'; }).join("") + '</select></div>';
     else h = '<span class="nota">Últimos 30 días; los departamentos sin color no tienen notas con ubicación.</span>';
+    h += '<div class="cg"><b>Colorear municipios por</b><select id="bMv" aria-label="Variable municipal"><option value="none">Ninguno (solo límites)</option>' + MVAR().map(function (v) { return '<option value="' + v[0] + '"' + (st.mv === v[0] ? " selected" : "") + '>' + esc(v[1]) + '</option>'; }).join("") + '</select></div>';
     $("bCtl").innerHTML = h;
+    var mvs = $("bMv"); if (mvs) mvs.onchange = function () { st.mv = mvs.value; aplicaMv(); };
     [].forEach.call($("bCtl").querySelectorAll("button[data-k]"), function (b) { b.onclick = function () { st.e = b.dataset.v; dibuja(); }; });
     var sel = $("bMes"); if (sel) sel.onchange = function () { st.m = +sel.value; dibuja(); };
   }

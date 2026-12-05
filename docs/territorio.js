@@ -296,9 +296,28 @@ var TERR = (function () {
     ["foc", "Focos de calor (14 d)", function (m) { return m.foc; }, "raiz", "focos"],
     ["av", "Avisos SENAMHI vigentes", function (m) { return m.av; }, "aviso", ""],
     ["nbi", "Pobreza por NBI (%)", function (m, T) { var x = T.nb && T.nb.municipios[m.k]; return x ? x.nbi24 : null; }, "lin", "%"],
+    ["agua", "Agua y saneamiento inadecuados (%)", function (m, T) { var x = T.nb && T.nb.municipios[m.k]; return x ? x.agua24 : null; }, "lin", "%"],
+    ["estab", "Establecimientos de salud por 10 000 hab.", function (m) { return m.pob ? m.est.length / m.pob * 1e4 : null; }, "lin", "por 10 mil hab."],
     ["alf", "Alfabetismo (%)", function (m, T) { var x = T.ed && T.ed.municipios[m.k]; return x ? x.alf24 : null; }, "lin", "%"],
     ["est", "Años de estudio", function (m, T) { var x = T.ed && T.ed.municipios[m.k]; return x ? x.est24 : null; }, "lin", "años"]
   ];
+  /* coloreado de municipios por una variable de VARS, para cualquier mapa: devuelve {fc, fill, op, leyenda} (el mapa decide dónde pintarlo) */
+  function colorMun(T, clave) {
+    var v = VARS.filter(function (x) { return x[0] === clave; })[0]; if (!v || !v[2] || v[3] === "aviso") return null;
+    var mx = -1e12, mn = 1e12, sin = "#cfd6df", fe = T.lista.map(function (x) {
+      var val = v[2](x, T), q = val == null || isNaN(val) ? null : v[3] === "raiz" ? Math.sqrt(Math.max(0, val)) : val; if (q != null) { mx = Math.max(mx, q); mn = Math.min(mn, q); }
+      return {type: "Feature", geometry: x.f.geometry, properties: {n: x.n, d: x.d, k: x.k, v: q, txt: q == null ? "sin dato" : fmt(val, v[3] === "lin" ? 1 : 0) + " " + v[4], pob: x.pob, ne: x.est.length}};
+    });
+    if (mx <= mn) mx = mn + 1;
+    var num = ["==", ["typeof", ["get", "v"]], "number"], rel = v[4] === "/10", fill, leg;
+    if (rel) { fill = ["case", num, ["step", ["get", "v"], NIVR[0][2], 2, NIVR[1][2], 4, NIVR[2][2], 6, NIVR[3][2], 8, NIVR[4][2]], sin];
+      leg = NIVR.map(function (x, i) { return '<span><i style="background:' + x[2] + '"></i>' + x[1] + ' (' + (i ? NIVR[i - 1][0] : 0) + '–' + (i === 4 ? 10 : x[0]) + ')</span>'; }).join("") + '<span><i style="background:' + sin + '"></i>sin dato</span><small>Relativo entre municipios; por validar con el CCES.</small>'; }
+    else { var d3 = (mx - mn) / 3, C = ["#eef4fb", "#9cc3e6", "#3d7fc1", "#08306b"];
+      fill = ["case", num, ["interpolate", ["linear"], ["get", "v"], mn, C[0], mn + d3, C[1], mn + 2 * d3, C[2], mx, C[3]], sin];
+      var a0 = v[3] === "raiz" ? mn * mn : mn, b0 = v[3] === "raiz" ? mx * mx : mx;
+      leg = '<span><i style="width:90px;background:linear-gradient(90deg,' + C.join(",") + ')"></i>' + fmt(a0, v[3] === "lin" ? 1 : 0) + ' → ' + fmt(b0, v[3] === "lin" ? 1 : 0) + ' ' + v[4] + '</span><span><i style="background:' + sin + '"></i>sin dato</span>'; }
+    return {fc: {type: "FeatureCollection", features: fe}, fill: fill, op: .62, leyenda: leg, nombre: v[1]};
+  }
   var BASEVEC_GLYPHS = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
   function mapaCapas(T, o) {
     var osc = document.documentElement.getAttribute("data-theme") === "dark", B = pad(o.bb, o.margen), uid = "m" + Math.random().toString(36).slice(2, 6);
@@ -546,5 +565,5 @@ var TERR = (function () {
   /* datos para dibujar el mapa de servicios del reporte (lo dibuja reporte.html con su propio SVG) */
   function datosMapa(d, mn) { return cargar().then(function (T) { var m = mn ? T.M[d + "|" + mn] : null, L = m ? [m] : T.DEP[d] || [], bb = pad(unir(L), m ? .12 : .05), pts = []; T.est.forEach(function (p) { if (p[1] >= bb[0] && p[1] <= bb[2] && p[0] >= bb[1] && p[0] <= bb[3]) pts.push({lat: p[0], lon: p[1], color: COL.salud, sq: 1}); }); T.emer.forEach(function (p) { if (p[1] >= bb[0] && p[1] <= bb[2] && p[0] >= bb[1] && p[0] <= bb[3]) pts.push({lat: p[0], lon: p[1], color: COL[p[3]], tri: p[3] !== "policía", ring: p[3] === "policía"}); }); return {bb: bb, sel: L.map(function (x) { return x.f; }), todos: m ? (T.DEP[d] || []).map(function (x) { return x.f; }) : L.map(function (x) { return x.f; }), pts: pts}; }); }
   function iniciar(d, mn) { return cargar().then(function (T) { fichaInit(T, d, mn ? T.M[d + "|" + mn] : null, "r", false); }); }
-  return {pertenece: pertenece, dep: paginaDep, mun: paginaMun, contexto: contexto, datosMapa: datosMapa, cargar: cargar, iniciar: iniciar, api: {indices: indices, NIVR: NIVR, nivelR: nivelR, cenPoly: cenPoly, fmt: fmt, avisosT: avisosT, estilos: estilos}};
+  return {pertenece: pertenece, dep: paginaDep, mun: paginaMun, contexto: contexto, datosMapa: datosMapa, cargar: cargar, iniciar: iniciar, api: {colorMun: colorMun, VARS: VARS, indices: indices, NIVR: NIVR, nivelR: nivelR, cenPoly: cenPoly, fmt: fmt, avisosT: avisosT, estilos: estilos}};
 })();
