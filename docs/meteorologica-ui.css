@@ -244,3 +244,45 @@
  :root[data-theme=light] #app .xtool button,
  :root[data-theme=light] #app .xtabs button{transition:none!important}
 }
+
+
+/* Corrección tras revisión de captura: evitar colisión con la capa global
+   y asegurar contraste y jerarquía en el TEMA CLARO de Meteorológica. */
+:root[data-theme=light] #hdr .hdr{
+ background:linear-gradient(105deg,rgba(246,252,255,.88),rgba(220,239,249,.82))!important;
+ color:#173b56!important;
+ border-bottom:1px solid rgba(255,255,255,.94)!important;
+ box-shadow:0 8px 26px rgba(35,76,101,.14),inset 0 1px 0 #fff!important;
+ backdrop-filter:blur(24px) saturate(165%)!important;
+ -webkit-backdrop-filter:blur(24px) saturate(165%)!important;
+}
+:root[data-theme=light] #hdr .hdr .hdr-row{min-height:58px!important;max-width:1600px!important}
+:root[data-theme=light] #hdr .hdr .ttl{display:flex!important;visibility:visible!important;opacity:1!important}
+:root[data-theme=light] #hdr .hdr .ttl h1{display:block!important;visibility:visible!important;opacity:1!important;color:#153b59!important;font-size:18px!important;font-weight:820!important;letter-spacing:.005em!important;text-shadow:0 1px 0 rgba(255,255,255,.65)!important}
+:root[data-theme=light] #hdr .hdr .ttl .sub{display:none!important}
+:root[data-theme=light] #hdr .hdr .logo{display:grid!important;visibility:visible!important;opacity:1!important;background:linear-gradient(145deg,#fff,#d7edf6)!important;border:1px solid rgba(255,255,255,.98)!important;box-shadow:0 5px 15px rgba(30,79,108,.15),inset 0 1px 0 #fff!important}
+:root[data-theme=light] #hdr .hdr .nv-i,
+:root[data-theme=light] #hdr .hdr .ghost,
+:root[data-theme=light] #hdr .hdr .nx-b{color:#21465f!important;text-shadow:none!important}
+:root[data-theme=light] #hdr .hdr .nv-i svg,
+:root[data-theme=light] #hdr .hdr .ghost svg{color:#286a91!important}
+:root[data-theme=light] #hdr .hdr .nv-i:hover,
+:root[data-theme=light] #hdr .hdr .ghost:hover,
+:root[data-theme=light] #hdr .hdr .nx-b:hover{background:rgba(255,255,255,.72)!important;border-color:rgba(255,255,255,.95)!important;color:#123b59!important}
+:root[data-theme=light] #hdr .hdr .nv-i.on,
+:root[data-theme=light] #hdr .hdr .nx-g.on>.nx-b{background:linear-gradient(135deg,#247db2,#43a6c7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 5px 14px rgba(34,120,165,.25)!important}
+:root[data-theme=light] #hdr .hdr .util{border-left-color:rgba(49,96,124,.2)!important}
+:root[data-theme=light] #hdr .hdr .live{background:rgba(224,248,237,.88)!important;color:#22654c!important;border:1px solid rgba(117,191,154,.58)!important}
+:root[data-theme=light] body{background:radial-gradient(ellipse at 12% 2%,rgba(255,255,255,.9),transparent 36%),radial-gradient(ellipse at 88% 14%,rgba(134,191,224,.3),transparent 38%),linear-gradient(145deg,#d9e8f0 0%,#d4e3eb 48%,#e5edf1 100%)!important;color:#183b55!important}
+:root[data-theme=light] #app .cpc.mf{min-height:166px!important;padding:16px 19px 13px 22px!important}
+:root[data-theme=light] #app .cpc.mf .eye{margin-bottom:9px!important}
+:root[data-theme=light] #app .cpc.mf .big{font-size:clamp(29px,2.35vw,36px)!important}
+:root[data-theme=light] #app .cpc.mf .sub{min-height:18px!important}
+:root[data-theme=light] #app .cpc.mf.off{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(236,244,248,.58))!important}
+:root[data-theme=light] #app .cpc.mf.off .big{color:#536e80!important}
+:root[data-theme=light] #app .cpc.mf .mst{margin-top:4px!important}
+@media(max-width:640px){
+ :root[data-theme=light] #hdr .hdr .hdr-row{min-height:50px!important}
+ :root[data-theme=light] #hdr .hdr .ttl h1{font-size:15px!important}
+ :root[data-theme=light] #app .cpc.mf{min-height:150px!important}
+}
