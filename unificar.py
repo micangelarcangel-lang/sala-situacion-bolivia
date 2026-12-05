@@ -547,7 +547,7 @@ def triangular(evs):
     return evs
 
 
-GEO_VERSION = "2026-12-topologico-1"       # súbelo para regenerar los límites en el siguiente ciclo
+GEO_VERSION = "2026-12-topologico-2"       # súbelo para regenerar los límites en el siguiente ciclo
 
 
 def geo_simplificado(geo, ruta, docs=None):
@@ -569,7 +569,7 @@ def geo_geojson(geo, docs):
     (antes cada capa se simplificaba por separado y se montaban una sobre otra)."""
     import geo_coherente
     fd, fm = geo_coherente.construir(geo, tol=0.016)
-    for nombre, feats in (("geo_dep.geojson", fd), ("geo_mun.geojson", fm)):
+    for nombre, feats in (("geo_dep.geojson", fd), ("geo_mun.geojson", fm), ("geo_pais.geojson", [geo_coherente.contorno_pais(fd)])):
         json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(docs, nombre), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
@@ -581,7 +581,7 @@ def actualizar(docs, geo=None, retener_dias=400):
             p = Point(lon, lat)
             d = next((u["n"] for u in geo["dep"] if u["_s"].contains(p)), None)
             return d, None
-        if not os.path.exists(os.path.join(docs, "geo_mun.geojson")) or _j(os.path.join(docs, "geo_version.json"), {}).get("v") != GEO_VERSION:
+        if not os.path.exists(os.path.join(docs, "geo_pais.geojson")) or not os.path.exists(os.path.join(docs, "geo_mun.geojson")) or _j(os.path.join(docs, "geo_version.json"), {}).get("v") != GEO_VERSION:
             geo_geojson(geo, docs)
             json.dump({"v": GEO_VERSION}, open(os.path.join(docs, "geo_version.json"), "w"))
         geo_simplificado(geo, os.path.join(docs, "geo_dep.json"), docs)

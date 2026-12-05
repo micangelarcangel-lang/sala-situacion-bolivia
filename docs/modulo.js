@@ -78,6 +78,12 @@
       var KL = VEC ? BASEVEC.colores(osc) : {limDep: osc ? "#efeaff" : "#1d1440", limMun: osc ? "#c4b8f0" : "#3b2d6b"}, zz = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; };
       m.addLayer({id: "dep-line", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": sat ? "#ffffff" : KL.limDep, "line-width": zz(1.3, 1.9, 2.6), "line-opacity": 1}});
       m.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": sat ? "#ffffff" : KL.limMun, "line-width": zz(.55, .8, 1.2), "line-opacity": zz(.5, .75, .9)}}, "dep-line");
+      /* contorno del país: una sola línea, de los mismos datos que los límites (ya no sale además del mapa base) */
+      if (D.geoPais) {
+        m.addSource("pais", {type: "geojson", data: D.geoPais}); var lyP = {"line-cap": "round", "line-join": "round"};
+        m.addLayer({id: "p-h", type: "line", source: "pais", layout: lyP, paint: {"line-color": sat ? "rgba(0,0,0,.45)" : osc ? "rgba(5,10,20,.7)" : "rgba(255,255,255,.75)", "line-width": zz(3.4, 5.6, 9)}});
+        m.addLayer({id: "p-l", type: "line", source: "pais", layout: lyP, paint: {"line-color": sat ? "#ffffff" : osc ? "#f3efff" : "#241a47", "line-width": zz(1.5, 2.8, 4.8)}});
+      }
       try { m.addLayer({id: "mun-hit", type: "fill", source: "mun", paint: {"fill-color": "#000", "fill-opacity": 0}}); var hp = new maplibregl.Popup({closeButton: false, closeOnClick: false, className: "hovpop", offset: 6}); m.on("mousemove", "mun-hit", function (e) { var q = e.features[0].properties; hp.setLngLat(e.lngLat).setHTML("<b>" + S.esc(q.n) + "</b> · " + S.esc(q.d)).addTo(m); }); m.on("mouseleave", "mun-hit", function () { hp.remove(); }); } catch (x) { console.error("hover", x); }
       try { herramientas(m, id); } catch (x) { console.error("herramientas", x); }
       try { dock(m); } catch (x) { console.error("dock", x); }
@@ -109,7 +115,7 @@
       var sat = (k === "sat" || k === "oscuro"), vec = typeof BASEVEC !== "undefined" && k === "calles";
       if (typeof BASEVEC !== "undefined") { m.getStyle().layers.forEach(function (l) { if (l.id.indexOf(BASEVEC.pre) === 0) m.setLayoutProperty(l.id, "visibility", vec ? "visible" : "none"); }); m.setLayoutProperty("base", "visibility", vec ? "none" : "visible"); }
       var cd = sat ? "#ffffff" : osc ? "#efeaff" : "#1d1440", cm = sat ? "#ffffff" : osc ? "#c4b8f0" : "#3b2d6b";
-      if (m.getLayer("dep-line")) m.setPaintProperty("dep-line", "line-color", cd); if (m.getLayer("m-l")) m.setPaintProperty("m-l", "line-color", cm);
+      if (m.getLayer("dep-line")) m.setPaintProperty("dep-line", "line-color", cd); if (m.getLayer("m-l")) m.setPaintProperty("m-l", "line-color", cm); if (m.getLayer("p-l")) { m.setPaintProperty("p-l", "line-color", sat ? "#ffffff" : osc ? "#f3efff" : "#241a47"); m.setPaintProperty("p-h", "line-color", sat ? "rgba(0,0,0,.45)" : osc ? "rgba(5,10,20,.7)" : "rgba(255,255,255,.75)"); }
       capasRef(); [].forEach.call(cont.querySelectorAll("input[data-l=rio],input[data-l=via]"), function (x) { x.disabled = !vec; x.parentNode.title = vec ? "" : "Disponible con el mapa base «Calles, ríos y caminos»"; });
     }
     /* capas de referencia opcionales (departamentos, municipios, ríos y carreteras); el estado lo guarda la propia casilla */

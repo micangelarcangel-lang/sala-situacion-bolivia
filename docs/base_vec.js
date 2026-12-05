@@ -51,9 +51,8 @@ var BASEVEC = (function () {
     carretera("via-sec", ["secondary", "tertiary"], 9, 1.5, [9, .5, 11, 1.2, 14, 2.8, 20, 18], c.cSec, true);
     carretera("via-pri", ["primary", "trunk"], 5, 1.45, [5, .7, 8, 1.3, 11, 2.2, 14, 4.2, 20, 22], c.cPri, true);
     carretera("via-aut", ["motorway"], 5, 1.45, [5, .9, 8, 1.7, 11, 2.8, 14, 5, 20, 26], c.cAut, true);
-    /* frontera internacional: la línea más marcada (sólida, con halo); departamento y municipio los dibuja MAPAZ.limites con trazos distintos */
-    add({id: "frontera-h", type: "line", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": c.fronteHalo, "line-width": exp(1.3, [2, 3.4, 10, 5.6, 16, 9])}});
-    add({id: "frontera", type: "line", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": c.fronte, "line-opacity": 1, "line-width": exp(1.3, [2, 1.5, 10, 2.8, 16, 4.8])}});
+    /* la frontera internacional ya NO sale del mapa base: era otra generalización de la misma línea y, al acercar, se montaba sobre el contorno del país (doble línea con halo).
+       Ahora el contorno sale de los mismos datos que departamentos y municipios (docs/geo_pais.geojson; ver limites()) y existe una sola vez. */
     /* rótulos */
     function txt(id, sl, minz, maxz, filtro, font, tam, color, extra, lay) {
       var o = {id: id, type: "symbol", "source-layer": sl, filter: filtro, layout: {"text-field": NOM, "text-font": [font], "text-size": tam, "text-max-width": 7, "text-padding": 3}, paint: {"text-color": color, "text-halo-color": c.tHalo, "text-halo-width": 1.4, "text-halo-blur": .4}};
@@ -86,13 +85,23 @@ var BASEVEC = (function () {
       ["Carretera", ln(K.cas, 4.2, null, 1) + ln(K.cPri, 2.4, null, 1)],
       ["Ferrocarril", ln(K.rielBase, 3.6) + ln(K.riel, 1.8, "3.5 3.5")]
     ];
-    return '<ul class="bv-leg" style="list-style:none;margin:0;padding:0">' + f.map(function (r) { return '<li style="display:flex;align-items:center;gap:8px;padding:2px 0">' + sv(r[1]) + '<span>' + r[0] + '</span></li>'; }).join("") + "</ul>";
+    return '<ul class="bv-leg" style="list-style:none;margin:0;padding:0">' + f.map(function (r) { return '<li style="display:flex;align-items:center;gap:8px;padding:2px 0">' + sv(r[1]) + '<span>' + r[0] + '</span></li>'; }).join("") + '</ul><div style="font-size:10.5px;line-height:1.3;opacity:.75;margin-top:4px;max-width:196px">Los límites están generalizados: ubican el territorio, no trazan la frontera exacta ni siguen ríos o caminos al acercar.</div>';
   }
   /* límites con trazos propios (los mismos de MAPAZ.limites) para mapas que no usan MAPAZ; requiere fuentes geojson «dep» y «mun» */
-  function limites(map, osc, antes) {
+  function limites(map, osc, antes, pais) {
     var K = osc ? P.osc : P.cla, z = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; };
     if (!map.getLayer("m-l")) map.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": K.limMun, "line-width": z(.55, .8, 1.2), "line-opacity": z(.5, .75, .9)}}, antes);
     if (map.getSource("dep") && !map.getLayer("d-l")) map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": K.limDep, "line-width": z(1.3, 1.9, 2.6), "line-opacity": 1}}, antes);
+    contorno(map, osc, antes, pais);
   }
-  return {fuente: FUENTE, glyphs: GLYPHS, pre: PRE, capas: capas, colores: function (osc) { return osc ? P.osc : P.cla; }, opRios: opRios, leyenda: leyenda, limites: limites};
+  /* contorno del país: la línea más marcada (sólida, con halo), dibujada con los mismos datos que los demás límites */
+  function contorno(map, osc, antes, pais) {
+    var K = osc ? P.osc : P.cla;
+    if (pais && !map.getSource("pais")) map.addSource("pais", {type: "geojson", data: pais});
+    if (!map.getSource("pais") || map.getLayer("p-l")) return;
+    var lay = {"line-cap": "round", "line-join": "round"};
+    map.addLayer({id: "p-h", type: "line", source: "pais", layout: lay, paint: {"line-color": K.fronteHalo, "line-width": exp(1.3, [2, 3.4, 10, 5.6, 16, 9])}}, antes);
+    map.addLayer({id: "p-l", type: "line", source: "pais", layout: lay, paint: {"line-color": K.fronte, "line-width": exp(1.3, [2, 1.5, 10, 2.8, 16, 4.8])}}, antes);
+  }
+  return {fuente: FUENTE, glyphs: GLYPHS, pre: PRE, capas: capas, colores: function (osc) { return osc ? P.osc : P.cla; }, opRios: opRios, leyenda: leyenda, limites: limites, contorno: contorno};
 })();

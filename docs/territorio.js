@@ -383,7 +383,7 @@ var TERR = (function () {
       m.addLayer({id: "mun-f", type: "fill", source: "mun", paint: {"fill-color": "#1d6fb8", "fill-opacity": ["case", ["==", ["get", "sel"], 1], .14, .025]}});
       /* límites con la misma jerarquía de trazos que los demás mapas: departamento guion-punto, municipio punteado; el municipio elegido, sólido y grueso */
       if (VEC && D.geoDep) { var dn = {}; o.munis.forEach(function (x) { dn[x.d] = 1; }); m.addSource("dep", {type: "geojson", data: {type: "FeatureCollection", features: (D.geoDep.features || []).filter(function (f) { return dn[f.properties.n]; })}}); }
-      if (VEC) BASEVEC.limites(m, osc);
+      if (VEC) BASEVEC.limites(m, osc, undefined, D.geoPais);
       else m.addLayer({id: "mun-l", type: "line", source: "mun", paint: {"line-color": "#0b3b6e", "line-width": .8, "line-opacity": .85}});
       m.addLayer({id: "mun-sel", type: "line", source: "mun", filter: ["==", ["get", "sel"], 1], layout: {"line-join": "round"}, paint: {"line-color": osc ? "#ffffff" : "#10233d", "line-width": 2.6, "line-opacity": .95}});
       m.addSource("focos", {type: "geojson", data: focosGeo(Math.min(3, T.dias.length) || 1)});

@@ -113,6 +113,19 @@ def construir(geo, tol=0.012, dec=4):
     return fd, fm
 
 
+def contorno_pais(feat_dep, dec=4, min_area=0.5):
+    """Línea del contorno del país (solo anillos exteriores) = unión de los departamentos, de la MISMA topología que los demás límites.
+    Se dibuja una sola vez: antes la frontera salía además del mapa base (OpenStreetMap, otra generalización) y las dos líneas se montaban.
+    Solo el cuerpo del país (los fragmentos sueltos del interior, p. ej. en los salares, no son frontera)."""
+    g = _poligonal(unary_union([shape(f["geometry"]) for f in feat_dep]))
+    lineas = []
+    for pz in _partes(g):
+        if pz.area >= min_area:
+            lineas.append([[round(x, dec), round(y, dec)] for x, y in pz.exterior.coords])
+    geom = {"type": "LineString", "coordinates": lineas[0]} if len(lineas) == 1 else {"type": "MultiLineString", "coordinates": lineas}
+    return {"type": "Feature", "properties": {"n": "Bolivia"}, "geometry": geom}
+
+
 def anillos_dep(feat_dep):
     """Formato liviano para las fichas (geo_dep.json): [{n, r: [anillo, ...]}] con los anillos exteriores."""
     out = []

@@ -391,10 +391,16 @@ var MAPAZ = (function () {
      Los ríos son celestes sin trazo, los caminos grises con borde y el ferrocarril «escalerilla»: ver base_vec.js y la leyenda de líneas.
      Requiere las fuentes «dep» y «mun». Los ids «m-l» y «d-l» son los que alternan los paneles de capas. */
   function limites(map, osc) {
-    if (VEC) { BASEVEC.limites(map, osc); return; }
+    var pais = (T.D || {}).geoPais;
+    if (VEC) { BASEVEC.limites(map, osc, undefined, pais); return; }
     var z = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; }, K = {limDep: osc ? "#efeaff" : "#1d1440", limMun: osc ? "#c4b8f0" : "#3b2d6b"};
     if (!map.getLayer("m-l")) map.addLayer({id: "m-l", type: "line", source: "mun", paint: {"line-color": K.limMun, "line-width": z(.55, .8, 1.2), "line-opacity": z(.5, .75, .9)}});
     if (!map.getLayer("d-l")) map.addLayer({id: "d-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": K.limDep, "line-width": z(1.3, 1.9, 2.6), "line-opacity": 1}});
+    if (pais && !map.getSource("pais")) map.addSource("pais", {type: "geojson", data: pais});
+    if (map.getSource("pais") && !map.getLayer("p-l")) {
+      map.addLayer({id: "p-h", type: "line", source: "pais", layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": osc ? "rgba(5,10,20,.7)" : "rgba(255,255,255,.75)", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 3.4, 10, 5.6, 16, 9]}});
+      map.addLayer({id: "p-l", type: "line", source: "pais", layout: {"line-cap": "round", "line-join": "round"}, paint: {"line-color": osc ? "#f3efff" : "#241a47", "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1.5, 10, 2.8, 16, 4.8]}});
+    }
   }
   /* leyenda de líneas (bajo los botones de zoom, plegable): cada trazo del mapa con su significado, con los mismos colores del estilo */
   function leyendaLineas(map, osc) {
