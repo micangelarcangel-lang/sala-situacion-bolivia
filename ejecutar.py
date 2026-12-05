@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Orquestador de la Sala de Situación (se ejecuta en GitHub Actions cada 30 min).
-1) Descarga los eventos del motor (Apps Script) -> docs/data.json (alimenta el tablero)
-2) Genera PDF: inmediato (hechos con víctimas o nivel rojo), diario, semanal, o por solicitud
-3) Avisa a Slack con el enlace al PDF
-Variables: DATOS_URL (secreto), SLACK_WEBHOOK (secreto), MODO/HORAS (solo ejecución manual), DATOS_FILE (pruebas)
+"""Orquestador de la Sala de Situación (GitHub Actions cada 30 min).
+Usa DATOS_URL como fuente opcional; si no responde, conserva la última base local
+y continúa con los recolectores nativos (SENAMHI, sismos, OPS/OMS, NASA, RSS, GDELT…).
+Genera reportes PDF y publica el estado de las fuentes.
+Variables: DATOS_URL (opcional), SLACK_WEBHOOK (opcional), MODO/HORAS, DATOS_FILE (pruebas)
 """
 import os, sys, json, time, urllib.request, urllib.parse, datetime as dt
 from reporte_pdf import cargar_geo, build, agrupar_hechos
@@ -19,29 +19,70 @@ def log(m):
     print(m, flush=True)
 
 
+DATOS_ESTADO = {"nombre": "Base histórica de eventos", "institucion": "Motor SIRES", "estado": "sin_datos",
+                "detalle": "Aún no se ha cargado una base de eventos.", "segundos": 0, "ts": 0}
+
+
 def cargar_datos():
+    """Carga eventos sin bloquear los recolectores nativos cuando la fuente externa falla."""
+    global DATOS_ESTADO
     f = os.environ.get("DATOS_FILE")
     if f:
-        return json.load(open(f, encoding="utf-8"))
+        d = json.load(open(f, encoding="utf-8"))
+        DATOS_ESTADO = {"nombre": "Base histórica de eventos", "institucion": "Archivo de prueba",
+                        "estado": "ok", "detalle": f"{len(d.get('eventos', []))} eventos desde DATOS_FILE",
+                        "segundos": 0, "ts": int(time.time() * 1000)}
+        return d
+
     url = os.environ.get("DATOS_URL", "").strip()
-    if not url:
-        log("ERROR: falta el secreto DATOS_URL"); sys.exit(1)
-    p = urllib.parse.urlsplit(url)
-    q = dict(urllib.parse.parse_qsl(p.query)); q["dias"] = "30"
-    url = urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q), ""))
-    ult = None
-    for i in range(3):
+    if url:
+        p = urllib.parse.urlsplit(url)
+        q = dict(urllib.parse.parse_qsl(p.query)); q["dias"] = "30"
+        url = urllib.parse.urlunsplit((p.scheme, p.netloc, p.path, urllib.parse.urlencode(q), ""))
+        ult = None
+        for i in range(3):
+            try:
+                req = urllib.request.Request(url, headers={"User-Agent": "sala-situacion"})
+                with urllib.request.urlopen(req, timeout=90) as r:
+                    d = json.loads(r.read().decode("utf-8"))
+                if "eventos" not in d:
+                    raise ValueError("respuesta sin eventos: " + str(d.get("error", "?")))
+                DATOS_ESTADO = {"nombre": "Base histórica de eventos", "institucion": "Fuente externa opcional",
+                                "estado": "ok", "detalle": f"{len(d['eventos'])} eventos descargados",
+                                "segundos": 0, "ts": int(time.time() * 1000)}
+                return d
+            except Exception as e:  # no imprimir la URL: puede contener una clave
+                ult = type(e).__name__ + ": " + str(e)[:120].replace(url, "[url]")
+                if i < 2:
+                    time.sleep(5 * (i + 1))
+        log("ADVERTENCIA: fuente externa no disponible: " + str(ult))
+
+    # Recupera primero la base completa; si no existe, usa la última vista del tablero.
+    for nombre in ("data_completo.json", "data.json"):
+        ruta = os.path.join(DOCS, nombre)
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "sala-situacion"})
-            with urllib.request.urlopen(req, timeout=90) as r:
-                d = json.loads(r.read().decode("utf-8"))
-            if "eventos" not in d:
-                raise ValueError("respuesta sin eventos: " + str(d.get("error", "?")))
+            with open(ruta, encoding="utf-8") as fh:
+                d = json.load(fh)
+            if not isinstance(d.get("eventos"), list):
+                raise ValueError("formato de eventos inválido")
+            generada = d.get("generado")
+            antiguedad = max(0, int((time.time() * 1000 - generada) / 3600000)) if generada else None
+            detalle = f"{len(d['eventos'])} eventos recuperados de {nombre}"
+            if antiguedad is not None:
+                detalle += f"; copia de {antiguedad} h"
+            DATOS_ESTADO = {"nombre": "Base histórica de eventos", "institucion": "Caché local del repositorio",
+                            "estado": "advertencia", "detalle": detalle, "segundos": 0,
+                            "ts": int(generada or 0)}
+            log("ADVERTENCIA: " + detalle + ". Se continúa con las fuentes nativas.")
             return d
-        except Exception as e:  # no imprimir la URL (contiene la clave)
-            ult = type(e).__name__ + ": " + str(e)[:120].replace(url, "[url]")
-            time.sleep(5 * (i + 1))
-    log("ERROR al descargar los datos del motor: " + str(ult)); sys.exit(1)
+        except (OSError, ValueError, json.JSONDecodeError) as e:
+            log(f"No se pudo recuperar {nombre}: {type(e).__name__}")
+
+    DATOS_ESTADO = {"nombre": "Base histórica de eventos", "institucion": "Motor SIRES",
+                    "estado": "sin_datos", "detalle": "Sin DATOS_URL ni caché local; se continúa con recolectores nativos.",
+                    "segundos": 0, "ts": int(time.time() * 1000)}
+    log("ADVERTENCIA: no hay base histórica; se inicia con cero eventos y se ejecutan los recolectores nativos.")
+    return {"eventos": []}
 
 
 MEDIOS_BO = ["red uno", "el deber", "el dia", "los tiempos", "opinion", "la razon", "vision 360", "el diario", "brujula digital", "pagina siete",
@@ -255,7 +296,7 @@ def main():
     json.dump({"generado": ahora_ms, "eventos": tablero}, open(os.path.join(DOCS, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     json.dump({"generado": ahora_ms, "eventos": todos}, open(os.path.join(DOCS, "data_completo.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     log(f"{len(todos)} eventos descargados, {len(evs)} relevantes, {len(tablero)} hechos en el tablero")
-    FUENTES = []
+    FUENTES = [dict(DATOS_ESTADO)]
 
     def reg(nombre, inst, fn, auto=True):
         """Ejecuta una fuente y deja constancia de su estado (se muestra en el tablero)."""
@@ -357,8 +398,6 @@ def main():
         ("Deslizamientos, eventos tecnológicos y antropogénicos", "Varias", "No existe fuente oficial abierta; se cubre con prensa verificada y registro manual."),
     ]:
         FUENTES.append({"nombre": nom, "institucion": inst, "estado": "sin_acceso", "detalle": why, "segundos": 0, "ts": ahora_ms})
-    FUENTES.append({"nombre": "Prensa boliviana (Google Noticias)", "institucion": "Medios de comunicación", "estado": "ok",
-                    "detalle": f"{len(todos)} notas descargadas, {len(evs)} relevantes, {len(tablero)} hechos", "segundos": 0, "ts": ahora_ms})
     try:
         if RAPIDO:   # el ciclo rápido no vuelve a leer las fuentes pesadas: se conserva su último estado en vez de borrarlo del tablero
             try:
