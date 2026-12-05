@@ -49,6 +49,13 @@ class Turnos(unittest.TestCase):
         previo = {n: {"ultima": u} for n, u in (("B", 300), ("C", 100), ("D", 200), ("E", 400))}
         self.assertEqual(K.seleccionar(previo, 1000, self.P, nucleo={"A"}, tope=2), ["A", "C", "D"])
 
+    def test_direccion_corregida_borra_el_historial_de_fallos(self):
+        ahora = 10 * DIA
+        previo = {"B": {"ultima": ahora - 3600000, "fallos": K.FALLOS_PAUSA, "url": "https://b-viejo"}}
+        self.assertIn("B", K.seleccionar(previo, ahora, self.P, nucleo=set(), tope=10))       # la dirección cambió: se lee de inmediato
+        previo["B"]["url"] = "https://b"
+        self.assertNotIn("B", K.seleccionar(previo, ahora, self.P, nucleo=set(), tope=10))    # misma dirección: sigue en pausa
+
     def test_portal_caido_se_reintenta_una_vez_al_dia(self):
         ahora = 10 * DIA
         previo = {"B": {"ultima": ahora - 3600000, "fallos": K.FALLOS_PAUSA}, "C": {"ultima": ahora - 2 * DIA, "fallos": K.FALLOS_PAUSA}}

@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 PORTALES = {
     "La Razón": "https://www.la-razon.com", "Opinión": "https://www.opinion.com.bo", "Los Tiempos": "https://www.lostiempos.com", "El Deber": "https://eldeber.com.bo",
-    "Página Siete": "https://www.paginasiete.bo", "Visión 360": "https://www.vision360.bo", "Cambio": "https://www.cambio.bo", "Brújula Digital": "https://brujuladigital.net",
+    "Página Siete": "https://www.paginasiete.bo", "Visión 360": "https://www.vision360.bo", "Brújula Digital": "https://brujuladigital.net",
     "Eju.tv": "https://eju.tv", "Unitel": "https://unitel.bo", "Red Uno": "https://www.reduno.com.bo", "ATB": "https://www.atb.com.bo", "El Alteño": "https://elalteno.com.bo",
     "Radio Panamericana": "https://panamericana.bo", "Bolivia Verifica": "https://boliviaverifica.bo", "El Diario": "https://www.eldiario.net", "La Patria": "https://lapatriaenlinea.com",
     "Correo del Sur": "https://correodelsur.com", "El Día": "https://eldia.com.bo", "Erbol": "https://erbol.com.bo", "ABI": "https://abi.bo", "Bolivia.com": "https://www.bolivia.com",
@@ -410,6 +410,14 @@ def _estado_previo(docs):
         return {}
 
 
+def _vigente(p, url_actual):
+    """Si la dirección del portal cambió desde la última lectura (alguien la corrigió), el historial de fallos de la dirección vieja no cuenta."""
+    p = p or {}
+    if p.get("url") and url_actual and p["url"].rstrip("/") != url_actual.rstrip("/"):
+        return {}
+    return p
+
+
 def seleccionar(previo, ahora_ms, portales=None, nucleo=None, tope=TOPE_ROTACION):
     """Qué portales se leen en esta ejecución: el núcleo siempre; del resto, los nunca leídos y luego los leídos hace más tiempo.
     Un portal con FALLOS_PAUSA fallos seguidos se reintenta solo si pasó un día. Devuelve la lista de nombres."""
@@ -420,7 +428,7 @@ def seleccionar(previo, ahora_ms, portales=None, nucleo=None, tope=TOPE_ROTACION
     for n in portales:
         if n in nucleo:
             continue
-        p = previo.get(n) or {}
+        p = _vigente(previo.get(n), portales.get(n))
         if (p.get("fallos") or 0) >= FALLOS_PAUSA and ahora_ms - (p.get("ultima") or 0) < 86400000:
             continue
         resto.append((p.get("ultima") or 0, n))
@@ -569,7 +577,7 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
         else:
             n_regla += 1
     for nombre, L, met, seg, err in res:
-        p = previo.get(nombre) or {}
+        p = _vigente(previo.get(nombre), allp.get(nombre))
         omitido = err.startswith("omitido")
         ok = bool(L)
         estado[nombre] = {"categoria": CATEGORIA.get(nombre, "prensa"), "url": allp.get(nombre, ""), "metodo": met or "ninguno", "leidas": len(L), "con_peligro": nuevas.get(nombre, 0),

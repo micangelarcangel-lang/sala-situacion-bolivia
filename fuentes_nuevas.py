@@ -115,7 +115,7 @@ MEDIOS_RSS = {
     "El Potosí": "https://elpotosi.net", "Brújula Digital": "https://www.brujuladigital.net", "Fides": "https://noticiasfides.com", "Ahora El Pueblo": "https://ahoraelpueblo.bo",
     "La Razón": "https://www.la-razon.com", "El Día": "https://eldia.com.bo", "Visión 360": "https://www.vision360.bo", "Oxígeno": "https://oxigeno.bo",
     "ABI (agencia estatal)": "https://abi.bo", "ATB": "https://www.atb.com.bo", "Red Uno": "https://www.reduno.com.bo", "Bolivia Verifica": "https://boliviaverifica.bo",
-    "Página Siete": "https://www.paginasiete.bo", "Cambio": "https://www.cambio.bo", "El Alteño": "https://www.elalteno.com.bo", "Radio Fides": "https://www.radiofides.com",
+    "Página Siete": "https://www.paginasiete.bo", "El Nuevo Cambio": "https://elnuevocambio.com.bo", "El Alteño": "https://www.elalteno.com.bo", "Radio Fides": "https://www.radiofides.com",
 }
 RUTAS_RSS = ["/feed", "/feed/", "/rss", "/rss.xml", "/rss/", "/feed.xml", "/?feed=rss2", "/index.php/feed"]
 OFICIALES = {

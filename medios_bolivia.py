@@ -9,11 +9,11 @@ La lista NO es definitiva: los dominios marcados con «?» son probables y se co
 REGISTRO = {
     "prensa": {
         "La Razón": "https://www.la-razon.com", "Opinión": "https://www.opinion.com.bo", "Los Tiempos": "https://www.lostiempos.com", "El Deber": "https://eldeber.com.bo",
-        "Página Siete": "https://www.paginasiete.bo", "Visión 360": "https://www.vision360.bo", "Cambio": "https://www.cambio.bo", "Brújula Digital": "https://brujuladigital.net",
+        "Página Siete": "https://www.paginasiete.bo", "Visión 360": "https://www.vision360.bo", "El Nuevo Cambio": "https://elnuevocambio.com.bo", "Brújula Digital": "https://brujuladigital.net",
         "Eju.tv": "https://eju.tv", "El Alteño": "https://elalteno.com.bo", "Bolivia Verifica": "https://boliviaverifica.bo", "El Diario": "https://www.eldiario.net",
         "La Patria": "https://lapatriaenlinea.com", "Correo del Sur": "https://correodelsur.com", "El Día": "https://eldia.com.bo", "Bolivia.com": "https://www.bolivia.com",
         "Oxígeno": "https://oxigeno.bo", "Urgente.bo": "https://urgente.bo", "Infodeinteres": "https://infodeinteres.com",
-        "Extra": "https://www.extra.com.bo", "Jornada": "https://www.jornadanet.com", "Hoy Bolivia": "https://www.hoybolivia.com", "Ahora el Pueblo": "https://ahoraelpueblo.bo",
+        "Jornada": "https://www.jornadanet.com", "Hoy Bolivia": "https://www.hoybolivia.com", "Ahora el Pueblo": "https://ahoraelpueblo.bo",
         "El Potosí": "https://elpotosi.net", "La Voz de Tarija": "https://lavozdetarija.com", "El País Tarija": "https://elpais.bo", "El Mundo": "https://www.elmundo.com.bo",
         "Sol de Pando": "https://soldepando.com", "La Palabra del Beni": "https://lapalabradelbeni.com.bo", "El Nuevo Día": "https://elnuevodia.com.bo",
         "Nuevo Sur": "https://www.nuevosur.com.bo", "Prensa Mercosur": "https://prensamercosur.com", "Sociedad Nueva": "https://sociedadnueva.com.bo",
@@ -21,7 +21,7 @@ REGISTRO = {
     },
     "television": {
         "Unitel": "https://unitel.bo", "Red Uno": "https://www.reduno.com.bo", "ATB": "https://www.atb.com.bo", "Bolivia TV": "https://www.boliviatv.bo",
-        "Bolivisión": "https://www.bolivision.bo", "PAT": "https://www.pat.com.bo", "Cadena A": "https://www.cadena-a.bo", "Gigavisión": "https://www.gigavision.bo",
+        "Bolivisión": "https://redbolivision.tv.bo", "PAT": "https://redpat.tv", "Cadena A": "https://cadenaa.tv", "Gigavisión": "https://gigavision.tv",
         "Red UNO Santa Cruz": "https://www.reduno.com.bo/nacional", "TVU": "https://www.tvu.bo", "Canal 11 Tarija": "https://www.canal11.bo",
         "Telesur Bolivia": "https://www.telesurtv.net/bolivia",
     },
@@ -31,11 +31,11 @@ REGISTRO = {
         "Radio Illimani": "https://www.radioilimani.gob.bo", "Radio Kollasuyo": "https://www.radiokollasuyo.com", "Radio Santa Cruz": "https://www.radiosantacruz.com.bo",
         "Radio Metropolitana": "https://www.radiometropolitana.com.bo", "Radio Deseo": "https://www.radiodeseo.com", "Radio Líder": "https://www.radiolider.com.bo",
         "Radio Mundial": "https://www.radiomundial.com.bo", "Radio Pío XII": "https://www.radiopioxii.org", "Radio Aclo": "https://www.radioaclo.org",
-        "Radio Sucre": "https://www.radiosucre.com", "Radio Loyola": "https://www.radioloyola.org", "Radio Nacional de Huanuni": "https://www.radiohuanuni.com",
+        "Radio Sucre": "https://www.radiosucre.com", "Radio San Gabriel": "https://radiosangabriel.org.bo", "Radio Loyola": "https://www.radioloyola.org", "Radio Nacional de Huanuni": "https://www.radiohuanuni.com",
         "Red Patria Nueva": "https://www.redpatrianueva.bo",
     },
     "agencia": {
-        "ABI": "https://abi.bo", "ANF": "https://www.anf.com.bo", "Erbol Digital": "https://erbol.com.bo", "Chaski Clandestina": "https://www.chaskiclandestina.com",
+        "ABI": "https://abi.bo", "Erbol Digital": "https://erbol.com.bo", "Chaski Clandestina": "https://www.chaskiclandestina.com",
         "Bolivia Verifica (agencia)": "https://boliviaverifica.bo",
     },
     "oficial": {
@@ -51,14 +51,14 @@ REGISTRO = {
         "OPS Bolivia": "https://www.paho.org/es/bolivia", "ONU Bolivia": "https://bolivia.un.org", "PMA Bolivia": "https://es.wfp.org/paises/bolivia",
     },
     "gobernacion": {
-        "Gob. La Paz": "https://lapaz.gob.bo", "Gob. Cochabamba": "https://www.cochabamba.gob.bo", "Gob. Santa Cruz": "https://www.santacruz.gob.bo", "Gob. Oruro": "https://www.oruro.gob.bo",
-        "Gob. Potosí": "https://www.potosi.gob.bo", "Gob. Chuquisaca": "https://www.chuquisaca.gob.bo", "Gob. Tarija": "https://www.tarija.gob.bo", "Gob. Beni": "https://www.beni.gob.bo",
-        "Gob. Pando": "https://www.pando.gob.bo",
+        "Gob. La Paz": "https://lapaz.gob.bo", "Gob. Cochabamba": "https://gobernaciondecochabamba.bo", "Gob. Santa Cruz": "https://santacruz.gob.bo", "Gob. Oruro": "https://www.oruro.gob.bo",
+        "Gob. Potosí": "https://potosi.gob.bo", "Gob. Chuquisaca": "https://www.chuquisaca.gob.bo", "Gob. Tarija": "https://tarija.gob.bo", "Gob. Beni": "https://beni.gob.bo",
+        "Gob. Pando": "https://pando.gob.bo",
     },
     "sedes": {
-        "SEDES La Paz": "https://sedeslapaz.gob.bo", "SEDES Cochabamba": "https://www.sedescochabamba.gob.bo", "SEDES Santa Cruz": "https://www.sedessantacruz.gob.bo",
-        "SEDES Oruro": "https://www.sedesoruro.gob.bo", "SEDES Potosí": "https://www.sedespotosi.gob.bo", "SEDES Chuquisaca": "https://www.sedeschuquisaca.gob.bo",
-        "SEDES Tarija": "https://www.sedestarija.gob.bo", "SEDES Beni": "https://www.sedesbeni.gob.bo", "SEDES Pando": "https://www.sedespando.gob.bo",
+        "SEDES La Paz": "https://www.sedeslapaz.gob.bo", "SEDES Cochabamba": "https://www.sedescochabamba.gob.bo", "SEDES Santa Cruz": "https://ciudadano.santacruz.gob.bo/sedes",
+        "SEDES Oruro": "https://www.sedesoruro.gob.bo", "SEDES Potosí": "https://www.sedespotosi.gob.bo", "SEDES Chuquisaca": "https://sedeschuquisaca.gob.bo",
+        "SEDES Pando": "https://pando.gob.bo/sedes",
     },
     "municipio": {
         "GAMEA El Alto": "https://www.elalto.gob.bo", "GAM La Paz": "https://www.lapaz.bo", "GAM Cochabamba": "https://www.cochabamba.bo", "GAM Santa Cruz": "https://www.gamscz.bo",
@@ -71,7 +71,7 @@ REGISTRO = {
 # los de lectura más valiosa (agencia estatal, señal oficial y medios nacionales de mayor volumen) se leen en cada ejecución;
 # el resto se lee por turnos (los menos recientes primero) para no pasar el presupuesto de tiempo de la ejecución
 NUCLEO = {"La Razón", "Opinión", "Los Tiempos", "El Deber", "Eju.tv", "Unitel", "Red Uno", "ATB", "Correo del Sur", "El Diario", "Brújula Digital", "Visión 360",
-          "Extra", "Noticias Fides", "ABI", "Erbol", "Radio Panamericana", "SENAMHI", "Defensa Civil / VIDECI", "Min. Salud", "SNGR", "ABC", "Policía Boliviana", "El Alteño"}
+          "Noticias Fides", "ABI", "Erbol", "Radio Panamericana", "SENAMHI", "Defensa Civil / VIDECI", "Min. Salud", "SNGR", "ABC", "Policía Boliviana", "El Alteño"}
 
 
 def plano():
