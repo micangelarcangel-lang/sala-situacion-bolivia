@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-04T23:51:38.869542Z",
+ "actualizado": "2026-12-05T00:09:03.433592Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -157,7 +157,7 @@
    "n_municipios": 194,
    "texto": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA TARDE DEL DÍA MARTES 02 HASTA LA MADRUGADA DEL VIERNES 04 DE DICIEMBRE DEL 2026 EN:",
    "numero": "100/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
