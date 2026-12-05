@@ -1,42 +1,5 @@
 {
- "actualizado": "2026-12-05T06:13:18.648726Z",
- "dia": "2026-12-03",
- "complejos": [
-  {
-   "n": 43,
-   "frp_mw": 323.3,
-   "lat": -18.387,
-   "lon": -62.112,
-   "departamento": "Santa Cruz",
-   "municipio": "Charagua",
-   "municipios": [
-    "Charagua"
-   ],
-   "bbox": [
-    -62.124,
-    -18.397,
-    -62.089,
-    -18.373
-   ],
-   "id": "2026-12-03:1"
-  },
-  {
-   "n": 13,
-   "frp_mw": 93.8,
-   "lat": -17.583,
-   "lon": -59.677,
-   "departamento": "Santa Cruz",
-   "municipio": "San José",
-   "municipios": [
-    "San José"
-   ],
-   "bbox": [
-    -59.685,
-    -17.588,
-    -59.67,
-    -17.58
-   ],
-   "id": "2026-12-03:2"
-  }
- ]
+ "actualizado": "2026-12-05T09:20:07.299830Z",
+ "dia": "2026-12-05",
+ "complejos": []
 }
