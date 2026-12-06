@@ -386,10 +386,11 @@
   "2026-12-06": {
    "Santa Cruz": 43,
    "Potosí": 3,
-   "Chuquisaca": 1,
-   "Oruro": 2,
+   "Chuquisaca": 3,
+   "Oruro": 15,
    "Cochabamba": 2,
-   "Beni": 16
+   "Beni": 26,
+   "La Paz": 1
   }
  },
  "municipios": {
@@ -1113,24 +1114,24 @@
   "2026-12-06": {
    "San Ignacio (Santa Cruz)": 20,
    "San Rafael (Santa Cruz)": 17,
+   "Puerto Menor de Rurrenabaque (Beni)": 9,
+   "Santiago de Huari (Oruro)": 7,
    "Exaltación (Beni)": 6,
+   "Reyes (Beni)": 5,
+   "Huayllamarca (Oruro)": 5,
    "San Ignacio (Beni)": 3,
-   "Puerto Menor de Rurrenabaque (Beni)": 3,
+   "Caracollo (Oruro)": 3,
    "Concepción (Santa Cruz)": 2,
+   "Culpina (Chuquisaca)": 2,
    "Betanzos (Potosí)": 2,
-   "Santiago de Huari (Oruro)": 2,
    "Yapacaní (Santa Cruz)": 2,
-   "Reyes (Beni)": 2,
    "San Pablo (Potosí)": 1,
-   "Culpina (Chuquisaca)": 1,
-   "Pucará (Santa Cruz)": 1,
-   "Mizque (Cochabamba)": 1,
-   "Puerto Villarroel (Cochabamba)": 1
+   "Pucará (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-06T20:08:00.709026Z",
+ "actualizado": "2026-12-06T23:15:12.943279Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 561,
+ "detecciones_fuera_de_limites": 563,
  "slack_dia": "2026-12-06"
 }

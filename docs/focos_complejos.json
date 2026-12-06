@@ -1,7 +1,26 @@
 {
- "actualizado": "2026-12-06T20:08:00.709026Z",
+ "actualizado": "2026-12-06T23:15:12.943279Z",
  "dia": "2026-12-06",
  "complejos": [
+  {
+   "n": 13,
+   "frp_mw": 237.3,
+   "lat": -14.549,
+   "lon": -67.194,
+   "departamento": "Beni",
+   "municipio": "Puerto Menor de Rurrenabaque",
+   "municipios": [
+    "Puerto Menor de Rurrenabaque",
+    "Reyes"
+   ],
+   "bbox": [
+    -67.254,
+    -14.584,
+    -67.144,
+    -14.403
+   ],
+   "id": "2026-12-06:1"
+  },
   {
    "n": 13,
    "frp_mw": 80.2,
@@ -18,7 +37,7 @@
     -60.883,
     -15.927
    ],
-   "id": "2026-12-06:1"
+   "id": "2026-12-06:2"
   }
  ]
 }
