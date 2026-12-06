@@ -80,6 +80,26 @@
   "enlaces": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQRWlIejJQR1ltMDJTY3VzY3dJRkU5QTFVZ0NqRFlpX3RTbFFZdGc5SlNGMDBfdUk0ZGt5WE9wcGVrVGcxclFJVjVmUERub3duRUR6TVg0M25mYXVMNTViTWJqRGo4ajNyYThuR0RXMVljbHhyeDQzX1JCYW1FY1huWGt2Smttdw?oc=5"
  },
  {
+  "hecho_id": "noticia:111awdb",
+  "fecha_hora_local": "2026-12-06 00:48",
+  "ts_ms": 1796532500000,
+  "titulo": "Un corto circuito provocó incendio en supermercado - El País Tarija",
+  "tipo_amenaza": "antropogénica",
+  "nivel_num": 0,
+  "nivel_preliminar": "verde",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 1,
+  "fuentes": "El País Tarija",
+  "lat": -21.53,
+  "lon": -64.73,
+  "lugar": "Tarija, Tarija",
+  "departamento": "Tarija",
+  "municipio": "Tarija",
+  "enlaces": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPY1ZGU2hpekw4dGk3SnJRcVA1ZUxVOVRqZnNmU21GNDNQblRCV29vVElWN04wNmtRSm1HODFDMFNRV3FHVEZRNG93YktSc2dnQTlMNUZVMS1aQnBBN0FvUTdNOHNScWppRnk1ZFZoRGhXMElRcFJmWjFrN2dITHExUnF2NW9DNDJNNHlKbGdIYlE1RjkxcnhZ?oc=5"
+ },
+ {
   "hecho_id": "noticia:myzny6",
   "fecha_hora_local": "2026-12-05 21:24",
   "ts_ms": 1796520290000,

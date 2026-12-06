@@ -384,8 +384,12 @@
    "Beni": 2
   },
   "2026-12-06": {
-   "Santa Cruz": 26,
-   "Potosí": 1
+   "Santa Cruz": 43,
+   "Potosí": 3,
+   "Chuquisaca": 1,
+   "Oruro": 2,
+   "Cochabamba": 2,
+   "Beni": 16
   }
  },
  "municipios": {
@@ -1107,15 +1111,26 @@
    "Fernández Alonso (Santa Cruz)": 1
   },
   "2026-12-06": {
-   "San Ignacio (Santa Cruz)": 14,
-   "San Rafael (Santa Cruz)": 10,
+   "San Ignacio (Santa Cruz)": 20,
+   "San Rafael (Santa Cruz)": 17,
+   "Exaltación (Beni)": 6,
+   "San Ignacio (Beni)": 3,
+   "Puerto Menor de Rurrenabaque (Beni)": 3,
    "Concepción (Santa Cruz)": 2,
-   "San Pablo (Potosí)": 1
+   "Betanzos (Potosí)": 2,
+   "Santiago de Huari (Oruro)": 2,
+   "Yapacaní (Santa Cruz)": 2,
+   "Reyes (Beni)": 2,
+   "San Pablo (Potosí)": 1,
+   "Culpina (Chuquisaca)": 1,
+   "Pucará (Santa Cruz)": 1,
+   "Mizque (Cochabamba)": 1,
+   "Puerto Villarroel (Cochabamba)": 1
   }
  },
- "actualizado": "2026-12-06T16:54:02.503874Z",
+ "actualizado": "2026-12-06T20:08:00.709026Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 548,
+ "detecciones_fuera_de_limites": 561,
  "slack_dia": "2026-12-06"
 }
