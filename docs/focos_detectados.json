@@ -368,7 +368,7 @@
    "La Paz": 1
   },
   "2026-12-01": {
-   "Santa Cruz": 53,
+   "Santa Cruz": 54,
    "Tarija": 12,
    "Beni": 30,
    "La Paz": 7,
@@ -1086,7 +1086,7 @@
    "Yacuiba (Tarija)": 11,
    "San José (Santa Cruz)": 9,
    "Exaltación (Beni)": 8,
-   "San Rafael (Santa Cruz)": 6,
+   "San Rafael (Santa Cruz)": 7,
    "Ascención de Guarayos (Santa Cruz)": 5,
    "San Javier (Beni)": 5,
    "Ixiamas (La Paz)": 5,
@@ -1130,9 +1130,9 @@
    "Fernández Alonso (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-05T22:02:47.279879Z",
+ "actualizado": "2026-12-06T01:16:51.640351Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 550,
- "slack_dia": "2026-12-04"
+ "detecciones_fuera_de_limites": 541,
+ "slack_dia": "2026-12-06"
 }

@@ -442,7 +442,7 @@
   "https://www.paho.org/es/documentos/alerta-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4-diciembre",
   "https://www.paho.org/es/documentos/actualizacion-epidemiologica-fiebres-hemorragicas-por-arenavirus-region-americas-4"
  ],
- "actualizado": "2026-12-05T22:02:44.652160Z",
+ "actualizado": "2026-12-06T01:16:48.300226Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
@@ -450,8 +450,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796507894066,
-   "segundos": 1.6,
+   "ultima": 1796519535843,
+   "segundos": 1.8,
    "fallos": 0
   },
   "msd-ale": {
@@ -460,8 +460,8 @@
    "metodo": "rss",
    "leidos": 2,
    "error": "",
-   "ultima": 1796507894066,
-   "segundos": 0.6,
+   "ultima": 1796519535843,
+   "segundos": 1.3,
    "fallos": 0
   },
   "sedes-scz": {
@@ -470,9 +470,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796507894067,
-   "segundos": 0.7,
-   "fallos": 19
+   "ultima": 1796519535843,
+   "segundos": 1.1,
+   "fallos": 20
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz",
@@ -480,8 +480,8 @@
    "metodo": "rss descubierto",
    "leidos": 8,
    "error": "",
-   "ultima": 1796507894068,
-   "segundos": 5.1,
+   "ultima": 1796519535844,
+   "segundos": 8.7,
    "fallos": 0
   },
   "sedes-cbba": {
@@ -490,8 +490,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796507894070,
-   "segundos": 1.3,
+   "ultima": 1796519535844,
+   "segundos": 1.6,
    "fallos": 0
   },
   "sedes-tja": {
@@ -500,9 +500,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796507894661,
-   "segundos": 0.7,
-   "fallos": 19
+   "ultima": 1796519536979,
+   "segundos": 4.8,
+   "fallos": 20
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -510,9 +510,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -2] Name or service not know",
-   "ultima": 1796507894766,
-   "segundos": 0.3,
-   "fallos": 19
+   "ultima": 1796519537167,
+   "segundos": 0.7,
+   "fallos": 20
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -520,9 +520,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796507895109,
-   "segundos": 0.3,
-   "fallos": 19
+   "ultima": 1796519537484,
+   "segundos": 0.2,
+   "fallos": 20
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
@@ -530,8 +530,8 @@
    "metodo": "enlaces de la página",
    "leidos": 7,
    "error": "",
-   "ultima": 1796507895371,
-   "segundos": 0.1,
+   "ultima": 1796519537679,
+   "segundos": 0.0,
    "fallos": 0
   },
   "ops-ale": {
@@ -540,7 +540,7 @@
    "metodo": "enlaces de la página",
    "leidos": 17,
    "error": "",
-   "ultima": 1796507895375,
+   "ultima": 1796519537719,
    "segundos": 0.1,
    "fallos": 0
   },
@@ -550,8 +550,8 @@
    "metodo": "enlaces de la página",
    "leidos": 1,
    "error": "",
-   "ultima": 1796507895406,
-   "segundos": 0.1,
+   "ultima": 1796519537728,
+   "segundos": 0.8,
    "fallos": 0
   },
   "cdc-han": {
@@ -560,9 +560,9 @@
    "metodo": "rss",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796507895440,
-   "segundos": 0.2,
-   "fallos": 19
+   "ultima": 1796519537800,
+   "segundos": 0.1,
+   "fallos": 20
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -570,8 +570,8 @@
    "metodo": "rss",
    "leidos": 10,
    "error": "",
-   "ultima": 1796507895445,
-   "segundos": 0.2,
+   "ultima": 1796519537882,
+   "segundos": 0.1,
    "fallos": 0
   },
   "ecdc": {
@@ -580,8 +580,8 @@
    "metodo": "rss",
    "leidos": 7,
    "error": "",
-   "ultima": 1796507895534,
-   "segundos": 0.3,
+   "ultima": 1796519537949,
+   "segundos": 0.5,
    "fallos": 0
   },
   "promed": {
@@ -590,9 +590,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
-   "ultima": 1796507895611,
-   "segundos": 1.0,
-   "fallos": 19
+   "ultima": 1796519537981,
+   "segundos": 1.6,
+   "fallos": 20
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -600,9 +600,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "rss: HTTP 404 · página: HTTP 404",
-   "ultima": 1796507895623,
-   "segundos": 0.3,
-   "fallos": 19
+   "ultima": 1796519538417,
+   "segundos": 0.6,
+   "fallos": 20
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -610,9 +610,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 404",
-   "ultima": 1796507895715,
-   "segundos": 1.8,
-   "fallos": 19
+   "ultima": 1796519538510,
+   "segundos": 1.6,
+   "fallos": 20
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
@@ -620,8 +620,8 @@
    "metodo": "enlaces de la página",
    "leidos": 2,
    "error": "",
-   "ultima": 1796507895835,
-   "segundos": 1.8,
+   "ultima": 1796519539039,
+   "segundos": 2.1,
    "fallos": 0
   },
   "per-cdc": {
@@ -630,9 +630,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796507895889,
-   "segundos": 1.7,
-   "fallos": 19
+   "ultima": 1796519539602,
+   "segundos": 1.8,
+   "fallos": 20
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -640,7 +640,7 @@
    "metodo": "rss descubierto",
    "leidos": 4,
    "error": "",
-   "ultima": 1796507896644,
+   "ultima": 1796519540105,
    "segundos": 3.8,
    "fallos": 0
   },
@@ -650,9 +650,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: HTTP 403",
-   "ultima": 1796507897526,
-   "segundos": 0.2,
-   "fallos": 19
+   "ultima": 1796519541187,
+   "segundos": 0.3,
+   "fallos": 20
   },
   "snis-ve": {
    "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
@@ -660,9 +660,9 @@
    "metodo": "",
    "leidos": 0,
    "error": "página: URLError: <urlopen error timed out>",
-   "ultima": 1796507894067,
-   "segundos": 270.6,
-   "fallos": 17
+   "ultima": 1796519535843,
+   "segundos": 272.5,
+   "fallos": 18
   }
  },
  "documentos": [
