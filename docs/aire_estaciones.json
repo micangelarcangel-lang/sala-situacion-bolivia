@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-05T23:59:21Z",
+ "actualizado": "2026-12-06T07:21:36Z",
  "fuentes": {"sensor_community": {"estado": "sin_datos", "n": 0, "error": ""}, "openaq": {"estado": "sin_clave", "n": 0, "error": ""}},
  "estaciones": [],
  "aviso": "Son mediciones puntuales de sensores y estaciones, no un promedio de la ciudad; los sensores de bajo costo pueden sobrestimar con humedad alta."
