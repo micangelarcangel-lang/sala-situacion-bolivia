@@ -1113,9 +1113,9 @@
    "San Pablo (Potosí)": 1
   }
  },
- "actualizado": "2026-12-06T07:29:35.110922Z",
+ "actualizado": "2026-12-06T10:32:49.539778Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 547,
+ "detecciones_fuera_de_limites": 548,
  "slack_dia": "2026-12-06"
 }
