@@ -47,18 +47,28 @@ REGISTRO = {
         "ANH": "https://www.anh.gob.bo", "YPFB": "https://www.ypfb.gob.bo", "ENDE": "https://www.ende.bo", "AASANA": "https://www.aasana.gob.bo", "BoA": "https://www.boa.bo",
         "Observatorio San Calixto": "https://www.osc.org.bo", "AGETIC": "https://www.agetic.gob.bo", "Min. Educación": "https://www.minedu.gob.bo",
         "Defensoría del Pueblo": "https://www.defensoria.gob.bo", "Min. Trabajo": "https://www.mintrabajo.gob.bo", "Min. Planificación": "https://www.planificacion.gob.bo",
-        "SEMAPA / Aguas": "https://www.mmaya.gob.bo/noticias", "Cruz Roja Boliviana": "https://www.cruzroja.org.bo", "UNICEF Bolivia": "https://www.unicef.org/bolivia",
-        "OPS Bolivia": "https://www.paho.org/es/bolivia", "ONU Bolivia": "https://bolivia.un.org", "PMA Bolivia": "https://es.wfp.org/paises/bolivia",
+        "SEMAPA / Aguas": "https://www.mmaya.gob.bo/noticias",
+        "INLASA": "https://www.inlasa.gob.bo", "CENETROP": "https://www.cenetrop.org.bo", "SNIS-VE": "https://snis.minsalud.gob.bo", "ASUSS": "https://www.asuss.gob.bo",
     },
     "gobernacion": {
         "Gob. La Paz": "https://lapaz.gob.bo", "Gob. Cochabamba": "https://gobernaciondecochabamba.bo", "Gob. Santa Cruz": "https://santacruz.gob.bo", "Gob. Oruro": "https://www.oruro.gob.bo",
         "Gob. Potosí": "https://potosi.gob.bo", "Gob. Chuquisaca": "https://www.chuquisaca.gob.bo", "Gob. Tarija": "https://www.tarija.gob.bo", "Gob. Beni": "https://beni.gob.bo",
         "Gob. Pando": "https://pando.gob.bo",
     },
+    # los nueve SEDES, con las direcciones que indicó el Dr. Quispe el 05/12/2026 (Santa Cruz tiene dominio propio y portal ciudadano; Tarija y Beni van dentro del portal de su gobernación)
     "sedes": {
-        "SEDES La Paz": "https://www.sedeslapaz.gob.bo", "SEDES Cochabamba": "https://www.sedescochabamba.gob.bo", "SEDES Santa Cruz": "https://ciudadano.santacruz.gob.bo/sedes",
+        "SEDES La Paz": "https://www.sedeslapaz.gob.bo", "SEDES Cochabamba": "https://www.sedescochabamba.gob.bo", "SEDES Santa Cruz": "https://sedescz.gob.bo",
+        "SEDES Santa Cruz (portal ciudadano)": "https://ciudadano.santacruz.gob.bo/sedes/servicios",
         "SEDES Oruro": "https://www.sedesoruro.gob.bo", "SEDES Potosí": "https://www.sedespotosi.gob.bo", "SEDES Chuquisaca": "https://sedeschuquisaca.gob.bo",
+        "SEDES Tarija": "https://www.tarija.gob.bo/gobierno/servicios-departamentales/sedes", "SEDES Beni": "https://beni.gob.bo/unidades-desconcentradas",
         "SEDES Pando": "https://pando.gob.bo/sedes",
+    },
+    "internacional": {
+        "OPS Bolivia": "https://www.paho.org/es/bolivia", "ONU Bolivia": "https://bolivia.un.org/es", "UNICEF Bolivia": "https://www.unicef.org/bolivia", "PMA Bolivia": "https://es.wfp.org/paises/bolivia",
+        "GRUS": "https://grus.org.bo/gestionderiesgodedesastres", "ORAS-CONHU": "https://orasconhu.org",
+    },
+    "ong": {
+        "Cruz Roja Boliviana": "https://www.ifrc.org/es/national-societies-directory/cruz-roja-boliviana", "Practical Action": "https://practicalaction.org",
     },
     "municipio": {
         "GAMEA El Alto": "https://www.elalto.gob.bo", "GAM La Paz": "https://www.lapaz.bo", "GAM Cochabamba": "https://www.cochabamba.bo", "GAM Santa Cruz": "https://www.gamscz.bo",

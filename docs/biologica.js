@@ -214,19 +214,39 @@ var BIO = (function () {
     if (/HTTP 403/.test(e)) return "El sitio bloquea la lectura automática"; if (/HTTP 404/.test(e)) return "La página cambió o ya no existe";
     if (/timed out|timeout/i.test(e)) return "No responde (tiempo agotado)"; return e ? e.replace(/^(página|rss): /, "").slice(0, 70) : "";
   }
+  var GRP = {sedes: "SEDES de los 9 departamentos", nacional: "Entidades nacionales", internacional: "Organismos internacionales y cooperación", ong: "ONG y redes humanitarias", region: "Países vecinos y región", mundial: "Alertas mundiales"},
+      GORD = ["sedes", "nacional", "internacional", "ong", "region", "mundial"], DEPS9 = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"];
+  function grupoDe(k, f) { return f.grupo || (k.indexOf("sedes-") === 0 ? "sedes" : f.ambito === "Región" ? "region" : f.ambito === "Mundial" ? "mundial" : "nacional"); }
+  /* 2 = activa (entrega boletines o alertas) · 1 = responde pero sin boletines legibles (portal con JavaScript o sin publicaciones epidemiológicas) · 0 = no responde */
+  function estadoFuente(f) { return f.leidos > 0 && !f.error ? 2 : (f.responde === true || /responde pero sin/.test(f.error || "")) ? 1 : 0; }
   function fuentesCob() {
-    var O = D.epidemio_oficial || {}, F = O.fuentes || {}, ks = Object.keys(F), docs = O.documentos || [], ult = {};
+    var O = D.epidemio_oficial || {}, F = O.fuentes || {}, ks = Object.keys(F), docs = O.documentos || [], ult = {}, G = {};
     docs.forEach(function (x) { var t = Date.parse(x.fecha); if (t && (!ult[x.fuente_id] || t > ult[x.fuente_id])) ult[x.fuente_id] = t; });
-    var ok = ks.filter(function (k) { return F[k].leidos > 0 && !F[k].error; }), orden = {"Bolivia": 0, "Región": 1, "Mundial": 2};
-    ks.sort(function (a, b) { return (orden[F[a].ambito] || 0) - (orden[F[b].ambito] || 0) || (F[b].leidos > 0) - (F[a].leidos > 0); });
-    var okBol = ks.filter(function (k) { return F[k].ambito === "Bolivia" && F[k].leidos > 0; }).length, totBol = ks.filter(function (k) { return F[k].ambito === "Bolivia"; }).length;
+    ks.forEach(function (k) { (G[grupoDe(k, F[k])] = G[grupoDe(k, F[k])] || []).push(k); });
+    var ESTC = ["#d7263d", "#e08a00", "#2e9e5b"], EST = ["Sin lectura", "Responde, sin boletines", "Activa"];
+    var cuenta = function (g) { var L = G[g] || []; return L.filter(function (k) { return estadoFuente(F[k]) === 2; }).length + " de " + L.length; };
+    var ok = ks.filter(function (k) { return estadoFuente(F[k]) === 2; }).length;
+    var NG = {sedes: "SEDES", nacional: "nacionales", internacional: "internacionales", ong: "ONG"};
+    var resumen = ok + " de " + ks.length + " fuentes entregan información hoy. " + Object.keys(NG).filter(function (g) { return (G[g] || []).length; }).map(function (g) { return NG[g] + ": " + cuenta(g); }).join(" · ") + ".";
+    var snis = estadoFuente(F["snis-ve"] || {}) === 2 ? "del SNIS-VE solo se leen sus publicaciones (no hay casos recientes por municipio)" : "el SNIS-VE en línea no responde";
+    var enlace = function (f, txt) { return f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener">' + txt + '</a>' : txt; };
     var fila = function (k) {
-      var f = F[k], v = f.leidos > 0 && !f.error, dh = ult[k] ? Math.round((NOW - ult[k]) / DIA) : null;
-      return '<tr><td><b>' + esc((f.nombre || k).replace(/^Ministerio de Salud y Deportes/, "Min. de Salud y Deportes")) + '</b></td><td>' + esc(f.ambito || "") + '</td><td>' + (v ? chip("Activa · " + f.leidos + (f.leidos === 1 ? " leído" : " leídos"), "#2e9e5b") : chip("Sin lectura", "#d7263d")) + '</td><td>' + (v ? (dh != null ? "hace " + dh + " d" : "sin fecha") : '<span class="nota">' + esc(causa(f.error)) + '</span>') + '</td></tr>';
+      var f = F[k], e = estadoFuente(f), dh = ult[k] ? Math.round((NOW - ult[k]) / DIA) : null;
+      return '<tr><td><b>' + enlace(f, esc((f.nombre || k).replace(/^Ministerio de Salud y Deportes/, "Min. de Salud y Deportes"))) + '</b></td><td>' + esc(f.ambito || "") + '</td><td>' + chip(e === 2 ? "Activa · " + f.leidos + (f.leidos === 1 ? " leído" : " leídos") : EST[e], ESTC[e]) + '</td><td>' +
+        (e === 2 ? (dh != null ? "hace " + dh + " d" : "sin fecha") : '<span class="nota">' + esc(e === 1 ? "El portal responde pero no publica boletines legibles (puede cargar con JavaScript)" : causa(f.error)) + '</span>') + '</td></tr>';
     };
+    var sede = {}; (G.sedes || []).forEach(function (k) { var f = F[k], d = f.dep || (f.nombre || "").replace(/^SEDES /, "").replace(/ \(.*$/, ""); sede[d] = k; });
+    var tira = '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px">' + DEPS9.map(function (d) {
+      var k = sede[d], f = k ? F[k] : null, e = f ? estadoFuente(f) : 0, c = chip(esc(d) + " · " + (f ? EST[e] : "sin registrar"), ESTC[e], f ? (e === 0 ? causa(f.error) : e === 1 ? "El portal responde pero no publica boletines legibles" : "Boletines y alertas leídos") : "Falta registrar este SEDES");
+      return f && f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener" style="text-decoration:none">' + c + '</a>' : c;
+    }).join("") + '</div>';
+    var grupos = GORD.filter(function (g) { return (G[g] || []).length; }).map(function (g) {
+      var L = G[g].slice().sort(function (a, b) { return estadoFuente(F[b]) - estadoFuente(F[a]) || (F[a].nombre || a).localeCompare(F[b].nombre || b); });
+      return '<details style="margin-top:8px"' + (g === "sedes" ? " open" : "") + '><summary style="cursor:pointer"><b>' + GRP[g] + '</b> · ' + cuenta(g) + ' con lectura</summary>' +
+        '<table class="mlist"><tr><th>Fuente</th><th>Ámbito</th><th>Estado de lectura</th><th>Último dato</th></tr>' + L.map(fila).join("") + '</table></details>';
+    }).join("");
     $("bFuentes").innerHTML = '<div class="card" style="margin-top:12px"><h3>Fuentes y cobertura</h3>' +
-      '<p class="nota"><b>' + ok.length + ' de ' + ks.length + ' fuentes se leen hoy; de las nacionales, ' + okBol + ' de ' + totBol + '.</b> Lo que entra son alertas, comunicados y boletines (texto), prensa y la línea de base histórica del SNIS-VE (2015–2021, municipal y mensual). <b>No hay una fuente abierta con casos notificados recientes por departamento o municipio</b>: el boletín del Ministerio se publica sin cifras abiertas y el SNIS-VE en línea no responde. Por eso el mapa muestra lo habitual de la temporada y las señales recientes, no un recuento de casos. Para cifras actuales hay que incorporar los reportes que reciba el CCES (SEDES, redes de salud) como archivo.</p>' +
-      '<table class="mlist"><tr><th>Fuente</th><th>Ámbito</th><th>Estado de lectura</th><th>Último dato</th></tr>' + ks.map(fila).join("") + '</table></div>';
+      '<p class="nota"><b>' + resumen + '</b> Lo que entra son alertas, comunicados y boletines (texto), prensa y la línea de base histórica del SNIS-VE (2015–2021, municipal y mensual). <b>No hay una fuente abierta con casos notificados recientes por departamento o municipio</b>: el boletín del Ministerio se publica sin cifras abiertas y ' + snis + '. Por eso el mapa muestra lo habitual de la temporada y las señales recientes, no un recuento de casos. Para cifras actuales hay que incorporar los reportes que reciba el CCES (SEDES, redes de salud) como archivo.</p>' + tira + grupos + '</div>';
   }
   function dibuja() { ayuda(); controles(); pulso(); refrescaMapa(); detalle(); graficos(); cruce(); fuentesCob(); leyenda(); }
   function vista(v) {

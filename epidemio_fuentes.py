@@ -29,13 +29,32 @@ FUENTES = [
     {"id": "msd", "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos", "ambito": "Bolivia", "pagina": "https://www.minsalud.gob.bo/9104-boletines-epidemiologicos-2026"},
     {"id": "msd-ale", "nombre": "Ministerio de Salud y Deportes — alertas y comunicados", "ambito": "Bolivia", "pagina": "https://www.minsalud.gob.bo/", "feed": "https://www.minsalud.gob.bo/?format=feed&type=rss"},
     {"id": "snis-ve", "nombre": "SNIS-VE — boletines de vigilancia epidemiológica", "ambito": "Bolivia", "t": 45, "paginas": ["https://snis.minsalud.gob.bo/publicaciones/98-vigilancia-epidemiologica", "https://snis.minsalud.gob.bo/publicaciones", "https://snis.minsalud.gob.bo/"]},
-    {"id": "sedes-scz", "nombre": "SEDES Santa Cruz", "ambito": "Bolivia", "paginas": ["https://sedes.santacruz.gob.bo/", "https://www.sedessantacruz.gob.bo/"]},
-    {"id": "sedes-lp", "nombre": "SEDES La Paz", "ambito": "Bolivia", "pagina": "https://sedeslapaz.gob.bo/"},
-    {"id": "sedes-cbba", "nombre": "SEDES Cochabamba", "ambito": "Bolivia", "pagina": "https://www.sedescochabamba.gob.bo/"},
-    {"id": "sedes-tja", "nombre": "SEDES Tarija", "ambito": "Bolivia", "paginas": ["https://sedes.tarija.gob.bo/", "https://www.sedestarija.gob.bo/"]},
-    {"id": "sedes-ben", "nombre": "SEDES Beni", "ambito": "Bolivia", "paginas": ["https://sedes.beni.gob.bo/", "https://www.sedesbeni.gob.bo/"]},
+    # --- SEDES de los 9 departamentos (direcciones indicadas por el Dr. Quispe, 05/12/2026); «dep» ubica sus documentos en el departamento aunque el texto no lo nombre ---
+    {"id": "sedes-lp", "grupo": "sedes", "dep": "La Paz", "nombre": "SEDES La Paz (incluye SERES El Alto)", "ambito": "Bolivia", "paginas": ["https://sedeslapaz.gob.bo/", "https://www.sedeslapaz.gob.bo/"]},
+    {"id": "sedes-cbba", "grupo": "sedes", "dep": "Cochabamba", "nombre": "SEDES Cochabamba", "ambito": "Bolivia", "paginas": ["https://www.sedescochabamba.gob.bo/", "https://sedescochabamba.gob.bo/"]},
+    {"id": "sedes-scz", "grupo": "sedes", "dep": "Santa Cruz", "nombre": "SEDES Santa Cruz", "ambito": "Bolivia", "paginas": ["https://sedescz.gob.bo/", "https://ciudadano.santacruz.gob.bo/sedes/servicios", "https://ciudadano.santacruz.gob.bo/sedes"]},
+    {"id": "sedes-oru", "grupo": "sedes", "dep": "Oruro", "nombre": "SEDES Oruro (Epidemiología e Investigación)", "ambito": "Bolivia", "paginas": ["https://www.sedesoruro.gob.bo/", "https://sedesoruro.gob.bo/"]},
+    {"id": "sedes-pot", "grupo": "sedes", "dep": "Potosí", "nombre": "SEDES Potosí", "ambito": "Bolivia", "paginas": ["https://www.sedespotosi.gob.bo/", "https://sedespotosi.gob.bo/"]},
+    {"id": "sedes-chu", "grupo": "sedes", "dep": "Chuquisaca", "nombre": "SEDES Chuquisaca (Vigilancia WEB y SDIS-WEB)", "ambito": "Bolivia", "paginas": ["https://sedeschuquisaca.gob.bo/", "https://www.sedeschuquisaca.gob.bo/"]},
+    {"id": "sedes-tja", "grupo": "sedes", "dep": "Tarija", "nombre": "SEDES Tarija", "ambito": "Bolivia", "paginas": ["https://www.tarija.gob.bo/gobierno/servicios-departamentales/sedes", "https://tarija.gob.bo/gobierno/servicios-departamentales/sedes"]},
+    {"id": "sedes-ben", "grupo": "sedes", "dep": "Beni", "nombre": "SEDES Beni", "ambito": "Bolivia", "paginas": ["https://beni.gob.bo/unidades-desconcentradas", "https://www.beni.gob.bo/unidades-desconcentradas"]},
+    {"id": "sedes-pan", "grupo": "sedes", "dep": "Pando", "nombre": "SEDES Pando", "ambito": "Bolivia", "paginas": ["https://pando.gob.bo/sedes/", "https://www.pando.gob.bo/sedes/"]},
+    # --- entidades nacionales de vigilancia y gestión de riesgos ---
+    {"id": "msd-dge", "grupo": "nacional", "nombre": "Dirección General de Epidemiología — repositorio de boletines", "ambito": "Bolivia", "t": 30, "paginas": ["https://www.minsalud.gob.bo/component/jdownloads/category/57-direccion-de-epidemiologia?Itemid=465"]},
+    {"id": "msd-ugred", "grupo": "nacional", "nombre": "UGRED (Min. de Salud) — riesgos, emergencias y desastres", "ambito": "Bolivia", "t": 30, "paginas": ["https://minsalud.gob.bo/component/jdownloads/category/52-unidad-de-gestion-de-riesgos-emergencias-y-desastres?Itemid=465"]},
+    {"id": "inlasa", "grupo": "nacional", "nombre": "INLASA — Instituto Nacional de Laboratorios de Salud", "ambito": "Bolivia", "paginas": ["https://www.inlasa.gob.bo/", "https://inlasa.gob.bo/"]},
+    {"id": "cenetrop", "grupo": "nacional", "nombre": "CENETROP — Centro Nacional de Enfermedades Tropicales", "ambito": "Bolivia", "paginas": ["https://www.cenetrop.org.bo/", "https://cenetrop.org.bo/"]},
+    {"id": "videci", "grupo": "nacional", "nombre": "VIDECI — Defensa Civil", "ambito": "Bolivia", "paginas": ["https://www.defensacivil.gob.bo/", "https://defensacivil.gob.bo/"]},
+    {"id": "asuss", "grupo": "nacional", "nombre": "ASUSS — Seguridad Social de Corto Plazo", "ambito": "Bolivia", "paginas": ["https://www.asuss.gob.bo/", "https://asuss.gob.bo/"]},
+    # --- organismos internacionales y cooperación ---
+    {"id": "onu-bol", "grupo": "internacional", "nombre": "Sistema de las Naciones Unidas en Bolivia", "ambito": "Bolivia", "paginas": ["https://bolivia.un.org/es"]},
+    {"id": "grus", "grupo": "internacional", "nombre": "GRUS — gestión del riesgo de desastres", "ambito": "Bolivia", "paginas": ["https://grus.org.bo/gestionderiesgodedesastres", "https://grus.org.bo/"]},
+    {"id": "oras", "grupo": "internacional", "nombre": "ORAS-CONHU — Organismo Andino de Salud", "ambito": "Región", "paginas": ["https://www.orasconhu.org/", "https://orasconhu.org/"]},
+    # --- ONG y redes humanitarias (solo se retiene lo que sea boletín, alerta o comunicado de salud; el resto de su portal no es vigilancia) ---
+    {"id": "cruz-roja", "grupo": "ong", "nombre": "Cruz Roja Boliviana (perfil en la IFRC)", "ambito": "Bolivia", "paginas": ["https://www.ifrc.org/es/national-societies-directory/cruz-roja-boliviana"]},
+    {"id": "practical-action", "grupo": "ong", "nombre": "Practical Action", "ambito": "Mundial", "paginas": ["https://practicalaction.org/"]},
     {"id": "senasag", "nombre": "SENASAG — sanidad animal", "ambito": "Bolivia", "pagina": "https://www.senasag.gob.bo/"},
-    {"id": "ops-bol", "nombre": "OPS/OMS — oficina de Bolivia", "ambito": "Bolivia", "pagina": "https://www.paho.org/es/bolivia"},
+    {"id": "ops-bol", "grupo": "internacional", "nombre": "OPS/OMS — oficina de Bolivia", "ambito": "Bolivia", "pagina": "https://www.paho.org/es/bolivia"},
     {"id": "ops-ale", "nombre": "OPS/OMS — alertas y actualizaciones epidemiológicas", "ambito": "Región", "pagina": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas"},
     {"id": "oms-don", "nombre": "OMS — Disease Outbreak News", "ambito": "Mundial", "feed": "https://www.who.int/feeds/entity/csr/don/en/rss.xml", "pagina": "https://www.who.int/emergencies/disease-outbreak-news"},
     {"id": "cdc-han", "nombre": "CDC — Health Alert Network", "ambito": "Mundial", "feed": "https://tools.cdc.gov/api/v2/resources/media/404952.rss", "pagina": "https://www.cdc.gov/han/index.html"},
@@ -49,6 +68,15 @@ FUENTES = [
     {"id": "pry-dgvs", "nombre": "Paraguay — Vigilancia de la Salud", "ambito": "Región", "pagina": "https://dgvs.mspbs.gov.py/"},
     {"id": "chl-epi", "nombre": "Chile — Departamento de Epidemiología", "ambito": "Región", "pagina": "https://epi.minsal.cl/"},
 ]
+
+
+GRUPOS = {"sedes": "SEDES (9 departamentos)", "nacional": "Entidades nacionales", "internacional": "Organismos internacionales y cooperación", "ong": "ONG y redes humanitarias",
+          "region": "Países vecinos y región", "mundial": "Alertas mundiales"}
+
+
+def grupo_de(f):
+    """Grupo de una fuente para mostrarla ordenada: el indicado o, si no lo tiene, según su ámbito."""
+    return f.get("grupo") or {"Bolivia": "nacional", "Región": "region", "Mundial": "mundial"}.get(f.get("ambito"), "nacional")
 
 
 def _get(u, t=20, n=8_000_000, binario=False):
@@ -159,32 +187,40 @@ def resumir_pdf(b, max_pag=10):
 
 def leer_fuente(f, previos):
     """Lee UNA fuente. Devuelve (items, estado). Los PDF nuevos de fuentes de Bolivia y región se descargan y se resumen (máximo 3 por fuente y ejecución)."""
-    t0 = time.time(); est = {"nombre": f["nombre"], "ambito": f["ambito"], "metodo": "", "leidos": 0, "error": "", "ultima": int(t0 * 1000)}
-    L, html, pag_err = [], "", ""
+    paginas = ([f["pagina"]] if f.get("pagina") else []) + list(f.get("paginas") or [])
+    t0 = time.time(); est = {"nombre": f["nombre"], "ambito": f["ambito"], "grupo": grupo_de(f), "metodo": "", "leidos": 0, "error": "", "responde": False, "ultima": int(t0 * 1000),
+                             "url": (paginas or [f.get("feed", "")])[0]}
+    if f.get("dep"):
+        est["dep"] = f["dep"]
+    L, pag_err = [], ""
     if f.get("feed"):
         try:
-            L = items_rss(_get(f["feed"], t=20)); est["metodo"] = "rss"
+            L = items_rss(_get(f["feed"], t=20)); est["metodo"] = "rss"; est["responde"] = True
         except Exception as e:
             pag_err = "rss: " + str(e)[:50]
-    if not L and (f.get("pagina") or f.get("paginas")):
-        for pg in ([f["pagina"]] if f.get("pagina") else []) + list(f.get("paginas") or []):
+    if not L and paginas:
+        ult_err = ""
+        for pg in paginas:       # se prueba cada dirección hasta que una entregue boletines: una que responde pero carga con JavaScript no frena a las demás
             try:
-                html = _get(pg, t=f.get("t", 20)); f = dict(f, pagina=pg); est["error"] = ""
-                break
+                html = _get(pg, t=f.get("t", 20))
             except Exception as e:
-                est["error"] = (pag_err + " · " if pag_err else "") + "página: " + str(e)[:60]
-        if html:
-            if True:
-                fd = _descubrir_feed(html, f["pagina"])
-                if fd:
-                    try:
-                        L = items_rss(_get(fd, t=20)); est["metodo"] = "rss descubierto"
-                    except Exception:
-                        L = []
-            if not L:
-                L = items_pagina(html, f["pagina"]); est["metodo"] = "enlaces de la página" if L else ""
-                if not L:
-                    est["error"] = (pag_err + " · " if pag_err else "") + "la página responde pero sin boletines legibles (puede cargar con JavaScript)"
+                ult_err = str(e)[:60]; continue
+            est["responde"] = True
+            L2, fd = [], _descubrir_feed(html, pg)
+            if fd:
+                try:
+                    L2 = items_rss(_get(fd, t=20)); est["metodo"] = "rss descubierto"
+                except Exception:
+                    L2 = []
+            if not L2:
+                L2 = items_pagina(html, pg)
+                if L2:
+                    est["metodo"] = "enlaces de la página"
+            if L2:
+                L = L2; est["url"] = pg
+                break
+        if not L:
+            est["error"] = (pag_err + " · " if pag_err else "") + ("la página responde pero sin boletines legibles (puede cargar con JavaScript)" if est["responde"] else "página: " + ult_err)
     items = []
     for tit, link, fec, res in L[:40]:
         ctx = tit + " " + res
@@ -197,7 +233,7 @@ def leer_fuente(f, previos):
             continue
         items.append({"id": "epi:" + f["id"] + ":" + re.sub(r"\W+", "-", link.split("?")[0])[-70:], "fuente": f["nombre"], "fuente_id": f["id"], "ambito": f["ambito"], "titulo": tit,
                       "fecha": fec, "url": link, "resumen": res, "menciona_bolivia": bol, "enfermedades": enf,
-                      "departamentos": [d for d in DEPS if re.search(re.escape(d), ctx)] if f["ambito"] == "Bolivia" else []})   # «Santa Cruz» o «La Paz» fuera de Bolivia son otros lugares
+                      "departamentos": [d for d in DEPS if d == f.get("dep") or re.search(re.escape(d), ctx)] if f["ambito"] == "Bolivia" else []})   # «Santa Cruz» o «La Paz» fuera de Bolivia son otros lugares; el SEDES publica sobre su departamento
     # PDF nuevos (boletines) de fuentes de Bolivia y de la región: se leen para sacar enfermedades, departamentos y frases
     n_pdf = 0
     for it in items:
@@ -228,6 +264,7 @@ def recuperar(est, hoy=None, avisar=None, primera=False, fuentes=None, lector=le
     fuentes = FUENTES if fuentes is None else fuentes
     docs = {d["url"]: d for d in est.get("documentos", [])}
     previos = dict(docs); previos["__fallos__"] = {k: v.get("fallos", 0) for k, v in (est.get("fuentes") or {}).items()}
+    leidas_antes = {k for k, v in (est.get("fuentes") or {}).items() if v.get("leidos")}   # una fuente que se lee por primera vez entra como línea base, sin avisar de todo su archivo
     fin = time.time() + tope_s
 
     def _uno(f):
@@ -251,13 +288,19 @@ def recuperar(est, hoy=None, avisar=None, primera=False, fuentes=None, lector=le
                 continue
             it["detectado"] = hoy.isoformat()
             docs[it["url"]] = it; nuevos += 1
-            if avisar and not primera and (it["menciona_bolivia"] and f["ambito"] != "Mundial" or (f["ambito"] == "Mundial" and RX_BOL.search(it["titulo"] + " " + it.get("resumen", "")))):
+            if avisar and not primera and f["id"] in leidas_antes and (it["menciona_bolivia"] and f["ambito"] != "Mundial" or (f["ambito"] == "Mundial" and RX_BOL.search(it["titulo"] + " " + it.get("resumen", "")))):
                 deps = (" · " + ", ".join(it["departamentos"][:4])) if it["departamentos"] else ""
                 avisar(f":microscope: *{it['fuente']}*: {it['titulo']}{deps}\n{it['url']}")
     leidas_ok = {f["id"] for f, items, e in res if e.get("leidos")}
     ahora_urls = {it["url"] for _, items, _ in res for it in items}
     for u in [u for u, d in docs.items() if not d.get("fecha") and not d.get("leido_pdf") and d.get("fuente_id") in leidas_ok and u not in ahora_urls]:
         docs.pop(u)                                     # restos de lecturas anteriores sin fecha (ítems de menú) que la fuente ya no devuelve
-    est["documentos"] = sorted(docs.values(), key=lambda d: (d.get("fecha") or d.get("detectado") or ""), reverse=True)[:160]
+    cuenta, final = {}, []
+    for d in sorted(docs.values(), key=lambda d: (d.get("fecha") or d.get("detectado") or ""), reverse=True):
+        k = d.get("fuente_id") or d.get("fuente")
+        cuenta[k] = cuenta.get(k, 0) + 1
+        if cuenta[k] <= 15:                                   # una fuente muy activa no desplaza a las demás
+            final.append(d)
+    est["documentos"] = final[:200]
     ok = sum(1 for _, _, e in res if e.get("leidos"))
     return f"{ok}/{len(fuentes)} fuentes epidemiológicas con lectura, {nuevos} documentos nuevos"
