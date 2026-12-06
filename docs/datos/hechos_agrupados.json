@@ -50,14 +50,14 @@
   "fallecidos_max": 0,
   "heridos_max": 7,
   "cifras_discrepantes": "sí",
-  "n_notas": 14,
-  "fuentes": "EL DÍA - Noticias de Bolivia para el mundo; El Mundo Bolivia; La Patria Bolivia; Opinión Bolivia; Prensa Mercosur; Red Uno; Visión 360",
+  "n_notas": 15,
+  "fuentes": "Brújula Digital; EL DÍA - Noticias de Bolivia para el mundo; El Mundo Bolivia; La Patria Bolivia; Opinión Bolivia; Prensa Mercosur; Red Uno; Visión 360",
   "lat": -17.781,
   "lon": -63.139,
   "lugar": "Santa Cruz, Santa Cruz",
   "departamento": "Santa Cruz",
   "municipio": "Santa Cruz de la Sierra",
-  "enlaces": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOalJRMWkyczVQMTJBSHc4T0xFWXV6eDRjSUg0dm82Nk5BVnQ5d3B2R1FzaTY1RW1sTE10aVE1Z0sxcGd3LS1wQ0xDMTZVcXQ0bXlBYXRIYnliak1RX0EzdXdXUEtldGhfRUUtaU5HZU5HaExmTEdRMkRUUmRGUzN5WVJXLTY0VFg5eWJ2QXln?oc=5 | https://news.google.com/rss/articles/CBMijwFBVV95cUxOOVlZNHdDSlRNaFdGOHdSekNHYmwyeWRjNHhFRnpJYXNIeWFHVnNPR1FiYmh3aUlUZElVTTZUSTluTk1ZeVRzc0lnSGdIY0pFYU82clNRQ2lQVC00RGVNREpvVDhKWHhNSFlBVjV6UWFBcFM1dFR2d1p2RmVWS01FNG15dE5PcmhXb1AxbDY3UQ?oc=5 | https://news.google.com/rss/articles/CBMisgFBVV95cUxPaG81ZGVUdlFXSDRUR0JSX2xrNnB2dUtkVk5pVHJZQWZTZlo3b3QxSnJzSkp1bWZ5WVQyTVZiSml3WnQwSGNkTWZJMTB0ZzRubHc2cjZ6TGd4T1NveEFtdWJBZEdLdk1yYzlMc0gyMENheUlqUy1QQ0U1TWhfT2hoNTktV240YkpnXzVZMVZUZ29NNzZ6OTVCRVpEMk1DNGVlbTZqSVRjX2FYSnRVaGlnVFN3?oc=5"
+  "enlaces": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOalJRMWkyczVQMTJBSHc4T0xFWXV6eDRjSUg0dm82Nk5BVnQ5d3B2R1FzaTY1RW1sTE10aVE1Z0sxcGd3LS1wQ0xDMTZVcXQ0bXlBYXRIYnliak1RX0EzdXdXUEtldGhfRUUtaU5HZU5HaExmTEdRMkRUUmRGUzN5WVJXLTY0VFg5eWJ2QXln?oc=5 | https://news.google.com/rss/articles/CBMi2wFBVV95cUxNVGN6ZGJsb2w2dmVIaU9UTzBPbnJ2UUw5eWRFUXM1LWg5NFpQaFNUaER2MFVJYmtURnpIdFU1LVhlR3VuczZZaU5DX0VoUkJqNE1DYmhmczNFdjE3N1hzUnYwRTdrZG4yYmR2ZURhaFRWalVhNXU0cHZPT2dqRHcxTVNGbWhzdkVZTmc5WFNyR1haSkRLVldQWVI2d2RfeVk1Z1oxYzZzYVRnMkVXalhzYzJzem1Bc2hITHh6R1ZDdXctcnBya2FETzZ0TXZaWXNYOExJTmJ4SEs0NTg?oc=5 | https://news.google.com/rss/articles/CBMijwFBVV95cUxOOVlZNHdDSlRNaFdGOHdSekNHYmwyeWRjNHhFRnpJYXNIeWFHVnNPR1FiYmh3aUlUZElVTTZUSTluTk1ZeVRzc0lnSGdIY0pFYU82clNRQ2lQVC00RGVNREpvVDhKWHhNSFlBVjV6UWFBcFM1dFR2d1p2RmVWS01FNG15dE5PcmhXb1AxbDY3UQ?oc=5"
  },
  {
   "hecho_id": "clima:Santa Cruz:2026-12-06:viento:1",

@@ -30,16 +30,6 @@
    "Pando": 1,
    "Chuquisaca": 1
   },
-  "2026-10-20": {
-   "Santa Cruz": 516,
-   "Beni": 194,
-   "Cochabamba": 11,
-   "Chuquisaca": 2,
-   "Oruro": 5,
-   "Potosí": 5,
-   "La Paz": 9,
-   "Pando": 25
-  },
   "2026-10-21": {
    "Beni": 376,
    "La Paz": 75,
@@ -392,6 +382,10 @@
    "La Paz": 1,
    "Santa Cruz": 1,
    "Beni": 2
+  },
+  "2026-12-06": {
+   "Santa Cruz": 26,
+   "Potosí": 1
   }
  },
  "municipios": {
@@ -461,23 +455,6 @@
    "Riberalta (Beni)": 1,
    "Sucre (Chuquisaca)": 1,
    "Pailón (Santa Cruz)": 1
-  },
-  "2026-10-20": {
-   "San José (Santa Cruz)": 101,
-   "San Ignacio (Santa Cruz)": 82,
-   "Ascención de Guarayos (Santa Cruz)": 56,
-   "San Andrés (Beni)": 48,
-   "San Miguel (Santa Cruz)": 47,
-   "Concepción (Santa Cruz)": 41,
-   "El Puente (Santa Cruz)": 39,
-   "San Matías (Santa Cruz)": 28,
-   "Charagua (Santa Cruz)": 24,
-   "San Joaquín (Beni)": 24,
-   "Magdalena (Beni)": 24,
-   "Riberalta (Beni)": 21,
-   "Guayaramerín (Beni)": 16,
-   "Exaltación (Beni)": 16,
-   "Yapacaní (Santa Cruz)": 15
   },
   "2026-10-21": {
    "San Ignacio (Santa Cruz)": 171,
@@ -1128,11 +1105,17 @@
    "Cochabamba (Cochabamba)": 1,
    "Sacaba (Cochabamba)": 1,
    "Fernández Alonso (Santa Cruz)": 1
+  },
+  "2026-12-06": {
+   "San Ignacio (Santa Cruz)": 14,
+   "San Rafael (Santa Cruz)": 10,
+   "Concepción (Santa Cruz)": 2,
+   "San Pablo (Potosí)": 1
   }
  },
- "actualizado": "2026-12-06T04:23:39.113356Z",
+ "actualizado": "2026-12-06T07:29:35.110922Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 541,
+ "detecciones_fuera_de_limites": 547,
  "slack_dia": "2026-12-06"
 }

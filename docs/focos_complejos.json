@@ -1,5 +1,24 @@
 {
- "actualizado": "2026-12-06T04:23:39.113356Z",
- "dia": "2026-12-05",
- "complejos": []
+ "actualizado": "2026-12-06T07:29:35.110922Z",
+ "dia": "2026-12-06",
+ "complejos": [
+  {
+   "n": 9,
+   "frp_mw": 29.1,
+   "lat": -15.931,
+   "lon": -60.889,
+   "departamento": "Santa Cruz",
+   "municipio": "San Ignacio",
+   "municipios": [
+    "San Ignacio"
+   ],
+   "bbox": [
+    -60.893,
+    -15.934,
+    -60.886,
+    -15.927
+   ],
+   "id": "2026-12-06:1"
+  }
+ ]
 }
