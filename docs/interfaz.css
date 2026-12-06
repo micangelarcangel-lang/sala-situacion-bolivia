@@ -215,3 +215,6 @@ body{background:var(--bg)!important;color:var(--ink)!important}
 :root[data-theme] body .cvw button,:root[data-theme] body .xtool button,:root[data-theme] body .xtabs button{transition:transform .18s ease,background .18s ease,border-color .18s ease!important}
 :root[data-theme] body .cvw button:hover,:root[data-theme] body .xtool button:hover,:root[data-theme] body .xtabs button:hover{transform:translateY(-2px)!important}
 @media(prefers-reduced-motion:reduce){:root[data-theme] body .cpc,:root[data-theme] body .cvw button{transition:none!important}}
+
+/* botón «nivel máx.»: el nivel se indica con un punto de color y el texto conserva el contraste de los demás botones de la tarjeta */
+.pill.nv::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--nv);margin-right:6px;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
