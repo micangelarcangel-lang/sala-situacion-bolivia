@@ -50,7 +50,7 @@ body{background:var(--bg)!important;color:var(--ink);padding-bottom:48px}
 .cmd{grid-template-columns:minmax(0,1.75fr) minmax(290px,.9fr)!important;gap:14px!important;margin:2px 0 20px!important}
 .cmd .hp,.cmd .terr{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;box-shadow:var(--shadow)!important}
 .hp{padding:18px 20px!important}
-.hp-eye{font-size:10.5px!important;letter-spacing:.1em;color:var(--mut)!important}
+.hp-eye{font-size:11px!important;letter-spacing:.1em;color:var(--mut)!important}
 .hp-ln{font-size:13px!important;line-height:1.45!important}
 .hp-ln i{width:8px!important;height:8px!important;flex-basis:8px!important}
 .hp-f{padding-top:10px;border-top:1px solid var(--line);gap:10px!important}
@@ -92,9 +92,9 @@ body{background:var(--bg)!important;color:var(--ink);padding-bottom:48px}
 .tipo-t{font-size:15px!important;font-weight:750!important;transform:none!important;margin-top:9px!important}
 .tipo-ej{font-size:11.5px!important;min-height:30px!important}
 .tipo-m{margin:8px 0 7px!important}
-.pill{background:rgba(0,0,0,.18)!important;border:1px solid rgba(255,255,255,.18);border-radius:6px!important;padding:3px 8px!important;font-size:10.5px!important}
+.pill{background:rgba(0,0,0,.18)!important;border:1px solid rgba(255,255,255,.18);border-radius:6px!important;padding:3px 8px!important;font-size:11px!important}
 .tipo-go{background:rgba(0,0,0,.16)!important;border:1px solid rgba(255,255,255,.2)!important}
-.tipo-f{font-size:10.5px!important;border-top-color:rgba(255,255,255,.25)!important}
+.tipo-f{font-size:11px!important;border-top-color:rgba(255,255,255,.25)!important}
 .hotbar{margin-top:2px!important}
 .chip,:root[data-theme] body .chip{border-radius:7px!important;padding:6px 11px!important;box-shadow:none!important;backdrop-filter:none!important;transform:none!important;background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink)!important}
 .chip.on,:root[data-theme] body .chip.on{background:#1e659d!important;border-color:#1e659d!important;color:#fff!important}
@@ -176,15 +176,15 @@ body{background:var(--bg)!important;color:var(--ink)!important}
 .cpc .sp{padding-top:4px!important}
 .cpc .sp svg{height:30px!important}
 .xq{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:14px 16px!important;box-shadow:var(--shadow)!important}
-.xs1>b{color:var(--mut)!important;font-size:10.5px!important;letter-spacing:.09em!important}
+.xs1>b{color:var(--mut)!important;font-size:11px!important;letter-spacing:.09em!important}
 .xs1 select,.xdd summary,.xdl{background:var(--bg)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:8px!important;min-height:38px}
 .cvw{margin:16px 0 9px!important;gap:8px!important}
-.cvw>b{font-size:10.5px!important;letter-spacing:.1em!important;color:var(--mut)!important;margin-right:8px!important}
+.cvw>b{font-size:11px!important;letter-spacing:.1em!important;color:var(--mut)!important;margin-right:8px!important}
 .cvw button{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:9px!important;padding:9px 14px!important;font-size:12.5px!important;box-shadow:none!important;transition:transform .16s,border-color .16s,background .16s!important}
 .cvw button:hover{transform:translateY(-1px)!important;border-color:var(--brand2)!important}
 .cvw button.on{background:#1d6599!important;color:#fff!important;border-color:#1d6599!important;box-shadow:0 3px 9px rgba(29,101,153,.2)!important}
 .cvc{padding:9px 0 12px!important;border-bottom:1px solid var(--line)!important;gap:9px 15px!important}
-.cvc .cg>b{font-size:10.5px!important;letter-spacing:.08em!important}
+.cvc .cg>b{font-size:11px!important;letter-spacing:.08em!important}
 .cvc button,.xtool button,.xtabs button{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;border-radius:7px!important;padding:6px 10px!important}
 .cvc button.on,.xtool button.on,.xtabs button.on{background:#1d6599!important;color:#fff!important;border-color:#1d6599!important}
 .xhelp{font-size:12.5px!important;color:var(--mut)!important;margin:12px 0!important}
@@ -218,3 +218,13 @@ body{background:var(--bg)!important;color:var(--ink)!important}
 
 /* botón «nivel máx.»: el nivel se indica con un punto de color y el texto conserva el contraste de los demás botones de la tarjeta */
 .pill.nv::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--nv);margin-right:6px;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+
+/* mapa + panel lateral (todos los módulos): el mapa acompaña al lector mientras recorre el panel; antes quedaba un hueco vacío bajo el mapa.
+   Solo en pantallas anchas: en una columna el mapa no debe quedarse fijo sobre el contenido. */
+@media(min-width:1051px){
+  .xg>.xmw{position:sticky;top:calc(var(--hh,0px) + 52px);align-self:start}
+}
+
+/* filas de tabla que abren algo (p. ej. un sismo en el mapa): se pueden recorrer con el teclado y se ve dónde está el foco */
+.xt2 tr[data-id]{cursor:pointer}
+.xt2 tr[data-id]:focus-visible{outline:2px solid #79b8ff;outline-offset:-2px;background:rgba(90,169,240,.14)}

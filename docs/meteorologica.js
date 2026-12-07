@@ -136,7 +136,7 @@ var MET = (function () {
     {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, sw: "#ff6b5e"}]}
   ];
   function html() {
-    return '<nav class="tnav"><a href="index.html">Tablero</a><span class="tsep">›</span><b>Tipo de evento · Meteorológica</b></nav><h1 class="th">Meteorológica <small>avisos del SENAMHI y pronóstico</small></h1>' +
+    return '<nav class="tnav" aria-label="Ruta">' + X.migas() + '</nav><h1 class="th">Meteorológica <small>avisos del SENAMHI y pronóstico</small></h1>' +
       '<div class="cap">Los <b>avisos</b> son oficiales (SENAMHI); la intensidad y la dirección se leen de su texto. El <b>pronóstico de modelo</b> (Open-Meteo) no es un aviso. Los avisos disponibles cubren pocas semanas: <b>no permiten estimar frecuencia</b>. Información preliminar.</div>' +
       '<div class="cpul c6" id="mPul"></div>' +
       '<div class="xq"><div class="xs1" id="lgBox"></div></div>' +

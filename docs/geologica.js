@@ -40,7 +40,7 @@ var GEO = (function () {
   var EX = null, DX = null;
 
   function html() {
-    return '<nav class="tnav"><a href="index.html">Tablero</a><span class="tsep">›</span><b>Tipo de evento · Geológica</b></nav><h1 class="th">Geológica <small>sismos, derrumbes y deslizamientos</small></h1>' +
+    return '<nav class="tnav" aria-label="Ruta">' + X.migas() + '</nav><h1 class="th">Geológica <small>sismos, derrumbes y deslizamientos</small></h1>' +
       '<div class="cap">Fuentes: Observatorio San Calixto (boletín sísmico), USGS y prensa. Registro disponible desde el ' + desde() + ': <b>sirve para vigilancia, no para estimar frecuencia ni amenaza</b>. Información preliminar.</div>' +
       '<div class="gpulso"><div class="card gult" id="gUlt"></div><div class="gkp" id="gK"></div><div class="card gsp"><h3>Ritmo diario</h3><div id="gSp" style="height:112px"></div><div class="nota" id="gSpN"></div></div></div>' +
       '<div class="xq"><div class="xs1" id="lgBox"></div><div class="xs1"><b>Período</b><select id="gP"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="0">Todo lo disponible</option></select></div>' +
@@ -258,7 +258,7 @@ var GEO = (function () {
     var m = DX && DX.m, R = DX ? DX.R : [], dh = (T.dh && T.dh.municipios && m && T.dh.municipios[m.k]) || [], desl = dh.filter(function (r) { return r[2] === "Deslizamiento"; }), fall = desl.reduce(function (a, r) { return a + (r[3] || 0); }, 0),
       av = (e.departamentos || []).length ? avisoLluvia(e) : null, vig = T.avisos.filter(function (a) { return (a.departamentos || []).some(function (x) { return (e.departamentos || []).indexOf(x) >= 0; }); }),
       npm = m ? P.mm.filter(function (z) { if (z.lat == null) return false; var mm = T.donde(z.lat, z.lon); return mm && mm.k === m.k; }).length : 0, hc = DX ? primero(DX.C, ["hosp"]) : null, bc = DX ? primero(DX.C, ["bom", "res"]) : null;
-    return '<div class="xc gfi"><div class="gfi-h"><div class="gfi-m" style="--c:#7b4a2b;font-size:10.5px">' + ({"Derrumbe": "Derrumbe", "Deslizamiento": "Desliz.", "Mazamorra (flujo de lodo)": "Mazamorra"}[tipoD(e.titulo)] || "Mov. masa") + '</div><div><h3>' + esc(e.lugar || (e.departamentos || []).join(", ")) + '</h3><div class="nota">' + hora(e.ts) + ' · ' + hace(e.ts) + ' · ' + esc(e.fuente || "prensa") + '</div></div></div>' +
+    return '<div class="xc gfi"><div class="gfi-h"><div class="gfi-m" style="--c:#7b4a2b;font-size:11px">' + ({"Derrumbe": "Derrumbe", "Deslizamiento": "Desliz.", "Mazamorra (flujo de lodo)": "Mazamorra"}[tipoD(e.titulo)] || "Mov. masa") + '</div><div><h3>' + esc(e.lugar || (e.departamentos || []).join(", ")) + '</h3><div class="nota">' + hora(e.ts) + ' · ' + hace(e.ts) + ' · ' + esc(e.fuente || "prensa") + '</div></div></div>' +
       '<p style="margin:4px 0 8px;font-size:13.5px">' + (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.titulo) + '</a>' : esc(e.titulo)) + '</p>' +
       '<div class="gsec">Parámetros del reporte</div><div class="gpars">' + dato("Tipo", tipoD(e.titulo)) + dato("Fuente", "Prensa (no confirmado)") +
       dato("Ubicación", esc(e.metodo || "aproximada")) + dato("Vía (OpenStreetMap)", viaTxt(e)) + dato("Incertidumbre", DX && DX.rad > 0 ? "≈ " + fmt(DX.rad) + " km de radio" : "no estimada") +
@@ -357,10 +357,22 @@ var GEO = (function () {
   }
   function ajustaMM() { if (!MM || !MM._ok) return; var f = LUGAR.feat(T, LG), b = f ? bboxG(f.geometry) : [-70.2, -23.2, -56.8, -8.8]; MM.resize(); MM.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: 8, duration: 0, maxZoom: 9}); }
   function bboxG(g) { var b = [180, 90, -180, -90]; (function rec(c) { if (typeof c[0] === "number") b = [Math.min(b[0], c[0]), Math.min(b[1], c[1]), Math.max(b[2], c[0]), Math.max(b[3], c[1])]; else c.forEach(rec); })(g.coordinates); return b; }
+  var LISTA_TODOS = false;
   function lista(L) {
     if (!L.length) { $("gTs").innerHTML = '<p class="nota">Sin sismos con este filtro.</p>'; return; }
-    $("gTs").innerHTML = '<table class="xt2"><tr><th align="left">Fecha (hora de Bolivia)</th><th align="left">Lugar</th><th>M</th><th>Prof. km</th><th align="left">Fuente</th></tr>' + L.slice(0, 40).map(function (q) { return '<tr data-id="' + esc(q.id) + '"><td>' + hora(q.ts) + '</td><td>' + esc(q.lugar) + '</td><td style="text-align:center"><i class="xdot" style="background:' + PROF[q.prof == null ? 1 : pc(q.prof)][2] + '"></i>' + fmt(q.mag, 1) + '</td><td style="text-align:center">' + (q.prof != null ? fmt(q.prof) : "sin dato") + '</td><td>' + esc(q.fuente) + '</td></tr>'; }).join("") + '</table>' + (L.length > 40 ? '<p class="nota">Se muestran los 40 más recientes de ' + L.length + '.</p>' : "");
-    [].forEach.call(document.querySelectorAll("#gTs tr[data-id]"), function (r) { r.onclick = function () { sel = L.filter(function (q) { return q.id === r.dataset.id; })[0]; selD = null; selecciona(); window.scrollTo({top: $("gMap").getBoundingClientRect().top + scrollY - 140, behavior: "smooth"}); }; });
+    var N = 40, INI = 12, vis = LISTA_TODOS ? L.slice(0, N) : L.slice(0, INI), fu = {};
+    L.forEach(function (q) { fu[q.fuente] = 1; });
+    var unica = Object.keys(fu).length === 1 ? Object.keys(fu)[0] : "";   /* una sola fuente: se dice una vez arriba, no en cada fila */
+    $("gTs").innerHTML = '<p class="nota" style="margin:0 0 8px">' + (unica ? 'Fuente de todos los sismos: <b>' + esc(unica) + '</b>. ' : "") + 'Toque una fila para ubicarla en el mapa.</p>' +
+      '<table class="xt2"><tr><th align="left">Fecha (hora de Bolivia)</th><th align="left">Lugar</th><th>M</th><th>Prof. km</th>' + (unica ? "" : '<th align="left">Fuente</th>') + '</tr>' +
+      vis.map(function (q) { return '<tr data-id="' + esc(q.id) + '" tabindex="0" title="Ver este sismo en el mapa"><td>' + hora(q.ts) + '</td><td>' + esc(q.lugar) + '</td><td style="text-align:center"><i class="xdot" style="background:' + PROF[q.prof == null ? 1 : pc(q.prof)][2] + '"></i>' + fmt(q.mag, 1) + '</td><td style="text-align:center">' + (q.prof != null ? fmt(q.prof) : "sin dato") + '</td>' + (unica ? "" : '<td>' + esc(q.fuente) + '</td>') + '</tr>'; }).join("") + '</table>' +
+      (L.length > vis.length ? '<p class="nota"><button type="button" class="btn s" id="gTsMas">Ver ' + (Math.min(N, L.length) - vis.length) + ' más</button>' + (L.length > N ? ' · se muestran como máximo los ' + N + ' más recientes de ' + L.length : "") + '</p>' : (L.length > N ? '<p class="nota">Se muestran los ' + N + ' más recientes de ' + L.length + '.</p>' : ""));
+    function ver(r) { sel = L.filter(function (q) { return q.id === r.dataset.id; })[0]; selD = null; selecciona(); window.scrollTo({top: $("gMap").getBoundingClientRect().top + scrollY - 140, behavior: "smooth"}); }
+    [].forEach.call(document.querySelectorAll("#gTs tr[data-id]"), function (r) {
+      r.onclick = function () { ver(r); };
+      r.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ver(r); } };
+    });
+    var mas = $("gTsMas"); if (mas) mas.onclick = function () { LISTA_TODOS = true; lista(L); };
   }
   function noticias(L, vacio) { return L.length ? '<table class="xt2">' + L.map(function (e) { return '<tr><td style="white-space:nowrap">' + hora(e.ts) + '</td><td>' + (e.url ? '<a href="' + esc(e.url) + '" target="_blank" rel="noopener">' + esc(e.titulo) + '</a>' : esc(e.titulo)) + '</td><td class="nota">' + esc(e.fuente || "") + '</td><td class="nota">' + esc((e.departamentos || []).join(", ") || (e.lat == null ? "sin coordenada" : "")) + '</td></tr>'; }).join("") + '</table>' : '<p class="nota">' + vacio + '</p>'; }
   function antecedentes() {

@@ -125,3 +125,41 @@ def test_la_silueta_de_la_marca_sale_del_contorno_del_pais():
     assert 40 <= n <= 160 and d.startswith("M") and d.endswith("Z")
     x, y = f(*marca.LAPAZ)
     assert 0 < x < 376 and 0 < y < 376
+
+
+def test_las_areas_tienen_destino_y_las_rutas_salen_del_manifiesto():
+    """La ruta «Hoy › Área › Página» la genera nav.js (migas): ningún módulo debe escribir la suya a mano (antes decía «Tablero» y el menú decía «Hoy»)."""
+    for a in manifiesto()["areas"]:
+        assert a.get("h"), "el área «%s» no tiene destino propio (h): la ruta de migas no sabe adónde llevar" % a["t"]
+        assert os.path.exists(os.path.join(DOCS, urlsplit(a["h"]).path)), "el destino del área «%s» no existe: %s" % (a["t"], a["h"])
+    for ruta in glob.glob(os.path.join(DOCS, "*.js")) + glob.glob(os.path.join(DOCS, "*.html")):
+        t = open(ruta, encoding="utf-8").read()
+        assert 'href="index.html">Tablero</a>' not in t, "%s escribe su ruta a mano: use X.migas()" % os.path.basename(ruta)
+    s2 = _leer("s2.js")
+    assert "migas: migas" in s2 and "NAVUI.migas" in s2, "S2 debe exportar migas (desde nav.js)"
+
+
+def test_letra_minima_de_11_px_en_estilos_y_graficos():
+    """Nada de texto de 9–10,5 px (ilegible en pantallas de campo). La hoja de impresión (estilo.css) queda fuera. Los gráficos ECharts se corrigen en
+    ejecución con el gancho de s2.js, porque varios módulos crean los suyos."""
+    css = re.compile(r"font-size:\s*(\d+(?:\.\d+)?)px")
+    svg = re.compile(r'font-size="(\d+(?:\.\d+)?)"')
+    malos = []
+    for ruta in glob.glob(os.path.join(DOCS, "*.css")) + glob.glob(os.path.join(DOCS, "*.html")) + glob.glob(os.path.join(DOCS, "*.js")):
+        if os.path.basename(ruta) == "estilo.css":
+            continue
+        t = open(ruta, encoding="utf-8").read()
+        for rx in (css, svg):
+            for m in rx.finditer(t):
+                if float(m.group(1)) < 11:
+                    malos.append("%s: %s" % (os.path.basename(ruta), m.group(0)))
+    assert not malos, "letra menor de 11 px: " + "; ".join(malos[:12])
+    s2 = _leer("s2.js")
+    assert "echarts.init = function" in s2 and "o[k] = MIN" in s2, "falta el gancho que sube a 11 px la letra de los gráficos"
+
+
+def test_el_explorador_y_la_tabla_de_sismos_se_pueden_usar_con_teclado():
+    d = _leer("distrib.js")
+    assert 'en.setAttribute("aria-label"' in d and 'addEventListener("focus"' in d, "cada punto del explorador debe tener nombre y mostrar su ficha al enfocarse"
+    g = _leer("geologica.js")
+    assert 'tabindex="0"' in g and "r.onkeydown" in g, "las filas de la tabla de sismos deben abrirse con Enter"

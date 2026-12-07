@@ -183,7 +183,7 @@ var HID = (function () {
     {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, sw: "#ff6b5e"}]}
   ];
   function html() {
-    return '<nav class="tnav"><a href="index.html">Tablero</a><span class="tsep">›</span><b>Tipo de evento · Hidrológica</b></nav><h1 class="th">Hidrológica <small>crecidas, desbordes e inundaciones</small></h1>' +
+    return '<nav class="tnav" aria-label="Ruta">' + X.migas() + '</nav><h1 class="th">Hidrológica <small>crecidas, desbordes e inundaciones</small></h1>' +
       '<div class="cap">Los <b>avisos</b> son oficiales (SENAMHI) y se publican por río y poblado, sin polígono ni municipio: el sistema los ubica por el <b>nombre</b> del poblado. El <b>caudal</b> (GloFAS, 9 puntos de grandes ríos) y la <b>lluvia prevista</b> (Open-Meteo) son modelos, no avisos. Información preliminar.</div>' +
       '<div class="cpul h4" id="hPul"></div>' +
       '<div class="xq"><div class="xs1" id="lgBox"></div></div>' +

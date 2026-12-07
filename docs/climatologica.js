@@ -187,7 +187,7 @@ var CLIM2 = (function () {
     {t: "Contexto (a pedido)", items: [{id: "pob", t: "Población", on: false, v: "fuego|aire", sw: "#8461f0"}, {id: "sal", t: "Hospitales y centros de salud", on: false, v: "fuego|aire", sw: "#34d17a"}, {id: "eme", t: "Bomberos y policía", on: false, v: "fuego|aire", sw: "#ff6b5e"}]}
   ];
   function html() {
-    return '<nav class="tnav"><a href="index.html">Tablero</a><span class="tsep">›</span><b>Tipo de evento · Climatológica</b></nav><h1 class="th">Climatológica <small>incendios, sequía, propensión y aire</small></h1>' +
+    return '<nav class="tnav" aria-label="Ruta">' + X.migas() + '</nav><h1 class="th">Climatológica <small>incendios, sequía, propensión y aire</small></h1>' +
       '<div class="cap">Fuentes: NASA FIRMS (focos de calor), SPI con ERA5 (Open-Meteo), SENAMHI (propensión) y modelo CAMS (aire). <b>Un foco es una detección satelital de calor, no un incendio confirmado</b> (incluye quemas agrícolas). «Incendio reportado» = hay una nota de prensa u otro reporte en el mismo lugar. Información preliminar.</div>' +
       '<div class="cpul" id="cPul"></div>' +
       '<div class="xq"><div class="xs1" id="lgBox"></div></div>' +

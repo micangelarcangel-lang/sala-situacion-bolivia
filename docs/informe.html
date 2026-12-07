@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Informe técnico de hecho — Sala de Situación Bolivia</title><!--marca:inicio--><link rel="icon" href="marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="marca/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="marca/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0a2a4d"><meta name="application-name" content="Sala de Situación Bolivia"><meta name="description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:type" content="website"><meta property="og:site_name" content="Sala de Situación Bolivia"><meta property="og:locale" content="es_BO"><meta property="og:title" content="Informe técnico de hecho — Sala de Situación Bolivia"><meta property="og:description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:url" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/informe.html"><meta property="og:image" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/marca/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sala de Situación Bolivia: silueta de Bolivia con un pulso de alerta"><meta name="twitter:card" content="summary_large_image"><!--marca:fin-->
-<script src="lib.js?v=34d97196"></script><script src="s2.js?v=3815c60f"></script>
+<script src="lib.js?v=41b4de07"></script><script src="s2.js?v=5f143d77"></script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#e9edf3;color:#1c2430;font:14px/1.5 Inter,system-ui,Segoe UI,Arial,sans-serif}
 .bar{position:sticky;top:0;z-index:5;background:#0f3d6e;color:#fff;padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.bar b{flex:1;min-width:200px}
@@ -16,7 +16,7 @@ table{border-collapse:collapse;width:100%;font-size:12.5px;margin:4px 0}th,td{bo
 .pie{margin-top:18px;border-top:1px solid #c9cfd8;padding-top:6px;font-size:11px;color:#5c6675}
 @media(max-width:700px){.hoja{padding:16px}.dos{grid-template-columns:1fr}}
 @media print{body{background:#fff}.bar{display:none}.hoja{box-shadow:none;margin:0;max-width:none;padding:0}@page{size:A4;margin:14mm 14mm 16mm}h2{break-after:avoid}}
-</style><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=183a4ad6"><script src="nav.js?v=6ead9933"></script><!--nav:fin--></head>
+</style><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=183a4ad6"><script src="nav.js?v=471ddb98"></script><!--nav:fin--></head>
 <body>
 <div class="bar"><b>Informe técnico de hecho</b><a class="btn" id="vol" href="index.html">Volver</a><button class="btn p" onclick="window.print()" title="En la ventana que se abre, elija 'Guardar como PDF' en Destino">Guardar como PDF</button></div>
 <div class="hoja" id="app">Cargando informe…</div>
@@ -34,7 +34,7 @@ function mapaZ(b,o){var kx=Math.cos((b[1]+b[3])/2*Math.PI/180),W=700,sc=W/((b[2]
  ((o.dep&&o.dep.features)||[]).forEach(function(f){s+='<path d="'+path(f.geometry)+'" fill="none" stroke="#3d4b60" stroke-width="1.8" fill-rule="evenodd"/>'});
  s+='<circle cx="'+x(o.lon)+'" cy="'+y(o.lat)+'" r="9" fill="none" stroke="#d7263d" stroke-width="3"/><circle cx="'+x(o.lon)+'" cy="'+y(o.lat)+'" r="3" fill="#d7263d"/>';
  s+='<text x="'+(+x(o.lon)+14)+'" y="'+(+y(o.lat)-10)+'" font-size="15" font-weight="700" fill="#0f1b2d" style="paint-order:stroke;stroke:#fff;stroke-width:4px">'+S.esc(o.rot||"")+'</text>';
- s+='<text x="10" y="20" font-size="12" fill="#3d4b60">N ↑</text><text x="'+(W-8)+'" y="'+(H-8)+'" text-anchor="end" font-size="10" fill="#3d4b60">'+b[0].toFixed(1)+'°, '+b[1].toFixed(1)+'° → '+b[2].toFixed(1)+'°, '+b[3].toFixed(1)+'°</text></svg>';return s}
+ s+='<text x="10" y="20" font-size="12" fill="#3d4b60">N ↑</text><text x="'+(W-8)+'" y="'+(H-8)+'" text-anchor="end" font-size="11" fill="#3d4b60">'+b[0].toFixed(1)+'°, '+b[1].toFixed(1)+'° → '+b[2].toFixed(1)+'°, '+b[3].toFixed(1)+'°</text></svg>';return s}
 function limpio(t){return String(t||"").replace(/\s+-\s+[^-]{3,45}$/,"").trim()}
 function f2(ms){return S.fecha(ms)}
 function num(n,s,p){return n+" "+(n===1?s:p)}

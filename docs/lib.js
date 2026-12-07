@@ -60,11 +60,11 @@ var SALA = (function () {
     var W = 560, H = 190, L = 30, B = 34, T = 10, n = dias.length, bw = Math.max(4, Math.min(34, (W - L - 8) / n - 3));
     var tot = dias.map(function (d) { return cats.reduce(function (a, c) { return a + (d.c[c] || 0); }, 0); }), max = Math.max.apply(null, tot) || 1;
     var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto">';
-    (max < 4 ? Array.apply(null, Array(max + 1)).map(function (_, i) { return i / max; }) : [0, .5, 1]).forEach(function (f) { var y = T + (H - T - B) * (1 - f); s += '<line x1="' + L + '" x2="' + (W - 4) + '" y1="' + y + '" y2="' + y + '" stroke="var(--line)"/><text x="' + (L - 4) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" class="mut">' + Math.round(max * f) + '</text>'; });
+    (max < 4 ? Array.apply(null, Array(max + 1)).map(function (_, i) { return i / max; }) : [0, .5, 1]).forEach(function (f) { var y = T + (H - T - B) * (1 - f); s += '<line x1="' + L + '" x2="' + (W - 4) + '" y1="' + y + '" y2="' + y + '" stroke="var(--line)"/><text x="' + (L - 4) + '" y="' + (y + 4) + '" text-anchor="end" font-size="11" class="mut">' + Math.round(max * f) + '</text>'; });
     dias.forEach(function (d, i) {
       var x = L + 6 + i * ((W - L - 12) / n), y = H - B;
       cats.forEach(function (c) { var v = d.c[c] || 0; if (!v) return; var hh = (H - T - B) * v / max; y -= hh; s += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + hh.toFixed(1) + '" fill="' + (colores[c] || "#999") + '"><title>' + esc(d.d + " · " + c + ": " + v) + '</title></rect>'; });
-      if (n <= 16 || i % Math.ceil(n / 12) === 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - B + 13) + '" text-anchor="middle" font-size="9.5" class="mut">' + esc(d.d.slice(5)) + '</text>';
+      if (n <= 16 || i % Math.ceil(n / 12) === 0) s += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (H - B + 13) + '" text-anchor="middle" font-size="11" class="mut">' + esc(d.d.slice(5)) + '</text>';
     });
     return s + '</svg>';
   }

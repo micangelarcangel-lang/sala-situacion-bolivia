@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reporte — Sala de Situación Bolivia</title><!--marca:inicio--><link rel="icon" href="marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="marca/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="marca/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0a2a4d"><meta name="application-name" content="Sala de Situación Bolivia"><meta name="description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:type" content="website"><meta property="og:site_name" content="Sala de Situación Bolivia"><meta property="og:locale" content="es_BO"><meta property="og:title" content="Reporte — Sala de Situación Bolivia"><meta property="og:description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:url" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/reporte.html"><meta property="og:image" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/marca/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sala de Situación Bolivia: silueta de Bolivia con un pulso de alerta"><meta name="twitter:card" content="summary_large_image"><!--marca:fin-->
-<script src="vendor/echarts.min.js"></script><script src="lib.js?v=34d97196"></script><script src="s2.js?v=3815c60f"></script><script src="clima.js?v=66152632"></script><script src="perfil.js?v=147c3004"></script><script src="territorio.js?v=6f0d394b"></script>
+<script src="vendor/echarts.min.js"></script><script src="lib.js?v=41b4de07"></script><script src="s2.js?v=5f143d77"></script><script src="clima.js?v=66152632"></script><script src="perfil.js?v=147c3004"></script><script src="territorio.js?v=49fd96fa"></script>
 <style>
 :root{--ink:#0f1b2d;--mut:#5b6b82;--line:#d9e0ea;--soft:#f4f7fb;--az:#1d4f91}
 *{box-sizing:border-box}
@@ -20,10 +20,10 @@ h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--az
 .sub{color:var(--mut);font-size:12.5px}
 .meta4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0}
 .k{border:1px solid var(--line);border-left:4px solid var(--c,#1d6fb8);border-radius:6px;padding:6px 8px;background:var(--soft)}
-.k .l{font-size:10.5px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}.k .v{font-size:17px;font-weight:800;line-height:1.2}.k .d{font-size:10.5px;color:var(--mut)}
+.k .l{font-size:11px;text-transform:uppercase;color:var(--mut);letter-spacing:.04em}.k .v{font-size:17px;font-weight:800;line-height:1.2}.k .d{font-size:11px;color:var(--mut)}
 .nota{font-size:11px;color:var(--mut)}
 table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:4px}
-th{background:var(--soft);text-align:left;font-size:10.5px;text-transform:uppercase;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);text-align:left;font-size:11px;text-transform:uppercase;color:var(--mut);padding:4px 6px;border-bottom:1px solid var(--line)}
 td{padding:4px 6px;border-bottom:1px solid #edf0f5;vertical-align:top}
 .mapaz{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px}
 .dos{display:grid;grid-template-columns:1.25fr 1fr;gap:12px;align-items:start}
@@ -31,8 +31,8 @@ td{padding:4px 6px;border-bottom:1px solid #edf0f5;vertical-align:top}
 .ficha{border:1px solid var(--line);border-radius:6px;padding:7px 10px;margin:6px 0;break-inside:avoid}
 .ficha .t{font-weight:700}
 .ch{height:210px}
-.pie{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:10.5px;color:var(--mut)}
-.chip{display:inline-block;padding:1px 7px;border-radius:10px;color:#fff;font-size:10.5px;font-weight:700}
+.pie{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:11px;color:var(--mut)}
+.chip{display:inline-block;padding:1px 7px;border-radius:10px;color:#fff;font-size:11px;font-weight:700}
 .vacio{padding:30px;text-align:center}
 @media print{
  body{background:#fff}.bar{display:none!important}
@@ -42,7 +42,7 @@ td{padding:4px 6px;border-bottom:1px solid #edf0f5;vertical-align:top}
  .pb{break-before:page}
 }
 @media(max-width:700px){.meta4{grid-template-columns:repeat(2,1fr)}.dos{grid-template-columns:1fr}.hoja{padding:12px}}
-</style><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=183a4ad6"><script src="nav.js?v=6ead9933"></script><!--nav:fin--></head>
+</style><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=183a4ad6"><script src="nav.js?v=471ddb98"></script><!--nav:fin--></head>
 <body>
 <div class="bar"><b>Vista previa del reporte</b><span class="h">Revise y luego pulse el botón. En la ventana de impresión elija «Guardar como PDF».</span><span class="sp"></span><a class="btn" href="javascript:history.back()">← Volver</a><button class="btn p" onclick="window.print()">Descargar PDF</button></div>
 <div id="app"><div class="hoja vacio">Preparando reporte…</div></div>

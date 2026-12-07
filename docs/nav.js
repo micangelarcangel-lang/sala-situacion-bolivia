@@ -7,12 +7,12 @@
   "use strict";
   var NAV = /*NAV:INICIO*/{
     "areas": [
-      {"id": "hoy", "t": "Hoy", "ic": "home", "para": "Saber qué pasa ahora y qué exige atención.", "it": [
+      {"id": "hoy", "t": "Hoy", "ic": "home", "h": "index.html", "para": "Saber qué pasa ahora y qué exige atención.", "it": [
         {"id": "parte", "t": "Parte de situación", "h": "index.html", "ic": "home", "para": "Resumen del día: alertas vigentes, tipos de evento y lo que más se mueve.", "k": "resumen portada inicio tablero alertas hoy situacion"},
         {"id": "centro", "t": "Centro de mando", "h": "centro.html", "ic": "radar", "para": "Priorizar: dónde coinciden hoy varias fuentes independientes.", "k": "triangulacion coincidencia fuentes prioridad confirmar verificar"},
         {"id": "mapa-vivo", "t": "Mapa en vivo", "h": "index.html#map", "ic": "map", "para": "Avisos, focos de calor, sismos y ríos sobre el mapa, con capas.", "k": "mapa capas focos calor avisos senamhi sismos rios"}
       ]},
-      {"id": "amenazas", "t": "Amenazas", "ic": "storm", "cols": 2, "para": "Estudiar un tipo de evento a fondo: mapa, tendencias, registro e informes.", "it": [
+      {"id": "amenazas", "t": "Amenazas", "ic": "storm", "cols": 2, "h": "index.html#tipos", "para": "Estudiar un tipo de evento a fondo: mapa, tendencias, registro e informes.", "it": [
         {"id": "geologica", "t": "Geológica", "h": "modulo.html?t=geológica", "cat": "geológica", "ic": "mount", "para": "Sismos, deslizamientos, actividad volcánica.", "k": "sismo sismos terremoto temblor deslizamiento derrumbe volcan erupcion"},
         {"id": "meteorologica", "t": "Meteorológica", "h": "modulo.html?t=meteorológica", "cat": "meteorológica", "ic": "sun", "para": "Tormentas, granizo, heladas, vientos, olas de calor o frío.", "k": "lluvia tormenta granizo helada viento ola calor frio senamhi aviso"},
         {"id": "hidrologica", "t": "Hidrológica", "h": "modulo.html?t=hidrológica", "cat": "hidrológica", "ic": "water", "para": "Inundaciones, desbordes, crecidas, riadas.", "k": "inundacion desborde crecida riada rio rios caudal lago"},
@@ -22,15 +22,15 @@
         {"id": "antropogenica", "t": "Antropogénica", "h": "modulo.html?t=antropogénica", "cat": "antropogénica", "ic": "car", "para": "Accidentes de tránsito, conflictos, bloqueos.", "k": "accidente transito bloqueo conflicto marcha vehiculo carretera"},
         {"id": "salud", "t": "Impacto en salud", "h": "modulo.html?t=salud", "ic": "heart", "para": "Víctimas y afectación sumando todos los tipos de evento.", "k": "salud victimas fallecidos heridos afectados afectacion impacto transversal"}
       ]},
-      {"id": "territorio", "t": "Territorio", "ic": "map", "buscador": true, "para": "Conocer el riesgo y la situación de un lugar.", "it": [
+      {"id": "territorio", "t": "Territorio", "ic": "map", "buscador": true, "h": "mapa.html", "para": "Conocer el riesgo y la situación de un lugar.", "it": [
         {"id": "mapa-terr", "t": "Mapa de territorios", "h": "mapa.html", "ic": "compass", "para": "Ver dónde se concentra el riesgo: indicadores por departamento o municipio y su propio índice.", "k": "mapa riesgo indice indicadores departamento municipio vulnerabilidad servicios salud"},
         {"id": "explorador", "t": "Explorador de municipios", "h": "explorador.html", "ic": "target", "para": "Ordenar y comparar: ranking por indicador y comparación lado a lado.", "k": "explorador comparar comparacion ranking ordenar indicadores municipios poblacion"}
       ]},
-      {"id": "informes", "t": "Informes", "ic": "doc", "para": "Producir y descargar documentos para informar o decidir.", "it": [
+      {"id": "informes", "t": "Informes", "ic": "doc", "h": "informes.html", "para": "Producir y descargar documentos para informar o decidir.", "it": [
         {"id": "generar", "t": "Generar informe", "h": "informes.html", "ic": "doc", "para": "A pedido: de un hecho, un tema o un período, con PDF.", "k": "informe reporte pdf hecho tema periodo generar imprimir"},
         {"id": "boletines", "t": "Boletines", "h": "index.html#rep", "ic": "files", "para": "Archivo de los boletines automáticos: alertas, diarios, semanales y mensuales.", "k": "boletin boletines diario semanal mensual pdf archivo"}
       ]},
-      {"id": "datos", "t": "Datos y fuentes", "ic": "db", "para": "Comprobar de dónde viene cada dato y reutilizarlo.", "it": [
+      {"id": "datos", "t": "Datos y fuentes", "ic": "db", "h": "fuentes.html", "para": "Comprobar de dónde viene cada dato y reutilizarlo.", "it": [
         {"id": "tabla", "t": "Tabla de eventos", "h": "index.html#ev", "ic": "list", "para": "Buscar y filtrar los registros por tipo, lugar y fecha.", "k": "tabla eventos registros filtrar buscar base lista"},
         {"id": "descargas", "t": "Descargas y datos abiertos", "h": "index.html#dat", "ic": "dl", "para": "Bajar la base completa en formatos abiertos: CSV, Excel, JSON, GeoJSON y CAP.", "k": "descargar csv excel json geojson cap datos abiertos api exportar"},
         {"id": "fuentes", "t": "Fuentes y estado", "h": "fuentes.html", "ic": "broadcast", "para": "Qué fuentes alimentan el sistema y si cada una está respondiendo.", "k": "fuentes estado lectura medios portales senamhi usgs sedes cobertura"},
@@ -86,6 +86,20 @@
     if (area === "*") area = sget("sala_area") || "informes";
     else if (area) sput("sala_area", area);
     return {area: area, item: mejor ? mejor.it.id : "", pagina: pagina};
+  }
+
+
+  /* ---------- ruta de migas: sale del manifiesto y es igual en todas las páginas (antes cada módulo escribía la suya a mano y decía «Tablero») ----------
+     migas()      → Hoy › Área › Página actual            migas([{t, h}, …]) → Hoy › Área › … (para niveles más profundos: departamento, municipio) */
+  function migas(extra) {
+    var f = location.pathname.split("/").pop() || "index.html", c = contexto(f, location.hash.slice(1), location.search), pg = NAV.paginas[f] || {}, ar = null, it = null, L = [{t: "Hoy", h: "index.html"}];
+    NAV.areas.forEach(function (a) { if (a.id === c.area) ar = a; a.it.forEach(function (x) { if (x.id === c.item) it = x; }); });
+    if (ar && ar.id !== "hoy") L.push({t: ar.t, h: url(ar.h || ar.it[0].h)});   /* los enlaces de «extra» ya vienen codificados */
+    if (extra) extra.forEach(function (x) { L.push(x); }); else L.push({t: it ? it.t : (pg.t || document.title.split(" — ")[0])});
+    return L.map(function (x, i) {
+      var ultimo = i === L.length - 1;
+      return (i ? '<span class="tsep" aria-hidden="true">›</span>' : "") + (ultimo || !x.h ? '<b' + (ultimo ? ' aria-current="page"' : "") + '>' + esc(x.t) + '</b>' : '<a href="' + esc(x.h) + '">' + esc(x.t) + '</a>');
+    }).join("");
   }
 
   /* ---------- menú superior ---------- */
@@ -323,5 +337,5 @@
     window.addEventListener("hashchange", refrescar);
   }
 
-  window.NAVUI = {NAV: NAV, contexto: contexto, html: html, botonBuscar: botonBuscar, datos: datos, init: init, refrescar: refrescar, abrir: abrePaleta, cerrar: cierraPaleta, norm: norm};
+  window.NAVUI = {NAV: NAV, contexto: contexto, migas: migas, html: html, botonBuscar: botonBuscar, datos: datos, init: init, refrescar: refrescar, abrir: abrePaleta, cerrar: cierraPaleta, norm: norm};
 })();

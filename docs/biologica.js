@@ -254,7 +254,7 @@ var BIO = (function () {
     if (PN) PN.vista(v); dibuja();
   }
   function html() {
-    return '<nav class="tnav"><a href="index.html">Tablero</a><span class="tsep">›</span><b>Tipo de evento · Biológica</b></nav><h1 class="th">Biológica <small>brotes, enfermedades y su temporada</small></h1>' +
+    return '<nav class="tnav" aria-label="Ruta">' + X.migas() + '</nav><h1 class="th">Biológica <small>brotes, enfermedades y su temporada</small></h1>' +
       '<div class="cap">Fuentes: OPS / OMS, boletín epidemiológico del Ministerio de Salud, prensa y línea de base del SNIS-VE (2015–2021). <b>No hay cifras oficiales actuales y abiertas de casos por departamento</b>: el mapa muestra lo habitual en cada temporada y las señales recientes, no un recuento de casos. Información preliminar.</div>' +
       '<div class="cpul" id="bPul"></div><div class="xq"><div class="xs1" id="lgBox"></div></div>' +
       '<div class="cvw"><b>Ver en el mapa</b><button type="button" data-v="temp">' + X.ic("wave") + 'Temporada esperada</button><button type="button" data-v="prensa">' + X.ic("list") + 'Notas de prensa</button></div>' +

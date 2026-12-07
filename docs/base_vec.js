@@ -85,7 +85,7 @@ var BASEVEC = (function () {
       ["Carretera", ln(K.cas, 4.2, null, 1) + ln(K.cPri, 2.4, null, 1)],
       ["Ferrocarril", ln(K.rielBase, 3.6) + ln(K.riel, 1.8, "3.5 3.5")]
     ];
-    return '<ul class="bv-leg" style="list-style:none;margin:0;padding:0">' + f.map(function (r) { return '<li style="display:flex;align-items:center;gap:8px;padding:2px 0">' + sv(r[1]) + '<span>' + r[0] + '</span></li>'; }).join("") + '</ul><div style="font-size:10.5px;line-height:1.3;opacity:.75;margin-top:4px;max-width:196px">Los límites están generalizados: ubican el territorio, no trazan la frontera exacta ni siguen ríos o caminos al acercar.</div>';
+    return '<ul class="bv-leg" style="list-style:none;margin:0;padding:0">' + f.map(function (r) { return '<li style="display:flex;align-items:center;gap:8px;padding:2px 0">' + sv(r[1]) + '<span>' + r[0] + '</span></li>'; }).join("") + '</ul><div style="font-size:11px;line-height:1.3;opacity:.75;margin-top:4px;max-width:196px">Los límites están generalizados: ubican el territorio, no trazan la frontera exacta ni siguen ríos o caminos al acercar.</div>';
   }
   /* límites con trazos propios (los mismos de MAPAZ.limites) para mapas que no usan MAPAZ; requiere fuentes geojson «dep» y «mun» */
   function limites(map, osc, antes, pais) {

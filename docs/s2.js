@@ -98,6 +98,8 @@ var S2 = (function () {
     setTimeout(function () { try { S.cargar("eventos_unificados.json").then(function (d) { if (d && d.generado) live(d.generado); var ev = eventos(d); NAVUI.datos(ev, conteoTipos(ev, Date.now())); }).catch(function () {}); } catch (e) {} }, 0);
     var bg = document.getElementById("btnTour"); if (bg) bg.onclick = function () { (window.SALA_GUIA || guiaPagina)(); };
   }
+  /* ruta de migas de las páginas: la genera nav.js desde el manifiesto (si no cargó, al menos el inicio) */
+  function migas(extra) { return (window.NAVUI && NAVUI.migas) ? NAVUI.migas(extra) : '<a href="index.html">Hoy</a>'; }
   /* menús desplegables del encabezado y panel de apariencia */
   function menus() {
     var root = document.documentElement, grupos = [].slice.call(document.querySelectorAll(".hdr .nx-g")), tmo = null;
@@ -159,7 +161,7 @@ var S2 = (function () {
       "tema.html": [["#q", "Escriba el tema", "Una enfermedad, un lugar o un tipo de hecho. Ej.: sarampión, dengue Caranavi, bloqueo."], ["#go", "Buscar", "Reúne todo lo registrado, une las notas del mismo hecho y calcula la confianza."]],
       "fuentes.html": [[".wrap", "Estado de las fuentes", "Cada fuente indica si funciona y cuándo respondió por última vez."]]
     }[PAGINA] || [];
-    var pasos = [{t: "Menú principal", x: "<b>Tablero</b>: vigilancia en vivo. <b>Generar informe</b>: informes a pedido (de un hecho, un tema o un período). <b>Fuentes y estado</b>: de dónde vienen los datos.", sel: ".hdr .nv"}].concat(G.map(function (g) { return {t: g[1], x: g[2], sel: g[0]}; })).filter(function (p) { return document.querySelector(p.sel); });
+    var pasos = [{t: "Menú principal", x: "Cinco áreas: <b>Hoy</b> (qué pasa ahora), <b>Amenazas</b> (un tipo de evento a fondo), <b>Territorio</b> (un lugar), <b>Informes</b> y <b>Datos y fuentes</b>. Cada menú dice para qué sirve cada opción; <b>Buscar</b> (Ctrl+K) encuentra cualquier cosa.", sel: ".hdr .nv"}].concat(G.map(function (g) { return {t: g[1], x: g[2], sel: g[0]}; })).filter(function (p) { return document.querySelector(p.sel); });
     tour(pasos);
   }
   function tips() {
@@ -204,6 +206,36 @@ var S2 = (function () {
     });
   }
   function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+  /* ECharts en toda la Sala, lo cree quien lo cree (varios módulos crean los suyos): letra mínima de 11 px y fechas en español («13/12», no «Dec») */
+  (function () {
+    var MIN = 11;
+    function dia(v) { var d = new Date(v); return ("0" + d.getDate()).slice(-2) + "/" + ("0" + (d.getMonth() + 1)).slice(-2); }
+    function sanea(o, n) {
+      if (!o || typeof o !== "object" || n > 7) return;
+      if (Array.isArray(o)) { o.forEach(function (x) { sanea(x, n + 1); }); return; }
+      Object.keys(o).forEach(function (k) {
+        if (k === "data" || k === "source" || k === "dataset") return;   /* los datos no llevan estilo de letra */
+        var v = o[k];
+        if (k === "fontSize" && typeof v === "number" && v < MIN) o[k] = MIN;
+        else if (v && typeof v === "object") sanea(v, n + 1);
+      });
+    }
+    function opcion(o) {
+      if (!o || typeof o !== "object") return;
+      sanea(o, 0);
+      [].concat(o.xAxis || [], o.yAxis || [], o.singleAxis || []).forEach(function (a) {
+        if (a && a.type === "time") { a.axisLabel = a.axisLabel || {}; if (!a.axisLabel.formatter) a.axisLabel.formatter = dia; if (a.axisLabel.hideOverlap == null) a.axisLabel.hideOverlap = true; }
+      });
+    }
+    if (window.echarts && !echarts.__sala) {
+      echarts.__sala = 1; var ini = echarts.init;
+      echarts.init = function () {
+        var c = ini.apply(this, arguments), so = c.setOption;
+        c.setOption = function (o) { try { opcion(o); } catch (e) {} return so.apply(this, arguments); };
+        return c;
+      };
+    }
+  })();
   var CH = [];
   function chart(el, option, h) {
     if (typeof el === "string") el = document.getElementById(el); if (!el) return null;
@@ -263,5 +295,5 @@ var S2 = (function () {
     if (window.XLSX) return go(); var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = go; s.onerror = function () { alert("No se pudo cargar el generador de Excel. Use CSV."); }; document.head.appendChild(s);
   }
   function filasXls(evs) { return evs.map(function (e) { return {ID: e.id, "Fecha (La Paz)": S.fecha(e.ts), Origen: S.ORIGEN[e.origen] || e.origen, Categoría: e.categoria, Título: e.titulo, Nivel: e.nivel_txt, Oficial: e.oficial ? "sí" : "no", Confianza: e.confianza ? e.confianza.nivel : "", Lugar: e.lugar, Departamentos: (e.departamentos || []).join("; "), Latitud: e.lat, Longitud: e.lon, Fuente: e.fuente, Enlace: e.url, Detalle: (e.detalle || "").slice(0, 500)}; }); }
-  return {tips: tips, S: S, ic: ic, eventos: eventos, unico: unico, listaTipo: listaTipo, resumenTipo: resumenTipo, conteoTipos: conteoTipos, CATICON: CATICON, NIVCOL: NIVCOL, NIVTXT: NIVTXT, header: header, guia: guiaPagina, tour: tour, live: live, ago: ago, datos: datos, chart: chart, resizeAll: resizeAll, confBadge: confBadge, badgeOrigen: badgeOrigen, nivBadge: nivBadge, catChip: catChip, tour: tour, descargarXlsx: descargarXlsx, filasXls: filasXls, css: css};
+  return {tips: tips, S: S, ic: ic, migas: migas, eventos: eventos, unico: unico, listaTipo: listaTipo, resumenTipo: resumenTipo, conteoTipos: conteoTipos, CATICON: CATICON, NIVCOL: NIVCOL, NIVTXT: NIVTXT, header: header, guia: guiaPagina, tour: tour, live: live, ago: ago, datos: datos, chart: chart, resizeAll: resizeAll, confBadge: confBadge, badgeOrigen: badgeOrigen, nivBadge: nivBadge, catChip: catChip, tour: tour, descargarXlsx: descargarXlsx, filasXls: filasXls, css: css};
 })();

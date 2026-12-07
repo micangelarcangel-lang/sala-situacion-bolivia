@@ -182,7 +182,7 @@ var TEC = (function () {
     if (PN) PN.vista(v); dibuja();
   }
   function html() {
-    return '<nav class="tnav"><a href="index.html">Tablero</a><span class="tsep">›</span><b>Tipo de evento · Tecnológica</b></nav><h1 class="th">Tecnológica <small>explosiones, incendios de edificios, colapsos, derrames y accidentes industriales</small></h1>' +
+    return '<nav class="tnav" aria-label="Ruta">' + X.migas() + '</nav><h1 class="th">Tecnológica <small>explosiones, incendios de edificios, colapsos, derrames y accidentes industriales</small></h1>' +
       '<div class="cap">Fuente: prensa boliviana. <b>No existe una fuente oficial abierta de estos hechos</b>: todo es preliminar. Solo se muestran hechos con vínculo con Bolivia; se descartan otros países, explosivos incautados, «colapso» económico o energético y notas explicativas, y las notas del mismo hecho se agrupan en una.</div>' +
       '<div class="cpul" id="tPul"></div><div class="xq"><div class="xs1" id="lgBox"></div></div>' +
       '<div class="cvw"><b>Ver en el mapa</b><button type="button" data-v="hechos">' + X.ic("bolt") + 'Hechos por tipo</button><button type="button" data-v="dep">' + X.ic("map") + 'Por departamento</button></div>' +
