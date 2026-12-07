@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-06T18:11:57.744568Z",
+ "actualizado": "2026-12-07T00:37:00.687923Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
-  "candidatos": 27,
-  "consultados": 1,
-  "ajustados": 16,
+  "candidatos": 28,
+  "consultados": 3,
+  "ajustados": 19,
   "sin_via": 11,
-  "errores": 2,
-  "ultimo_error": "RuntimeError: overpass.private.coffee JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  "errores": 0,
+  "ultimo_error": ""
  },
  "items": {
   "noticia:vivo:3303ded091fe": {
@@ -8475,6 +8475,196 @@
    "resuelto": "2026-12-06",
    "precision": "sin_via",
    "motivo": "la nota no habla de una carretera o camino"
+  },
+  "noticia:vivo:e829d5fc0fdf": {
+   "lat": -22.72912,
+   "lon": -64.32209,
+   "dist_ajuste_m": 934,
+   "precision": "texto",
+   "tramo": [
+    [
+     -64.3224,
+     -22.72926
+    ],
+    [
+     -64.32209,
+     -22.72912
+    ],
+    [
+     -64.32209,
+     -22.72912
+    ],
+    [
+     -64.32137,
+     -22.72891
+    ],
+    [
+     -64.32066,
+     -22.72871
+    ],
+    [
+     -64.31969,
+     -22.72842
+    ],
+    [
+     -64.31869,
+     -22.72813
+    ],
+    [
+     -64.31862,
+     -22.72811
+    ],
+    [
+     -64.31646,
+     -22.72748
+    ],
+    [
+     -64.31189,
+     -22.72615
+    ],
+    [
+     -64.30802,
+     -22.72503
+    ],
+    [
+     -64.30725,
+     -22.7248
+    ],
+    [
+     -64.30705,
+     -22.72474
+    ],
+    [
+     -64.30541,
+     -22.72426
+    ],
+    [
+     -64.29888,
+     -22.72234
+    ]
+   ],
+   "via": {
+    "nombre": "RN33: Bermejo-Sidras",
+    "ref": "F33",
+    "clase": "trunk",
+    "tipo_es": "Troncal (red fundamental)",
+    "osm": "way/426059659"
+   },
+   "lat0": -22.7215,
+   "lon0": -64.32589,
+   "resuelto": "2026-12-07"
+  },
+  "noticia:vivo:ae73e62428e1": {
+   "lat": -19.58001,
+   "lon": -65.74545,
+   "dist_ajuste_m": 478,
+   "precision": "cercana",
+   "tramo": [
+    [
+     -65.74429,
+     -19.57816
+    ],
+    [
+     -65.7446,
+     -19.57856
+    ],
+    [
+     -65.74481,
+     -19.57884
+    ],
+    [
+     -65.74509,
+     -19.5792
+    ],
+    [
+     -65.74528,
+     -19.57947
+    ],
+    [
+     -65.74536,
+     -19.57958
+    ],
+    [
+     -65.74541,
+     -19.57973
+    ],
+    [
+     -65.74545,
+     -19.57992
+    ],
+    [
+     -65.74545,
+     -19.58001
+    ],
+    [
+     -65.74545,
+     -19.58009
+    ],
+    [
+     -65.74541,
+     -19.58022
+    ],
+    [
+     -65.74533,
+     -19.58038
+    ],
+    [
+     -65.74524,
+     -19.58049
+    ],
+    [
+     -65.74507,
+     -19.58069
+    ]
+   ],
+   "via": {
+    "nombre": "Avenida Circunvalación",
+    "ref": "F5",
+    "clase": "trunk",
+    "tipo_es": "Troncal (red fundamental)",
+    "osm": "way/1114900828"
+   },
+   "lat0": -19.58,
+   "lon0": -65.75,
+   "resuelto": "2026-12-07"
+  },
+  "noticia:vivo:49e1e10a0999": {
+   "lat": -21.61441,
+   "lon": -62.70382,
+   "dist_ajuste_m": 2939,
+   "precision": "cercana",
+   "tramo": [
+    [
+     -62.72723,
+     -21.60887
+    ],
+    [
+     -62.71144,
+     -21.61261
+    ],
+    [
+     -62.70382,
+     -21.61441
+    ],
+    [
+     -62.68815,
+     -21.61812
+    ],
+    [
+     -62.68041,
+     -21.61995
+    ]
+   ],
+   "via": {
+    "nombre": "RN11: Palo Marcado-Hito BR-94",
+    "ref": "F11",
+    "clase": "trunk",
+    "tipo_es": "Troncal (red fundamental)",
+    "osm": "way/666272247"
+   },
+   "lat0": -21.64,
+   "lon0": -62.71083,
+   "resuelto": "2026-12-07"
   }
  }
 }
