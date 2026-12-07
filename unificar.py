@@ -573,6 +573,21 @@ def geo_geojson(geo, docs):
         json.dump({"type": "FeatureCollection", "features": feats}, open(os.path.join(docs, nombre), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 
+def indice_territorios(docs):
+    """Lista mínima de territorios para el buscador universal (Ctrl+K): 9 departamentos y 339 municipios.
+    Sale de los mismos límites que usan los mapas: si cambia la división territorial, el buscador cambia solo."""
+    ruta, fuente = os.path.join(docs, "buscar_territorios.json"), os.path.join(docs, "geo_mun.geojson")
+    if not os.path.exists(fuente):
+        return False
+    if os.path.exists(ruta) and os.path.getmtime(ruta) >= os.path.getmtime(fuente):
+        return False
+    mun = sorted([[f["properties"]["n"], f["properties"]["d"]] for f in _j(fuente, {}).get("features", [])], key=lambda x: (x[1], x[0]))
+    if not mun:
+        return False
+    json.dump({"dep": sorted({m[1] for m in mun}), "mun": mun}, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    return True
+
+
 def actualizar(docs, geo=None, retener_dias=400):
     ubicar = None
     if geo:
@@ -585,6 +600,7 @@ def actualizar(docs, geo=None, retener_dias=400):
             geo_geojson(geo, docs)
             json.dump({"v": GEO_VERSION}, open(os.path.join(docs, "geo_version.json"), "w"))
         geo_simplificado(geo, os.path.join(docs, "geo_dep.json"), docs)
+    indice_territorios(docs)
     ruta = os.path.join(docs, "eventos_unificados.json")
     previo = {e["id"]: e for e in _j(ruta, {}).get("eventos", [])}
     try:   # lo ya guardado también se depura (extranjero, no-eventos) y se reclasifica con las reglas vigentes

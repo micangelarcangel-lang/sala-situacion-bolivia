@@ -524,12 +524,12 @@
     "antropogénica": {n: "Antropogénica", ej: "Accidentes de tránsito, conflictos, bloqueos", fu: "Prensa · GDELT", ic: "car"}
   };
   /* los focos de calor llegan como un registro por municipio y día: se cuentan una vez por municipio para no inflar las tarjetas */
-  function unico(A) { var v = {}; return A.filter(function (e) { if (e.origen !== "foco") return true; var k = e.lugar || e.id; if (v[k]) return false; v[k] = 1; return true; }); }
+  function unico(A) { return X.unico(A); }   /* compartido con el menú superior (s2.js) */
   function tipos() {
     var now = Date.now(), tr7 = ((D.transito && D.transito.resumen) || {}).hechos_7d || 0;
     $("tipos").innerHTML = S.CAT.slice(0, 7).map(function (c) {
-      var df = TIPDEF[c], col = S.COLCAT[c], L = unico(D.ev.filter(function (e) { return e.categoria === c && e.origen !== "modelo" && e.ts > now - 30 * DIA; }));
-      var n24 = L.filter(function (e) { return e.ts > now - DIA; }).length, mx = L.reduce(function (a, e) { return Math.max(a, e.nivel == null ? -1 : e.nivel); }, -1);
+      var df = TIPDEF[c], col = S.COLCAT[c], L = X.listaTipo(D.ev, c, now), R = X.resumenTipo(L, now);   /* el menú superior usa estas mismas funciones: los números coinciden */
+      var n24 = R.n24, mx = R.mx;
       var of = L.filter(function (e) { return e.origen !== "foco" && (e.oficial || ["senamhi", "sismo", "epidemiologia"].indexOf(e.origen) >= 0); }).length;
       var sat = L.filter(function (e) { return e.origen === "foco"; }).length;
       var extra = c === "antropogénica" ? tr7 + ' hechos de tránsito en 7 días' : sat ? of + ' oficial · ' + sat + ' municipios con focos de calor (satélite) · ' + (L.length - of - sat) + ' prensa' : of + ' de fuente oficial · ' + (L.length - of) + ' prensa/satélite';
@@ -648,7 +648,7 @@
   window.SALA_GUIA = guia;
   function guia() {
     X.tour([
-      {t: "Menú principal", x: "Cinco puertas: <b>Hoy</b> (resumen y Centro de mando), <b>Amenazas</b> (los 7 tipos de evento), <b>Territorio</b> (mapa y fichas por departamento y municipio), <b>Informes</b> y <b>Datos y fuentes</b>. Pase el ratón o pulse para ver su contenido.", sel: ".hdr .nv", antes: function () { mostrar("res"); }},
+      {t: "Menú principal", x: "Cinco áreas de trabajo: <b>Hoy</b> (qué pasa ahora), <b>Amenazas</b> (un tipo de evento a fondo), <b>Territorio</b> (un lugar), <b>Informes</b> y <b>Datos y fuentes</b>. Cada menú dice para qué sirve cada opción. <b>Buscar</b> (Ctrl+K) llega a cualquier cosa: «sismo», «dengue», «El Alto».", sel: ".hdr .nv", antes: function () { mostrar("res"); }},
       {t: "Apariencia", x: "Cambie el <b>tema</b> (oscuro o claro), el <b>estilo de los botones</b> (cristal, relieve 3D o plano), el <b>fondo animado</b> y el <b>movimiento</b>.", sel: "#btnAp"},
       {t: "Tipos de evento", x: "Las 7 tarjetas son los tipos de evento de la Ley 602; cada una abre su módulo con mapa, gráficos, registro e informes. La octava reúne <b>todos</b> los eventos.", sel: "#tipos"},
       {t: "Alertas prioritarias", x: "Toque una alerta para abrir su informe, con mapa, tablas y PDF. La etiqueta de <b>confianza</b> indica cuántas fuentes independientes la respaldan.", sel: "#cAlertas"},

@@ -81,44 +81,21 @@ var S2 = (function () {
 
   var PAGINA = (location.pathname.split("/").pop() || "index.html");
   function header(activo, tabs) {
-    var oscuro = document.documentElement.getAttribute("data-theme") === "dark", Tq = new URLSearchParams(location.search).get("t") || (PAGINA === "geologica.html" ? "geológica" : PAGINA === "meteorologica.html" ? "meteorológica" : PAGINA === "hidrologica.html" ? "hidrológica" : PAGINA === "climatologica.html" ? "climatológica" : PAGINA === "biologica.html" ? "biológica" : PAGINA === "tecnologica.html" ? "tecnológica" : "");
-    var TN = [["geológica", "Geológica", "mount", "Sismos, deslizamientos, actividad volcánica"], ["meteorológica", "Meteorológica", "sun", "Tormentas, granizo, heladas, vientos, olas de calor o frío"], ["hidrológica", "Hidrológica", "water", "Inundaciones, desbordes, crecidas, riadas"], ["climatológica", "Climatológica", "fire", "Sequía, incendios forestales, El Niño / La Niña"], ["biológica", "Biológica (salud)", "virus", "Brotes, epidemias, zoonosis, intoxicaciones"], ["tecnológica", "Tecnológica", "bolt", "Derrames, explosiones, incendios de edificios, colapsos"], ["antropogénica", "Antropogénica", "car", "Accidentes de tránsito, conflictos, bloqueos"]];
-    var GRUPOS = [
-      {k: "hoy", t: "Hoy", i: "home", it: [["index.html#res", "Resumen del día", "home", "Parte de situación, alertas prioritarias y tipos de evento"], ["centro.html", "Centro de mando", "radar", "Dónde coinciden hoy las fuentes independientes"], ["modulo.html?t=salud", "Impacto en salud", "heart", "Víctimas y afectación de todos los tipos de evento"]]},
-      {k: "amen", t: "Amenazas", i: "storm", cols: 2, it: TN.map(function (t) { return ["modulo.html?t=" + encodeURIComponent(t[0]), t[1], t[2], t[3], S.COLCAT[t[0]]]; })},
-      {k: "terr", t: "Territorio", i: "map", it: [["index.html#map", "Mapa general", "map", "Capas: avisos, focos de calor, sismos y ríos"], ["mapa.html", "Departamentos y municipios", "compass", "Ficha de riesgo, servicios y reportes por territorio"]]},
-      {k: "inf", t: "Informes", i: "doc", it: [["informes.html", "Generar informe", "doc", "A pedido: de un hecho, un tema o un período, con PDF"], ["index.html#rep", "Boletines PDF", "files", "Archivo de boletines diarios, semanales y mensuales"]]},
-      {k: "dat", t: "Datos y fuentes", i: "db", it: [["index.html#ev", "Tabla de eventos", "list", "Todos los eventos con filtros y descarga"], ["index.html#dat", "Descargas y datos abiertos", "dl", "CSV, Excel, JSON, GeoJSON y CAP"], ["fuentes.html", "Fuentes y estado", "broadcast", "De dónde vienen los datos y si cada fuente funciona"]]}
-    ];
-    function grupoActivo() {
-      var h = location.hash.slice(1), p = PAGINA;
-      if (p === "centro.html") return "hoy";
-      if (p === "modulo.html" || p === "geologica.html" || p === "meteorologica.html" || p === "hidrologica.html" || p === "climatologica.html" || p === "biologica.html" || p === "tecnologica.html") return Tq === "salud" ? "hoy" : "amen";
-      if (p === "mapa.html" || p === "departamento.html" || p === "municipio.html") return "terr";
-      if (p === "informes.html" || p === "reporte.html" || p === "tema.html" || p === "informe.html") return "inf";
-      if (p === "fuentes.html" || p === "indicadores.html" || p === "explorador.html") return "dat";
-      if (p === "index.html" || p === "") return h === "map" ? "terr" : h === "rep" ? "inf" : h === "ev" || h === "dat" ? "dat" : "hoy";
-      return "";
-    }
-    var ga = grupoActivo();
-    var nvh = GRUPOS.map(function (g) {
-      return '<div class="nx-g' + (ga === g.k ? " on" : "") + '" data-g="' + g.k + '"><button class="nx-b" type="button" aria-haspopup="true" aria-expanded="false">' + ic(g.i) + '<span>' + g.t + '</span>' + ic("caret") + '</button><div class="nx-p' + (g.cols ? " c2" : "") + '" role="menu">' +
-        g.it.map(function (n) { return '<a class="nx-i" role="menuitem" href="' + n[0] + '"' + (n[4] ? ' style="--c:' + n[4] + '"' : "") + '><span class="nx-ic">' + ic(n[2]) + '</span><span class="nx-tx"><b>' + n[1] + '</b><small>' + n[3] + '</small></span></a>'; }).join("") + '</div></div>';
-    }).join("");
+    var ctx = NAVUI.contexto(PAGINA, location.hash.slice(1), location.search), nvh = NAVUI.html(ctx);   /* el menú sale del manifiesto único de nav.js */
     var segs = function (k, arr) { return '<div class="nx-seg" data-k="' + k + '">' + arr.map(function (a) { return '<button type="button" data-v="' + a[0] + '">' + a[1] + '</button>'; }).join("") + '</div>'; };
     var ap = '<div class="nx-g nx-ap"><button class="ghost" id="btnAp" type="button" aria-haspopup="true" aria-expanded="false" data-tip="Tema, estilo de los botones, fondo y movimiento">' + ic("palette") + '<span class="nx-lb">Apariencia</span></button><div class="nx-p nx-app" role="dialog" aria-label="Apariencia">' +
       '<div class="nx-aps"><b>Tema</b>' + segs("tema", [["dark", "Oscuro"], ["light", "Claro"]]) + '</div>' +
       '<div class="nx-aps"><b>Estilo de botones</b>' + segs("estilo", [["cristal", "Cristal"], ["globmaps", "GlobMaps"], ["relieve", "Relieve 3D"], ["plano", "Plano"]]) + '</div>' +
       '<div class="nx-aps"><b>Fondo</b>' + segs("fondo", [["auto", "Automático"], ["lluvia", "Lluvias"], ["inundacion", "Inundaciones"], ["sequia", "Sequías"], ["granizo", "Granizadas"], ["sismo", "Sismos"], ["deslizamiento", "Derrumbes"], ["calor", "Olas de calor"], ["incendio", "Incendios"], ["volcan", "Volcanes"], ["mundo", "Mundo"], ["globo", "Globo"], ["relieve", "Relieve"], ["red", "Red"], ["off", "Sin fondo"]]) + '<small>Automático cambia de fondo cada cierto tiempo.</small></div>' +
       '<div class="nx-aps"><b>Movimiento</b>' + segs("mov", [["on", "Animado"], ["off", "Reducido"]]) + '</div></div></div>';
-    var h = '<div class="hdr"><div class="hdr-row"><a class="logo" href="index.html" aria-label="Inicio"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></a>' +
+    var h = '<div class="hdr"><div class="hdr-row"><a class="logo" href="index.html" aria-label="Sala de Situación Bolivia · ir al parte de situación"><img src="marca/marca.svg" alt="" width="40" height="40"></a>' +
       '<div class="ttl"><h1>Sala de Situación · Bolivia</h1><div class="sub">Vigilancia de eventos con datos abiertos · actualización automática cada 30 min</div></div><span class="live off" id="live"><i></i><span id="liveT">cargando…</span></span><span class="sp"></span>' +
       '<nav class="nv" aria-label="Menú principal">' + nvh + '</nav>' +
-      '<span class="util">' + ap + '<button class="ghost" id="btnTour" type="button" data-tip="Recorrido guiado de esta página (1 minuto)">' + ic("help") + '<span class="nx-lb">Guía de uso</span></button></span></div>';
+      '<span class="util">' + NAVUI.botonBuscar() + ap + '<button class="ghost" id="btnTour" type="button" data-tip="Recorrido guiado de esta página (1 minuto)">' + ic("help") + '<span class="nx-lb">Guía de uso</span></button></span></div>';
     document.getElementById("hdr").innerHTML = h + '</div>'; (function () { var e = document.getElementById("hdr"); function hh() { document.documentElement.style.setProperty("--hh", e.offsetHeight + "px"); } hh(); setTimeout(hh, 250); setTimeout(hh, 1200); window.addEventListener("resize", hh); if (window.ResizeObserver) new ResizeObserver(hh).observe(e); var mn = false; window.addEventListener("scroll", function () { var v = window.scrollY > 160; if (v !== mn) { mn = v; e.classList.toggle("min", v); } }, {passive: true}); })(); if (!window.__tips) { window.__tips = 1; tips(); }
-    menus();
+    menus(); NAVUI.init();
     /* indicador de actualización en todas las páginas, aunque no usen el cargador común */
-    setTimeout(function () { try { S.cargar("eventos_unificados.json").then(function (d) { if (d && d.generado) live(d.generado); }).catch(function () {}); } catch (e) {} }, 0);
+    setTimeout(function () { try { S.cargar("eventos_unificados.json").then(function (d) { if (d && d.generado) live(d.generado); var ev = eventos(d); NAVUI.datos(ev, conteoTipos(ev, Date.now())); }).catch(function () {}); } catch (e) {} }, 0);
     var bg = document.getElementById("btnTour"); if (bg) bg.onclick = function () { (window.SALA_GUIA || guiaPagina)(); };
   }
   /* menús desplegables del encabezado y panel de apariencia */
@@ -140,10 +117,24 @@ var S2 = (function () {
       g.addEventListener("mouseenter", function () { if (g.classList.contains("ap") || !window.matchMedia("(hover:hover)").matches) return; clearTimeout(tmo); tmo = setTimeout(function () { abre(g); }, 90); });
       g.addEventListener("mouseleave", function () { if (g.classList.contains("ap")) return; clearTimeout(tmo); tmo = setTimeout(function () { g.classList.remove("open"); b.setAttribute("aria-expanded", "false"); }, 240); });
       g.addEventListener("click", function (e) { if (e.target.closest(".nx-i")) cierra(); });
+      /* teclado (patrón «disclosure» del W3C): ↓ abre y entra al panel · ←/→ cambian de área · ↑/↓ recorren el panel · Esc cierra y devuelve el foco · Tab hacia afuera cierra */
+      function enfocables() { return [].slice.call(g.querySelectorAll(".nx-p a[href], .nx-p input, .nx-p button")).filter(function (x) { return !x.disabled && x.getClientRects().length; }); }
+      /* el panel recién abierto sigue «invisible» durante la transición y el navegador no deja enfocarlo: se reintenta hasta que entre el foco */
+      function entra() { var n = 0; (function intenta() { var f = enfocables()[0]; if (f) f.focus(); if (g.contains(document.activeElement) && document.activeElement !== b) return; if (++n < 10) setTimeout(intenta, 30); })(); }
+      g.addEventListener("keydown", function (e) {
+        var k = e.key, dentro = !!e.target.closest(".nx-p");
+        if (k === "Escape" && g.classList.contains("open")) { e.stopPropagation(); cierra(); b.focus(); }
+        else if (!dentro && e.target === b && k === "ArrowDown") { e.preventDefault(); abre(g); entra(); }
+        else if (!dentro && e.target === b && (k === "ArrowRight" || k === "ArrowLeft")) {
+          var o = grupos[(grupos.indexOf(g) + (k === "ArrowRight" ? 1 : -1) + grupos.length) % grupos.length], ob = o.querySelector("button"); if (ob) { e.preventDefault(); ob.focus(); }
+        } else if (dentro && (k === "ArrowDown" || k === "ArrowUp")) {
+          var L = enfocables(), i = L.indexOf(e.target); if (i >= 0) { e.preventDefault(); L[(i + (k === "ArrowDown" ? 1 : -1) + L.length) % L.length].focus(); }
+        }
+      });
+      g.addEventListener("focusout", function () { setTimeout(function () { if (g.classList.contains("open") && !g.contains(document.activeElement) && !g.matches(":hover")) { g.classList.remove("open"); b.setAttribute("aria-expanded", "false"); } }, 0); });
     });
     document.addEventListener("click", function (e) { if (!e.target.closest(".hdr .nx-g")) cierra(); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") cierra(); });
-    window.addEventListener("hashchange", function () { var h = location.hash.slice(1), g = (PAGINA === "index.html" || PAGINA === "") ? (h === "map" ? "terr" : h === "rep" ? "inf" : h === "ev" || h === "dat" ? "dat" : "hoy") : null; if (g) grupos.forEach(function (x) { x.classList.toggle("on", x.dataset.g === g); }); });
     function get(k, d) { try { return localStorage.getItem(k) || d; } catch (e) { return d; } }
     function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
     function marca() {
@@ -187,6 +178,25 @@ var S2 = (function () {
   function live(ms) { var el = document.getElementById("live"); if (!el || !ms) return; var v = (Date.now() - ms) < 3 * 3600e3; el.className = "live" + (v ? "" : " off"); document.getElementById("liveT").textContent = "Datos " + ago(ms); el.title = "Última actualización: " + S.fecha(ms) + " (hora La Paz)"; }
 
   function opt(p) { return S.cargar(p).catch(function () { return null; }); }
+  /* ---- Una sola construcción y un solo conteo de eventos para TODAS las páginas (el menú y las tarjetas del inicio muestran los mismos números) ---- */
+  var DIA_MS = 864e5, EVC = {g: null, n: -1, ev: null};
+  function eventos(ud) {   /* reclasificados, sin lo ajeno a Bolivia y con las notas del mismo hecho unidas; se recuerda por «generado» */
+    var A = (ud && ud.eventos) || [];
+    if (!EVC.ev || EVC.g !== (ud && ud.generado) || EVC.n !== A.length) EVC = {g: ud && ud.generado, n: A.length, ev: unirHechos(A.filter(function (e) { return !fueraDeAlcance(e); }).map(reclasifica))};
+    return EVC.ev.slice();
+  }
+  function unico(A) {   /* los focos de calor cuentan una vez por municipio (el registro más reciente): no importa el orden de la lista */
+    var mejor = {};
+    A.forEach(function (e) { if (e.origen === "foco") { var k = e.lugar || e.id; if (!mejor[k] || (e.ts || 0) > (mejor[k].ts || 0)) mejor[k] = e; } });
+    return A.filter(function (e) { return e.origen !== "foco" || mejor[e.lugar || e.id] === e; });
+  }
+  function listaTipo(ev, c, ahora) { return unico(ev.filter(function (e) { return e.categoria === c && e.origen !== "modelo" && e.ts > ahora - 30 * DIA_MS; })); }
+  function resumenTipo(L, ahora) {
+    var d24 = L.filter(function (e) { return e.ts > ahora - DIA_MS; });
+    function mx(A) { return A.reduce(function (a, e) { return Math.max(a, e.nivel == null ? -1 : e.nivel); }, -1); }
+    return {n30: L.length, n24: d24.length, mx: mx(L), mx24: mx(d24)};
+  }
+  function conteoTipos(ev, ahora) { var r = {}; S.CAT.slice(0, 7).forEach(function (c) { r[c] = resumenTipo(listaTipo(ev, c, ahora), ahora); }); return r; }
   function datos() {
     var k = ["eventos_unificados", "transito", "data", "focos_puntos", "focos_complejos", "sequia", "caudales", "sismos_oficiales", "senamhi_alertas", "epidemio_oficial", "focos_propension", "focos_detectados", "estado_fuentes", "textos_hechos"];
     return Promise.all(k.map(function (n) { return opt(n + ".json"); }).concat([opt("geo_dep.geojson"), opt("geo_mun.geojson"), opt("geo_pais.geojson")])).then(function (r) {
@@ -253,5 +263,5 @@ var S2 = (function () {
     if (window.XLSX) return go(); var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload = go; s.onerror = function () { alert("No se pudo cargar el generador de Excel. Use CSV."); }; document.head.appendChild(s);
   }
   function filasXls(evs) { return evs.map(function (e) { return {ID: e.id, "Fecha (La Paz)": S.fecha(e.ts), Origen: S.ORIGEN[e.origen] || e.origen, Categoría: e.categoria, Título: e.titulo, Nivel: e.nivel_txt, Oficial: e.oficial ? "sí" : "no", Confianza: e.confianza ? e.confianza.nivel : "", Lugar: e.lugar, Departamentos: (e.departamentos || []).join("; "), Latitud: e.lat, Longitud: e.lon, Fuente: e.fuente, Enlace: e.url, Detalle: (e.detalle || "").slice(0, 500)}; }); }
-  return {tips: tips, S: S, ic: ic, CATICON: CATICON, NIVCOL: NIVCOL, NIVTXT: NIVTXT, header: header, guia: guiaPagina, tour: tour, live: live, ago: ago, datos: datos, chart: chart, resizeAll: resizeAll, confBadge: confBadge, badgeOrigen: badgeOrigen, nivBadge: nivBadge, catChip: catChip, tour: tour, descargarXlsx: descargarXlsx, filasXls: filasXls, css: css};
+  return {tips: tips, S: S, ic: ic, eventos: eventos, unico: unico, listaTipo: listaTipo, resumenTipo: resumenTipo, conteoTipos: conteoTipos, CATICON: CATICON, NIVCOL: NIVCOL, NIVTXT: NIVTXT, header: header, guia: guiaPagina, tour: tour, live: live, ago: ago, datos: datos, chart: chart, resizeAll: resizeAll, confBadge: confBadge, badgeOrigen: badgeOrigen, nivBadge: nivBadge, catChip: catChip, tour: tour, descargarXlsx: descargarXlsx, filasXls: filasXls, css: css};
 })();
