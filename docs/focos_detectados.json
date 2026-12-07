@@ -372,7 +372,7 @@
    "La Paz": 1
   },
   "2026-12-03": {
-   "Santa Cruz": 2,
+   "Santa Cruz": 1,
    "Beni": 3
   },
   "2026-12-05": {
@@ -1099,7 +1099,7 @@
   },
   "2026-12-03": {
    "San Borja (Beni)": 3,
-   "El Puente (Santa Cruz)": 2
+   "El Puente (Santa Cruz)": 1
   },
   "2026-12-05": {
    "Colcha \"K\" (Potosí)": 2,
@@ -1129,9 +1129,9 @@
    "Pucará (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-06T23:15:12.943279Z",
+ "actualizado": "2026-12-07T02:29:33.364275Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 563,
- "slack_dia": "2026-12-06"
+ "detecciones_fuera_de_limites": 538,
+ "slack_dia": "2026-12-07"
 }
