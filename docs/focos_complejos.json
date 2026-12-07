@@ -1,31 +1,48 @@
 {
- "actualizado": "2026-12-07T05:37:39.466011Z",
- "dia": "2026-12-06",
+ "actualizado": "2026-12-07T08:43:26.697823Z",
+ "dia": "2026-12-07",
  "complejos": [
   {
-   "n": 13,
-   "frp_mw": 237.3,
-   "lat": -14.549,
-   "lon": -67.194,
+   "n": 9,
+   "frp_mw": 202.8,
+   "lat": -14.572,
+   "lon": -67.186,
    "departamento": "Beni",
    "municipio": "Puerto Menor de Rurrenabaque",
    "municipios": [
-    "Puerto Menor de Rurrenabaque",
-    "Reyes"
+    "Puerto Menor de Rurrenabaque"
    ],
    "bbox": [
-    -67.254,
+    -67.228,
     -14.584,
     -67.144,
-    -14.403
+    -14.563
    ],
-   "id": "2026-12-06:1"
+   "id": "2026-12-07:1"
   },
   {
-   "n": 13,
-   "frp_mw": 80.2,
+   "n": 14,
+   "frp_mw": 135.4,
+   "lat": -16.726,
+   "lon": -60.63,
+   "departamento": "Santa Cruz",
+   "municipio": "San Rafael",
+   "municipios": [
+    "San Rafael"
+   ],
+   "bbox": [
+    -60.636,
+    -16.729,
+    -60.625,
+    -16.721
+   ],
+   "id": "2026-12-07:2"
+  },
+  {
+   "n": 16,
+   "frp_mw": 103.0,
    "lat": -15.93,
-   "lon": -60.892,
+   "lon": -60.891,
    "departamento": "Santa Cruz",
    "municipio": "San Ignacio",
    "municipios": [
@@ -37,7 +54,43 @@
     -60.883,
     -15.927
    ],
-   "id": "2026-12-06:2"
+   "id": "2026-12-07:3"
+  },
+  {
+   "n": 10,
+   "frp_mw": 78.0,
+   "lat": -15.968,
+   "lon": -60.677,
+   "departamento": "Santa Cruz",
+   "municipio": "San Ignacio",
+   "municipios": [
+    "San Ignacio"
+   ],
+   "bbox": [
+    -60.681,
+    -15.969,
+    -60.671,
+    -15.964
+   ],
+   "id": "2026-12-07:4"
+  },
+  {
+   "n": 10,
+   "frp_mw": 64.0,
+   "lat": -16.918,
+   "lon": -60.545,
+   "departamento": "Santa Cruz",
+   "municipio": "San Rafael",
+   "municipios": [
+    "San Rafael"
+   ],
+   "bbox": [
+    -60.566,
+    -16.928,
+    -60.541,
+    -16.913
+   ],
+   "id": "2026-12-07:5"
   }
  ]
 }
