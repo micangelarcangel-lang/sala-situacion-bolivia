@@ -1,5 +1,56 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
-
+  <alert>
+    <identifier>senamhi-54-2026</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-07T13:28:06-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Amenaza hidrológica</event>
+      <urgency>Expected</urgency>
+      <severity>Severe</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-07T00:00:00-04:00</effective>
+      <expires>2026-12-10T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 54/2026</headline>
+      <description> AAVISO HIDROLÓGICO PARA EMISIÓN DE ALERTA N° 54/2026 ALERTA NARANJA PARA EL PERIODO: 08 AL 10 DICIEMBRE DE 2026 PROBABLES ASCENSOS REPENTINOS Y PROGRESIVOS DE NIVEL, CON POSIBLES DESBORDES EN LAS CUENCAS CACHIMAYU, GRANDE (CHUQUISACA), CAINE, CHAPARE, ICHILO, BENI (Sub-Cuencas de la Cabecera) CON AFECTACIONES EN: DEL 08 AL 10/12/2026: ✓ Departamento de Chuquisaca (Cuenca Río Cachimayu, Grande): ➢ Río Tomina, y afluentes secundarios, ascensos con posibles desbordes de nivel en áreas próximas a los poblados de: Tomina y poblaciones cercanas. ➢ Río Ravelo, ascensos con posibles desbordes de nivel en áreas próximas a los poblados de: Ravelo y poblaciones cercanas. ➢ Río Potolo, ascensos con posibles desbordes de nivel en áreas próximas a los poblados de: Potolo y poblaciones cercanas. ➢ Río Cachimayu, ascensos con posibles desbordes de nivel en áreas próximas a los poblados cercanos como Puente Chaunaca. ➢ Río Quirpirchaca, ascensos con posibles desbordes de nivel en áreas próximas a los poblados de: Chuquisaca Ciudad y poblaciones cercanas. ➢ Río Chico, y afluentes secundarios, ascensos con posibles desbordes de nivel en áreas próximas a los poblados de: Chuqui Chuqui, Surima y poblaciones cercanas. ➢ Río Presto, y afluentes secundarios, ascensos con posibles desbordes de nivel en áreas próximas a los poblados de: Tarabuco y poblaciones cercanas. DEL 08 AL 10/12/2026: ✓ Departamento de Cochabamba (Cuenca Caine, Ichilo, Chapare): ➢ Río Siches, y afluentes secundarios, ascensos c</description>
+      <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1553.pdf</web>
+      <area>
+        <areaDesc>La Paz, Cochabamba, Chuquisaca</areaDesc>
+      </area>
+    </info>
+  </alert>
+  <alert>
+    <identifier>senamhi-53-2026</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-07T13:23:17-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Amenaza hidrológica</event>
+      <urgency>Unknown</urgency>
+      <severity>Unknown</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-07T00:00:00-04:00</effective>
+      <expires>2026-12-10T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 53/2026</headline>
+      <description> AAVISO HIDROLÓGICO PARA EMISIÓN DE ALERTA N° 53/2026 ALERTA AMARILLA PARA EL PERIODO: 08 AL 10 DICIEMBRE 2026 POSIBLE INCREMENTO DE NIVELES, FORMACIÓN DE HUMEDALES (CURICHIS) Y DESBORDAMIENTOS PUNTUALES, EN LAS CUENCAS DE LOS RÍOS CHAYANTA, RAVELO, POTOLO, LA PAZ, KATARI, KEKHA JAHUIRA, SUCHES, ROCHA AFECTANDO A: DEL 08 AL 10/12/2026: ✓ Departamento de Potosí (Cuenca Chayanta): ➢ Río Chayanta, ascensos progresivos con posibles desbordes en áreas próximas a las poblaciones de: San Pedro, Chayanta y poblados cercanos. ➢ Río San Pedro, y afluentes secundarios ascensos progresivos con posibles desbordes en áreas próximas a las poblaciones de: San Pedro y poblados cercanos. ➢ Río Ravelo, y afluentes secundarios ascensos progresivos con posibles desbordes en áreas próximas a las poblaciones de: Ravelo y poblados cercanos. ➢ Río Potolo, y afluentes secundarios ascensos repentinos con posibles desbordes en áreas próximas a las poblaciones de: Potolo y poblados cercanos. DEL 08 AL 10/12/2026: ✓ Departamento de La Paz (Cuenca Alta y Baja del Río La Paz y Katari): ➢ Río La Paz, y afluentes secundarios ascensos repentinos de niveles con desbordes que afectarán a poblados de: Plan Autopista, Aruntaya, Umananta, Zona Sur, Achocalla, Mallasa, Mecapaca, Palomar, Huayhuasi, Palca y comunidades cercanas (cabecera de cuenca y cuenca baja). ➢ Río Irpavi, y afluentes secundarios ascensos repentinos de niveles con desbordes que afectarán a poblados de: Aruntaya, Zona Sur, Irpavi y comunidades cer</description>
+      <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1552.pdf</web>
+      <area>
+        <areaDesc>La Paz, Cochabamba, Potosí</areaDesc>
+      </area>
+    </info>
+  </alert>
 </alerts>
