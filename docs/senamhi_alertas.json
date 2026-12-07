@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-06T23:58:39.330934Z",
+ "actualizado": "2026-12-07T00:22:20.886766Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -48,7 +48,7 @@
    "n_municipios": 27,
    "texto": "SE PRONOSTICAN VIENTO MODERADO, TEMPORALMENTE FUERTE, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 Km/h, A REGISTRARSE EL DÍA DOMINGO 6 DE DICIEMBRE DEL 2026, AFECTANDO A:",
    "numero": "102/2026",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
@@ -218,7 +218,7 @@
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1551.pdf",
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "52/2026",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2,
    "departamentos": [
     "La Paz",
@@ -309,7 +309,7 @@
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1550.pdf",
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "51/2026",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 1,
    "departamentos": [
     "La Paz",
