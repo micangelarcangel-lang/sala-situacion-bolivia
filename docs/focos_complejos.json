@@ -1,48 +1,11 @@
 {
- "actualizado": "2026-12-08T07:00:52.157404Z",
- "dia": "2026-12-07",
+ "actualizado": "2026-12-08T10:08:20.119263Z",
+ "dia": "2026-12-08",
  "complejos": [
   {
-   "n": 13,
-   "frp_mw": 237.1,
-   "lat": -14.549,
-   "lon": -67.194,
-   "departamento": "Beni",
-   "municipio": "Puerto Menor de Rurrenabaque",
-   "municipios": [
-    "Puerto Menor de Rurrenabaque",
-    "Reyes"
-   ],
-   "bbox": [
-    -67.254,
-    -14.584,
-    -67.144,
-    -14.403
-   ],
-   "id": "2026-12-07:1"
-  },
-  {
-   "n": 18,
-   "frp_mw": 139.6,
-   "lat": -15.93,
-   "lon": -60.89,
-   "departamento": "Santa Cruz",
-   "municipio": "San Ignacio",
-   "municipios": [
-    "San Ignacio"
-   ],
-   "bbox": [
-    -60.912,
-    -15.934,
-    -60.883,
-    -15.927
-   ],
-   "id": "2026-12-07:2"
-  },
-  {
-   "n": 14,
-   "frp_mw": 135.4,
-   "lat": -16.726,
+   "n": 11,
+   "frp_mw": 82.9,
+   "lat": -16.725,
    "lon": -60.63,
    "departamento": "Santa Cruz",
    "municipio": "San Rafael",
@@ -55,30 +18,12 @@
     -60.625,
     -16.721
    ],
-   "id": "2026-12-07:3"
+   "id": "2026-12-08:1"
   },
   {
-   "n": 11,
-   "frp_mw": 79.5,
-   "lat": -16.92,
-   "lon": -60.545,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
-   "municipios": [
-    "San Rafael"
-   ],
-   "bbox": [
-    -60.566,
-    -16.928,
-    -60.541,
-    -16.913
-   ],
-   "id": "2026-12-07:4"
-  },
-  {
-   "n": 10,
-   "frp_mw": 78.0,
-   "lat": -15.968,
+   "n": 8,
+   "frp_mw": 26.5,
+   "lat": -15.966,
    "lon": -60.677,
    "departamento": "Santa Cruz",
    "municipio": "San Ignacio",
@@ -87,29 +32,11 @@
    ],
    "bbox": [
     -60.681,
-    -15.969,
+    -15.968,
     -60.671,
     -15.964
    ],
-   "id": "2026-12-07:5"
-  },
-  {
-   "n": 8,
-   "frp_mw": 35.8,
-   "lat": -16.558,
-   "lon": -60.138,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
-   "municipios": [
-    "San Rafael"
-   ],
-   "bbox": [
-    -60.142,
-    -16.563,
-    -60.135,
-    -16.554
-   ],
-   "id": "2026-12-07:6"
+   "id": "2026-12-08:2"
   }
  ]
 }
