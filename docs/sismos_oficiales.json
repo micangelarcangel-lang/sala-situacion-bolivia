@@ -1,8 +1,20 @@
 {
- "actualizado": "2026-12-08T12:26:23.302932Z",
+ "actualizado": "2026-12-08T12:40:43.157581Z",
  "fuente": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
  "criterio_slack": "M>=4.0 y prof<=100 km, o M>=6.0",
  "sismos": [
+  {
+   "id": "20261208T075941_-20.766_-65.32",
+   "fecha_local": "2026-12-08 07:59:41",
+   "lat": -20.766,
+   "lon": -65.32,
+   "prof_km": 353.5,
+   "mag": 4.9,
+   "provincia": "Nor Cinti",
+   "departamento": "Chuquisaca",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false
+  },
   {
    "id": "20261207T193159_-19.356_-67.038",
    "fecha_local": "2026-12-07 19:31:59",
