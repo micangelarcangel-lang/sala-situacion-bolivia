@@ -1116,9 +1116,9 @@
    "San Rafael (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-08T16:34:13.835934Z",
+ "actualizado": "2026-12-08T19:42:49.018001Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 532,
+ "detecciones_fuera_de_limites": 534,
  "slack_dia": "2026-12-08"
 }
