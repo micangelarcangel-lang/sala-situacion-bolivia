@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-08T12:56:58.785374Z",
+ "actualizado": "2026-12-08T13:11:54.226769Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
    "tipo": "meteorológica",
-   "publicada": "2026-12-07 14:58:45",
+   "publicada": "2026-12-08 09:11:21",
    "inicio": "2026-12-08",
    "fin": "2026-12-13",
    "nivel": "NARANJA",
@@ -12,7 +12,7 @@
    "titulo": "AVISO METEOROLÓGICO N° 103/26 — Viento moderado, temporalmente fuerte",
    "pdf": "https://sena.senamhi.gob.bo/public/forecast-public-reports/661",
    "url": "https://sena.senamhi.gob.bo/public/forecast-public-reports/661",
-   "descripcion": "SE PRONOSTICAN VIENTOS MODERADOS, TEMPORALMENTE FUERTES, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 km/h, A REGISTRARSE DESDE EL DÍA MARTES 08 HASTA EL DÍA DOMINGO 13 DE NOVIEMBRE DE 2026, AFECTANDO A:",
+   "descripcion": "SE PRONOSTICAN VIENTOS MODERADOS, TEMPORALMENTE FUERTES, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 km/h, A REGISTRARSE DESDE EL DÍA MARTES 08 HASTA EL DÍA DOMINGO 13 DE DICIEMBRE DE 2026, AFECTANDO A:",
    "departamentos": [
     "Santa Cruz"
    ],
@@ -46,7 +46,7 @@
     "Montero (Santa Cruz)"
    ],
    "n_municipios": 27,
-   "texto": "SE PRONOSTICAN VIENTOS MODERADOS, TEMPORALMENTE FUERTES, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 km/h, A REGISTRARSE DESDE EL DÍA MARTES 08 HASTA EL DÍA DOMINGO 13 DE NOVIEMBRE DE 2026, AFECTANDO A:",
+   "texto": "SE PRONOSTICAN VIENTOS MODERADOS, TEMPORALMENTE FUERTES, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 km/h, A REGISTRARSE DESDE EL DÍA MARTES 08 HASTA EL DÍA DOMINGO 13 DE DICIEMBRE DE 2026, AFECTANDO A:",
    "numero": "103/26",
    "vigente": true,
    "nivel_num": 2

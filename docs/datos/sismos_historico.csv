@@ -1,4 +1,5 @@
 ﻿id,fecha_local,lat,lon,prof_km,mag,provincia,departamento,fuente
+20261208T075941_-20.766_-65.32,2026-12-08 07:59:41,-20.766,-65.32,353.5,4.9,Nor Cinti,Chuquisaca,Observatorio San Calixto
 20261207T193159_-19.356_-67.038,2026-12-07 19:31:59,-19.356,-67.038,252.2,3.9,Ladislao Cabrera,Oruro,Observatorio San Calixto
 20261207T153157_-22.646_-67.799,2026-12-07 15:31:57,-22.646,-67.799,151.8,3.8,Sud Lipez,Potosí,Observatorio San Calixto
 20261205T030517_-21.481_-66.696,2026-12-05 03:05:17,-21.481,-66.696,221.8,3.6,Sud Lipez,Potosí,Observatorio San Calixto
