@@ -92,12 +92,32 @@ var EXP = (function () {
       lab.innerHTML = out;
     }
     function geo() { return {type: "FeatureCollection", features: U.map(function (u) { return {type: "Feature", geometry: u.f.geometry, properties: {k: u.k, n: u.n, c: u.c, t: u.txt, s: sel === u.k ? 1 : 0}}; })}; }
+    /* mapa simple (SVG): se usa si el mapa interactivo (WebGL) no arranca; muestra lo mismo y se puede pulsar */
+    var simple = false;
+    function mapaSimple(msg) {
+      if (simple) return; simple = true; try { if (map) map.remove(); } catch (e) {} map = null;
+      var el = $("m"); if (!el) return; el.className = "xmap xsimple"; el.innerHTML = '<div class="xaviso">' + esc(msg) + ' Se muestra un mapa simple, sin calles; el detalle y la lista funcionan igual.</div><svg class="xsvg" id="' + uid + 'svg" role="img" aria-label="Mapa simple de la selección"></svg>';
+      el.parentNode.classList.add("simple"); $("lb").innerHTML = ""; pintaSimple();
+    }
+    function pintaSimple() {
+      var el = $("m"), svg = $("svg"); if (!el || !svg) return; if (!U.length) { svg.innerHTML = ""; return; }
+      var W = el.clientWidth || 800, H = el.clientHeight || 520, b = bboxU(U), k = Math.cos((b[1] + b[3]) / 2 * Math.PI / 180), s = Math.min((W - 24) / (((b[2] - b[0]) * k) || 1), (H - 24) / ((b[3] - b[1]) || 1)), ox = (W - (b[2] - b[0]) * k * s) / 2, oy = (H - (b[3] - b[1]) * s) / 2;
+      function P(c) { return ((c[0] - b[0]) * k * s + ox).toFixed(1) + "," + ((b[3] - c[1]) * s + oy).toFixed(1); }
+      function ruta(g) { var d = "", pl = g.type === "Polygon" ? [g.coordinates] : g.coordinates; pl.forEach(function (p) { p.forEach(function (r) { var last = "", n = 0; r.forEach(function (c) { var q = P(c); if (q === last) return; last = q; d += (n++ ? "L" : "M") + q; }); d += "Z"; }); }); return d; }
+      var out = "", ord = U.slice().sort(function (x, y) { return (x.k === sel) - (y.k === sel); });
+      ord.forEach(function (u) { out += '<path d="' + ruta(u.f.geometry) + '" fill="' + u.c + '" fill-opacity=".88" stroke="' + (sel === u.k ? "#10233d" : "rgba(255,255,255,.85)") + '" stroke-width="' + (sel === u.k ? 3 : .6) + '" data-k="' + esc(u.k) + '" tabindex="0" role="button" aria-label="' + esc(u.n + ": " + u.txt) + '"><title>' + esc(u.n) + ' · ' + esc(u.txt) + '</title></path>'; });
+      if (q.n === "mun") ((T.D.geoDep || {}).features || []).forEach(function (f) { out += '<path d="' + ruta(f.geometry) + '" fill="none" stroke="#1d1440" stroke-width="1.5" pointer-events="none"/>'; });
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.innerHTML = out;
+      [].forEach.call(svg.querySelectorAll("path[data-k]"), function (p) { p.onclick = function () { selecciona(p.getAttribute("data-k"), false); }; p.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); selecciona(p.getAttribute("data-k"), false); } }; });
+    }
     function crearMapa() {
       var osc = document.documentElement.getAttribute("data-theme") === "dark";
       map = new maplibregl.Map({container: uid + "m", style: {version: 8, sources: {osm: {type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19, attribution: "© OpenStreetMap"}, sat: {type: "raster", tiles: ["https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 17, attribution: "Imagen © Esri, Maxar"}}, layers: [{id: "bg", type: "background", paint: {"background-color": X.css("--soft") || "#e6ebf2"}}, {id: "osm", type: "raster", source: "osm", paint: {"raster-opacity": osc ? .55 : .85}}, {id: "sat", type: "raster", source: "sat", layout: {visibility: "none"}}]}, center: [-64.5, -16.7], zoom: 4.6, attributionControl: {compact: true}});
       map.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right"); map.addControl(new maplibregl.ScaleControl({unit: "metric"}), "bottom-right");
       var pop = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 8});
-      map.on("load", function () {
+      function listo() {
+        if (map._ok) return;
+        try {
         map.addSource("u", {type: "geojson", data: geo()});
         map.addSource("dep", {type: "geojson", data: {type: "FeatureCollection", features: (T.D.geoDep || {}).features || []}});
         map.addLayer({id: "u-f", type: "fill", source: "u", paint: {"fill-color": ["get", "c"], "fill-opacity": .78}});
@@ -109,12 +129,17 @@ var EXP = (function () {
         map.on("click", "u-f", function (e) { selecciona(e.features[0].properties.k, false); });
         map.on("move", function () { if (rq) return; rq = requestAnimationFrame(function () { rq = 0; rotular(); }); }); map.on("moveend", rotular); map.on("resize", rotular);
         map._ok = 1; map.resize(); dibuja();
-      });
+        } catch (e) { mapaSimple("El mapa interactivo falló (" + e.message + ")."); }
+      }
+      /* las capas se añaden en cuanto el estilo está listo: no dependen de que bajen las teselas de calles */
+      map.on("style.load", listo); map.on("load", listo);
+      setTimeout(function () { if (map && !map._ok) { try { if (map.isStyleLoaded()) listo(); } catch (x) {} } }, 2500);
+      setTimeout(function () { if (map && !map._ok) mapaSimple("El mapa interactivo no respondió a tiempo."); }, 9000);
       host.querySelectorAll(".xtool button").forEach(function (b) { b.onclick = function () { base = b.dataset.b; host.querySelectorAll(".xtool button").forEach(function (z) { z.classList.toggle("on", z === b); }); if (map.getLayer("osm")) { map.setLayoutProperty("osm", "visibility", base === "osm" ? "visible" : "none"); map.setLayoutProperty("sat", "visibility", base === "sat" ? "visible" : "none"); } }; });
       $("nm").onchange = function () { nomOn = this.checked; rotular(); };
     }
     function selecciona(k, vuela) {
-      sel = k; var u = U.filter(function (z) { return z.k === k; })[0]; if (map && map.getSource("u")) { map.getSource("u").setData(geo()); }
+      sel = k; var u = U.filter(function (z) { return z.k === k; })[0]; if (map && map._ok && map.getSource("u")) { map.getSource("u").setData(geo()); } if (simple) pintaSimple();
       detalle(u); tabla(); if (vuela && u && map) { var b = bboxU([u]); map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: 60, duration: 600, maxZoom: 9}); } rotular();
     }
     function resumen() {
@@ -151,16 +176,20 @@ var EXP = (function () {
       cents = U.map(function (u) { var c = A.cenPoly(u.f.geometry); return {k: u.k, n: u.n, x: c[0], y: c[1], a: u.f ? 1 : 0, pob: u.pob}; }).sort(function (a, b) { return (b.k === sel) - (a.k === sel) || b.pob - a.pob; });
       var L = leyenda(q, T); $("l").innerHTML = '<b>' + esc(L.t) + '</b>' + L.it.map(function (x) { return '<span><i style="background:' + x.c + '"></i>' + esc(x.l) + '</span>'; }).join("") + (q.v === "riesgo" ? '<em>Relativo entre municipios · por validar con CCES</em>' : "");
       if (map && map._ok) { map.getSource("u").setData(geo()); if (U.length) { var b = bboxU(U); map.resize(); map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: 40, duration: 0}); } }
+      else if (simple) pintaSimple();
       resumen(); tabla(); detalle(sel ? U.filter(function (u) { return u.k === sel; })[0] : null); setTimeout(rotular, 600);
     }
-    pintaControles(); crearMapa(); detalle(null);
+    pintaControles(); detalle(null); dibuja();   /* panel, leyenda, resumen y lista salen aunque el mapa tarde o falle */
+    try { crearMapa(); } catch (e) { console.error(e); mapaSimple("No se pudo iniciar el mapa interactivo en este navegador."); }
     return {q: q, destruir: function () { try { map.remove(); } catch (e) {} host.innerHTML = ""; }};
   }
 
   function iniciar() {
     var app = document.getElementById("app");
+    X.header("explorador.html");   /* el encabezado no espera a los datos */
     TERR.cargar().then(function (T) {
-      A = TERR.api; A.estilos(); X.header("explorador.html");
+      A = TERR.api; A.estilos();
+      try {
       var P = new URLSearchParams(location.search), deps = (P.get("d") || "").split("|").filter(Boolean);
       var q0 = {v: VARS[P.get("v")] ? P.get("v") : "riesgo", n: P.get("n") === "dep" ? "dep" : "mun", d: deps.filter(function (d) { return T.DEP[d]; }), p: +P.get("p") || 14};
       if (!P.get("n")) q0.n = "dep";
@@ -173,6 +202,7 @@ var EXP = (function () {
         if (vb) { vb.destruir(); vb = null; xb.style.display = "none"; row.classList.remove("dos"); this.textContent = "Comparar lado a lado ◂▸"; setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 50); return; }
         var q2 = {v: va.q.v === "riesgo" ? "focos" : "riesgo", n: va.q.n, d: va.q.d.slice(), p: va.q.p}; xb.style.display = ""; row.classList.add("dos"); vb = vista(T, xb, q2, {}); this.textContent = "Cerrar la comparación"; setTimeout(function () { window.dispatchEvent(new Event("resize")); }, 50);
       };
+      } catch (e) { console.error(e); app.innerHTML = '<div class="card"><p class="vacio">No se pudo armar el explorador (' + esc(e.message) + '). Recargue la página.</p></div>'; }
     });
   }
   return {iniciar: iniciar};

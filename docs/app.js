@@ -202,11 +202,20 @@
     HMAP.carga(listo); m.on("load", listo);
   }
   function vis(m, ids, on) { ids.forEach(function (i) { if (m.getLayer(i)) m.setLayoutProperty(i, "visibility", on ? "visible" : "none"); }); }
+  /* Hidrografía del mapa general: cada río se dibuja una sola vez. Sin guiones animados («rayas sobre rayas»), con la red de ríos atenuada
+     cuando se ven los tramos monitoreados y con el límite de cuenca fino. Los módulos de hidrología y clima conservan su estilo animado. */
+  function limpia(m) {
+    vis(m, ["h-rio-fl", "h-tr-fl", "h-ar-fl"], false);
+    var mon = $("lRio") && $("lRio").checked;
+    if (m.getLayer("h-rio-ab")) m.setPaintProperty("h-rio-ab", "line-opacity", mon ? ["match", ["get", "c"], "A", .35, .28] : ["match", ["get", "c"], "A", .92, .75]);
+    if (m.getLayer("h-rio-c")) m.setPaintProperty("h-rio-c", "line-opacity", mon ? .22 : .55);
+    if (m.getLayer("h-cu-l")) { m.setPaintProperty("h-cu-l", "line-width", ["interpolate", ["linear"], ["zoom"], 3, 1, 9, 1.8]); m.setPaintProperty("h-cu-l", "line-blur", 0); m.setPaintProperty("h-cu-l", "line-opacity", .5); }
+  }
   function ligarCapas(m) {
     var G = {lHeat: ["heat", "focoPt"], lComp: ["comp"], lSis: ["sis-g", "sis"], lEv: ["evs"], lRed: ["h-rio-c", "h-rio-ab", "h-rio-fl", "h-rio-hit", "h-rio-hitc"], lCue: ["h-cu-f", "h-cu-l"], lLag: ["h-lg-f", "h-lg-l"], lRio: ["h-tr-w", "h-tr-k", "h-tr-l", "h-tr-fl", "h-pt-p", "h-pt-c", "h-pt-i"], lBase: ["osm"]};
     vis(m, ["h-ca-f", "h-ca-l", "h-ar-k", "h-ar-l", "h-ar-fl"], false);
-    Object.keys(G).forEach(function (id) { var el = $(id); if (!el) return; el.onchange = function () { vis(m, G[id], this.checked); if (id === "lRio") HMAP.vista(this.checked ? "caudal" : "avisos"); leyenda(); }; vis(m, G[id], el.checked); });
-    HMAP.vista($("lRio").checked ? "caudal" : "avisos");
+    Object.keys(G).forEach(function (id) { var el = $(id); if (!el) return; el.onchange = function () { vis(m, G[id], this.checked); if (id === "lRio") HMAP.vista(this.checked ? "caudal" : "avisos"); limpia(m); leyenda(); }; vis(m, G[id], el.checked); });
+    HMAP.vista($("lRio").checked ? "caudal" : "avisos"); limpia(m);
     $("rgDias").max = Math.max(1, D.dias.length || 10);
     $("rgDias").oninput = function () { $("lblDias").textContent = this.value == 1 ? "Último día" : "Últimos " + this.value + " días"; m.getSource("focos").setData(puntosGeo(D.P, +this.value)); };
     [].forEach.call(document.querySelectorAll("input[name=fill]"), function (r) { r.onchange = function () { vis(m, ["mun-fill"], r.value === "avisos" && r.checked); vis(m, ["dep-fill"], r.value === "spi" && r.checked); leyenda(); }; });
@@ -488,7 +497,7 @@
     var h = '<div class="card" style="border-top:4px solid var(--brand2)"><h2>' + X.ic("map") + S.esc(nom) + '</h2><div class="grid g4" style="margin:10px 0">' +
       '<div class="mini"><b>' + f3 + '</b><span>focos de calor (3 días)</span></div><div class="mini"><b>' + f10 + '</b><span>focos (' + D.dias.length + ' días)</span></div>' +
       '<div class="mini"><b>' + av.length + '</b><span>avisos SENAMHI vigentes</span></div><div class="mini"><b>' + (mun ? "—" : (spi == null ? "—" : spi.toFixed(2))) + '</b><span>' + (mun ? "sequía: ver departamento" : "sequía SPI-3") + '</span></div></div>';
-    h += '<div class="mb-g" style="margin:6px 0"><a class="btn p s" href="' + (mun ? 'municipio.html?d=' + encodeURIComponent(dep) + '&m=' + encodeURIComponent(mun) : 'departamento.html?d=' + encodeURIComponent(dep)) + '">Abrir ficha ' + (mun ? 'del municipio' : 'del departamento') + ' →</a></div>';
+    h += '<div class="mb-g" style="margin:6px 0"><a class="btn p s" href="' + (mun ? 'municipio.html?d=' + encodeURIComponent(dep) + '&m=' + encodeURIComponent(mun) : 'departamento.html?d=' + encodeURIComponent(dep)) + '">Ver perfil de riesgo ' + (mun ? 'del municipio' : 'del departamento') + ' →</a></div>';
     h += '<div class="cap"><b>' + evs.length + ' evento(s)</b> registrados en 30 días' + (mun ? " (ubicados por coordenadas o por el texto de la nota)" : "") + '</div>';
     h += evs.slice(0, 12).map(function (e) { return '<a class="alert" href="' + fichaUrl(e.id) + '" style="--c:' + (S.COLCAT[e.categoria] || "#999") + ';color:inherit;text-decoration:none"><div style="flex:1"><div class="t">' + S.esc(e.titulo) + '</div><div class="m">' + S.fecha(e.ts) + ' · ' + S.esc(e.categoria) + ' · ' + S.esc(S.ORIGEN[e.origen] || e.origen) + '</div></div>' + X.confBadge(e) + '</a>'; }).join("") || '<p class="nota">Sin eventos registrados en este territorio en los últimos 30 días.</p>';
     $("munPanel").innerHTML = h + '</div>'; $("munPanel").style.display = "";
@@ -625,7 +634,7 @@
     var deps = S.DEPS.slice().sort(function (a, b) { return a.localeCompare(b, "es"); });
     deps.forEach(function (x) { var o = document.createElement("option"); o.value = o.textContent = x; d.appendChild(o); });
     function url() { return d.value ? (m.value ? "municipio.html?d=" + encodeURIComponent(d.value) + "&m=" + encodeURIComponent(m.value) : "departamento.html?d=" + encodeURIComponent(d.value)) : null; }
-    function est() { go.disabled = !d.value; go.textContent = m.value ? "Abrir ficha del municipio" : d.value ? "Abrir ficha del departamento" : "Abrir ficha"; }
+    function est() { go.disabled = !d.value; go.textContent = m.value ? "Ver perfil de riesgo del municipio" : d.value ? "Ver perfil de riesgo del departamento" : "Ver perfil de riesgo"; }
     d.onchange = function () { llenaMun("tDepSel", "tMunSel", "Todo el departamento"); est(); };
     m.onchange = est; go.onclick = function () { var u = url(); if (u) location.href = u; }; est();
   }

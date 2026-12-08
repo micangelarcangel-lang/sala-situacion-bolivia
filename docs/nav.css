@@ -89,3 +89,20 @@ html.cp-abierto{overflow:hidden}
   .hdr .nx-b{padding:0 9px!important}
   .hdr .nx-b svg:not(:last-child){display:none}
 }
+
+/* ===== Cabecera estable: misma forma en todas las páginas y una sola fila en escritorio =====
+   (antes la fila se partía en dos cuando faltaban unos píxeles —por ejemplo «Datos hace 22 min» frente a «8 min»— y tapaba la ruta y el título) */
+#hdr .hdr .sub{display:none!important}
+#hdr .hdr::after{display:block!important;height:3px}
+@media(min-width:1101px){
+  #hdr .hdr .hdr-row{flex-wrap:nowrap!important;gap:10px;min-height:48px;max-width:1680px}
+  #hdr .hdr .hdr-row>.sp{flex:1 1 0;min-width:0}
+  #hdr .hdr .hdr-row>.logo,#hdr .hdr .hdr-row>.live,#hdr .hdr .hdr-row>.nv,#hdr .hdr .hdr-row>.util{flex:none}
+  #hdr .hdr .hdr-row>.ttl{flex:0 1 auto;min-width:0;overflow:hidden}
+  #hdr .hdr .ttl h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(min-width:1101px) and (max-width:1300px){
+  #hdr .hdr .nv-i{padding:0 7px!important;gap:5px!important}
+  #hdr .hdr .nv-i svg{display:none}
+}
+:root[data-theme=dark] #hdr .hdr{background:#0f2a46!important;border-bottom:1px solid #294b68!important;box-shadow:0 3px 14px rgba(8,25,42,.3)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
