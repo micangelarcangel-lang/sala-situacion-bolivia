@@ -48,7 +48,7 @@ var PERFIL = (function () {
   function hist(R, evs) { var t = {n: 0, m: 0, a: 0, ult: 0}; R.forEach(function (r) { if (evs.indexOf(r[2]) >= 0) { t.n++; t.m += r[3]; t.a += r[5]; t.ult = Math.max(t.ult, r[0]); } }); return t; }
   function render(el, f, o) {
     var D = o.D, n = f.properties.n, dep = f.properties.d, key = dep + "|" + n, ce = centro(f.geometry);
-    el.innerHTML = '<h2>Perfil de riesgo del municipio</h2><div class="cap">Qué amenazas enfrenta ' + S.esc(n) + ' según su ubicación, clima y los antecedentes disponibles. Lectura deducida de datos, <b>por validar con el CCES</b>.</div><div id="pfB" class="nota" style="margin-top:8px">Calculando el perfil…</div>';
+    el.innerHTML = '<h2>Clima, amenazas por zona y recursos</h2><div class="cap">Complemento del perfil de riesgo de ' + S.esc(n) + ': clima del lugar, amenazas deducidas por altitud y ubicación, antecedentes y recursos cercanos. Lectura deducida de datos, <b>por validar con el CCES</b>.</div><div id="pfB" class="nota" style="margin-top:8px">Calculando el perfil…</div>';
     Promise.all([jget("poblacion_mun.json"), jget("establecimientos_salud.json"), jget("servicios_emergencia.json"), jget("linea_base_snis.json"), jget("desastres_historicos.json"), clima(ce[0], ce[1]).catch(function (e) { return {error: e.message}; })]).then(function (r) {
       var pob = r[0], est = r[1], emer = r[2], snis = r[3], DH = r[4], c = r[5], p = pob && pob.municipios[key], anio = Math.min(2034, new Date().getFullYear()), ar = area(f.geometry), h = '';
       var sis = ((D.sismos_oficiales || {}).sismos || []).filter(function (s) { return hav(ce[0], ce[1], s.lat, s.lon) <= 150; });

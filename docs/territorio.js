@@ -18,7 +18,7 @@ var TERR = (function () {
 
   /* ---------- datos (se cargan una sola vez) ---------- */
   function cargar() {
-    return TP || (TP = Promise.all([X.datos(), jget("poblacion_mun.json"), jget("establecimientos_salud.json"), jget("servicios_emergencia.json"), jget("desastres_historicos.json"), jget("indicadores_dep.json"), jget("parque_mun.json"), jget("educ_mun.json"), jget("nbi_mun.json"), jget("linea_base_snis.json"), jget("hechos.json")]).then(function (r) {
+    return TP || (TP = Promise.all([X.datos(), jget("poblacion_mun.json"), jget("establecimientos_salud.json"), jget("servicios_emergencia.json"), jget("desastres_historicos.json"), jget("indicadores_dep.json"), jget("parque_mun.json"), jget("educ_mun.json"), jget("nbi_mun.json"), jget("linea_base_snis.json"), jget("hechos.json"), jget("terr_hidro.json"), jget("lagos_serie.json")]).then(function (r) {
       var D = r[0];
       /* Los módulos de peligros naturales leen los hechos del motor único (hechos.json: clasificador de aprendizaje automático + agrupación + triangulación) en lugar de
          volver a clasificar cada nota con palabras clave; si hechos.json no está, se queda la clasificación anterior de eventos_unificados */
@@ -35,7 +35,7 @@ var TERR = (function () {
           D.hxMotor = true;
         }
       } catch (e) {}
-      var T = {D: D, pob: r[1], est: (r[2] || {}).puntos || [], emer: (r[3] || {}).puntos || [], dh: r[4], ind: r[5], pa: r[6], ed: r[7], nb: r[8], snis: r[9], M: {}, DEP: {}, lista: []};
+      var T = {D: D, pob: r[1], est: (r[2] || {}).puntos || [], emer: (r[3] || {}).puntos || [], dh: r[4], ind: r[5], pa: r[6], ed: r[7], nb: r[8], snis: r[9], hid: r[11], lag: r[12], M: {}, DEP: {}, lista: []};
       T.avisos = ((D.senamhi_alertas && D.senamhi_alertas.alertas) || []).filter(function (a) { return (a.fin || "9999") >= HOY; });
       T.sq = (D.sequia && D.sequia.departamentos) || {};
       T.focos = (D.focos_puntos && D.focos_puntos.puntos) || []; T.dias = (D.focos_puntos && D.focos_puntos.dias) || [];
@@ -240,6 +240,59 @@ var TERR = (function () {
       '<div class="fbox" style="grid-column:1/-1"><h3>Amenaza y vulnerabilidad por municipio (el tamaño indica población)</h3><div class="ch2" id="' + p + 'Sc"></div></div></div>' +
       '<p class="lect"><b>Riesgo ' + n[1].toLowerCase() + ' en promedio (' + fmt(Rw, 1) + ' de 10).</b> ' + alto + ' de ' + L.length + ' municipios están en nivel alto o muy alto. Mayor riesgo: ' + top.map(function (o2) { return S.esc(T.M[o2.k].n) + ' (' + fmt(o2.R, 1) + ')'; }).join(", ") + '. <small>Índice relativo, no una probabilidad de ocurrencia.</small></p>' +
       '<div class="fbox" style="margin-top:14px"><h3>Los 12 municipios con mayor riesgo</h3><div class="ch2" id="' + p + 'Rk" style="height:' + (60 + 26 * Math.min(12, L.length)) + 'px"></div></div></section>';
+  }
+
+  /* ---------- ficha de riesgo integrado (página): cada gráfico con su menú «Ver como» (IG) ---------- */
+  function estilosIG() {
+    if (document.getElementById("igg-css")) return;
+    var s = document.createElement("style"); s.id = "igg-css";
+    s.textContent = ".igg{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(480px,1fr));margin-top:6px}@media(max-width:520px){.igg{grid-template-columns:minmax(0,1fr)}}.igg>.ig{border:1px solid var(--line,#d5dbe5);border-radius:12px;padding:11px 13px;background:var(--card,#fff)}";
+    document.head.appendChild(s);
+  }
+  function metaR() {
+    return {def: "Índice 0–10 relativo a los 339 municipios del país: media geométrica de tres componentes. Amenaza = 60 % antecedentes de desastres (DesInventar) + 40 % señales actuales (avisos SENAMHI, focos de calor, eventos del sistema); vulnerabilidad = pobreza por NBI y extrema, agua y saneamiento, analfabetismo, años de estudio y atención en salud; falta de capacidad = distancia a hospital y a bomberos/rescate, establecimientos y vehículos por habitante. Cada variable se convierte en percentil nacional.",
+      fuente: "INE (Censo 2024: NBI y educación), DesInventar, SENAMHI, NASA FIRMS, OpenStreetMap, parque automotor", periodo: "dato más reciente de cada fuente (DesInventar hasta 2015)", unidad: "puntos 0–10 (0 = mejor, 10 = peor)",
+      limite: "Índice relativo entre municipios, no una probabilidad de ocurrencia. Los servicios de OpenStreetMap están incompletos. Lectura automática por validar con el CCES."};
+  }
+  function fichaPag(T, d, m) {
+    estilos(); estilosIG();
+    var I = indices(T), L = T.DEP[d], LL = L.map(function (x) { return I[x.k]; });
+    if (m) {
+      var o = I[m.k];
+      return '<section class="fch" id="rInt" style="border-top:4px solid ' + o.niv[2] + '"><h2>Riesgo integrado · ' + S.esc(m.n) + '</h2><div class="sub">Amenaza × vulnerabilidad × falta de capacidad de respuesta, medidos frente a los 339 municipios del país. Lectura automática <b>por validar con el CCES</b>.</div>' + avisoDatos(o) +
+        '<div class="igg" id="rIntG"></div><p class="lect">' + lectMun(T, d, m, o) + '</p>' +
+        '<div class="fg" style="margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="fbox">' + fxCol("Amenaza", o.A, o.cA) + '</div><div class="fbox">' + fxCol("Vulnerabilidad", o.V, o.cV) + '</div><div class="fbox">' + fxCol("Falta de capacidad de respuesta", o.L, o.cL) + '</div></div>' +
+        '<div class="bk" style="margin-top:8px"><span>Cada barra indica qué tan desfavorable es el valor frente a los demás municipios (barra llena = entre los peores).</span><span>Servicios de OSM (incompletos) · antecedentes DesInventar hasta 2015.</span></div></section>';
+    }
+    var tot = L.reduce(function (s, x) { return s + (x.pob || 0); }, 0) || 1, Rw = LL.reduce(function (s, o2) { return s + o2.R * (T.M[o2.k].pob || 0); }, 0) / tot, n = nivelR(Rw), cnt = NIVR.map(function (x) { return LL.filter(function (o2) { return o2.niv[1] === x[1]; }).length; }), top = LL.slice().sort(function (a, b) { return b.R - a.R; }).slice(0, 3), alto = cnt[3] + cnt[4];
+    return '<section class="fch" id="rInt" style="border-top:4px solid ' + n[2] + '"><h2>Riesgo integrado de los municipios de ' + S.esc(d) + '</h2><div class="sub">Índice 0–10 por municipio (amenaza × vulnerabilidad × falta de capacidad de respuesta), relativo a los 339 municipios del país. <b>Por validar con el CCES.</b> Cada gráfico se puede ver de varias formas con «Ver como».</div><div class="igg" id="rIntG"></div>' +
+      '<p class="lect"><b>Riesgo ' + n[1].toLowerCase() + ' en promedio (' + fmt(Rw, 1) + ' de 10).</b> ' + alto + ' de ' + L.length + ' municipios están en nivel alto o muy alto. Mayor riesgo: ' + top.map(function (o2) { return S.esc(T.M[o2.k].n) + ' (' + fmt(o2.R, 1) + ')'; }).join(", ") + '. <small>Índice relativo, no una probabilidad de ocurrencia. Para abrir un municipio use la tabla, el mapa o el selector superior.</small></p></section>';
+  }
+  function fichaPagInit(T, d, m) {
+    var host = document.getElementById("rIntG"); if (!host || !window.IG) return;
+    var I = indices(T), L = T.DEP[d], LL = L.map(function (x) { return I[x.k]; }), MB = metaR(), bandas = NIVR.map(function (x) { return {hasta: x[0] > 10 ? 10 : x[0], c: x[2], t: x[1]}; });
+    function card(sp) { try { IG.tarjeta(host, sp); } catch (e) { console.error(e); } }
+    var pts = L.filter(function (x) { return I[x.k].A != null && I[x.k].V != null; }).map(function (x) { var o = I[x.k]; return {n: x.n, x: +o.A.toFixed(2), y: +o.V.toFixed(2), r: x.pob || 1, c: o.niv[2], sel: !!(m && m.k === x.k)}; });
+    var items = L.map(function (x) { return {n: x.n, v: +I[x.k].R.toFixed(2), sel: !!(m && m.k === x.k)}; });
+    if (m) {
+      var o = I[m.k], comp = [["Amenaza", o.A, "#d9822b"], ["Vulnerabilidad", o.V, "#8a6fd1"], ["Falta de capacidad", o.L, "#2f7fb8"]].filter(function (x) { return x[1] != null; }).map(function (x) { return {n: x[0], v: +x[1].toFixed(2), c: x[2]}; });
+      card({id: "fch-nivel", t: "Nivel de riesgo", sub: "Índice 0–10 · " + m.n, forma: "medidor", datos: {v: +o.R.toFixed(2), min: 0, max: 10, bandas: bandas, unidad: "/10", dec: 1}, valor: {v: fmt(o.R, 1), t: o.niv[1], c: o.niv[2]}, lectura: "Puesto " + o.rankD + " de " + o.nD + " en " + d + " · " + o.rank + " de " + I._n + " en Bolivia (1 = mayor riesgo).", meta: MB});
+      card({id: "fch-comp", t: "Componentes del riesgo", sub: "0 = mejor · 10 = peor", forma: "cat", vistas: ["barras", "radar", "arbol"], datos: {items: comp, unidad: "/10", dec: 1}, lectura: "El componente más alto es el que más empuja el riesgo del municipio.", meta: MB});
+      card({id: "fch-rank", t: "Posición entre los municipios del departamento", sub: "Índice de riesgo 0–10 · el municipio abierto aparece resaltado", forma: "rank", datos: {items: items, unidad: "/10", dec: 1}, lectura: m.n + " ocupa el puesto " + o.rankD + " de " + o.nD + " en " + d + ".", meta: MB});
+      card({id: "fch-av", t: "Amenaza y vulnerabilidad", sub: "Cada punto es un municipio de " + d + " (tamaño = población)", forma: "xy", datos: {pts: pts, ex: "Amenaza (0–10)", ey: "Vulnerabilidad (0–10)", er: "habitantes", dec: 1}, lectura: "Arriba y a la derecha: amenaza y vulnerabilidad altas a la vez.", meta: MB});
+      return;
+    }
+    var tot = L.reduce(function (s, x) { return s + (x.pob || 0); }, 0) || 1, Rw = LL.reduce(function (s, o2) { return s + o2.R * (T.M[o2.k].pob || 0); }, 0) / tot, n = nivelR(Rw), cnt = NIVR.map(function (x) { return LL.filter(function (o2) { return o2.niv[1] === x[1]; }).length; });
+    card({id: "fch-nivel", t: "Riesgo medio del departamento", sub: "Índice 0–10 ponderado por población · " + d, forma: "medidor", datos: {v: +Rw.toFixed(2), min: 0, max: 10, bandas: bandas, unidad: "/10", dec: 1}, valor: {v: fmt(Rw, 1), t: n[1], c: n[2]}, meta: MB});
+    card({id: "fch-niveles", t: "Municipios por nivel de riesgo", sub: L.length + " municipios de " + d, forma: "cat", datos: {items: NIVR.map(function (x, i) { return {n: x[1], v: cnt[i], c: x[2]}; }).filter(function (x) { return x.v > 0; }), unidad: "municipios", dec: 0}, lectura: (cnt[3] + cnt[4]) + " de " + L.length + " municipios están en nivel alto o muy alto.", meta: MB});
+    card({id: "fch-av", t: "Amenaza y vulnerabilidad por municipio", sub: "Cada punto es un municipio (tamaño = población)", forma: "xy", datos: {pts: pts, ex: "Amenaza (0–10)", ey: "Vulnerabilidad (0–10)", er: "habitantes", dec: 1}, lectura: "Arriba y a la derecha: amenaza y vulnerabilidad altas a la vez.", meta: MB});
+    card({id: "fch-rank", t: "Municipios con mayor riesgo", sub: "Índice de riesgo 0–10 · " + d, forma: "rank", datos: {items: items, unidad: "/10", dec: 1}, lectura: "Mayor riesgo: " + items.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 3).map(function (x) { return x.n + " (" + fmt(x.v, 1) + ")"; }).join(", ") + ".", meta: MB});
+  }
+  /* perfil de riesgo del territorio (amenazas ordenadas + indicadores de cada una) */
+  function perfilInit(T, d, m) {
+    var a = document.getElementById("prfTop"), b = document.getElementById("prfDet");
+    try { if (window.PRF && window.IG && a && b) { var P = PRF.perfil(T, d, m); PRF.resumen(a, T, P); PRF.detalle(b, T, P); } }
+    catch (e) { console.error(e); if (a) a.innerHTML = '<div class="card"><p class="nota">No se pudo calcular el perfil de riesgo de este territorio (' + S.esc(e.message) + '). El resto de la ficha sigue disponible.</p></div>'; }
   }
   function tcolor() { return getComputedStyle(document.body).color || "#222"; }
   function fichaInit(T, d, m, p, nav) {
@@ -493,8 +546,10 @@ var TERR = (function () {
       var sinE = L.filter(function (x) { return !x.est.length; }), sinB = L.filter(function (x) { return !x.bom.length && !x.res.length; }), sinP = L.filter(function (x) { return !x.pol.length; });
       var h = '<h1 class="th">' + S.esc(d) + '</h1><div class="cap">Departamento: información propia de este nivel. Para ver un municipio, elíjalo en el mapa, en la tabla o en el selector superior.</div>';
       h += kpis([[fmt(pd), "habitantes " + ANIO + " (INE)"], [fmt(km2) + " km²", L.length + " municipios · " + fmt(pd / km2, 1) + " hab/km²"], [av.length, "avisos SENAMHI vigentes"], [rec.length, "eventos del sistema, 30 días"], [fmt(nF), "focos de calor, últimos " + T.dias.length + " días"], [sq && sq.spi3 != null ? sq.spi3.toFixed(2) : "—", "sequía SPI-3" + (sq ? " · " + S.esc(sq.clase3) : "")], [fmt(ant.n), "desastres históricos (" + fmt(ant.m) + " fallecidos)"]]);
+      h += '<div id="prfTop"></div>';
       h += '<section class="msec"><h2>Mapa del departamento</h2><div class="cap">Capas del mapa nacional más servicios, a escala departamental. Coloree los municipios por la variable que le interese; haga clic en uno para abrir su ficha.</div><div id="tMapa"></div></section>';
-      h += fichaHtml(T, d, null, "p");
+      h += '<div id="prfDet"></div>';
+      h += fichaPag(T, d, null);
       h += '<div class="card"><h2>Municipios</h2><div class="cap">Ordene por la columna que le interese.</div><div class="mb-g" id="ordBtn"></div><div id="tabMun"></div></div>';
       h += '<details class="cmp"><summary>Más información del departamento: servicios, condiciones de vida y salud</summary>';
       h += '<div class="grid g2"><div class="card"><h2>Red de servicios</h2>' + kpis([[nE, "establecimientos de salud (OSM)"], [nB, "bomberos / rescate"], [nP, "policía"]]) + '<p class="nota" style="margin:0">Municipios sin registro en OSM (puede ser vacío de mapeo y no ausencia real): salud <b>' + sinE.length + '</b> · bomberos o rescate <b>' + sinB.length + '</b> · policía <b>' + sinP.length + '</b> de ' + L.length + '.</p></div><div class="card"><h2>Antecedentes de desastres</h2><div class="cap">Tipos más registrados (DesInventar, hasta 2015; con subregistro)</div><div id="chAnt" style="height:220px"></div></div></div>';
@@ -503,7 +558,7 @@ var TERR = (function () {
       h += '</details>';
       h += '<div class="grid g2"><div class="card"><h2>Avisos SENAMHI vigentes</h2>' + listaAv(av) + '</div><div class="card"><h2>Situación actual</h2>' + listaEv(rec, 8) + '</div></div>';
       h += bloqueReporte(d, null) + compDep(T, d);
-      app.innerHTML = h; fichaInit(T, d, null, "p", true); barra(T, d, null); ligarReporte(d, null); barras("chAnt", ant); snisDep(T, d, document.getElementById("tSnis"));
+      app.innerHTML = h; perfilInit(T, d, null); fichaPagInit(T, d, null); barra(T, d, null); ligarReporte(d, null); barras("chAnt", ant); snisDep(T, d, document.getElementById("tSnis"));
       mapaCapas(T, {el: document.getElementById("tMapa"), bb: unir(L), margen: .05, munis: L, unidad: "municipios", alto: 560, click: function (p) { location.href = "municipio.html?d=" + encodeURIComponent(d) + "&m=" + encodeURIComponent(p.n); }});
       var ORD = [["pob", "Población"], ["dens", "Densidad"], ["nbi", "Pobreza NBI"], ["alf", "Alfabetismo"], ["his", "Desastres hist."], ["foc", "Focos 14 d"], ["est", "Estab. salud"]], sel = "pob";
       function val(x, k) { return k === "pob" ? x.pob || 0 : k === "dens" ? densidad(x) || 0 : k === "nbi" ? ((T.nb && T.nb.municipios[x.k] || {}).nbi24 || 0) : k === "alf" ? ((T.ed && T.ed.municipios[x.k] || {}).alf24 || 0) : k === "his" ? antM(T, x.k).n : k === "foc" ? x.foc : x.est.length; }
@@ -524,8 +579,10 @@ var TERR = (function () {
       var pam = paM(T, m.k);
       var h = '<h1 class="th">' + S.esc(n) + ' <small>municipio de ' + S.esc(d) + '</small></h1><div class="cap">Municipio: información propia de este nivel. Lo que falta aparece como <b>sin dato</b>.</div>';
       h += kpis([[fmt(m.pob), "habitantes " + ANIO + " (INE)"], [fmt(m.km2) + " km²", fmt(densidad(m), 1) + " hab/km²"], [av.length, "avisos SENAMHI vigentes"], [m.foc, "focos de calor, últimos " + T.dias.length + " días"], [m.est.length, "establecimientos de salud (OSM)"], [enM.length ? "En el municipio" : hp ? "≈" + Math.round(hp.km) + " km" : "sin dato", "hospital más cercano (línea recta)"], [ant.n, "desastres históricos (DesInventar)"]]);
+      h += '<div id="prfTop"></div>';
       h += '<section class="msec"><h2>Mapa del municipio</h2><div class="cap">Capas del mapa nacional más servicios, a escala municipal. El municipio aparece resaltado dentro de su departamento.</div><div id="tMapa"></div></section>';
-      h += fichaHtml(T, d, m, "p");
+      h += '<div id="prfDet"></div>';
+      h += fichaPag(T, d, m);
       h += '<details class="cmp"><summary>Más información del municipio: condiciones de vida y servicios</summary>';
       h += '<div class="grid g2"><div class="card"><h2>Condiciones de vida</h2><div class="cap">Censo 2024 (INE) y, cuando existe, Censo 2012.</div>' + tabla(["Indicador", "2024", "2012"], filasPropias(T.nb && T.nb.municipios[m.k], NBI).concat(filasPropias(T.ed && T.ed.municipios[m.k], EDI)).concat([["Vehículos registrados por 1.000 hab. (2025)", pam != null && m.pob ? fmt(pam / m.pob * 1000, 0) : SD, '<span class="nota">—</span>'], ["Índice de Desarrollo Humano (PNUD)", SD, SD]])) + '<p class="nota">NBI = necesidades básicas insatisfechas (método INE).</p></div>';
       function fil(t, x) { return '<tr><td>' + t + '</td><td>' + (x ? S.esc(x.p[2] || "(sin nombre en OSM)") : "sin dato") + '</td><td style="text-align:right">' + (x ? "≈" + Math.round(x.km) + " km" : SD) + '</td></tr>'; }
@@ -535,7 +592,7 @@ var TERR = (function () {
       h += '</details>';
       h += '<div class="grid g2"><div class="card"><h2>Avisos SENAMHI vigentes</h2>' + listaAv(av) + '</div><div class="card"><h2>Situación actual</h2>' + listaEv(rec, 8) + '</div></div>';
       h += bloqueReporte(d, m) + compMun(T, m);
-      app.innerHTML = h; fichaInit(T, d, m, "p", true); barra(T, d, m); ligarReporte(d, n);
+      app.innerHTML = h; perfilInit(T, d, m); fichaPagInit(T, d, m); barra(T, d, m); ligarReporte(d, n);
       mapaCapas(T, {el: document.getElementById("tMapa"), bb: m.bb, margen: .3, munis: L, sel: m.k, unidad: "municipios", alto: 540, click: function (p) { if (p.n !== n) location.href = "municipio.html?d=" + encodeURIComponent(d) + "&m=" + encodeURIComponent(p.n); }});
       if (window.PERFIL) PERFIL.render(document.getElementById("tPerfil"), m.f, {D: T.D, sinFicha: 1, sinSnis: 1, sinRecursos: 1});
     });
@@ -563,5 +620,5 @@ var TERR = (function () {
   /* datos para dibujar el mapa de servicios del reporte (lo dibuja reporte.html con su propio SVG) */
   function datosMapa(d, mn) { return cargar().then(function (T) { var m = mn ? T.M[d + "|" + mn] : null, L = m ? [m] : T.DEP[d] || [], bb = pad(unir(L), m ? .12 : .05), pts = []; T.est.forEach(function (p) { if (p[1] >= bb[0] && p[1] <= bb[2] && p[0] >= bb[1] && p[0] <= bb[3]) pts.push({lat: p[0], lon: p[1], color: COL.salud, sq: 1}); }); T.emer.forEach(function (p) { if (p[1] >= bb[0] && p[1] <= bb[2] && p[0] >= bb[1] && p[0] <= bb[3]) pts.push({lat: p[0], lon: p[1], color: COL[p[3]], tri: p[3] !== "policía", ring: p[3] === "policía"}); }); return {bb: bb, sel: L.map(function (x) { return x.f; }), todos: m ? (T.DEP[d] || []).map(function (x) { return x.f; }) : L.map(function (x) { return x.f; }), pts: pts}; }); }
   function iniciar(d, mn) { return cargar().then(function (T) { fichaInit(T, d, mn ? T.M[d + "|" + mn] : null, "r", false); }); }
-  return {pertenece: pertenece, dep: paginaDep, mun: paginaMun, contexto: contexto, datosMapa: datosMapa, cargar: cargar, iniciar: iniciar, api: {colorMun: colorMun, VARS: VARS, indices: indices, NIVR: NIVR, nivelR: nivelR, cenPoly: cenPoly, fmt: fmt, avisosT: avisosT, estilos: estilos}};
+  return {pertenece: pertenece, dep: paginaDep, mun: paginaMun, contexto: contexto, datosMapa: datosMapa, cargar: cargar, iniciar: iniciar, api: {colorMun: colorMun, VARS: VARS, indices: indices, NIVR: NIVR, nivelR: nivelR, cenPoly: cenPoly, fmt: fmt, avisosT: avisosT, estilos: estilos, hav: hav, centroM: centroM, antM: antM, antD: antD, popDep: popDep}};
 })();
