@@ -1,7 +1,44 @@
 {
- "actualizado": "2026-12-09T05:14:14.842242Z",
- "dia": "2026-12-08",
+ "actualizado": "2026-12-09T08:21:48.028660Z",
+ "dia": "2026-12-09",
  "complejos": [
+  {
+   "n": 16,
+   "frp_mw": 121.3,
+   "lat": -16.963,
+   "lon": -60.687,
+   "departamento": "Santa Cruz",
+   "municipio": "San Rafael",
+   "municipios": [
+    "San Rafael",
+    "San Miguel"
+   ],
+   "bbox": [
+    -60.741,
+    -17.057,
+    -60.542,
+    -16.918
+   ],
+   "id": "2026-12-09:1"
+  },
+  {
+   "n": 9,
+   "frp_mw": 112.0,
+   "lat": -15.931,
+   "lon": -60.881,
+   "departamento": "Santa Cruz",
+   "municipio": "San Ignacio",
+   "municipios": [
+    "San Ignacio"
+   ],
+   "bbox": [
+    -60.892,
+    -15.933,
+    -60.875,
+    -15.929
+   ],
+   "id": "2026-12-09:2"
+  },
   {
    "n": 11,
    "frp_mw": 111.4,
@@ -18,43 +55,43 @@
     -65.235,
     -12.603
    ],
-   "id": "2026-12-08:1"
+   "id": "2026-12-09:3"
+  },
+  {
+   "n": 19,
+   "frp_mw": 48.8,
+   "lat": -16.359,
+   "lon": -61.509,
+   "departamento": "Santa Cruz",
+   "municipio": "San Miguel",
+   "municipios": [
+    "San Miguel"
+   ],
+   "bbox": [
+    -61.58,
+    -16.38,
+    -61.473,
+    -16.309
+   ],
+   "id": "2026-12-09:4"
   },
   {
    "n": 11,
-   "frp_mw": 82.9,
-   "lat": -16.725,
-   "lon": -60.63,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
+   "frp_mw": 21.2,
+   "lat": -21.611,
+   "lon": -63.143,
+   "departamento": "Tarija",
+   "municipio": "Yacuiba",
    "municipios": [
-    "San Rafael"
+    "Yacuiba"
    ],
    "bbox": [
-    -60.636,
-    -16.729,
-    -60.625,
-    -16.721
+    -63.231,
+    -21.622,
+    -63.112,
+    -21.584
    ],
-   "id": "2026-12-08:2"
-  },
-  {
-   "n": 8,
-   "frp_mw": 26.5,
-   "lat": -15.966,
-   "lon": -60.677,
-   "departamento": "Santa Cruz",
-   "municipio": "San Ignacio",
-   "municipios": [
-    "San Ignacio"
-   ],
-   "bbox": [
-    -60.681,
-    -15.968,
-    -60.671,
-    -15.964
-   ],
-   "id": "2026-12-08:3"
+   "id": "2026-12-09:5"
   }
  ]
 }

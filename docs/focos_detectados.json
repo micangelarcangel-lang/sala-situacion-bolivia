@@ -30,16 +30,6 @@
    "Pando": 1,
    "Chuquisaca": 1
   },
-  "2026-10-23": {
-   "Santa Cruz": 953,
-   "Potosí": 2,
-   "Beni": 209,
-   "Tarija": 9,
-   "Chuquisaca": 17,
-   "Cochabamba": 1,
-   "La Paz": 83,
-   "Pando": 51
-  },
   "2026-10-28": {
    "Beni": 87,
    "Santa Cruz": 163,
@@ -391,6 +381,13 @@
    "Potosí": 3,
    "Oruro": 2,
    "La Paz": 3
+  },
+  "2026-12-09": {
+   "Santa Cruz": 96,
+   "Cochabamba": 1,
+   "Beni": 15,
+   "Tarija": 15,
+   "Chuquisaca": 1
   }
  },
  "municipios": {
@@ -460,23 +457,6 @@
    "Riberalta (Beni)": 1,
    "Sucre (Chuquisaca)": 1,
    "Pailón (Santa Cruz)": 1
-  },
-  "2026-10-23": {
-   "San José (Santa Cruz)": 264,
-   "San Ignacio (Santa Cruz)": 172,
-   "Concepción (Santa Cruz)": 110,
-   "Ixiamas (La Paz)": 77,
-   "San Miguel (Santa Cruz)": 62,
-   "Ascención de Guarayos (Santa Cruz)": 61,
-   "San Rafael (Santa Cruz)": 55,
-   "Exaltación (Beni)": 52,
-   "San Andrés (Beni)": 44,
-   "El Puente (Santa Cruz)": 43,
-   "San Matías (Santa Cruz)": 38,
-   "Santa Rosa (Beni)": 35,
-   "Charagua (Santa Cruz)": 33,
-   "Urubicha (Santa Cruz)": 24,
-   "Pailón (Santa Cruz)": 21
   },
   "2026-10-28": {
    "San Ignacio (Santa Cruz)": 100,
@@ -1127,11 +1107,28 @@
    "Llica (Potosí)": 3,
    "Pucará (Santa Cruz)": 3,
    "Charagua (Santa Cruz)": 3
+  },
+  "2026-12-09": {
+   "San Miguel (Santa Cruz)": 29,
+   "San Ignacio (Santa Cruz)": 25,
+   "San Rafael (Santa Cruz)": 15,
+   "Yacuiba (Tarija)": 15,
+   "San José (Santa Cruz)": 10,
+   "Pailón (Santa Cruz)": 9,
+   "San Andrés (Beni)": 6,
+   "Magdalena (Beni)": 4,
+   "Concepción (Santa Cruz)": 3,
+   "Santa Ana (Beni)": 3,
+   "San Juan (Santa Cruz)": 2,
+   "San Borja (Beni)": 2,
+   "Charagua (Santa Cruz)": 1,
+   "Capinota (Cochabamba)": 1,
+   "San Julián (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-09T05:14:14.842242Z",
+ "actualizado": "2026-12-09T08:21:48.028660Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 441,
+ "detecciones_fuera_de_limites": 475,
  "slack_dia": "2026-12-09"
 }
