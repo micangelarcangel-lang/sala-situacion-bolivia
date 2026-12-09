@@ -163,7 +163,7 @@ var PRF = (function () {
     if (n < 6) return null;
     var ys = Object.keys(c).map(Number), a = Math.min.apply(0, ys), b = Math.max.apply(0, ys), xs = [], vs = []; for (var y = a; y <= b; y++) { xs.push(String(y)); vs.push(c[y] || 0); }
     var top = ys.sort(function (p, q) { return c[q] - c[p]; })[0];
-    return {id: "prf-" + x.id + "-anio", t: "Registros por año", sub: x.s + " · " + (alt ? "departamento de " + P.d : dest(P)), forma: "serie", datos: {x: xs, series: [{n: "Registros", v: vs, c: x.c}], unidad: "registros", dec: 0},
+    return {id: "prf-" + x.id + "-anio", t: "Registros por año", sub: x.s + " · " + (alt ? "departamento de " + P.d : dest(P)), forma: "serie", vistas: ["linea", "barras", "area", "acum", "rayas"], datos: {x: xs, series: [{n: "Registros", v: vs, c: x.c}], unidad: "registros", dec: 0, acumulable: true},
       valor: {v: String(top), t: "año con más registros (" + c[top] + ")", c: x.c}, lectura: "Años con más registros: " + ys.slice(0, 3).sort(function (p, q) { return p - q; }).join(", ") + ". La base termina en 2015: los años siguientes no están.",
       meta: metaDI(T, "Número de desastres registrados por año.")};
   }
@@ -180,7 +180,8 @@ var PRF = (function () {
     }).filter(function (q) { return q.v > 0 || q.sel; }).sort(function (a, b) { return b.v - a.v; });
     if (it.filter(function (q) { return q.v > 0; }).length < 3) return null;
     var top = it.slice(0, 12); if (P.m) { var s = it.filter(function (q) { return q.sel; })[0]; if (s && top.indexOf(s) < 0) top.push(s); }
-    return {id: "prf-" + x.id + (sobreFocos ? "-focos" : "-rank"), t: sobreFocos ? "Municipios con más focos de calor" : "Municipios con más registros", sub: x.s + " · dentro de " + P.d, forma: "rank", datos: {items: top, unidad: sobreFocos ? "focos" : "registros", dec: 0},
+    var G = A.geoDep(T, P.d), todos = L.map(function (u) { return {n: u.n, k: u.k, v: sobreFocos ? u.foc : recs(T, P.d, u).filter(function (r) { return x.hz.ev.indexOf(r[2]) >= 0; }).length, sel: !!(P.m && P.m.k === u.k)}; });
+    return {id: "prf-" + x.id + (sobreFocos ? "-focos" : "-rank"), t: sobreFocos ? "Municipios con más focos de calor" : "Municipios con más registros", sub: x.s + " · dentro de " + P.d, forma: "rank", alto: 300, datos: {items: top, unidad: sobreFocos ? "focos" : "registros", dec: 0, todos: todos, geo: G.geo, geoId: (sobreFocos ? "f" : "h") + x.id + G.id, bbox: G.bbox, color: x.c},
       lectura: top[0].n + " encabeza la lista (" + fmt(top[0].v) + ")." + (P.m ? " El municipio abierto aparece resaltado." : ""),
       meta: sobreFocos ? {def: "Focos de calor detectados por satélite dentro de cada municipio en la ventana reciente.", fuente: (T.D.focos_puntos || {}).fuente || "NASA FIRMS", periodo: "últimos " + T.dias.length + " días con detección", unidad: "focos", limite: "Un foco es una anomalía térmica de ~375 m; no todo foco es un incendio ni toda quema genera foco."} : metaDI(T, "Número de registros de la amenaza en cada municipio del departamento.")};
   }
@@ -193,13 +194,13 @@ var PRF = (function () {
     var q = T.sq && T.sq[P.d], out = [];
     if (q && q.spi3 != null) {
       var c3 = clsSpi(q.spi3), nota = P.m ? " Dato del departamento de " + P.d + " (no hay SPI municipal)." : "";
-      out.push({id: "prf-sequia-spi", t: "Índice de sequía (SPI): últimos meses", sub: "SPI-3 y SPI-1 · " + dest(P) + (P.m ? " (departamento)" : ""), forma: "serie", alto: 280,
+      out.push({id: "prf-sequia-spi", t: "Índice de sequía (SPI): últimos meses", sub: "SPI-3 y SPI-1 · " + dest(P) + (P.m ? " (departamento)" : ""), forma: "serie", alto: 280, vistas: ["linea", "barras", "rayas"],
         datos: (function () {
           var s3 = q.serie_spi3 || [], s1 = {}; (q.serie_spi1 || []).forEach(function (r) { s1[r[0]] = r[1]; }); s3 = s3.slice(-24);
-          return {x: s3.map(function (r) { return mesTxt(r[0]); }), series: [{n: "SPI-3 (3 meses)", v: s3.map(function (r) { return r[1]; })}, {n: "SPI-1 (1 mes)", v: s3.map(function (r) { return s1[r[0]] == null ? null : s1[r[0]]; }), c: "#8a6fd1"}], unidad: "SPI", dec: 2, signo: true, umbrales: UM_SPI, escala: true, ref: [{y: -1, t: "sequía moderada", c: "#e08a2e"}, {y: -2, t: "extrema", c: "#b91c1c"}]};
+          return {x: s3.map(function (r) { return mesTxt(r[0]); }), series: [{n: "SPI-3 (3 meses)", v: s3.map(function (r) { return r[1]; })}, {n: "SPI-1 (1 mes)", v: s3.map(function (r) { return s1[r[0]] == null ? null : s1[r[0]]; }), c: "#8a6fd1"}], unidad: "SPI", dec: 2, signo: true, umbrales: UM_SPI, escala: true, polos: ["Húmedo", "Sequía"], ref: [{y: -1, t: "sequía moderada", c: "#e08a2e"}, {y: -2, t: "extrema", c: "#b91c1c"}]};
         })(),
         valor: {v: f2(q.spi3), t: c3[0] + " (SPI-3)", c: c3[1]}, lectura: "Último mes con dato: " + (T.D.sequia.ultimo_mes || "—") + ". Lluvia del mes: " + fmt(q.precip_mes_mm, 1) + " mm frente a " + fmt(q.normal_mes_mm, 1) + " mm normales (" + fmt(q.pct_normal) + " %)." + nota, meta: metaSeq(T)});
-      out.push({id: "prf-sequia-esc", t: "Sequía según el plazo", sub: "SPI a 1, 3, 6 y 12 meses · " + dest(P) + (P.m ? " (departamento)" : ""), forma: "serie", vistas: ["barras", "linea", "area"],
+      out.push({id: "prf-sequia-esc", t: "Sequía según el plazo", sub: "SPI a 1, 3, 6 y 12 meses · " + dest(P) + (P.m ? " (departamento)" : ""), forma: "serie", vistas: ["palitos", "barras", "linea", "area"],
         datos: {x: ["1 mes", "3 meses", "6 meses", "12 meses"], series: [{n: "SPI", v: [q.spi1, q.spi3, q.spi6, q.spi12]}], unidad: "SPI", dec: 2, signo: true, umbrales: UM_SPI, escala: true, ref: [{y: -1, t: "sequía moderada", c: "#e08a2e"}]},
         lectura: "Un déficit corto (1 mes) con valores normales a 6–12 meses indica un mes seco aislado; si todos los plazos son negativos, la sequía es prolongada.", meta: metaSeq(T)});
       out.push({id: "prf-sequia-med", t: "Estado actual frente a la escala", sub: "SPI-3 · " + dest(P) + (P.m ? " (departamento)" : ""), forma: "medidor",
@@ -237,13 +238,21 @@ var PRF = (function () {
   /* caudal modelado de un punto relacionado */
   function specCaudal(T, P, x, q) {
     var p = q.p, h = p.hoy, i = (p.fechas || []).indexOf(h), c = i >= 0 ? p.caudal_m3s[i] : null, m50 = i >= 0 ? p.p50[i] : null;
-    return {id: "prf-" + x.id + "-q-" + p.nombre.toLowerCase().replace(/[^a-z]/g, ""), t: p.rio + " en " + p.nombre + ": caudal", sub: "Modelo GloFAS · " + (q.aqui ? "dentro del departamento" : "su cuenca cubre " + q.pct + " % de " + dest(P)), forma: "serie", alto: 260,
-      datos: {x: p.fechas.map(function (f) { return f.slice(8, 10) + "/" + f.slice(5, 7); }), series: [{n: "Caudal", v: p.caudal_m3s, c: "#2677b8"}, {n: "Mediana (P50)", v: p.p50, c: "#8a96a8"}, {n: "P90", v: p.p90, c: "#c2455a"}], unidad: "m³/s", dec: 0},
+    return {id: "prf-" + x.id + "-q-" + p.nombre.toLowerCase().replace(/[^a-z]/g, ""), t: p.rio + " en " + p.nombre + ": caudal", sub: "Modelo GloFAS · " + (q.aqui ? "dentro del departamento" : "su cuenca cubre " + q.pct + " % de " + dest(P)), forma: "serie", alto: 260, vistas: ["banda", "nivel", "linea"],
+      datos: {x: p.fechas.map(function (f) { return f.slice(8, 10) + "/" + f.slice(5, 7); }), series: [{n: "Caudal", v: p.caudal_m3s, c: "#2677b8"}, {n: "Mediana (P50)", v: p.p50, c: "#8a96a8"}, {n: "P90", v: p.p90, c: "#c2455a"}], unidad: "m³/s", dec: 0, banda: [1, 2], marca: i >= 0 ? {i: i, t: "hoy"} : undefined},
       valor: {v: p.estado ? String(p.estado).replace(/ \(.*\)/, "") : "—", t: c != null && m50 ? fmt(100 * c / m50) + " % de la mediana de hoy" : "", c: ["#6aa86a", "#e0a82e", "#e08a2e", "#c2455a"][Math.min(3, p.nivel || 0)]},
       lectura: "Caudal modelado de los últimos días y de los próximos días frente a su mediana (P50) y su P90 de " + ((T.D.caudales || {}).climatologia || "1993–2022") + ". Un caudal muy por debajo de la mediana indica estiaje; por encima del P90, crecida.",
       meta: {def: "Caudal diario simulado por el modelo GloFAS en el punto indicado.", fuente: (T.D.caudales || {}).fuente || "GloFAS (Copernicus EMS)", periodo: "últimos días y pronóstico de 10 días", unidad: "m³/s", limite: (T.D.caudales || {}).nota || "Indicador de modelo, no alerta oficial."}};
   }
 
+  /* sismos: cronología — profundidad (eje vertical invertido) en el tiempo; tamaño y color = magnitud */
+  function vCron(D, t) {
+    var H = IG.H, P = D.pts.filter(function (p) { return p.ts && !isNaN(p.ts); }), ms = P.map(function (p) { return p.r || 0; }), mn = Math.min.apply(0, ms), mx = Math.max.apply(0, ms) || 1;
+    return H.base(t, {grid: {left: 6, right: 62, top: 34, bottom: 6, containLabel: true}, tooltip: H.ttp(t, {formatter: function (p) { return "<b>" + esc(p.data.n) + "</b><br>Magnitud M " + fmt(p.data.value[2], 1) + "<br>Profundidad " + fmt(p.data.value[1], 0) + " km"; }}),
+      xAxis: H.eX(t, {type: "time", axisLabel: {color: t.mut, fontSize: 11.5, hideOverlap: true}}), yAxis: H.eY(t, {type: "value", inverse: true, name: "profundidad (km)", nameLocation: "start", nameTextStyle: {color: t.mut, fontSize: 11, align: "left"}}),
+      visualMap: {dimension: 2, min: mn, max: mx, orient: "vertical", right: 0, top: "middle", itemHeight: 110, itemWidth: 10, calculable: false, text: ["M " + fmt(mx, 1), "M " + fmt(mn, 1)], textStyle: {color: t.mut, fontSize: 11}, inRange: {color: H.RAMPA}},
+      series: [{type: "scatter", symbolSize: function (v) { return 6 + 24 * Math.pow(Math.max(0, (v[2] - mn) / ((mx - mn) || 1)), 1.4); }, itemStyle: {opacity: .82, borderColor: t.card, borderWidth: 1}, emphasis: {focus: "self"}, data: P.map(function (p) { return {value: [p.ts, p.x, p.r], n: p.n}; })}]});
+  }
   /* sismos */
   var PRO = [["Superficial <70", 0, 70, "#d9482b"], ["Intermedio 70–300", 70, 300, "#e08a2e"], ["Profundo >300", 300, 9999, "#4f8fd6"]];
   function metaSis(T) { var Z = T.D.sismos_oficiales || {}; return {def: "Sismos localizados por la red sísmica nacional (magnitud y profundidad preliminares).", fuente: "Observatorio San Calixto — " + (Z.fuente || "boletín sísmico"), periodo: "desde octubre de 2026 (historial del sistema)", unidad: "número de sismos, magnitud M, profundidad en km", limite: "Ventana corta (pocas semanas): no describe la sismicidad de largo plazo ni la amenaza sísmica. Magnitudes y profundidades preliminares y sujetas a revisión."}; }
@@ -259,9 +268,9 @@ var PRF = (function () {
     if (ts.length > 3) {
       var t0 = Math.min.apply(0, ts), nS = Math.floor((Math.max.apply(0, ts) - t0) / (7 * DIA)) + 1, xs = [], vs = Array(nS).fill(0); ts.forEach(function (t) { vs[Math.floor((t - t0) / (7 * DIA))]++; });
       for (var i = 0; i < nS; i++) { var dd = new Date(t0 + i * 7 * DIA); xs.push(("0" + dd.getDate()).slice(-2) + "/" + ("0" + (dd.getMonth() + 1)).slice(-2)); }
-      if (nS >= 3) out.push({id: "prf-sismo-tiempo", t: "Sismos por semana", sub: sub + " · semanas desde el " + xs[0], forma: "serie", datos: {x: xs, series: [{n: "Sismos", v: vs, c: x.c}], unidad: "sismos", dec: 0}, lectura: "Una semana con muchos más sismos que las demás puede indicar un enjambre o una réplica.", meta: metaSis(T)});
+      if (nS >= 3) out.push({id: "prf-sismo-tiempo", t: "Sismos por semana", sub: sub + " · semanas desde el " + xs[0], forma: "serie", vistas: ["barras", "linea", "area", "acum"], datos: {x: xs, series: [{n: "Sismos", v: vs, c: x.c}], unidad: "sismos", dec: 0, acumulable: true}, lectura: "Una semana con muchos más sismos que las demás puede indicar un enjambre o una réplica.", meta: metaSis(T)});
     }
-    out.push({id: "prf-sismo-xy", t: "Magnitud y profundidad", sub: sub, forma: "xy", datos: {pts: L.map(function (s) { return {n: String(s.fecha_local).slice(0, 10) + " · " + (s.provincia || s.departamento || ""), x: s.prof_km, y: s.mag, r: s.mag || 0}; }), ex: "Profundidad (km)", ey: "Magnitud", dec: 1},
+    out.push({id: "prf-sismo-xy", t: "Magnitud y profundidad", sub: sub, forma: "xy", vistas: ["cronologia", "burbujas", "matriz"], extra: {cronologia: {t: "Cronología", f: vCron}}, datos: {pts: L.map(function (s) { return {n: String(s.fecha_local).slice(0, 10) + " · " + (s.provincia || s.departamento || ""), x: s.prof_km, y: s.mag, r: s.mag || 0, ts: new Date(String(s.fecha_local).replace(" ", "T")).getTime()}; }), ex: "Profundidad (km)", ey: "Magnitud", dec: 1},
       lectura: "Cada punto es un sismo: más a la derecha, más profundo; más arriba y más grande, mayor magnitud.", meta: metaSis(T)});
     return out;
   }
@@ -271,7 +280,7 @@ var PRF = (function () {
     var dias = T.dias || [], c = {}; dias.forEach(function (dd) { c[dd] = 0; });
     var n = 0; (T.focos || []).forEach(function (p) { var ok = P.m ? (p[4] === P.d && p[5] === P.m.n) : p[4] === P.d; if (ok) { c[p[3]] = (c[p[3]] || 0) + 1; n++; } });
     if (!n) return null;
-    return {id: "prf-incendio-dia", t: "Focos de calor por día", sub: "Satélite · " + dest(P) + " · " + dias.length + " días con detección", forma: "serie", datos: {x: dias.map(function (f) { return f.slice(8, 10) + "/" + f.slice(5, 7); }), series: [{n: "Focos", v: dias.map(function (f) { return c[f] || 0; }), c: x.c}], unidad: "focos", dec: 0},
+    return {id: "prf-incendio-dia", t: "Focos de calor por día", sub: "Satélite · " + dest(P) + " · " + dias.length + " días con detección", forma: "serie", vistas: ["barras", "linea", "area", "acum"], datos: {x: dias.map(function (f) { return f.slice(8, 10) + "/" + f.slice(5, 7); }), series: [{n: "Focos", v: dias.map(function (f) { return c[f] || 0; }), c: x.c}], unidad: "focos", dec: 0, acumulable: true},
       valor: {v: fmt(n), t: "focos en el periodo", c: x.c}, lectura: "Un aumento sostenido de focos en la época seca (julio–octubre) anuncia temporada de incendios.", meta: {def: "Focos de calor (anomalías térmicas) detectados por satélite, contados por día.", fuente: (T.D.focos_puntos || {}).fuente || "NASA FIRMS", periodo: "días con detección en la ventana reciente", unidad: "focos por día", limite: "No todo foco es un incendio ni toda quema genera foco; las nubes ocultan detecciones."}};
   }
 
@@ -338,7 +347,7 @@ var PRF = (function () {
       P.hz.map(function (x) { return '<tr><td>' + esc(x.n) + '</td><td>' + Math.round(x.H * 100) + '</td><td>' + Math.round(x.A * 100) + '</td><td>' + Math.round(x.G * 100) + '</td><td><b>' + x.score + '</b></td></tr>'; }).join("") + '</table></details>';
     host.className = "prf"; host.innerHTML = h;
     var cab = document.getElementById("prf-cab");
-    IG.tarjeta(cab, {id: "prf-perfil", t: "Perfil de amenazas", sub: "Relevancia 0–100 · " + dest(P), forma: "cat", alto: 300,
+    IG.tarjeta(cab, {id: "prf-perfil", t: "Perfil de amenazas", sub: "Relevancia 0–100 · " + dest(P), forma: "cat", alto: 300, vistas: ["radar", "barras", "rosa", "radial", "lolli"],
       datos: {items: top.slice(0, 9).map(function (x) { return {n: x.s, v: x.score, c: x.c}; }), unidad: "puntos", dec: 0},
       lectura: top.length ? top[0].n + " es la amenaza más relevante (" + top[0].score + " de 100)" + (top[1] ? ", seguida de " + top[1].n.toLowerCase() + " (" + top[1].score + ")" : "") + "." : "",
       meta: {def: "Puntaje de relevancia de cada amenaza para el territorio: 50 % historial, 25 % señal actual, 25 % rasgo geográfico.", fuente: "DesInventar (UNDRR/PNUD); SPI (ERA5/Open-Meteo); Observatorio San Calixto; NASA FIRMS; SENAMHI; GloFAS; referencia geográfica general", periodo: "historial 1970–2015 y señales vigentes", unidad: "puntos (0–100)", limite: "Orden de lectura relativo, por validar con el CCES; no es una probabilidad de ocurrencia."}});
