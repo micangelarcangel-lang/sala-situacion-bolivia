@@ -246,7 +246,7 @@ var IG = (function () {
       ".ig-m button{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 9px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 12px/1 inherit;cursor:pointer}",
       ".ig-m button:hover{border-color:var(--brand2)}.ig-m button[aria-pressed=true]{background:var(--brand2);border-color:var(--brand2);color:#06182d}",
       ".ig-m button:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}",
-      ".ig-c{width:100%;min-height:230px}",
+      ".ig-c{width:100%;min-width:0;min-height:230px;overflow:hidden;position:relative}",
       ".ig-l{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink)}",
       ".ig-f{font-size:12px;color:var(--mut)}.ig-f summary{cursor:pointer;font-weight:650}.ig-f dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}.ig-f dt{font-weight:700}.ig-f dd{margin:0}",
       ".ig-vacio{padding:26px 8px;text-align:center;color:var(--mut);font-size:13px}",
@@ -261,6 +261,32 @@ var IG = (function () {
     if (spec.extra) Object.keys(spec.extra).forEach(function (id) { if (ids.indexOf(id) < 0) out.push({id: id, t: spec.extra[id].t, f: spec.extra[id].f}); });
     return out;
   }
+  var RO = null, IO = null;
+  function obsRO() {   /* ajusta cada gráfico cuando cambia el ancho de su tarjeta (ventana, menú lateral, cuadrícula, secciones que se abren) */
+    if (RO || !window.ResizeObserver) return RO;
+    RO = new ResizeObserver(function (es) {
+      es.forEach(function (e) {
+        ACT.forEach(function (a) {
+          if (a.cont !== e.target) return;
+          var w = e.target.clientWidth, h = e.target.clientHeight;
+          if (Math.abs(w - (a.w || 0)) < 2 && Math.abs(h - (a.h || 0)) < 2) return;
+          a.w = w; a.h = h; try { a.c.resize(); } catch (x) {}
+        });
+      });
+    });
+    return RO;
+  }
+  function obsIO() {   /* dibujo diferido: un gráfico nace cuando su tarjeta entra (o está por entrar) en pantalla */
+    if (IO || !window.IntersectionObserver) return IO;
+    IO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { IO.unobserve(e.target); if (e.target.__igGo) e.target.__igGo(); } });
+    }, {rootMargin: "320px 0px"});
+    return IO;
+  }
+  function todos() {   /* fuerza el dibujo de los gráficos pendientes (impresión, informes) */
+    [].forEach.call(document.querySelectorAll(".ig-c"), function (c) { if (c.__igGo) c.__igGo(); });
+    ACT.forEach(function (a) { try { a.c.resize(); } catch (e) {} });
+  }
   function guarda(k, v) { try { localStorage.setItem("sala:iv:" + k, v); } catch (e) {} }
   function lee(k) { try { return localStorage.getItem("sala:iv:" + k); } catch (e) { return null; } }
 
@@ -274,25 +300,33 @@ var IG = (function () {
       (vs.length > 1 ? '<div class="ig-m" role="group" aria-label="Forma de ver este indicador: ' + esc(spec.t) + '"><span>Ver como</span>' + vs.map(function (v) { return '<button type="button" data-v="' + v.id + '" aria-pressed="false">' + icono(v.id) + esc(v.t) + '</button>'; }).join("") + '</div>' : "") +
       '<div class="ig-c" role="img" aria-label="' + esc(spec.t + (spec.sub ? ". " + spec.sub : "")) + '" style="height:' + (spec.alto || 260) + 'px"></div>' + (spec.lectura ? '<p class="ig-l">' + esc(spec.lectura) + '</p>' : "") + meta;
     host.appendChild(el);
-    var cont = el.querySelector(".ig-c"), actual = null, inst = {el: el, spec: spec, vistas: vs.map(function (v) { return v.id; })};
+    var cont = el.querySelector(".ig-c"), actual = null, hecho = false, inst = {el: el, spec: spec, vistas: vs.map(function (v) { return v.id; })};
     function ver(id) {
+      hecho = true; cont.__igGo = null;
       var v = vs.filter(function (x) { return x.id === id; })[0] || vs[0]; if (!v) { cont.innerHTML = '<p class="ig-vacio">Sin datos suficientes para este indicador.</p>'; return; }
       actual = v.id; inst.actual = v.id;
       [].forEach.call(el.querySelectorAll(".ig-m button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v.id ? "true" : "false"); });
       try { var old = echarts.getInstanceByDom(cont); if (old) old.dispose(); } catch (e) {}
       ACT = ACT.filter(function (a) { return a.cont !== cont; });
-      var c = echarts.init(cont, null, {renderer: "canvas"}); c.setOption(v.f(spec.datos, tk())); ACT.push({cont: cont, c: c, f: v.f, D: spec.datos});
+      var c = echarts.init(cont, null, {renderer: "canvas"}); c.setOption(v.f(spec.datos, tk())); ACT.push({cont: cont, c: c, f: v.f, D: spec.datos, w: cont.clientWidth, h: cont.clientHeight});
+      var ro = obsRO(); if (ro) ro.observe(cont);
     }
     [].forEach.call(el.querySelectorAll(".ig-m button"), function (b) { b.onclick = function () { var id = b.getAttribute("data-v"); guarda(spec.id, id); ver(id); }; });
-    var pref = lee(spec.id); ver(pref && vs.some(function (x) { return x.id === pref; }) ? pref : (vs[0] && vs[0].id));
-    inst.ver = ver; return inst;
+    /* El gráfico se dibuja solo cuando su tarjeta es visible y ya tiene su ancho definitivo (la cuadrícula termina de acomodarse después de insertar las tarjetas);
+       así no nacen decenas de gráficos de golpe con un tamaño provisional y se ahorra trabajo en páginas largas. */
+    function arranca() { if (hecho || !cont.isConnected) return; var pref = lee(spec.id); ver(pref && vs.some(function (x) { return x.id === pref; }) ? pref : (vs[0] && vs[0].id)); }
+    cont.__igGo = arranca;
+    var io = obsIO(); if (io) io.observe(cont); else window.requestAnimationFrame(arranca);
+    inst.ver = ver; inst.arranca = arranca; return inst;
   }
   function limpiar(host) {
+    [].forEach.call(host.querySelectorAll(".ig-c"), function (c) { c.__igGo = null; try { if (IO) IO.unobserve(c); if (RO) RO.unobserve(c); } catch (e) {} });
     ACT = ACT.filter(function (a) { if (host.contains(a.cont)) { try { a.c.dispose(); } catch (e) {} return false; } return true; });
   }
   function redibuja() { ACT.forEach(function (a) { try { a.c.setOption(a.f(a.D, tk()), true); } catch (e) {} }); }
+  window.addEventListener("beforeprint", todos);
   window.addEventListener("resize", function () { ACT.forEach(function (a) { try { a.c.resize(); } catch (e) {} }); });
   try { new MutationObserver(redibuja).observe(document.documentElement, {attributes: true, attributeFilter: ["data-theme"]}); } catch (e) {}
 
-  return {tarjeta: tarjeta, limpiar: limpiar, redibuja: redibuja, V: V, ORD: ORD, fm: fm, esc: esc, PAL: PAL, MESES: MESES, quant: quant, activos: function () { return ACT.length; }};
+  return {tarjeta: tarjeta, limpiar: limpiar, redibuja: redibuja, todos: todos, V: V, ORD: ORD, fm: fm, esc: esc, PAL: PAL, MESES: MESES, quant: quant, activos: function () { return ACT.length; }};
 })();

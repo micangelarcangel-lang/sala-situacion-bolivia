@@ -55,3 +55,11 @@ def test_la_tarjeta_de_inicio_tiene_un_solo_boton_hacia_el_territorio():
     h = _leer("index.html")
     assert 'id="tGo"' in h and "Ver perfil de riesgo" in h
     assert "Mapa de territorios" not in h[h.index('id="tGo"') - 800:h.index('id="tGo"') + 400]
+
+
+def test_los_graficos_se_dibujan_diferidos_y_se_ajustan_al_ancho():
+    """Error visto en producción: las tarjetas nacían con el ancho provisional de la cuadrícula y se salían de su recuadro."""
+    js = _leer("indgraf.js")
+    assert "ResizeObserver" in js and "IntersectionObserver" in js, "cada gráfico debe ajustarse solo y dibujarse al ser visible"
+    assert ".ig-c{width:100%;min-width:0;min-height:230px;overflow:hidden" in js, "el contenedor del gráfico nunca debe desbordar su tarjeta"
+    assert "beforeprint" in js, "antes de imprimir deben dibujarse los gráficos pendientes"
