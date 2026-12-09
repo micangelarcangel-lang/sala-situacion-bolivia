@@ -1,8 +1,20 @@
 {
- "actualizado": "2026-12-09T03:08:14.944594Z",
+ "actualizado": "2026-12-09T03:23:38.716686Z",
  "fuente": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
  "criterio_slack": "M>=4.0 y prof<=100 km, o M>=6.0",
  "sismos": [
+  {
+   "id": "20261208T224926_-20.53_-67.327",
+   "fecha_local": "2026-12-08 22:49:26",
+   "lat": -20.53,
+   "lon": -67.327,
+   "prof_km": 213.3,
+   "mag": 3.1,
+   "provincia": "Daniel Campos",
+   "departamento": "Potosí",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false
+  },
   {
    "id": "20261208T075941_-20.766_-65.32",
    "fecha_local": "2026-12-08 07:59:41",
