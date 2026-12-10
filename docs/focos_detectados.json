@@ -1130,9 +1130,9 @@
    "San Andrés (Beni)": 6
   }
  },
- "actualizado": "2026-12-09T20:59:39.047399Z",
+ "actualizado": "2026-12-10T00:08:59.584709Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 516,
- "slack_dia": "2026-12-09"
+ "detecciones_fuera_de_limites": 486,
+ "slack_dia": "2026-12-10"
 }
