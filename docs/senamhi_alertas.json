@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T15:08:42.917120Z",
+ "actualizado": "2026-12-10T15:24:43.872961Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -12,7 +12,68 @@
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "56/2026",
    "vigente": true,
-   "nivel_num": 2
+   "nivel_num": 2,
+   "departamentos": [
+    "La Paz",
+    "Cochabamba",
+    "Santa Cruz",
+    "Chuquisaca",
+    "Tarija"
+   ],
+   "rios": [
+    "Boopi",
+    "Chapare",
+    "Chimoré",
+    "Chipiriri",
+    "Coroico",
+    "Cotacajes",
+    "Eterazama",
+    "Ichilo",
+    "Ichóa",
+    "Isiboro",
+    "Ivirgarzama",
+    "Magareño",
+    "Mamoré",
+    "Mapiri",
+    "Miguillas",
+    "Parapetí",
+    "Pilaya",
+    "Pilcomayo",
+    "Sacta",
+    "Santa Elena",
+    "Solacama",
+    "Tamampaya",
+    "Taquesi",
+    "Tipuani",
+    "Unduavi",
+    "Venticuatro",
+    "Yara",
+    "Zongo"
+   ],
+   "poblaciones": [
+    "San Josesito y poblados cercanos. DEL 10 AL 13/12/2026:",
+    "Villa Charcas, Incahuasi, Wancarani, Duraznal, San Lucas, Azurduy y poblaciones cercanas",
+    "Azurduy, San Pablo de Huacareta y poblados cercanos. DEL 10 AL 14/12/2026:",
+    "Bulo Bulo, San Juan Campo Victoria, San Germán, Avaróa Molle, Villa Rosario, Barranca General Román y comunidades cercanas",
+    "Puerto Villarroel, Puerto Grethel, Entre Ríos, Bulo Bulo y comunidades cercanas",
+    "Ivirgarzama y poblados cercanos",
+    "Ivirgarzama y poblados cercanos",
+    "Chimoré y comunidades cercanas",
+    "Villa Tunari, Puerto San Pedro y comunidades cercanas",
+    "Puerto San Francisco y comunidades cercanas",
+    "Eterazama y comunidades cercanas",
+    "Ichóa y comunidades cercanas",
+    "San Miguel de Isiboro, San Cristobal y comunidades cercanas",
+    "Incacasani, Maravillas, Villa El Carmen y comunidades cercanas. DEL 11 AL 14/12/2026:",
+    "Cimarrón y comunidades cercanas",
+    "La Asunta y comunidades cercanas",
+    "Zongo, Cahua, Apana, Fariñas y comunidades cercanas",
+    "Coroico, Caranavi, Santa Rita de Buenos Aires y comunidades cercanas",
+    "Tipuani, Chima, Bartolo, Guanay y comunidades cercanas",
+    "Guanay, Angosto Quercano, Mapiri y comunidades cercanas. SENAMHI, MIÉRCOLES 09 DICIEMBRE DEL 2026 DIRECCIÓN DE HIDROLOGÍA UNIDAD DE ANÁLISIS Y PRONÓSTICOS HIDROLÓGICOS DEFINICION DE LA AMENAZA AMENAZA NARANJA: Se considera cuando la tendencia ascendente de los niveles de los ríos y la persistencia"
+   ],
+   "definicion": "AMENAZA NARANJA: Se considera cuando la tendencia ascendente de los niveles de los ríos y la persistencia e intensidad de las lluvias indican la posibilidad de presentar desbordes en las próximas horas. (Para el uso de navegación esta alerta significa que aún es posible navegar).",
+   "texto": " AAVISO HIDROLÓGICO PARA EMISIÓN DE ALERTA N° 56/2026 ALERTA NARANJA PARA EL PERIODO: 10 AL 14 DICIEMBRE DE 2026 POR APORTES CONTINUOS, PROBABLES ASCENSOS REPENTINOS Y PROGRESIVOS DE NIVEL, CON POSIBLES DESBORDES EN LAS CUENCAS PILCOMAYO (Chuquisaca), PARAPETÍ (Cabecera), YAPACANI, ICHILO, CHAPARE, BENI (Cabecera) AFECTACIONES EN: DEL 10 AL 13/12/2026: ✓ Departamento de Tarija (Cuenca Rio Pilcomayo): ➢ Río Pilaya, ascensos cerca a los niveles de seguridad en áreas próximas a las poblaciones de: San Josesito y poblados cercanos. DEL 10 AL 13/12/2026: ✓ Departamento de Chuquisaca (Cuenca Río Pilcomayo y Parapetí): ➢ Río Pilcomayo, y afluentes secundarios, ascensos de nivel con posibles desbordes en áreas próximas a los poblados de: Villa Charcas, Incahuasi, Wancarani, Duraznal, San Lucas, Azurduy y poblaciones cercanas. ➢ Río Parapetí, y afluentes secundarios, ascensos con posibles desbordes en áreas próximas a las poblaciones de: Azurduy, San Pablo de Huacareta y poblados cercanos. DEL 10 AL 14/12/2026: ✓ Departamento de Santa Cruz (Cuenca Río Mamoré): ➢ Río Ichilo, y afluentes secundarios ascensos con posibles desbordes en las poblaciones de: Bulo Bulo, San Juan Campo Victoria, San Germán, Avaróa Molle, Villa Rosario, Barranca General Román y comunidades cercanas. ➢ Yapacaní, y afluentes secundarios ascensos de nivel con posibles desbordes en áreas próximas a los poblados de Yapacaní, San Juan de Yapacaní y comunidades cercanas (cabecera y cuenca media). ➢ Surutú, ascensos de nivel con posibles desbordes en áreas próximas a los poblados de San Carlos y comunidades cercanas. DEL 10 AL 14/12/2026: ✓ Departamento de Cochabamba (Cuenca Caine, Ichilo, Chapare): ➢ Río Ichilo, y afluentes secundarios, crecidas con posibles desbordes para los poblados de: Puerto Villarroel, Puerto Grethel, Entre Ríos, Bulo Bulo y comunidades cercanas. ➢ Río Ivirgarzama, y afluentes secundarios, crecidas repentinas con posibles desbordes que afectarán a poblados de: Ivirgarzama y poblados cercanos. ➢ Río Magareño, y afluentes secundarios, crecidas repentinas con posibles desbordes que afectarán a poblados de: Ivirgarzama y poblados cercanos. ➢ Río Chimoré, y afluentes secundarios, crecidas con posibles desbordes que afectarán a poblados de: Chimoré y comunidades cercanas. ➢ Río Sacta, y afluentes secundarios, ascensos con posibles desbordes en poblaciones cercanas. ➢ Río Chapare, y afluentes secundarios, ascensos con posibles desbordes en las poblaciones de: Villa Tunari, Puerto San Pedro y comunidades cercanas. ➢ Río Chipiriri, y afluentes secundarios, ascensos con posibles desbordes en las poblaciones de: Puerto San Francisco y comunidades cercanas. ➢ Río Eterazama, y afluentes secundarios, ascensos con posibles desbordes en las poblaciones de: Eterazama y comunidades cercanas. ➢ Río Ichóa, y afluentes secundarios, ascensos con posibles desbordes en las poblaciones de: Ichóa y comunidades cercanas. ➢ Río Isiboro, y afluentes secundarios, ascensos con posibles desbordes en las poblaciones de: San Miguel de Isiboro, San Cristobal y comunidades cercanas. ➢ Río Venticuatro, y tributarios secundarios, ascensos de nivel con desbordes que afectarán a poblaciones cercanas. ➢ Río Santa Elena (Cotacajes), y afluentes secundarios, ascensos con posibles desbordes para los poblados de: Incacasani, Maravillas, Villa El Carmen y comunidades cercanas. DEL 11 AL 14/12/2026: ✓ Departamento de La Paz (Cuenca Beni cabecera): ➢ Río Cotacajes, y afluentes secundarios, ascensos con posibles desbordes para los poblados de: Cimarrón y comunidades cercanas. ➢ Río Boopi, y afluentes secundarios, ascensos con posibles desbordes para los poblados de: La Asunta y comunidades cercanas. ➢ Río Tamampaya, y afluentes secundarios ascensos progresivos con posibles desbordes en poblaciones cercanas. ➢ Río Solacama, y afluentes secundarios ascensos progresivos con posibles desbordes en Chulumani y poblaciones cercanas. ➢ Río Unduavi, y afluentes secundarios ascensos progresivos con posibles desbordes en poblaciones cercanas. ➢ Río Taquesi, y afluentes secundarios ascensos progresivos con posibles desbordes en poblaciones cercanas. ➢ Río Miguillas, y afluentes secundarios ascensos progresivos con posibles desbordes en poblaciones cercanas. ➢ Río Zongo, y afluentes secundarios ascensos repentinos con posibles desbordes para los poblados de: Zongo, Cahua, Apana, Fariñas y comunidades cercanas. ➢ Río Coroico, y afluentes secundarios ascensos repentinos con posibles desbordes que afectarán a poblados de: Coroico, Caranavi, Santa Rita de Buenos Aires y comunidades cercanas. ➢ Río Yara, y afluentes secundarios ascensos repentinos con posibles desbordes que afectarán a poblados cercanos. ➢ Río Tipuani, y afluentes secundarios ascensos con posibles desbordes que afectarán a poblados de: Tipuani, Chima, Bartolo, Guanay y comunidades cercanas. ➢ Río Mapiri, y afluentes secundarios ascensos con posibles desbordes que afectarán a poblados de: Guanay, Angosto Quercano, Mapiri y comunidades cercanas. SENAMHI, MIÉRCOLES 09 DICIEMBRE DEL 2026 DIRECCIÓN DE HIDROLOGÍA UNIDAD DE ANÁLISIS Y PRONÓSTICOS HIDROLÓGICOS DEFINICION DE LA AMENAZA AMENAZA NARANJA: Se considera cuando la tendencia ascendente de los niveles de los ríos y la persistencia e intensidad de las lluvias indican la posibilidad de presentar desbordes en las próximas horas. (Para el uso de navegación esta alerta significa que aún es posible navegar). "
   },
   {
    "publicada": "2026-12-09 21:29:07",
@@ -24,7 +85,27 @@
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "55/2026",
    "vigente": true,
-   "nivel_num": 1
+   "nivel_num": 1,
+   "departamentos": [
+    "Tarija"
+   ],
+   "rios": [
+    "Bermejo",
+    "Guadalquivir",
+    "Pilcomayo",
+    "Salinas",
+    "San Telmo"
+   ],
+   "poblaciones": [
+    "Puente Aruma, Ibibobo, La Esmeralda, La Victoria y poblados cercanos",
+    "San Mateo, Monte Sur y zonas cercanas",
+    "Los Pozos, Bermejo y comunidades cercanas",
+    "Entre Ríos, Los Naranjos, Salinas y comunidades cercanas",
+    "San Telmo y comunidades cercanas",
+    "Yacuiba y zonas cercanas. SENAMHI, MIÉRCOLES 09 DE DICIEMBRE DEL 2026 UNIDAD DE ANÁLISIS Y PRONÓSTICOS HIDROLÓGICOS DIRECCIÓN DE HIDROLOGÍA DEFINICION DE LA ALERTA ALERTA AMARILLA: Posible incremento de niveles y desbordamientos puntuales. Se recomienda vigilancia de las zonas próximas a ríos y áre"
+   ],
+   "definicion": "",
+   "texto": " AAVISO HIDROLÓGICO PARA EMISIÓN DE ALERTA N° 55/2026 ALERTA AMARILLA PARA EL PERIODO: 10 AL 14 DICIEMBRE 2026 POSIBLE INCREMENTO DE NIVELES, FORMACIÓN DE HUMEDALES Y DESBORDAMIENTOS PUNTUALES, EN LAS CUENCAS DE LOS RÍOS GUADALQUIVIR, BERMEJO Y PILCOMAYO (Cuenca Baja) AFECTANDO A: DEL 10 AL 13/12/2026: ✓ Departamento de Tarija (Cuenca Rio Pilcomayo): ➢ Río Pilcomayo, ascensos cerca a los niveles de seguridad en áreas próximas a las poblaciones de: Puente Aruma, Ibibobo, La Esmeralda, La Victoria y poblados cercanos. ➢ Río Guadalquivir, y afluentes secundarios ascensos próximos a los niveles de seguridad con posibles desbordes para los poblados de: San Mateo, Monte Sur y zonas cercanas. ➢ Río Bermejo, y afluentes secundarios ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: Los Pozos, Bermejo y comunidades cercanas. ➢ Río Salinas, y afluentes secundarios, ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: Entre Ríos, Los Naranjos, Salinas y comunidades cercanas. ➢ Río San Telmo, y afluentes secundarios, ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: San Telmo y comunidades cercanas. ➢ Quebradas, ascensos próximos a los niveles de seguridad en los poblados de: Yacuiba y zonas cercanas. SENAMHI, MIÉRCOLES 09 DE DICIEMBRE DEL 2026 UNIDAD DE ANÁLISIS Y PRONÓSTICOS HIDROLÓGICOS DIRECCIÓN DE HIDROLOGÍA DEFINICION DE LA ALERTA ALERTA AMARILLA: Posible incremento de niveles y desbordamientos puntuales. Se recomienda vigilancia de las zonas próximas a ríos y áreas vulnerables. "
   },
   {
    "tipo": "meteorológica",
