@@ -268,10 +268,9 @@ var TERR = (function () {
     return '<section class="fch" id="rInt" style="border-top:4px solid ' + n[2] + '"><h2>Riesgo integrado de los municipios de ' + S.esc(d) + '</h2><div class="sub">Índice 0–10 por municipio (amenaza × vulnerabilidad × falta de capacidad de respuesta), relativo a los 339 municipios del país. <b>Por validar con el CCES.</b> Cada gráfico se puede ver de varias formas con «Ver como».</div><div class="igg" id="rIntG"></div>' +
       '<p class="lect"><b>Riesgo ' + n[1].toLowerCase() + ' en promedio (' + fmt(Rw, 1) + ' de 10).</b> ' + alto + ' de ' + L.length + ' municipios están en nivel alto o muy alto. Mayor riesgo: ' + top.map(function (o2) { return S.esc(T.M[o2.k].n) + ' (' + fmt(o2.R, 1) + ')'; }).join(", ") + '. <small>Índice relativo, no una probabilidad de ocurrencia. Para abrir un municipio use la tabla, el mapa o el selector superior.</small></p></section>';
   }
-  function fichaPagInit(T, d, m) {
-    var host = document.getElementById("rIntG"); if (!host || !window.IG) return;
-    var I = indices(T), L = T.DEP[d], LL = L.map(function (x) { return I[x.k]; }), MB = metaR(), bandas = NIVR.map(function (x) { return {hasta: x[0] > 10 ? 10 : x[0], c: x[2], t: x[1]}; });
-    function card(sp) { try { IG.tarjeta(host, sp); } catch (e) { console.error(e); } }
+  function fichaSpecs(T, d, m) {
+    var out = [], I = indices(T), L = T.DEP[d], LL = L.map(function (x) { return I[x.k]; }), MB = metaR(), bandas = NIVR.map(function (x) { return {hasta: x[0] > 10 ? 10 : x[0], c: x[2], t: x[1]}; });
+    function card(sp) { out.push(sp); }
     var pts = L.filter(function (x) { return I[x.k].A != null && I[x.k].V != null; }).map(function (x) { var o = I[x.k]; return {n: x.n, x: +o.A.toFixed(2), y: +o.V.toFixed(2), r: x.pob || 1, c: o.niv[2], sel: !!(m && m.k === x.k)}; });
     var items = L.map(function (x) { return {n: x.n, k: x.k, v: +I[x.k].R.toFixed(2), sel: !!(m && m.k === x.k)}; }), G = geoDep(T, d), mapaR = {todos: items, geo: G.geo, geoId: "r" + G.id, bbox: G.bbox, color: "#d7263d"};
     if (m) {
@@ -280,13 +279,18 @@ var TERR = (function () {
       card({id: "fch-comp", t: "Componentes del riesgo", sub: "0 = mejor · 10 = peor", forma: "cat", vistas: ["barras", "radar", "radial", "lolli", "rosa"], datos: {items: comp, unidad: "/10", dec: 1}, lectura: "El componente más alto es el que más empuja el riesgo del municipio.", meta: MB});
       card({id: "fch-rank", t: "Posición entre los municipios del departamento", sub: "Índice de riesgo 0–10 · el municipio abierto aparece resaltado", forma: "rank", alto: 300, datos: Object.assign({items: items, unidad: "/10", dec: 1}, mapaR), lectura: m.n + " ocupa el puesto " + o.rankD + " de " + o.nD + " en " + d + ".", meta: MB});
       card({id: "fch-av", t: "Amenaza y vulnerabilidad", sub: "Cada punto es un municipio de " + d + " (tamaño = población)", forma: "xy", datos: {pts: pts, ex: "Amenaza (0–10)", ey: "Vulnerabilidad (0–10)", er: "habitantes", dec: 1, cuad: {x: 5, y: 5, x0: 0, x1: 10, y0: 0, y1: 10, n: ["Riesgo menor", "Vulnerabilidad alta", "Amenaza alta", "Amenaza y vulnerabilidad altas"]}}, lectura: "Arriba y a la derecha: amenaza y vulnerabilidad altas a la vez.", meta: MB});
-      return;
+      return out;
     }
     var tot = L.reduce(function (s, x) { return s + (x.pob || 0); }, 0) || 1, Rw = LL.reduce(function (s, o2) { return s + o2.R * (T.M[o2.k].pob || 0); }, 0) / tot, n = nivelR(Rw), cnt = NIVR.map(function (x) { return LL.filter(function (o2) { return o2.niv[1] === x[1]; }).length; });
     card({id: "fch-nivel", t: "Riesgo medio del departamento", sub: "Índice 0–10 ponderado por población · " + d, forma: "medidor", datos: {v: +Rw.toFixed(2), min: 0, max: 10, bandas: bandas, unidad: "/10", dec: 1}, valor: {v: fmt(Rw, 1), t: n[1], c: n[2]}, meta: MB});
     card({id: "fch-niveles", t: "Municipios por nivel de riesgo", sub: L.length + " municipios de " + d, forma: "cat", datos: {items: NIVR.map(function (x, i) { return {n: x[1], v: cnt[i], c: x[2]}; }).filter(function (x) { return x.v > 0; }), unidad: "municipios", dec: 0}, lectura: (cnt[3] + cnt[4]) + " de " + L.length + " municipios están en nivel alto o muy alto.", meta: MB});
     card({id: "fch-av", t: "Amenaza y vulnerabilidad por municipio", sub: "Cada punto es un municipio (tamaño = población)", forma: "xy", datos: {pts: pts, ex: "Amenaza (0–10)", ey: "Vulnerabilidad (0–10)", er: "habitantes", dec: 1, cuad: {x: 5, y: 5, x0: 0, x1: 10, y0: 0, y1: 10, n: ["Riesgo menor", "Vulnerabilidad alta", "Amenaza alta", "Amenaza y vulnerabilidad altas"]}}, lectura: "Arriba y a la derecha: amenaza y vulnerabilidad altas a la vez.", meta: MB});
     card({id: "fch-rank", t: "Municipios con mayor riesgo", sub: "Índice de riesgo 0–10 · " + d, forma: "rank", alto: 300, datos: Object.assign({items: items, unidad: "/10", dec: 1}, mapaR), lectura: "Mayor riesgo: " + items.slice().sort(function (a, b) { return b.v - a.v; }).slice(0, 3).map(function (x) { return x.n + " (" + fmt(x.v, 1) + ")"; }).join(", ") + ".", meta: MB});
+    return out;
+  }
+  function fichaPagInit(T, d, m) {
+    var host = document.getElementById("rIntG"); if (!host || !window.IG) return;
+    fichaSpecs(T, d, m).forEach(function (sp) { try { IG.tarjeta(host, sp); } catch (e) { console.error(e); } });
   }
   /* perfil de riesgo del territorio (amenazas ordenadas + indicadores de cada una) */
   /* geometría de los municipios de un departamento para las gráficas «Mapa» (IG): se arma una sola vez */
@@ -401,7 +405,7 @@ var TERR = (function () {
       '<div class="sec">Otros eventos</div><label><input type="checkbox" data-c="sis" checked> Sismos <span class="nota">(' + cap.sis.features.length + ')</span></label><label><input type="checkbox" data-c="rio">' + ico("rio0", 18) + ' Estaciones de ríos (GloFAS) <span class="nota">(' + cap.rio.features.length + ')</span></label><label><input type="checkbox" data-c="evs"> Otros eventos con ubicación <span class="nota">(' + cap.evs.features.length + ')</span></label>' +
       '<div class="sec">Rótulos</div><label><input type="checkbox" data-c="nom"> Nombres de municipios (fijos)</label><div class="sec">Colorear ' + o.unidad + ' por</div>' + VARS.map(function (v, i) { return '<label><input type="radio" name="' + uid + 'F" value="' + v[0] + '"' + (i === 0 ? " checked" : "") + '> ' + v[1] + '</label>'; }).join("") +
       '<div class="sec">Mapa base</div><label><input type="radio" name="' + uid + 'B" value="osm" checked> ' + (typeof BASEVEC !== "undefined" ? "Calles, ríos y caminos" : "Calles y relieve (OSM)") + '</label><label><input type="radio" name="' + uid + 'B" value="sat"> Imagen satelital (Esri)</label><label><input type="radio" name="' + uid + 'B" value="none"> Sin mapa base</label>' +
-      '' + (typeof BASEVEC !== "undefined" ? '<div class="sec">Líneas del mapa</div>' + BASEVEC.leyenda(osc) : '<p class="nota">Red vial y ríos del mapa topográfico: siguiente fase.</p>') + '</div>';
+      '' + (typeof BASEVEC !== "undefined" ? '<div class="sec">Líneas del mapa</div><label><input type="checkbox" data-bv="lm" checked> Límites municipales</label><label><input type="checkbox" data-bv="ld" checked> Límites departamentales</label><label><input type="checkbox" data-bv="rios" checked> Ríos y arroyos</label><label><input type="checkbox" data-bv="vias" checked> Caminos y ferrocarril</label><div class="sec">Qué es cada línea</div>' + BASEVEC.leyenda(osc) : '<p class="nota">Red vial y ríos del mapa topográfico: siguiente fase.</p>') + '</div>';
     var html = '<div class="maplayout">' + panel + '<div class="card" style="padding:10px;position:relative"><div class="map" id="' + uid + 'M" style="height:' + o.alto + 'px"></div><div class="mleg" id="' + uid + 'G"></div></div></div>';
     o.el.innerHTML = html;
     var VEC = typeof BASEVEC !== "undefined", VID = VEC ? BASEVEC.capas(osc).map(function (l) { return l.id; }) : [];
@@ -440,7 +444,7 @@ var TERR = (function () {
       m.addLayer({id: "mun-f", type: "fill", source: "mun", paint: {"fill-color": "#1d6fb8", "fill-opacity": ["case", ["==", ["get", "sel"], 1], .14, .025]}});
       /* límites con la misma jerarquía de trazos que los demás mapas: departamento guion-punto, municipio punteado; el municipio elegido, sólido y grueso */
       if (VEC && D.geoDep) { var dn = {}; o.munis.forEach(function (x) { dn[x.d] = 1; }); m.addSource("dep", {type: "geojson", data: {type: "FeatureCollection", features: (D.geoDep.features || []).filter(function (f) { return dn[f.properties.n]; })}}); }
-      if (VEC) BASEVEC.limites(m, osc, undefined, D.geoPais);
+      if (VEC) { BASEVEC.limites(m, osc, undefined, D.geoPais); BASEVEC.sobre(m, "m-l"); BASEVEC.control(m, osc); }
       else m.addLayer({id: "mun-l", type: "line", source: "mun", paint: {"line-color": "#0b3b6e", "line-width": .8, "line-opacity": .85}});
       m.addLayer({id: "mun-sel", type: "line", source: "mun", filter: ["==", ["get", "sel"], 1], layout: {"line-join": "round"}, paint: {"line-color": osc ? "#ffffff" : "#10233d", "line-width": 2.6, "line-opacity": .95}});
       m.addSource("focos", {type: "geojson", data: focosGeo(Math.min(3, T.dias.length) || 1)});
@@ -467,7 +471,7 @@ var TERR = (function () {
       /* pulso suave de los halos de fuego */
       var tp = 0; var pulso = setInterval(function () { if (!m.getLayer("focoHalo")) return; tp += .18; try { m.setPaintProperty("focoHalo", "circle-radius", 10 + 3 * Math.sin(tp)); m.setPaintProperty("c-comp-h", "circle-opacity", .65 + .3 * Math.sin(tp)); } catch (e) { clearInterval(pulso); } }, 90);
       pop("focoPt");
-      m.on("mousemove", "mun-f", function (e) { if (m.queryRenderedFeatures(e.point).some(function (f) { return /^c-|^focoPt/.test(f.layer.id); })) { popup.remove(); return; } var p = e.features[0].properties; m.getCanvas().style.cursor = o.click ? "pointer" : ""; popup.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + S.esc(p.n) + '</b>' + S.esc(p.txt && p.txt !== "" ? p.txt : "") + (o.click ? ' · ' + (o.clicTxt || 'clic para abrir') : "") + '</div>').addTo(m); });
+      m.on("mousemove", "mun-f", function (e) { if (m.queryRenderedFeatures(e.point).some(function (f) { return /^c-|^focoPt/.test(f.layer.id); })) { popup.remove(); return; } var p = e.features[0].properties; m.getCanvas().style.cursor = o.click ? "pointer" : ""; popup.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + S.esc(p.n) + '</b>' + S.esc(p.txt && p.txt !== "" ? p.txt : "") + (o.click ? ' · ' + (o.clicTxt || 'clic para abrir') : "") + (VEC && !m._vecFalla ? BASEVEC.htmlLineas(m, e.point, osc) : "") + '</div>').addTo(m); });
       m.on("mouseleave", "mun-f", function () { popup.remove(); });
       ["c-salud", "c-bomberos", "c-rescate", "c-policía", "c-rio", "c-comp"].forEach(function (id) { m.on("mouseenter", id, function () { popup.remove(); }); });
       if (o.click) m.on("click", "mun-f", function (e) { if (m.queryRenderedFeatures(e.point).some(function (f) { return /^c-|^focoPt/.test(f.layer.id); })) return; o.click(e.features[0].properties); });
@@ -475,7 +479,14 @@ var TERR = (function () {
       P.querySelectorAll("input[data-c]").forEach(function (i) { i.onchange = function () { var c = i.dataset.c; if (c === "nom") { m._nom(i.checked); } else if (c === "heat") { ver("heat", i.checked); ver("focoPt", i.checked); ver("focoHalo", i.checked); } else { ver("c-" + c, i.checked); if (c === "comp") ver("c-comp-h", i.checked); if (c === "sis") ver("c-sis-h", i.checked); } }; });
       P.querySelectorAll("input[data-c]").forEach(function (i) { i.onchange(); });
       P.querySelectorAll("input[name=" + uid + "F]").forEach(function (r) { r.onchange = function () { colorear(r.value); }; });
-      P.querySelectorAll("input[name=" + uid + "B]").forEach(function (r) { r.onchange = function () { if (VEC && !m._vecFalla) { VID.forEach(function (l) { ver(l, r.value === "osm"); }); ver("osm", false); } else ver("osm", r.value === "osm"); ver("sat", r.value === "sat"); }; });
+      function lineasBase() {
+        if (!VEC) return; var base = (P.querySelector("input[name=" + uid + "B]:checked") || {}).value === "osm" && !m._vecFalla;
+        var on = function (k) { var x = P.querySelector("input[data-bv=" + k + "]"); return !x || x.checked; };
+        ["rios", "vias"].forEach(function (k) { BASEVEC.grupos[k].forEach(function (i) { ver(BASEVEC.pre + i, base && on(k)); }); });
+        ver("m-l", on("lm")); ver("d-l", on("ld"));
+      }
+      P.querySelectorAll("input[data-bv]").forEach(function (i) { i.onchange = lineasBase; });
+      P.querySelectorAll("input[name=" + uid + "B]").forEach(function (r) { r.onchange = function () { if (VEC && !m._vecFalla) { VID.forEach(function (l) { ver(l, r.value === "osm"); }); ver("osm", false); } else ver("osm", r.value === "osm"); ver("sat", r.value === "sat"); lineasBase(); }; });
       var R = document.getElementById(uid + "R"); R.oninput = function () { document.getElementById(uid + "D").textContent = this.value == 1 ? "Último día" : "Últimos " + this.value + " días"; m.getSource("focos").setData(focosGeo(+this.value)); };
       ["salud", "policía"].forEach(function (k) { ver("c-" + k, false); });
       var v0 = o.unidad === "municipios" ? "riesgo" : "none"; P.querySelector("input[name=" + uid + "F][value=" + v0 + "]").checked = true; colorear(v0);

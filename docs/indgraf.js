@@ -427,6 +427,7 @@ var IG = (function () {
       ".ig-l{margin:0;font-size:12.5px;line-height:1.45;color:var(--ink)}",
       ".ig-f{font-size:12px;color:var(--mut)}.ig-f summary{cursor:pointer;font-weight:650}.ig-f dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px}.ig-f dt{font-weight:700}.ig-f dd{margin:0}",
       ".ig-vacio{padding:26px 8px;text-align:center;color:var(--mut);font-size:13px}",
+      ".ig-inf{padding:10px 12px 8px;gap:6px;break-inside:avoid}.ig-inf .ig-c{min-height:0}.ig-src{margin:0;font-size:11px;line-height:1.35;color:var(--mut)}",
       "@media print{.ig-m{display:none}.ig{break-inside:avoid}}"
     ].join("\n");
     document.head.appendChild(s);
@@ -468,13 +469,13 @@ var IG = (function () {
   function lee(k) { try { return localStorage.getItem("sala:iv:" + k); } catch (e) { return null; } }
 
   /* Dibuja un indicador dentro de host (un elemento). spec: {id,t,sub,forma,datos,vistas?,extra?,valor?:{v,t,c},lectura?,meta?:{def,fuente,periodo,unidad,limite},alto?} */
-  function tarjeta(host, spec) {
-    css();
-    var vs = vistasDe(spec), el = document.createElement("section"); el.className = "ig"; el.id = "ig-" + spec.id; el.setAttribute("data-ig", spec.id);
+  function tarjeta(host, spec, opts) {
+    css(); opts = opts || {}; var inf = !!opts.informe;
+    var vs = vistasDe(spec), el = document.createElement("section"); el.className = "ig" + (inf ? " ig-inf" : ""); el.id = "ig-" + spec.id; el.setAttribute("data-ig", spec.id);
     var val = spec.valor ? '<div class="ig-v"' + (spec.valor.c ? ' style="--c:' + esc(spec.valor.c) + '"' : "") + '><b>' + esc(spec.valor.v) + '</b><small>' + esc(spec.valor.t || "") + '</small></div>' : "";
-    var meta = spec.meta ? '<details class="ig-f"><summary>Fuente y método</summary><dl>' + [["Definición", spec.meta.def], ["Fuente", spec.meta.fuente], ["Periodo", spec.meta.periodo], ["Unidad", spec.meta.unidad], ["Límites", spec.meta.limite]].filter(function (x) { return x[1]; }).map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + '</dl></details>' : "";
+    var meta = spec.meta && inf ? '<p class="ig-src">Fuente: ' + esc(spec.meta.fuente || "") + (spec.meta.periodo ? " · " + esc(spec.meta.periodo) : "") + '</p>' : spec.meta ? '<details class="ig-f"><summary>Fuente y método</summary><dl>' + [["Definición", spec.meta.def], ["Fuente", spec.meta.fuente], ["Periodo", spec.meta.periodo], ["Unidad", spec.meta.unidad], ["Límites", spec.meta.limite]].filter(function (x) { return x[1]; }).map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + '</dl></details>' : "";
     el.innerHTML = '<div class="ig-h"><div class="ig-tt"><h4>' + esc(spec.t) + '</h4>' + (spec.sub ? '<p>' + esc(spec.sub) + '</p>' : "") + '</div>' + val + '</div>' +
-      (vs.length > 1 ? '<div class="ig-m' + (vs.length > 4 ? ' ig-ic' : '') + '" role="group" aria-label="Forma de ver este indicador: ' + esc(spec.t) + '"><span>Ver como</span>' + vs.map(function (v) { return '<button type="button" data-v="' + v.id + '" aria-pressed="false" title="' + esc(v.t) + '" aria-label="' + esc(v.t) + '">' + icono(v.id) + '<i class="ig-t">' + esc(v.t) + '</i></button>'; }).join("") + '</div>' : "") +
+      (vs.length > 1 && !inf ? '<div class="ig-m' + (vs.length > 4 ? ' ig-ic' : '') + '" role="group" aria-label="Forma de ver este indicador: ' + esc(spec.t) + '"><span>Ver como</span>' + vs.map(function (v) { return '<button type="button" data-v="' + v.id + '" aria-pressed="false" title="' + esc(v.t) + '" aria-label="' + esc(v.t) + '">' + icono(v.id) + '<i class="ig-t">' + esc(v.t) + '</i></button>'; }).join("") + '</div>' : "") +
       '<div class="ig-c" role="img" aria-label="' + esc(spec.t + (spec.sub ? ". " + spec.sub : "")) + '" style="height:' + (spec.alto || 260) + 'px"></div>' + (spec.lectura ? '<p class="ig-l">' + esc(spec.lectura) + '</p>' : "") + meta;
     host.appendChild(el);
     var cont = el.querySelector(".ig-c"), actual = null, hecho = false, inst = {el: el, spec: spec, vistas: vs.map(function (v) { return v.id; })};
@@ -485,7 +486,7 @@ var IG = (function () {
       [].forEach.call(el.querySelectorAll(".ig-m button"), function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-v") === v.id ? "true" : "false"); });
       try { var old = echarts.getInstanceByDom(cont); if (old) old.dispose(); } catch (e) {}
       ACT = ACT.filter(function (a) { return a.cont !== cont; });
-      var c = echarts.init(cont, null, {renderer: "canvas"}); c.setOption(v.f(spec.datos, tk())); ACT.push({cont: cont, c: c, f: v.f, D: spec.datos, w: cont.clientWidth, h: cont.clientHeight});
+      var c = echarts.init(cont, null, {renderer: inf ? "svg" : "canvas"}); c.setOption(v.f(spec.datos, tk())); ACT.push({cont: cont, c: c, f: v.f, D: spec.datos, w: cont.clientWidth, h: cont.clientHeight});
       var ro = obsRO(); if (ro) ro.observe(cont);
     }
     [].forEach.call(el.querySelectorAll(".ig-m button"), function (b) { b.onclick = function () { var id = b.getAttribute("data-v"); guarda(spec.id, id); ver(id); }; });
@@ -493,7 +494,7 @@ var IG = (function () {
        así no nacen decenas de gráficos de golpe con un tamaño provisional y se ahorra trabajo en páginas largas. */
     function arranca() { if (hecho || !cont.isConnected) return; var pref = lee(spec.id); ver(pref && vs.some(function (x) { return x.id === pref; }) ? pref : (vs[0] && vs[0].id)); }
     cont.__igGo = arranca;
-    var io = obsIO(); if (io) io.observe(cont); else window.requestAnimationFrame(arranca);
+    if (inf) arranca(); else { var io = obsIO(); if (io) io.observe(cont); else window.requestAnimationFrame(arranca); }
     inst.ver = ver; inst.arranca = arranca; return inst;
   }
   function limpiar(host) {

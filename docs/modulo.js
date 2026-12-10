@@ -84,7 +84,8 @@
         m.addLayer({id: "p-h", type: "line", source: "pais", layout: lyP, paint: {"line-color": sat ? "rgba(0,0,0,.45)" : osc ? "rgba(5,10,20,.7)" : "rgba(255,255,255,.75)", "line-width": zz(3.4, 5.6, 9)}});
         m.addLayer({id: "p-l", type: "line", source: "pais", layout: lyP, paint: {"line-color": sat ? "#ffffff" : osc ? "#f3efff" : "#241a47", "line-width": zz(1.5, 2.8, 4.8)}});
       }
-      try { m.addLayer({id: "mun-hit", type: "fill", source: "mun", paint: {"fill-color": "#000", "fill-opacity": 0}}); var hp = new maplibregl.Popup({closeButton: false, closeOnClick: false, className: "hovpop", offset: 6}); m.on("mousemove", "mun-hit", function (e) { var q = e.features[0].properties; hp.setLngLat(e.lngLat).setHTML("<b>" + S.esc(q.n) + "</b> · " + S.esc(q.d)).addTo(m); }); m.on("mouseleave", "mun-hit", function () { hp.remove(); }); } catch (x) { console.error("hover", x); }
+      try { m.addLayer({id: "mun-hit", type: "fill", source: "mun", paint: {"fill-color": "#000", "fill-opacity": 0}}); var hp = new maplibregl.Popup({closeButton: false, closeOnClick: false, className: "hovpop", offset: 6}); m.on("mousemove", "mun-hit", function (e) { var q = e.features[0].properties; hp.setLngLat(e.lngLat).setHTML("<b>" + S.esc(q.n) + "</b> · " + S.esc(q.d) + (VEC && cur === "calles" ? BASEVEC.htmlLineas(m, e.point, osc) : "")).addTo(m); }); m.on("mouseleave", "mun-hit", function () { hp.remove(); }); } catch (x) { console.error("hover", x); }
+      if (VEC) { try { BASEVEC.control(m, osc); } catch (x) { console.error("leyenda de líneas", x); } }
       try { herramientas(m, id); } catch (x) { console.error("herramientas", x); }
       try { dock(m); } catch (x) { console.error("dock", x); }
     });
@@ -119,7 +120,7 @@
       capasRef(); [].forEach.call(cont.querySelectorAll("input[data-l=rio],input[data-l=via]"), function (x) { x.disabled = !vec; x.parentNode.title = vec ? "" : "Disponible con el mapa base «Calles, ríos y caminos»"; });
     }
     /* capas de referencia opcionales (departamentos, municipios, ríos y carreteras); el estado lo guarda la propia casilla */
-    var GR = {rio: ["rio", "arroyo", "t-rio", "t-arroyo"], via: ["via-min", "via-sec-c", "via-sec", "via-pri-c", "via-pri", "via-aut-c", "via-aut", "riel-c", "riel", "sendero", "t-via", "t-via-menor"]};
+    var GR = typeof BASEVEC !== "undefined" ? {rio: BASEVEC.grupos.rios, via: BASEVEC.grupos.vias} : {rio: [], via: []};
     function capasRef() {
       var q = function (k) { var x = cont.querySelector("input[data-l=" + k + "]"); return !x || x.checked; }, vec = typeof BASEVEC !== "undefined" && cur === "calles";
       if (m.getLayer("dep-line")) m.setLayoutProperty("dep-line", "visibility", q("dep") ? "visible" : "none");

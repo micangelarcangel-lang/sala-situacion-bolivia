@@ -357,7 +357,7 @@ var MAPAZ = (function () {
   /* ríos y carreteras de la base vectorial: el usuario los activa o apaga desde «Capas» (como los límites). El módulo que dibuja sus propios ríos/vías
      (viasBase/riosBase) sigue pudiendo reemplazarlos; la base solo se ve si el mapa base es «calles». */
   var BVU = {};
-  var BVG = {"bv-rios": ["rio", "arroyo", "t-rio", "t-arroyo"], "bv-vias": ["via-min", "via-sec-c", "via-sec", "via-pri-c", "via-pri", "via-aut-c", "via-aut", "riel-c", "riel", "sendero", "t-via", "t-via-menor"]};
+  var BVG = VEC ? {"bv-rios": BASEVEC.grupos.rios, "bv-vias": BASEVEC.grupos.vias} : {};
   function bvAplica(map) {
     if (!VEC || !map || !map.getLayer) return; var u = BVU;
     Object.keys(BVG).forEach(function (k) { BVG[k].forEach(function (i) {
@@ -404,11 +404,8 @@ var MAPAZ = (function () {
   }
   /* leyenda de líneas (bajo los botones de zoom, plegable): cada trazo del mapa con su significado, con los mismos colores del estilo */
   function leyendaLineas(map, osc) {
-    if (map._leyL || typeof maplibregl === "undefined") return;
-    var K = VEC ? BASEVEC.colores(osc) : null; if (!K) return;
-    if (!document.getElementById("mz-leg-css")) { var st = document.createElement("style"); st.id = "mz-leg-css"; st.textContent = ".mz-leg{font:11.5px/1.25 var(--font,system-ui,sans-serif);background:var(--card,#fff);color:var(--ink,#10233d);border:1px solid var(--line,rgba(120,130,150,.35));border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.25);padding:0;margin:6px 10px 0 0!important;max-width:176px;float:right;clear:both}.mz-leg summary{cursor:pointer;padding:5px 9px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:8px}.mz-leg summary::-webkit-details-marker{display:none}.mz-leg summary:after{content:'\\25BE';opacity:.6}.mz-leg[open] summary:after{content:'\\25B4'}.mz-leg ul{padding:0 9px 6px!important}"; document.head.appendChild(st); }
-    var ctl = {onAdd: function () { var d = document.createElement("details"); d.className = "maplibregl-ctrl mz-leg"; d.open = window.innerWidth > 760; d.innerHTML = "<summary>Líneas del mapa</summary>" + BASEVEC.leyenda(osc); return d; }, onRemove: function () {}};
-    map._leyL = ctl; map.addControl(ctl, "top-right");
+    if (!VEC || typeof maplibregl === "undefined") return;
+    BASEVEC.control(map, osc); BASEVEC.identificar(map, osc);
   }
   /* o: {id, av, tool, bajo(map), alto(map), listo(map), refInfra} */
   var MAPAZ_ULT = null;
@@ -501,7 +498,7 @@ var MAPAZ = (function () {
     o = o || {}; var E = {}, vista = o.vista || null, ab = o.abierto != null ? o.abierto : (window.innerWidth > 760), SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5" opacity=".55"/></svg>';
     if (VEC && !grupos._bv) {                                           /* ríos y carreteras opcionales en todos los módulos, junto a departamentos y municipios */
       grupos._bv = 1; var base = grupos.filter(function (g) { return /^Base/.test(g.t); })[0];
-      var bvi = [{id: "bv-rios", t: "Ríos y arroyos (mapa base)", on: true, sw: "#38c8ff", h: "Red hídrica del mapa base (OpenStreetMap)"}, {id: "bv-vias", t: "Carreteras y ferrocarril (mapa base)", on: true, sw: "#8b95a7", h: "Red vial del mapa base (OpenStreetMap)"}];
+      var bvi = [{id: "bv-rios", t: "Ríos y arroyos (mapa base)", on: true, sw: "#38c8ff", h: "Red hídrica del mapa base (OpenStreetMap)"}, {id: "bv-vias", t: "Carreteras y ferrocarril (mapa base)", on: true, sw: "#ffad2a", h: "Red vial del mapa base (OpenStreetMap)"}];
       var propios = grupos.some(function (g) { return g.items.some(function (i) { return i.id === "rio"; }); });      /* el módulo ya ofrece su propia red de ríos: no se repite el botón */
       if (propios) bvi = bvi.filter(function (i) { return i.id !== "bv-rios"; });
       if (base) base.items = base.items.concat(bvi); else grupos.unshift({t: "Mapa base", items: bvi});
@@ -522,9 +519,8 @@ var MAPAZ = (function () {
   }
   /* si el módulo dibuja su propia red hídrica o vial, la base no repite esos trazos (era «raya sobre raya») */
   function riosBase(map, tematicos) {
-    if (!VEC || !map.getLayer) return; var o = BASEVEC.opRios(!!tematicos);
-    if (map.getLayer(BASEVEC.pre + "rio")) map.setPaintProperty(BASEVEC.pre + "rio", "line-opacity", o.rio);
-    if (map.getLayer(BASEVEC.pre + "arroyo")) map.setPaintProperty(BASEVEC.pre + "arroyo", "line-opacity", o.arroyo);
+    if (!VEC || !map.getLayer) return;
+    BASEVEC.opRiosAplica(map, !!tematicos);
   }
   function viasBase(map, tematicas) {
     if (!VEC) return; map._viasTem = !!tematicas; bvAplica(map);
