@@ -20,10 +20,10 @@
       <expires>2026-12-14T23:59:59-04:00</expires>
       <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
       <headline>AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 56/2026</headline>
-      <description></description>
+      <description> AAVISO HIDROLÓGICO PARA EMISIÓN DE ALERTA N° 56/2026 ALERTA NARANJA PARA EL PERIODO: 10 AL 14 DICIEMBRE DE 2026 POR APORTES CONTINUOS, PROBABLES ASCENSOS REPENTINOS Y PROGRESIVOS DE NIVEL, CON POSIBLES DESBORDES EN LAS CUENCAS PILCOMAYO (Chuquisaca), PARAPETÍ (Cabecera), YAPACANI, ICHILO, CHAPARE, BENI (Cabecera) AFECTACIONES EN: DEL 10 AL 13/12/2026: ✓ Departamento de Tarija (Cuenca Rio Pilcomayo): ➢ Río Pilaya, ascensos cerca a los niveles de seguridad en áreas próximas a las poblaciones de: San Josesito y poblados cercanos. DEL 10 AL 13/12/2026: ✓ Departamento de Chuquisaca (Cuenca Río Pilcomayo y Parapetí): ➢ Río Pilcomayo, y afluentes secundarios, ascensos de nivel con posibles desbordes en áreas próximas a los poblados de: Villa Charcas, Incahuasi, Wancarani, Duraznal, San Lucas, Azurduy y poblaciones cercanas. ➢ Río Parapetí, y afluentes secundarios, ascensos con posibles desbordes en áreas próximas a las poblaciones de: Azurduy, San Pablo de Huacareta y poblados cercanos. DEL 10 AL 14/12/2026: ✓ Departamento de Santa Cruz (Cuenca Río Mamoré): ➢ Río Ichilo, y afluentes secundarios ascensos con posibles desbordes en las poblaciones de: Bulo Bulo, San Juan Campo Victoria, San Germán, Avaróa Molle, Villa Rosario, Barranca General Román y comunidades cercanas. ➢ Yapacaní, y afluentes secundarios ascensos de nivel con posibles desbordes en áreas próximas a los poblados de Yapacaní, San Juan de Yapacaní y comunidades cercanas (cabecera y cuenca media). ➢ Surutú, ascensos de</description>
       <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1555.pdf</web>
       <area>
-        <areaDesc>Bolivia</areaDesc>
+        <areaDesc>La Paz, Cochabamba, Santa Cruz, Chuquisaca, Tarija</areaDesc>
       </area>
     </info>
   </alert>
@@ -46,10 +46,10 @@
       <expires>2026-12-14T23:59:59-04:00</expires>
       <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
       <headline>AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 55/2026</headline>
-      <description></description>
+      <description> AAVISO HIDROLÓGICO PARA EMISIÓN DE ALERTA N° 55/2026 ALERTA AMARILLA PARA EL PERIODO: 10 AL 14 DICIEMBRE 2026 POSIBLE INCREMENTO DE NIVELES, FORMACIÓN DE HUMEDALES Y DESBORDAMIENTOS PUNTUALES, EN LAS CUENCAS DE LOS RÍOS GUADALQUIVIR, BERMEJO Y PILCOMAYO (Cuenca Baja) AFECTANDO A: DEL 10 AL 13/12/2026: ✓ Departamento de Tarija (Cuenca Rio Pilcomayo): ➢ Río Pilcomayo, ascensos cerca a los niveles de seguridad en áreas próximas a las poblaciones de: Puente Aruma, Ibibobo, La Esmeralda, La Victoria y poblados cercanos. ➢ Río Guadalquivir, y afluentes secundarios ascensos próximos a los niveles de seguridad con posibles desbordes para los poblados de: San Mateo, Monte Sur y zonas cercanas. ➢ Río Bermejo, y afluentes secundarios ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: Los Pozos, Bermejo y comunidades cercanas. ➢ Río Salinas, y afluentes secundarios, ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: Entre Ríos, Los Naranjos, Salinas y comunidades cercanas. ➢ Río San Telmo, y afluentes secundarios, ascensos próximos a los niveles de seguridad con posibles desbordes que afectarán a poblados de: San Telmo y comunidades cercanas. ➢ Quebradas, ascensos próximos a los niveles de seguridad en los poblados de: Yacuiba y zonas cercanas. SENAMHI, MIÉRCOLES 09 DE DICIEMBRE DEL 2026 UNIDAD DE ANÁLISIS Y PRONÓSTICOS HIDROLÓGICOS DIRECCIÓN DE HIDROLOGÍA DEFINICION DE LA ALERTA ALERTA AMARILLA:</description>
       <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1554.pdf</web>
       <area>
-        <areaDesc>Bolivia</areaDesc>
+        <areaDesc>Tarija</areaDesc>
       </area>
     </info>
   </alert>
