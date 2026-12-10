@@ -1,15 +1,5 @@
 {
  "dias": {
-  "2026-10-24": {
-   "Santa Cruz": 882,
-   "Beni": 603,
-   "Potosí": 1,
-   "La Paz": 206,
-   "Pando": 143,
-   "Chuquisaca": 2,
-   "Oruro": 2,
-   "Cochabamba": 54
-  },
   "2026-10-25": {
    "Santa Cruz": 509,
    "Beni": 371,
@@ -392,26 +382,17 @@
    "Oruro": 2,
    "La Paz": 33,
    "Pando": 1
+  },
+  "2026-12-10": {
+   "Beni": 22,
+   "Tarija": 1,
+   "Santa Cruz": 144,
+   "Potosí": 10,
+   "Chuquisaca": 1,
+   "Cochabamba": 1
   }
  },
  "municipios": {
-  "2026-10-24": {
-   "Ixiamas (La Paz)": 144,
-   "San José (Santa Cruz)": 130,
-   "San Ignacio (Santa Cruz)": 120,
-   "El Puente (Santa Cruz)": 119,
-   "San Ignacio (Beni)": 114,
-   "Concepción (Santa Cruz)": 94,
-   "Exaltación (Beni)": 90,
-   "Ascención de Guarayos (Santa Cruz)": 89,
-   "San Andrés (Beni)": 79,
-   "San Borja (Beni)": 70,
-   "Yapacaní (Santa Cruz)": 61,
-   "Santa Ana (Beni)": 51,
-   "Bolpebra (Pando)": 50,
-   "San Miguel (Santa Cruz)": 49,
-   "Santa Rosa (Beni)": 45
-  },
   "2026-10-25": {
    "San Ignacio (Santa Cruz)": 199,
    "Ixiamas (La Paz)": 115,
@@ -1128,11 +1109,28 @@
    "Guanay (La Paz)": 7,
    "Charagua (Santa Cruz)": 6,
    "San Andrés (Beni)": 6
+  },
+  "2026-12-10": {
+   "San Miguel (Santa Cruz)": 35,
+   "San Ignacio (Santa Cruz)": 21,
+   "San José (Santa Cruz)": 20,
+   "San Rafael (Santa Cruz)": 16,
+   "Loreto (Beni)": 15,
+   "Llica (Potosí)": 9,
+   "Concepción (Santa Cruz)": 8,
+   "Charagua (Santa Cruz)": 7,
+   "Pailón (Santa Cruz)": 7,
+   "San Juan (Santa Cruz)": 7,
+   "Santa Rosa (Santa Cruz)": 5,
+   "Warnes (Santa Cruz)": 3,
+   "San Julián (Santa Cruz)": 3,
+   "Ascención de Guarayos (Santa Cruz)": 3,
+   "San Andrés (Beni)": 3
   }
  },
- "actualizado": "2026-12-10T06:24:35.101024Z",
+ "actualizado": "2026-12-10T09:30:17.969512Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 486,
+ "detecciones_fuera_de_limites": 513,
  "slack_dia": "2026-12-10"
 }
