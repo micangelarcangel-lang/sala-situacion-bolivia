@@ -1,7 +1,31 @@
 {
- "actualizado": "2026-12-10T01:24:39.011894Z",
+ "actualizado": "2026-12-10T01:39:22.914022Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
+  {
+   "publicada": "2026-12-09 21:35:26",
+   "inicio": "2026-12-09",
+   "fin": "2026-12-14",
+   "titulo": "AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 56/2026",
+   "nivel": "NARANJA",
+   "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1555.pdf",
+   "error_pdf": "HTTPError: HTTP Error 404: Not Found",
+   "numero": "56/2026",
+   "vigente": true,
+   "nivel_num": 2
+  },
+  {
+   "publicada": "2026-12-09 21:29:07",
+   "inicio": "2026-12-09",
+   "fin": "2026-12-14",
+   "titulo": "AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 55/2026",
+   "nivel": "AMARILLO",
+   "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1554.pdf",
+   "error_pdf": "HTTPError: HTTP Error 404: Not Found",
+   "numero": "55/2026",
+   "vigente": true,
+   "nivel_num": 1
+  },
   {
    "tipo": "meteorológica",
    "publicada": "2026-12-08 09:11:21",
