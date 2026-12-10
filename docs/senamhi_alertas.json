@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-10T16:17:14.256203Z",
+ "actualizado": "2026-12-10T16:30:20.662485Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -5103,7 +5103,7 @@
    "titulo": "PROBABLES ASCENSOS REPENTINOS DE NIVEL, CON POSIBLES DESBORDES EN LA CUENCA DEL RÍO ICHILO AFECTANDO A:",
    "nivel": "AMARILLO",
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1516.pdf",
-   "error_pdf": "HTTPError: HTTP Error 508: Loop Detected",
+   "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "",
    "vigente": false,
    "nivel_num": 1
@@ -5115,7 +5115,7 @@
    "titulo": "PROBABLES ASCENSOS REPENTINOS DE NIVEL, CON POSIBLES DESBORDES EN LA CUENCA DEL RÍO ICHILO Y YAPACANÍ AFECTANDO A:",
    "nivel": "NARANJA",
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1515.pdf",
-   "error_pdf": "HTTPError: HTTP Error 508: Loop Detected",
+   "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "",
    "vigente": false,
    "nivel_num": 2
