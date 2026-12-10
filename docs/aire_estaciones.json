@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-09T15:28:04Z",
- "fuentes": {"sensor_community": {"estado": "sin_datos", "n": 0, "error": ""}, "openaq": {"estado": "sin_clave", "n": 0, "error": ""}},
+ "actualizado": "2026-12-10T05:56:54Z",
+ "fuentes": {"sensor_community": {"estado": "sin_datos", "n": 0, "error": "fallaron 1 de 14 ciudades (Tarija); último error: data.sensor.community/airrohr/v1/filter/area=-21.53,-64.73,25: RemoteDisconnected: Remote end closed connection without response"}, "openaq": {"estado": "sin_clave", "n": 0, "error": ""}},
  "estaciones": [],
  "aviso": "Son mediciones puntuales de sensores y estaciones, no un promedio de la ciudad; los sensores de bajo costo pueden sobrestimar con humedad alta."
 }
