@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Reporte — Sala de Situación Bolivia</title><!--marca:inicio--><link rel="icon" href="marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="marca/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="marca/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0a2a4d"><meta name="application-name" content="Sala de Situación Bolivia"><meta name="description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:type" content="website"><meta property="og:site_name" content="Sala de Situación Bolivia"><meta property="og:locale" content="es_BO"><meta property="og:title" content="Reporte — Sala de Situación Bolivia"><meta property="og:description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:url" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/reporte.html"><meta property="og:image" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/marca/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sala de Situación Bolivia: silueta de Bolivia con un pulso de alerta"><meta name="twitter:card" content="summary_large_image"><!--marca:fin-->
-<script src="vendor/echarts.min.js"></script><script src="lib.js?v=41b4de07"></script><script src="s2.js?v=5f143d77"></script><script src="clima.js?v=66152632"></script><script src="perfil.js?v=a8bee111"></script><script src="territorio.js?v=e3643a08"></script>
+<script src="vendor/echarts.min.js"></script><script src="lib.js?v=41b4de07"></script><script src="s2.js?v=5f143d77"></script><script src="clima.js?v=66152632"></script><script src="perfil.js?v=a8bee111"></script><script src="territorio.js?v=28f14dd4"></script><script src="indgraf.js?v=d9b748db"></script><script src="perfilr.js?v=a4f74bac"></script><script src="reporter.js?v=8f58ed8d"></script>
 <style>
 :root{--ink:#0f1b2d;--mut:#5b6b82;--line:#d9e0ea;--soft:#f4f7fb;--az:#1d4f91}
 *{box-sizing:border-box}
@@ -10,7 +10,7 @@ body{margin:0;background:#e9edf3;color:var(--ink);font:13.5px/1.5 Inter,system-u
 .bar b{font-size:14px}.bar .sp{flex:1}.bar span.h{font-size:12px;color:#b9c6da}
 .btn{display:inline-block;border:0;border-radius:8px;padding:9px 14px;font:600 13px inherit;cursor:pointer;text-decoration:none;background:#2b3a52;color:#fff}
 .btn.p{background:#1d6fb8}
-.hoja{width:210mm;max-width:100%;min-height:297mm;margin:16px auto;background:#fff;padding:14mm 14mm 12mm;box-shadow:0 2px 14px rgba(0,0,0,.15);position:relative}
+.hoja{width:210mm;max-width:100%;min-height:297mm;margin:16px auto;background:#fff;padding:14mm 12mm 12mm;box-shadow:0 2px 14px rgba(0,0,0,.15);position:relative}
 .cab{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid var(--az);padding-bottom:8px;margin-bottom:10px}
 .cab .org{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .cab .tt{font-size:12px;font-weight:800;color:var(--az);letter-spacing:.05em}
@@ -34,11 +34,29 @@ td{padding:4px 6px;border-bottom:1px solid #edf0f5;vertical-align:top}
 .pie{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;font-size:11px;color:var(--mut)}
 .chip{display:inline-block;padding:1px 7px;border-radius:10px;color:#fff;font-size:11px;font-weight:700}
 .vacio{padding:30px;text-align:center}
+.mapr{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;background:#e9f0f7}
+.mapg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start;margin:4px 0;break-inside:avoid}
+.mapw{margin:0}.mapg .mapw svg{max-height:520px}
+.leyh{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:#fbfcfe;margin-bottom:8px;font-size:11.5px;break-inside:avoid}
+.leyh>b{display:block;font-size:11.5px;margin-bottom:4px}
+.leyi{display:flex;align-items:center;gap:8px;margin:3px 0}.leyi i{width:22px;height:12px;border-radius:3px;border:1px solid #c9d3e0;flex:none}
+.leyi i.c{width:12px;height:12px;border-radius:50%;margin:0 5px}.leyi i.t{width:13px;height:12px;border:0;border-radius:0;margin:0 5px;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.mtop{margin:0;padding-left:20px;font-size:11.5px}.mtop li{margin:2px 0}.mtop li.sel{font-weight:800}.mtop span{float:right;font-weight:700;margin-left:8px}
+@media(max-width:700px){.mapg{grid-template-columns:minmax(0,1fr)}}
+h3.hzh{font-size:13px;margin:12px 0 4px;color:var(--c,var(--az));border-left:4px solid var(--c,var(--az));padding-left:8px;break-after:avoid}
+.igi{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:8px;margin:6px 0}
+.igi>.ig{margin:0;min-width:0;border:1px solid var(--line);border-radius:8px;background:#fff}
+.igi>.ig-w{grid-column:1/-1}
+.ig-c svg{max-width:100%;height:auto}
+@media(max-width:700px){.igi{grid-template-columns:1fr}}
 @media print{
  body{background:#fff}.bar{display:none!important}
  .hoja{margin:0;box-shadow:none;width:auto;min-height:0;padding:0}
  @page{size:A4;margin:12mm}
  h2,.ficha,.k,tr{break-inside:avoid}
+ h2,h3.hzh,.pq{break-after:avoid}
+ .mapu{break-inside:avoid}
+ .pie{break-inside:avoid}
  .pb{break-before:page}
 }
 @media(max-width:700px){.meta4{grid-template-columns:repeat(2,1fr)}.dos{grid-template-columns:1fr}.hoja{padding:12px}}
@@ -80,9 +98,9 @@ function chip(c){return'<span class="chip" style="background:'+(S.COLCAT[c]||"#7
 function munDeDetalle(e){var m=/Municipios?: ([^.]*)\./.exec(e.detalle||"");return m?m[1]:""}
 
 function jget(u){return fetch(u).then(function(r){return r.json()}).catch(function(){return null})}
-X.datos().then(function(D){var Q0=new URLSearchParams(location.search),d0=Q0.get("dep")||"",m0=Q0.get("mun")||"";return(d0?TERR.contexto(D,d0,m0).then(function(c){D.ctx=c}).catch(function(){}):Promise.resolve()).then(function(){return D})}).then(function(D){return Promise.all([jget("poblacion_mun.json"),jget("establecimientos_salud.json"),jget("servicios_emergencia.json")]).then(function(x){D.pob=x[0];D.est=x[1];D.emer=x[2];return D})}).then(function(D){
+X.datos().then(function(D){var Q0=new URLSearchParams(location.search),d0=Q0.get("dep")||"",m0=Q0.get("mun")||"";return(d0&&!Q0.get("terr")?TERR.contexto(D,d0,m0).then(function(c){D.ctx=c}).catch(function(){}):Promise.resolve()).then(function(){return D})}).then(function(D){return Promise.all([jget("poblacion_mun.json"),jget("establecimientos_salud.json"),jget("servicios_emergencia.json")]).then(function(x){D.pob=x[0];D.est=x[1];D.emer=x[2];return D})}).then(function(D){
  var id=P.get("id");
- if(id){hecho(D,id)}else{seleccion(D)}
+ if(id){hecho(D,id)}else if(P.get("terr")){RT.render(D,P,{hdr:hdr,pie:pie,kpi:kpi,chip:chip})}else{seleccion(D)}
 }).catch(function(err){$("app").innerHTML='<div class="hoja vacio">No se pudo cargar el reporte: '+esc(err.message)+'</div>'});
 
 

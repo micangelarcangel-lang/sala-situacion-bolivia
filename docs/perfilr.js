@@ -362,5 +362,5 @@ var PRF = (function () {
     var det = host.querySelector(".prf-more");
     if (det) det.addEventListener("toggle", function () { if (!det.open) return; res.forEach(function (x) { llena(T, P, x, host.querySelector('.prf-g[data-h="' + x.id + '"]')); }); });
   }
-  return {perfil: perfil, resumen: resumen, detalle: detalle, indicadores: indicadores, GEO: GEO, HZ: HZ};
+  return {perfil: perfil, resumen: resumen, detalle: detalle, indicadores: indicadores, recs: recs, dest: dest, why: why, W: W, GEO: GEO, HZ: HZ};
 })();

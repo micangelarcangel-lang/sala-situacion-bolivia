@@ -471,7 +471,7 @@ var IG = (function () {
   /* Dibuja un indicador dentro de host (un elemento). spec: {id,t,sub,forma,datos,vistas?,extra?,valor?:{v,t,c},lectura?,meta?:{def,fuente,periodo,unidad,limite},alto?} */
   function tarjeta(host, spec, opts) {
     css(); opts = opts || {}; var inf = !!opts.informe;
-    var vs = vistasDe(spec), el = document.createElement("section"); el.className = "ig" + (inf ? " ig-inf" : ""); el.id = "ig-" + spec.id; el.setAttribute("data-ig", spec.id);
+    var vs = vistasDe(spec), el = document.createElement("section"); el.className = "ig" + (inf ? " ig-inf" : "") + (opts.ancha ? " ig-w" : ""); el.id = "ig-" + spec.id; el.setAttribute("data-ig", spec.id);
     var val = spec.valor ? '<div class="ig-v"' + (spec.valor.c ? ' style="--c:' + esc(spec.valor.c) + '"' : "") + '><b>' + esc(spec.valor.v) + '</b><small>' + esc(spec.valor.t || "") + '</small></div>' : "";
     var meta = spec.meta && inf ? '<p class="ig-src">Fuente: ' + esc(spec.meta.fuente || "") + (spec.meta.periodo ? " · " + esc(spec.meta.periodo) : "") + '</p>' : spec.meta ? '<details class="ig-f"><summary>Fuente y método</summary><dl>' + [["Definición", spec.meta.def], ["Fuente", spec.meta.fuente], ["Periodo", spec.meta.periodo], ["Unidad", spec.meta.unidad], ["Límites", spec.meta.limite]].filter(function (x) { return x[1]; }).map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + esc(x[1]) + "</dd>"; }).join("") + '</dl></details>' : "";
     el.innerHTML = '<div class="ig-h"><div class="ig-tt"><h4>' + esc(spec.t) + '</h4>' + (spec.sub ? '<p>' + esc(spec.sub) + '</p>' : "") + '</div>' + val + '</div>' +

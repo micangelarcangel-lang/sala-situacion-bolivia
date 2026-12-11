@@ -94,14 +94,11 @@ var TERR = (function () {
   }
 
   /* ---------- reportes: solo del territorio abierto ---------- */
-  function bloqueReporte(d, m) {
-    var nom = m ? m.n + " (" + d + ")" : d;
-    return '<div class="card noimp"><h2>Reporte de ' + S.esc(nom) + '</h2><div class="cap">PDF solo de este territorio: contexto, mapa de servicios, situación actual y antecedentes. Elija el período y si desea todos los eventos o un solo tipo.</div><div class="mb-g"><label class="nota">Período <select id="rpPer"><option value="7">7 días</option><option value="30" selected>30 días</option><option value="90">90 días</option><option value="365">12 meses</option><option value="400">Todo el historial</option></select></label><label class="nota">Tipo <select id="rpCat"><option value="">Todos los eventos</option>' + S.CAT.slice(0, 7).map(function (c) { return '<option>' + c + '</option>'; }).join("") + '</select></label><a class="btn p" id="rpGo" href="#">Generar reporte (PDF)</a></div></div>';
-  }
-  function ligarReporte(d, mn) {
-    var a = document.getElementById("rpGo"); if (!a) return;
-    function u() { var c = document.getElementById("rpCat").value; a.href = "reporte.html?dep=" + encodeURIComponent(d) + (mn ? "&mun=" + encodeURIComponent(mn) : "") + "&per=" + document.getElementById("rpPer").value + (c ? "&cat=" + encodeURIComponent(c) : ""); }
-    document.getElementById("rpPer").onchange = u; document.getElementById("rpCat").onchange = u; u();
+  function bloqueReporte() { return '<div id="rtHost"></div>'; }
+  function ligarReporte(T, d, mn) {
+    var h = document.getElementById("rtHost"); if (!h) return;
+    try { if (!window.RT) throw new Error("reporter.js no cargó"); RT.panel(h, T, d, mn ? T.M[d + "|" + mn] : null); }
+    catch (e) { console.error(e); h.innerHTML = '<div class="card noimp"><h2>Reporte de ' + S.esc(mn ? mn + " (" + d + ")" : d) + '</h2><div class="cap">PDF solo de este territorio.</div><a class="btn p" id="rpGo" href="reporte.html?dep=' + encodeURIComponent(d) + (mn ? "&mun=" + encodeURIComponent(mn) : "") + '&per=30">Generar reporte (PDF)</a></div>'; }
   }
 
 
@@ -326,21 +323,25 @@ var TERR = (function () {
     }
   }
   /* mapa estático (SVG) de riesgo para el reporte */
-  function svgMapa(T, d, m) {
-    var I = indices(T), bb = m ? pad(m.bb, .3) : pad(unir(T.DEP[d]), .04), kx = Math.cos((bb[1] + bb[3]) / 2 * Math.PI / 180), W = 900, sc = W / ((bb[2] - bb[0]) * kx), H = Math.round((bb[3] - bb[1]) * sc);
+  /* cfg (opcional): {fill: function (z) → color, ley: [[color, texto]…], leyT: título, serv: false, pts: [{lat, lon, r, c}]}; sin cfg dibuja el nivel de riesgo */
+  function svgMapa(T, d, m, cfg) {
+    cfg = cfg || {}; var I = cfg.fill ? null : indices(T), bb = m ? pad(m.bb, .3) : pad(unir(T.DEP[d]), .04), kx = Math.cos((bb[1] + bb[3]) / 2 * Math.PI / 180), W = 900, sc = W / ((bb[2] - bb[0]) * kx), H = Math.round((bb[3] - bb[1]) * sc), u = cfg.disp ? 1 / Math.min(cfg.disp.w / W, cfg.disp.h / H) : 1, ku = cfg.disp ? Math.max(1, u * .6) : 1;
     function x(l) { return (l - bb[0]) * kx * sc; } function y(l) { return (bb[3] - l) * sc; }
     function path(g) { var s = ""; (g.type === "Polygon" ? [g.coordinates] : g.coordinates).forEach(function (pl) { pl.forEach(function (r) { s += "M" + r.map(function (c) { return x(c[0]).toFixed(1) + "," + y(c[1]).toFixed(1); }).join("L") + "Z"; }); }); return s; }
-    var vis = T.lista.filter(function (z) { return !(z.bb[2] < bb[0] || z.bb[0] > bb[2] || z.bb[3] < bb[1] || z.bb[1] > bb[3]); }), s = '<svg class="mapr"' + (H > W * 1.2 ? ' style="max-width:62%;margin:0 auto"' : "") + ' viewBox="0 0 ' + W + ' ' + H + '"><rect width="' + W + '" height="' + H + '" fill="#e9f0f7"/>', labs = [];
-    vis.forEach(function (z) { var o = I[z.k], en = z.d === d && (!m || z.k === m.k), op = en ? .88 : .34; s += '<path d="' + path(z.f.geometry) + '" fill="' + o.niv[2] + '" fill-opacity="' + op + '" stroke="' + (m && z.k === m.k ? "#10233d" : "#fff") + '" stroke-width="' + (m && z.k === m.k ? 3 : 1) + '" fill-rule="evenodd"/>'; });
-    vis.slice().sort(function (a, b) { return (m && b.k === m.k) - (m && a.k === m.k) || b.km2 - a.km2; }).forEach(function (z) { if (labs.length >= 55) return; var c = cenPoly(z.f.geometry), px = x(c[0]), py = y(c[1]), selz = m && z.k === m.k, fs = selz ? 19 : 12, w = z.n.length * fs * .58, b = [px - w / 2, py - fs / 2, px + w / 2, py + fs / 2]; if (b[0] < 4 || b[2] > W - 4 || b[1] < 4 || b[3] > H - 4) return; for (var i = 0; i < labs.length; i++) { var q = labs[i]; if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) return; } labs.push(b); s += '<text x="' + px.toFixed(1) + '" y="' + (py + fs * .35).toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" font-weight="' + (selz ? 800 : 600) + '" fill="#10233d" stroke="#fff" stroke-width="3.2" paint-order="stroke" stroke-linejoin="round">' + S.esc(z.n) + '</text>'; });
-    if (m) {
-      T.est.forEach(function (q) { if (q[1] >= bb[0] && q[1] <= bb[2] && q[0] >= bb[1] && q[0] <= bb[3] && dentro(m.f.geometry, q[0], q[1])) s += '<circle cx="' + x(q[1]).toFixed(1) + '" cy="' + y(q[0]).toFixed(1) + '" r="5.5" fill="#1f9d55" stroke="#fff" stroke-width="1.6"/>'; });
-      T.emer.forEach(function (q) { if (q[1] >= bb[0] && q[1] <= bb[2] && q[0] >= bb[1] && q[0] <= bb[3] && dentro(m.f.geometry, q[0], q[1])) s += q[3] === "policía" ? '<circle cx="' + x(q[1]).toFixed(1) + '" cy="' + y(q[0]).toFixed(1) + '" r="4.5" fill="#1f5fbf" stroke="#fff" stroke-width="1.5"/>' : '<path d="M' + x(q[1]).toFixed(1) + ',' + (y(q[0]) - 6).toFixed(1) + 'l6,11l-12,0z" fill="#d7263d" stroke="#fff" stroke-width="1.5"/>'; });
+    var vis = T.lista.filter(function (z) { return !(z.bb[2] < bb[0] || z.bb[0] > bb[2] || z.bb[3] < bb[1] || z.bb[1] > bb[3]); }), s = '<svg class="mapr"' + (H > W * 1.2 && !cfg.disp ? ' style="max-width:62%;margin:0 auto"' : "") + ' viewBox="0 0 ' + W + ' ' + H + '"><rect width="' + W + '" height="' + H + '" fill="#e9f0f7"/>', labs = [];
+    vis.forEach(function (z) { var o = I && I[z.k], en = z.d === d && (!m || z.k === m.k), op = en ? .88 : .34; s += '<path d="' + path(z.f.geometry) + '" fill="' + (cfg.fill ? cfg.fill(z) : o.niv[2]) + '" fill-opacity="' + op + '" stroke="' + (m && z.k === m.k ? "#10233d" : "#fff") + '" stroke-width="' + (cfg.disp ? (m && z.k === m.k ? Math.max(3, 2.2 * u) : Math.max(1, .8 * u)).toFixed(1) : (m && z.k === m.k ? 3 : 1)) + '" fill-rule="evenodd"/>'; });
+    vis.slice().sort(function (a, b) { return (m && b.k === m.k) - (m && a.k === m.k) || b.km2 - a.km2; }).forEach(function (z) { if (labs.length >= 55) return; var c = cenPoly(z.f.geometry), px = x(c[0]), py = y(c[1]), selz = m && z.k === m.k, fs = cfg.disp ? (selz ? 1.25 : 1) * cfg.disp.letra * u : (selz ? 19 : 12), w = z.n.length * fs * .58, b = [px - w / 2, py - fs / 2, px + w / 2, py + fs / 2]; if (b[0] < 4 || b[2] > W - 4 || b[1] < 4 || b[3] > H - 4) return; for (var i = 0; i < labs.length; i++) { var q = labs[i]; if (b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) return; } labs.push(b); s += '<text x="' + px.toFixed(1) + '" y="' + (py + fs * .35).toFixed(1) + '" text-anchor="middle" font-size="' + fs + '" font-weight="' + (selz ? 800 : 600) + '" fill="#10233d" stroke="#fff" stroke-width="' + (cfg.disp ? (.32 * fs).toFixed(1) : "3.2") + '" paint-order="stroke" stroke-linejoin="round">' + S.esc(z.n) + '</text>'; });
+    (cfg.pts || []).forEach(function (q) { if (q.lon >= bb[0] && q.lon <= bb[2] && q.lat >= bb[1] && q.lat <= bb[3]) s += '<circle cx="' + x(q.lon).toFixed(1) + '" cy="' + y(q.lat).toFixed(1) + '" r="' + ((q.r || 3) * (cfg.disp ? u : 1)).toFixed(1) + '" fill="' + (q.c || "#d7263d") + '" fill-opacity=".78" stroke="#fff" stroke-width="' + (cfg.disp ? (.5 * u).toFixed(1) : ".8") + '"/>'; });
+    if (m && cfg.serv !== false) {
+      T.est.forEach(function (q) { if (q[1] >= bb[0] && q[1] <= bb[2] && q[0] >= bb[1] && q[0] <= bb[3] && dentro(m.f.geometry, q[0], q[1])) s += '<circle cx="' + x(q[1]).toFixed(1) + '" cy="' + y(q[0]).toFixed(1) + '" r="' + (5.5 * ku).toFixed(1) + '" fill="#1f9d55" stroke="#fff" stroke-width="' + (1.6 * ku).toFixed(1) + '"/>'; });
+      T.emer.forEach(function (q) { if (q[1] >= bb[0] && q[1] <= bb[2] && q[0] >= bb[1] && q[0] <= bb[3] && dentro(m.f.geometry, q[0], q[1])) s += q[3] === "policía" ? '<circle cx="' + x(q[1]).toFixed(1) + '" cy="' + y(q[0]).toFixed(1) + '" r="' + (4.5 * ku).toFixed(1) + '" fill="#1f5fbf" stroke="#fff" stroke-width="' + (1.5 * ku).toFixed(1) + '"/>' : '<path d="M' + x(q[1]).toFixed(1) + ',' + (y(q[0]) - 6 * ku).toFixed(1) + 'l' + (6 * ku).toFixed(1) + ',' + (11 * ku).toFixed(1) + 'l' + (-12 * ku).toFixed(1) + ',0z" fill="#d7263d" stroke="#fff" stroke-width="' + (1.5 * ku).toFixed(1) + '"/>'; });
     }
-    var lx = 14, ly = H - 20 - 5 * 18 - (m ? 22 : 0);
-    s += '<rect x="' + (lx - 6) + '" y="' + (ly - 22) + '" width="214" height="' + (5 * 18 + 30 + (m ? 22 : 0)) + '" rx="8" fill="#fff" fill-opacity=".92" stroke="#c9d3e0"/><text x="' + lx + '" y="' + (ly - 6) + '" font-size="12" font-weight="800" fill="#10233d">Nivel de riesgo (relativo)</text>';
-    NIVR.forEach(function (q, i) { s += '<rect x="' + lx + '" y="' + (ly + i * 18) + '" width="22" height="12" rx="3" fill="' + q[2] + '"/><text x="' + (lx + 30) + '" y="' + (ly + i * 18 + 10) + '" font-size="11.5" fill="#10233d">' + q[1] + ' (' + (i ? NIVR[i - 1][0] : 0) + '–' + (i === 4 ? 10 : q[0]) + ')</text>'; });
-    if (m) s += '<circle cx="' + (lx + 8) + '" cy="' + (ly + 5 * 18 + 8) + '" r="5" fill="#1f9d55"/><text x="' + (lx + 20) + '" y="' + (ly + 5 * 18 + 12) + '" font-size="11" fill="#10233d">salud</text><circle cx="' + (lx + 70) + '" cy="' + (ly + 5 * 18 + 8) + '" r="4.5" fill="#1f5fbf"/><text x="' + (lx + 80) + '" y="' + (ly + 5 * 18 + 12) + '" font-size="11" fill="#10233d">policía</text><path d="M' + (lx + 136) + ',' + (ly + 5 * 18 + 2) + 'l6,11l-12,0z" fill="#d7263d"/><text x="' + (lx + 146) + '" y="' + (ly + 5 * 18 + 12) + '" font-size="11" fill="#10233d">bomberos</text>';
+    var LEY = cfg.ley || NIVR.map(function (q, i) { return [q[2], q[1] + ' (' + (i ? NIVR[i - 1][0] : 0) + '–' + (i === 4 ? 10 : q[0]) + ')']; }), sv = m && cfg.serv !== false, nl = LEY.length, lx = 14, ly = H - 20 - nl * 18 - (sv ? 22 : 0), lw = Math.max(214, 44 + 6.4 * Math.max.apply(null, LEY.map(function (q) { return q[1].length; }).concat([(cfg.leyT || "Nivel de riesgo (relativo)").length])));
+    if (!cfg.sinLey) {
+    s += '<rect x="' + (lx - 6) + '" y="' + (ly - 22) + '" width="' + lw.toFixed(0) + '" height="' + (nl * 18 + 30 + (sv ? 22 : 0)) + '" rx="8" fill="#fff" fill-opacity=".92" stroke="#c9d3e0"/><text x="' + lx + '" y="' + (ly - 6) + '" font-size="12" font-weight="800" fill="#10233d">' + S.esc(cfg.leyT || "Nivel de riesgo (relativo)") + '</text>';
+    LEY.forEach(function (q, i) { s += '<rect x="' + lx + '" y="' + (ly + i * 18) + '" width="22" height="12" rx="3" fill="' + q[0] + '" stroke="#c9d3e0" stroke-width=".6"/><text x="' + (lx + 30) + '" y="' + (ly + i * 18 + 10) + '" font-size="11.5" fill="#10233d">' + S.esc(q[1]) + '</text>'; });
+    if (sv) s += '<circle cx="' + (lx + 8) + '" cy="' + (ly + nl * 18 + 8) + '" r="5" fill="#1f9d55"/><text x="' + (lx + 20) + '" y="' + (ly + nl * 18 + 12) + '" font-size="11" fill="#10233d">salud</text><circle cx="' + (lx + 70) + '" cy="' + (ly + nl * 18 + 8) + '" r="4.5" fill="#1f5fbf"/><text x="' + (lx + 80) + '" y="' + (ly + nl * 18 + 12) + '" font-size="11" fill="#10233d">policía</text><path d="M' + (lx + 136) + ',' + (ly + nl * 18 + 2) + 'l6,11l-12,0z" fill="#d7263d"/><text x="' + (lx + 146) + '" y="' + (ly + nl * 18 + 12) + '" font-size="11" fill="#10233d">bomberos</text>';
+    }
     return s + '</svg>';
   }
 
@@ -574,8 +575,8 @@ var TERR = (function () {
       h += '<div class="card"><h2>Salud: línea base del departamento</h2><div id="tSnis"></div></div>';
       h += '</details>';
       h += '<div class="grid g2"><div class="card"><h2>Avisos SENAMHI vigentes</h2>' + listaAv(av) + '</div><div class="card"><h2>Situación actual</h2>' + listaEv(rec, 8) + '</div></div>';
-      h += bloqueReporte(d, null) + compDep(T, d);
-      app.innerHTML = h; perfilInit(T, d, null); fichaPagInit(T, d, null); barra(T, d, null); ligarReporte(d, null); barras("chAnt", ant); snisDep(T, d, document.getElementById("tSnis"));
+      h += bloqueReporte() + compDep(T, d);
+      app.innerHTML = h; perfilInit(T, d, null); fichaPagInit(T, d, null); barra(T, d, null); ligarReporte(T, d, null); barras("chAnt", ant); snisDep(T, d, document.getElementById("tSnis"));
       mapaCapas(T, {el: document.getElementById("tMapa"), bb: unir(L), margen: .05, munis: L, unidad: "municipios", alto: 560, click: function (p) { location.href = "municipio.html?d=" + encodeURIComponent(d) + "&m=" + encodeURIComponent(p.n); }});
       var ORD = [["pob", "Población"], ["dens", "Densidad"], ["nbi", "Pobreza NBI"], ["alf", "Alfabetismo"], ["his", "Desastres hist."], ["foc", "Focos 14 d"], ["est", "Estab. salud"]], sel = "pob";
       function val(x, k) { return k === "pob" ? x.pob || 0 : k === "dens" ? densidad(x) || 0 : k === "nbi" ? ((T.nb && T.nb.municipios[x.k] || {}).nbi24 || 0) : k === "alf" ? ((T.ed && T.ed.municipios[x.k] || {}).alf24 || 0) : k === "his" ? antM(T, x.k).n : k === "foc" ? x.foc : x.est.length; }
@@ -608,8 +609,8 @@ var TERR = (function () {
       h += '<div class="card" id="tPerfil"></div>';
       h += '</details>';
       h += '<div class="grid g2"><div class="card"><h2>Avisos SENAMHI vigentes</h2>' + listaAv(av) + '</div><div class="card"><h2>Situación actual</h2>' + listaEv(rec, 8) + '</div></div>';
-      h += bloqueReporte(d, m) + compMun(T, m);
-      app.innerHTML = h; perfilInit(T, d, m); fichaPagInit(T, d, m); barra(T, d, m); ligarReporte(d, n);
+      h += bloqueReporte() + compMun(T, m);
+      app.innerHTML = h; perfilInit(T, d, m); fichaPagInit(T, d, m); barra(T, d, m); ligarReporte(T, d, n);
       mapaCapas(T, {el: document.getElementById("tMapa"), bb: m.bb, margen: .3, munis: L, sel: m.k, unidad: "municipios", alto: 540, click: function (p) { if (p.n !== n) location.href = "municipio.html?d=" + encodeURIComponent(d) + "&m=" + encodeURIComponent(p.n); }});
       if (window.PERFIL) PERFIL.render(document.getElementById("tPerfil"), m.f, {D: T.D, sinFicha: 1, sinSnis: 1, sinRecursos: 1});
     });
@@ -637,5 +638,5 @@ var TERR = (function () {
   /* datos para dibujar el mapa de servicios del reporte (lo dibuja reporte.html con su propio SVG) */
   function datosMapa(d, mn) { return cargar().then(function (T) { var m = mn ? T.M[d + "|" + mn] : null, L = m ? [m] : T.DEP[d] || [], bb = pad(unir(L), m ? .12 : .05), pts = []; T.est.forEach(function (p) { if (p[1] >= bb[0] && p[1] <= bb[2] && p[0] >= bb[1] && p[0] <= bb[3]) pts.push({lat: p[0], lon: p[1], color: COL.salud, sq: 1}); }); T.emer.forEach(function (p) { if (p[1] >= bb[0] && p[1] <= bb[2] && p[0] >= bb[1] && p[0] <= bb[3]) pts.push({lat: p[0], lon: p[1], color: COL[p[3]], tri: p[3] !== "policía", ring: p[3] === "policía"}); }); return {bb: bb, sel: L.map(function (x) { return x.f; }), todos: m ? (T.DEP[d] || []).map(function (x) { return x.f; }) : L.map(function (x) { return x.f; }), pts: pts}; }); }
   function iniciar(d, mn) { return cargar().then(function (T) { fichaInit(T, d, mn ? T.M[d + "|" + mn] : null, "r", false); }); }
-  return {pertenece: pertenece, dep: paginaDep, mun: paginaMun, contexto: contexto, datosMapa: datosMapa, cargar: cargar, iniciar: iniciar, api: {colorMun: colorMun, VARS: VARS, indices: indices, NIVR: NIVR, nivelR: nivelR, cenPoly: cenPoly, fmt: fmt, avisosT: avisosT, estilos: estilos, hav: hav, centroM: centroM, antM: antM, antD: antD, popDep: popDep, geoDep: geoDep}};
+  return {pertenece: pertenece, dep: paginaDep, mun: paginaMun, contexto: contexto, datosMapa: datosMapa, cargar: cargar, iniciar: iniciar, api: {svgMapa: svgMapa, fichaSpecs: fichaSpecs, metaR: metaR, eventosT: eventosT, topTipos: topTipos, cercano: cercano, esHosp: esHosp, anio: ANIO, nivN: nivN, colorMun: colorMun, VARS: VARS, indices: indices, NIVR: NIVR, nivelR: nivelR, cenPoly: cenPoly, fmt: fmt, avisosT: avisosT, estilos: estilos, hav: hav, centroM: centroM, antM: antM, antD: antD, popDep: popDep, geoDep: geoDep}};
 })();
