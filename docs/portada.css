@@ -1,0 +1,146 @@
+/* Portada (index.html) — fondo vivo y tarjetas de vidrio.
+   Alcance: SOLO la portada (body.portada) y el estilo «cristal» (el de fábrica). Los estilos relieve / plano / globmaps y los
+   demás módulos no cambian. Sustituye, en ese alcance, las reglas planas y opacas de .tipo en interfaz.css y vida.css.
+   Se carga después de interfaz.css. Letra mínima 11 px (prueba automática). */
+
+/* ───── 1 · fondo vivo ─────
+   En los módulos el lienzo (fondo.js) queda sutil para no competir con mapas y gráficos; en la portada es el protagonista. */
+:root[data-theme] body.portada #fondo{opacity:1!important;filter:brightness(1.55) contrast(1.12) saturate(1.3)!important}
+:root[data-theme=light] body.portada #fondo{opacity:.92!important;filter:saturate(1.3) contrast(1.06)!important}
+/* aurora: tres manchas de luz que derivan despacio por encima del lienzo (suma de luz, barata para la tarjeta gráfica) */
+body.portada::after{content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;mix-blend-mode:screen;opacity:.9;
+  background:
+    radial-gradient(38% 34% at 18% 24%,rgba(36,132,255,.42),transparent 70%),
+    radial-gradient(34% 30% at 82% 16%,rgba(0,224,206,.26),transparent 70%),
+    radial-gradient(44% 38% at 70% 86%,rgba(140,72,255,.32),transparent 70%),
+    radial-gradient(30% 26% at 8% 88%,rgba(255,120,60,.16),transparent 70%);
+  animation:tp-aurora 46s ease-in-out infinite alternate}
+/* modo claro («papel cálido»): el lienzo se mantiene apagado y la aurora es pastel sobre el papel */
+:root[data-theme=light] body.portada::after{mix-blend-mode:normal;opacity:1;
+  background:
+    radial-gradient(40% 36% at 14% 20%,rgba(255,190,130,.55),transparent 70%),
+    radial-gradient(36% 32% at 86% 14%,rgba(120,188,255,.50),transparent 70%),
+    radial-gradient(46% 40% at 72% 88%,rgba(188,158,255,.42),transparent 70%),
+    radial-gradient(34% 30% at 6% 86%,rgba(120,220,188,.42),transparent 70%)}
+@keyframes tp-aurora{from{transform:translate3d(-2%,-1%,0) scale(1)}to{transform:translate3d(3%,2%,0) scale(1.08)}}
+:root[data-mov=off] body.portada::after{animation:none}
+:root[data-estilo=cristal] body.portada .sec-t{text-shadow:0 1px 10px rgba(2,8,20,.65)}
+:root[data-estilo=cristal][data-theme=light] body.portada .sec-t{text-shadow:0 1px 8px rgba(255,255,255,.7)}
+
+/* tarjetas generales y parte de situación: translúcidas para que el fondo se vea detrás */
+:root[data-estilo=cristal] body.portada .card,
+:root[data-estilo=cristal] body.portada .hp{
+  background:color-mix(in srgb,var(--card) 68%,transparent)!important;
+  border-color:color-mix(in srgb,var(--line) 70%,rgba(255,255,255,.14))!important;
+  -webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+:root[data-estilo=cristal][data-theme=light] body.portada .card,
+:root[data-estilo=cristal][data-theme=light] body.portada .hp{background:color-mix(in srgb,var(--card) 72%,transparent)!important}
+
+/* ───── 2 · botones de evento en vidrio ───── */
+:root[data-estilo=cristal] body.portada .tipos{gap:14px!important}
+:root[data-estilo=cristal] body.portada .tipo{
+  --ia:color-mix(in srgb,var(--c) 34%,#fff);
+  position:relative;overflow:hidden;isolation:isolate;text-align:left;color:#fff!important;
+  min-height:206px;padding:16px 16px 13px!important;border-radius:18px!important;
+  background:
+    radial-gradient(130% 100% at 100% 0%,color-mix(in srgb,var(--c) 48%,transparent) 0%,transparent 62%),
+    linear-gradient(165deg,rgba(17,32,58,.50),rgba(7,16,31,.30))!important;
+  border:1px solid color-mix(in srgb,var(--c) 52%,rgba(255,255,255,.18))!important;
+  -webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;
+  box-shadow:0 18px 40px rgba(0,0,0,.30),inset 0 1px 0 rgba(255,255,255,.28),inset 0 -34px 54px color-mix(in srgb,var(--c) 15%,transparent)!important;
+  transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--ty,0px))!important;
+  transition:transform .2s ease-out,box-shadow .3s,border-color .3s!important}
+/* reflejo que sigue al cursor (vida.js entrega --mx / --my) */
+:root[data-estilo=cristal] body.portada .tipo::before{
+  content:"";display:block!important;position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(250px circle at var(--mx,78%) var(--my,0%),rgba(255,255,255,.24),transparent 62%);opacity:0;transition:opacity .3s}
+:root[data-estilo=cristal] body.portada .tipo:hover::before{opacity:1}
+/* filo de luz superior en el color del tipo */
+:root[data-estilo=cristal] body.portada .tipo::after{
+  content:"";position:absolute;left:16px;right:16px;top:0;height:2px;border-radius:2px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--ia),transparent);opacity:.9}
+:root[data-estilo=cristal] body.portada .tipo>*{position:relative;z-index:1}
+:root[data-estilo=cristal] body.portada .tipo:hover{
+  --ty:-7px;border-color:color-mix(in srgb,var(--c) 78%,#fff 22%)!important;
+  box-shadow:0 26px 54px color-mix(in srgb,var(--c) 38%,rgba(0,0,0,.35)),inset 0 1px 0 rgba(255,255,255,.4),inset 0 -34px 54px color-mix(in srgb,var(--c) 20%,transparent)!important}
+:root[data-estilo=cristal] body.portada .tipo:active{--ty:-2px}
+:root[data-estilo=cristal] body.portada .tipo:focus-visible{outline:2px solid var(--ia);outline-offset:3px}
+
+:root[data-estilo=cristal] body.portada .tipo-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+:root[data-estilo=cristal] body.portada .tipo-ic{
+  width:58px!important;height:58px!important;border-radius:18px!important;display:grid;place-items:center;color:#fff;flex:none;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 66%,rgba(255,255,255,.28)),color-mix(in srgb,var(--c) 24%,transparent))!important;
+  border:1px solid color-mix(in srgb,var(--c) 66%,#fff 34%)!important;
+  box-shadow:0 10px 24px color-mix(in srgb,var(--c) 44%,transparent),inset 0 1px 0 rgba(255,255,255,.55)!important;
+  animation:none!important;transform:none!important;backdrop-filter:none!important}
+:root[data-estilo=cristal] body.portada .tipo-ic .tpi{width:45px;height:45px;stroke-width:2.4;overflow:visible;filter:drop-shadow(0 2px 5px rgba(0,0,0,.28))}
+.tpi .f{fill:currentColor;fill-opacity:.22;stroke:none}
+.tpi .a{stroke:var(--ia,#ffe08a)}
+.tpi .af,.tpi .af *{fill:var(--ia,#ffe08a);stroke:var(--ia,#ffe08a)}
+.tpi .bolt{stroke-width:1.6}
+:root[data-estilo=cristal] body.portada .tipo-n{
+  font-size:44px!important;font-weight:800!important;letter-spacing:-.025em;line-height:1;text-shadow:none!important;transform:none!important;
+  background:linear-gradient(180deg,#fff 18%,color-mix(in srgb,var(--c) 38%,#fff));-webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent!important}
+:root[data-estilo=cristal] body.portada .tipo-t{font-size:17px!important;font-weight:760!important;margin-top:11px!important;transform:none!important}
+:root[data-estilo=cristal] body.portada .tipo-ej{font-size:12px!important;line-height:1.4;opacity:.88;min-height:34px!important}
+:root[data-estilo=cristal] body.portada .tipo-m{margin:9px 0 8px!important}
+:root[data-estilo=cristal] body.portada .tipo .pill{
+  background:rgba(255,255,255,.10)!important;border:1px solid rgba(255,255,255,.20)!important;color:#fff;
+  -webkit-backdrop-filter:none;backdrop-filter:none}
+:root[data-estilo=cristal] body.portada .tipo .pill.nv{border-color:color-mix(in srgb,var(--nv) 70%,transparent)!important;box-shadow:inset 0 0 0 99px color-mix(in srgb,var(--nv) 16%,transparent)}
+:root[data-estilo=cristal] body.portada .tipo-go{background:rgba(255,255,255,.14)!important;border:1px solid rgba(255,255,255,.26)!important}
+:root[data-estilo=cristal] body.portada .tipo:hover .tipo-go{background:color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.3))!important}
+:root[data-estilo=cristal] body.portada .tipo-f{font-size:11px!important;border-top:1px solid rgba(255,255,255,.18)!important;opacity:.92}
+
+/* modo claro: vidrio claro con texto oscuro; el medallón conserva el color del tipo */
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo{
+  color:#10253b!important;
+  background:
+    radial-gradient(130% 100% at 100% 0%,color-mix(in srgb,var(--c) 30%,transparent) 0%,transparent 62%),
+    linear-gradient(165deg,rgba(255,255,255,.70),rgba(255,255,255,.40))!important;
+  border:1px solid color-mix(in srgb,var(--c) 42%,rgba(255,255,255,.7))!important;
+  box-shadow:0 14px 30px rgba(30,55,70,.16),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -30px 46px color-mix(in srgb,var(--c) 10%,transparent)!important}
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo:hover{
+  box-shadow:0 22px 44px color-mix(in srgb,var(--c) 28%,rgba(30,55,70,.2)),inset 0 1px 0 #fff!important}
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-n{
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c) 70%,#000),var(--c));-webkit-background-clip:text;background-clip:text}
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo .pill{background:rgba(255,255,255,.62)!important;border-color:rgba(20,40,60,.18)!important;color:#10253b}
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-go{background:rgba(255,255,255,.62)!important;border-color:rgba(20,40,60,.2)!important;color:#10253b}
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-f{border-top-color:rgba(20,40,60,.16)!important}
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-ic{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 68%,#000))!important;
+  border-color:color-mix(in srgb,var(--c) 60%,#fff)!important;
+  box-shadow:0 10px 22px color-mix(in srgb,var(--c) 38%,transparent),inset 0 1px 0 rgba(255,255,255,.5)!important}
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-t,
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-ej,
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-f,
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-f span,
+:root[data-estilo=cristal][data-theme=light] body.portada .tipo-go{color:#10253b!important}
+
+/* ───── 3 · movimiento de los iconos al pasar el cursor ───── */
+@keyframes tp-sacude{0%,100%{transform:translateX(0)}25%{transform:translateX(-1.6px)}75%{transform:translateX(1.6px)}}
+@keyframes tp-rayo{0%,100%{opacity:1}45%{opacity:.25}55%{opacity:1}70%{opacity:.4}}
+@keyframes tp-ola{to{transform:translateX(9.5px)}}
+@keyframes tp-llama{from{transform:scale(1,1)}to{transform:scale(.9,1.12)}}
+@keyframes tp-gira{to{transform:rotate(360deg)}}
+@keyframes tp-humo{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-5px);opacity:.15}}
+@keyframes tp-marcha{from{transform:translateX(-1.5px)}to{transform:translateX(1.5px)}}
+@keyframes tp-capa{from{transform:translateY(0)}to{transform:translateY(2.4px)}}
+:root:not([data-mov=off]) .tipo:hover .tpi-geo .a{animation:tp-sacude .32s linear infinite}
+:root:not([data-mov=off]) .tipo:hover .tpi-met .bolt{animation:tp-rayo 1.1s linear infinite}
+:root:not([data-mov=off]) .tipo:hover .tpi-hid .wav{animation:tp-ola 1.3s linear infinite}
+:root:not([data-mov=off]) .tipo:hover .tpi-cli .ll{transform-box:fill-box;transform-origin:50% 100%;animation:tp-llama .7s ease-in-out infinite alternate}
+:root:not([data-mov=off]) .tipo:hover .tpi-bio .spk{transform-origin:24px 24px;animation:tp-gira 14s linear infinite}
+:root:not([data-mov=off]) .tipo:hover .tpi-tec .smk{animation:tp-humo 1.4s ease-out infinite}
+:root:not([data-mov=off]) .tipo:hover .tpi-ant .car{animation:tp-marcha .5s ease-in-out infinite alternate}
+:root:not([data-mov=off]) .tipo:hover .tpi-all .l2{animation:tp-capa .9s ease-in-out infinite alternate}
+:root:not([data-mov=off]) .tipo:hover .tpi-all .l3{animation:tp-capa .9s ease-in-out .15s infinite alternate}
+@media (prefers-reduced-motion:reduce){.tpi *,body.portada::after{animation:none!important}}
+
+/* ───── 4 · equipo lento: vidrio liso, sin desenfoque (portada.js pone html.lite) ───── */
+html.lite body.portada .card,html.lite body.portada .hp,html.lite body.portada .tipo{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite body.portada .tipo{background:
+  radial-gradient(130% 100% at 100% 0%,color-mix(in srgb,var(--c) 48%,transparent) 0%,transparent 62%),
+  linear-gradient(165deg,rgba(17,32,58,.82),rgba(7,16,31,.74))!important}
+@media print{body.portada #fondo{display:none}}

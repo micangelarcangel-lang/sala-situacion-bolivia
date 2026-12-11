@@ -415,7 +415,8 @@
     var lst = disponibles(), N = lst.length, r = {a: null, fa: 1, b: null, fb: 0};
     if (modo === "off") return r;
     if (modo === "auto") {
-      if (escenaRiesgo && DIB[escenaRiesgo]) { r.a = escenaRiesgo; r.fa = 1; return r; }
+      /* escena base que rota (mundo, globo, relieve, red) + capa del fenómeno dominante de hoy encima (lluvia, incendio, sismo…) */
+      if (escenaRiesgo && DIB[escenaRiesgo]) r.o = escenaRiesgo;
       var pos = ms % (PERIODO * N), idx = Math.floor(ms / PERIODO) % N, ph = ms % PERIODO, f = ph > PERIODO - FUNDIDO ? (ph - (PERIODO - FUNDIDO)) / FUNDIDO : 0;
       f = f * f * (3 - 2 * f); r.a = lst[idx]; r.fa = 1 - f; if (f > 0 && N > 1) { r.b = lst[(idx + 1) % N]; r.fb = f; }
       return r;
@@ -432,6 +433,7 @@
       base(t); var s = activa(ms);
       if (s.b && s.fb > 0.001) { cx.globalAlpha = s.fb; cx.save(); try { DIB[s.b](t); } finally { cx.restore(); } }
       if (s.a) { cx.globalAlpha = s.fa; cx.save(); try { DIB[s.a](t); } finally { cx.restore(); } }
+      if (s.o && DIB[s.o]) { cx.globalAlpha = 1; cx.save(); try { DIB[s.o](t); } finally { cx.restore(); } }
       cx.globalAlpha = 1; acabado();
     } catch (e) { if (errores++ < 3 && window.console) console.warn("fondo:", e && e.message); }
   }
