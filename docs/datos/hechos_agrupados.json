@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:1nnu7ii",
+  "fecha_hora_local": "2026-12-11 08:22",
+  "ts_ms": 1796991762000,
+  "titulo": "La explosión de un vehículo en el centro de Kiev dejó cuatro muertos: investigan el caso como un “ataque terrorista” - eju.tv",
+  "tipo_amenaza": "tecnológica",
+  "nivel_num": 2,
+  "nivel_preliminar": "naranja",
+  "fallecidos_max": 4,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 1,
+  "fuentes": "eju.tv",
+  "lat": "",
+  "lon": "",
+  "lugar": "",
+  "departamento": "",
+  "municipio": "",
+  "enlaces": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQdm93UWVEam5rRHdFWnFoX2VwZV9kbHd0VmFxWVEwMV8zdV9mUnBxVG9FdzJUNWVxbGtmY2E4NW00c2NCX0pxQ3lySVB5eHRqSDctZFlPb0VzOHVJZU5zajRuNXAyVDlJeTZMTDNVUEhQN0NLSmlrLWJPeVRndWVsTG1WcVhrTFNXdmtRdV9zNFUyVU1NZ2RyYUUwdTZFUnlTM1UzU1R6cmhIN0J1djdxOUFrQXZDdTVncnNJWGFoSEFaZ0JvTE16ZEdqM0FHc2xZUUtz?oc=5"
+ },
+ {
   "hecho_id": "noticia:1twbyfh",
   "fecha_hora_local": "2026-12-10 19:29",
   "ts_ms": 1796945374000,
