@@ -1,8 +1,8 @@
 {
- "generado_local": "2026-12-11 13:32",
+ "generado_local": "2026-12-11 16:34",
  "zona_horaria": "America/La_Paz (UTC-4)",
- "registros_eventos": 1156,
- "registros_hechos": 608,
+ "registros_eventos": 1159,
+ "registros_hechos": 609,
  "alcance": "Solo hechos de Bolivia. Datos preliminares de fuentes abiertas, sin validación oficial.",
  "fuentes": [
   "USGS (sismos)",
@@ -17,5 +17,5 @@
   "Fallecidos y heridos son cifras de prensa, sin validar. En un hecho se toma el máximo reportado, no la suma.",
   "La ubicación puede ser aproximada (ver metodo_ubicacion)."
  ],
- "cita_sugerida": "Sala de Situación Bolivia – CCES. Base de eventos de amenazas (datos preliminares de fuentes abiertas). Consulta: 2026-12-11 13:32."
+ "cita_sugerida": "Sala de Situación Bolivia – CCES. Base de eventos de amenazas (datos preliminares de fuentes abiertas). Consulta: 2026-12-11 16:34."
 }

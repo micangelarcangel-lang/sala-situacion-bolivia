@@ -386,8 +386,14 @@
    "La Paz": 26
   },
   "2026-12-11": {
-   "Santa Cruz": 109,
-   "Beni": 12
+   "Santa Cruz": 164,
+   "Beni": 91,
+   "Chuquisaca": 2,
+   "Potosí": 4,
+   "Oruro": 1,
+   "Cochabamba": 1,
+   "La Paz": 28,
+   "Pando": 1
   }
  },
  "municipios": {
@@ -1109,26 +1115,26 @@
    "Santa Rosa (Santa Cruz)": 7
   },
   "2026-12-11": {
-   "San Miguel (Santa Cruz)": 22,
-   "San José (Santa Cruz)": 21,
-   "Charagua (Santa Cruz)": 18,
-   "San Ignacio (Santa Cruz)": 16,
-   "Loreto (Beni)": 11,
+   "San Miguel (Santa Cruz)": 28,
+   "Charagua (Santa Cruz)": 28,
+   "Reyes (Beni)": 26,
+   "San José (Santa Cruz)": 24,
+   "San Ignacio (Santa Cruz)": 23,
+   "Loreto (Beni)": 22,
+   "Ixiamas (La Paz)": 12,
+   "Pailón (Santa Cruz)": 10,
    "San Rafael (Santa Cruz)": 10,
-   "Pailón (Santa Cruz)": 8,
-   "Concepción (Santa Cruz)": 3,
-   "Fernández Alonso (Santa Cruz)": 2,
-   "San Juan (Santa Cruz)": 2,
-   "Yapacaní (Santa Cruz)": 2,
-   "Roboré (Santa Cruz)": 2,
-   "Santa Rosa (Santa Cruz)": 1,
-   "San Antonio de Lomerio (Santa Cruz)": 1,
-   "Exaltación (Beni)": 1
+   "Concepción (Santa Cruz)": 10,
+   "San Ramón (Beni)": 10,
+   "Palos Blancos (La Paz)": 8,
+   "Magdalena (Beni)": 8,
+   "Exaltación (Beni)": 7,
+   "San Joaquín (Beni)": 6
   }
  },
- "actualizado": "2026-12-11T17:37:25.728520Z",
+ "actualizado": "2026-12-11T20:39:13.567746Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 541,
+ "detecciones_fuera_de_limites": 569,
  "slack_dia": "2026-12-11"
 }
