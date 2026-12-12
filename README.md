@@ -7,7 +7,7 @@ Sitio: https://micangelarcangel-lang.github.io/sala-situacion-bolivia/
 
 ## Principios
 - **Nunca se inventa un dato.** Lo que falta se muestra como "sin dato" o "sin fuente conectada".
-- **Triangulación:** un hecho se considera confirmado según cuántas familias de fuentes *independientes* coinciden (institucional, instrumental, satélite, modelo, prensa). Una sola familia = "por confirmar".
+- **Triangulación:** la confianza de un evento depende de cuántas fuentes *independientes* coinciden: cada medio de prensa distinto y cada familia no periodística (oficial nacional, satélite, internacional, modelo) cuenta una. Alta = 3 o más, Media = 2, Baja = 1 (sin confirmar).
 - **Índice de riesgo relativo** (tipo INFORM) entre municipios; no es una probabilidad. Pesos y cortes por validar con el CCES.
 
 ## Estructura

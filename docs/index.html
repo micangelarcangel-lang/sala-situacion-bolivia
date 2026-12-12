@@ -2,13 +2,14 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sala de Situación Bolivia</title><!--marca:inicio--><link rel="icon" href="marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="marca/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="marca/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0a2a4d"><meta name="application-name" content="Sala de Situación Bolivia"><meta name="description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:type" content="website"><meta property="og:site_name" content="Sala de Situación Bolivia"><meta property="og:locale" content="es_BO"><meta property="og:title" content="Sala de Situación Bolivia"><meta property="og:description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:url" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/"><meta property="og:image" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/marca/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sala de Situación Bolivia: silueta de Bolivia con un pulso de alerta"><meta name="twitter:card" content="summary_large_image"><!--marca:fin-->
 <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="s2.css?v=863b0ac0">
-<script src="vendor/echarts.min.js"></script><script src="vendor/maplibre-gl.js"></script><script src="lib.js?v=41b4de07"></script><script src="s2.js?v=5f143d77"></script><link rel="stylesheet" href="vida.css?v=6b1fb2ef"><link rel="stylesheet" href="interfaz.css?v=6fe1394a"><link rel="stylesheet" href="portada.css?v=a464d9c5"><script src="fondo_datos.js?v=53092f4b" defer></script><script src="fondo.js?v=11897592" defer></script><script src="vida.js?v=f81d1eb8" defer></script><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script src="nav.js?v=471ddb98"></script><!--nav:fin--></head>
+<script src="vendor/echarts.min.js"></script><script src="vendor/maplibre-gl.js"></script><script src="lib.js?v=41b4de07"></script><script src="s2.js?v=5f143d77"></script><link rel="stylesheet" href="vida.css?v=6b1fb2ef"><link rel="stylesheet" href="interfaz.css?v=6fe1394a"><link rel="stylesheet" href="portada.css?v=a464d9c5"><link rel="stylesheet" href="ecosistema.css?v=6a93361e"><script src="fondo_datos.js?v=53092f4b" defer></script><script src="fondo.js?v=11897592" defer></script><script src="vida.js?v=f81d1eb8" defer></script><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script src="nav.js?v=471ddb98"></script><!--nav:fin--></head>
 <style>.hp{border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,var(--card),var(--soft));padding:14px 18px;margin:6px 0 16px}.hp-eye{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}.hp-b{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:6px}.hp-l{flex:1 1 560px;min-width:0}.hp-ln{display:flex;gap:10px;align-items:flex-start;margin:5px 0;font-size:14.5px;line-height:1.4}.hp-ln i{flex:0 0 10px;height:10px;border-radius:50%;margin-top:6px}.cmd{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin:6px 0 16px;align-items:stretch}.cmd .hp{margin:0}.terr{display:flex;flex-direction:column;gap:8px;margin:0}.terr h2{margin:0}.terr .cap{margin:0}.terr label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mut);font-weight:600}.terr select{width:100%}.terr-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}.pan-t{margin:2px 0 12px}.pan[hidden]{display:none}@media(max-width:1100px){.cmd{grid-template-columns:minmax(0,1fr)}}.cmd .hp{display:flex;flex-direction:column;gap:10px}.kp{gap:10px}.kp .kpi{padding:12px 14px}.kp .kpi .v{font-size:28px}.kp .kpi .d{font-size:12px}.hp-x{display:flex;flex-direction:column}.hp-x .hp-ln{margin:2px 0;font-size:13.5px}.hp-f{display:flex;gap:12px;align-items:center;margin-top:auto;flex-wrap:wrap}</style>
 <body class="portada"><div id="hdr"></div>
 <div class="wrap">
 
 <section id="t-res">
  <span id="heroT" hidden></span>
+ <div id="ecoHero" class="eco-hero" style="min-height:330px"></div>
  <div class="cmd">
   <div class="hp" id="parteH"></div>
   <div class="card terr" id="terr">
@@ -23,13 +24,15 @@
  <div class="tipos" id="tipos"></div>
  <div class="grid g21" style="margin-bottom:16px">
   <div class="card" id="cAlertas"><h2><span class="i">__I_ALERT__</span>Prioridades de hoy</h2><div class="cap">Avisos naranja/rojos vigentes, complejos de incendio mayores, ríos sobre umbral y sismos relevantes. <b>Toque uno</b> para ver su informe.</div><div id="prior"></div></div>
-  <div class="card"><h2><span class="i">__I_INFO__</span>¿Cuán confiable es lo que se ve?</h2><div class="cap">Triangulación: cuántas familias de fuentes independientes coinciden en cada evento (últimos 30 días).</div><div class="ch s" id="chConf"></div><div class="how"><b>Alta</b> = 3 o más familias (p. ej. oficial + satélite + prensa). <b>Media</b> = 2. <b>Baja</b> = 1 sola fuente.</div></div>
+  <div class="card"><h2><span class="i">__I_INFO__</span>¿Cuán confiable es lo que se ve?</h2><div class="cap">Triangulación: cuántas fuentes independientes coinciden en cada evento (últimos 30 días).</div><div class="ch s" id="chConf"></div><div class="how"><b>Alta</b> = 3 o más fuentes independientes (p. ej. oficial + satélite + prensa, o varios medios distintos). <b>Media</b> = 2. <b>Baja</b> = 1 sola fuente.</div></div>
  </div>
   <div class="seccion"><h2 class="sec-t">Lo que más se mueve <small>· los 3 tipos con más actividad inusual; rotan solos con los datos</small></h2></div>
  <div class="hotbar"><div class="chips" id="hotW"><button class="chip on" data-w="0">Automático</button><button class="chip" data-w="1">24 horas</button><button class="chip" data-w="7">7 días</button><button class="chip" data-w="30">30 días</button></div><span class="nota" id="hotN"></span></div>
  <div class="grid g3 hotgrid" id="hot" style="margin-bottom:16px"></div>
  <div class="seccion"><h2 class="sec-t">Triangulación por tipo de evento <small>· qué familias de fuentes independientes respaldan cada tipo (7 días) y dónde el sistema está ciego</small></h2></div>
  <div class="card" id="eviM" style="margin-bottom:16px"></div>
+ <div class="seccion" id="ecoSecT" style="scroll-margin-top:84px"><h2 class="sec-t">Cómo trabaja la sala <small>· de la captación al dato publicado, con su rastro · cifras reales del último ciclo, cada una con su ficha de metadatos (ⓘ)</small></h2></div>
+ <div id="ecoSec" style="margin-bottom:16px"></div>
 <div class="seccion"><h2 class="sec-t">Panorama general <small>· todos los tipos, últimos 30 días</small></h2></div>
  <div class="chips pan-t" id="panT"><button class="chip on" data-p="0">Evolución y calendario</button><button class="chip" data-p="1">Dónde y qué</button><button class="chip" data-p="2">Fuentes y medios</button></div>
  <div class="pan" data-p="0">
@@ -185,5 +188,5 @@
 </section>
 </div>
 <div class="foot" id="foot"></div>
-<script src="evidencia.js?v=92197ebc"></script><script src="mapaz.js?v=cb5f2061"></script><script src="hidromapa.js?v=20951382"></script><script src="portada.js?v=bcae58bf"></script><script src="app.js?v=d2333e03"></script>
+<script src="evidencia.js?v=92197ebc"></script><script src="mapaz.js?v=cb5f2061"></script><script src="hidromapa.js?v=20951382"></script><script src="portada.js?v=bcae58bf"></script><script src="ecosistema.js?v=2bc00f6f"></script><script src="app.js?v=0ea0eceb"></script>
 </body></html>

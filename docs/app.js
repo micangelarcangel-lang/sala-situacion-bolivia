@@ -83,6 +83,7 @@
     /* gráficos */
     var cnt = {"Alta": 0, "Media": 0, "Baja": 0}, ev30 = unico(ev.filter(function (e) { return e.origen !== "modelo" && e.ts > now - 30 * DIA; }));   /* misma base que las tarjetas: 30 días, focos una vez por municipio */
     ev30.forEach(function (e) { if (e.confianza) cnt[e.confianza.nivel]++; });
+    if (window.ECO) ECO.pintar({ev30: ev30, conf: cnt, ev: ev});   /* presentación y «Cómo trabaja la sala»: usan la misma base (30 días) que las tarjetas y este gráfico */
     X.chart("chConf", {tooltip: {trigger: "item"}, legend: {bottom: 0}, series: [{type: "pie", radius: ["48%", "72%"], center: ["50%", "44%"], itemStyle: {borderRadius: 6, borderColor: X.css("--card"), borderWidth: 2}, label: {formatter: "{b}\n{c}", color: X.css("--ink")}, data: [{name: "Alta", value: cnt.Alta, itemStyle: {color: "#0b7a53"}}, {name: "Media", value: cnt.Media, itemStyle: {color: "#d9a400"}}, {name: "Baja", value: cnt.Baja, itemStyle: {color: "#8896ab"}}]}]});
     var cats = S.CAT.slice(0, 7), dd = []; for (var i = 30; i >= 1; i--) dd.push(S.diaKey(now - i * DIA));   /* 30 días completos, hasta ayer: el día en curso está incompleto y haría caer las curvas */
     var m = {}, fo = {}; ev.forEach(function (e) { if (e.origen === "modelo") return; var k = S.diaKey(e.ts); if (e.origen === "foco") { fo[k] = (fo[k] || 0) + 1; return; } (m[e.categoria] = m[e.categoria] || {})[k] = (m[e.categoria][k] || 0) + 1; });

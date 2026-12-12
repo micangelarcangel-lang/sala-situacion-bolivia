@@ -396,6 +396,11 @@ def main():
         log("Notificación de hechos: " + notificar.avisar_nuevos(DOCS, avisar, _correo_hechos, base_url(), log=log))
     except Exception as ex:
         log("No se pudo generar la lista de hechos (se conserva la anterior): " + type(ex).__name__ + " " + str(ex)[:160])
+    try:  # el ecosistema se mide a sí mismo: fuentes, calidad del clasificador, hechos y crecimiento diario (docs/ecosistema.json)
+        import ecosistema
+        log("Ecosistema: " + ecosistema.actualizar(DOCS, ahora_ms))
+    except Exception as ex:
+        log("No se pudo actualizar el ecosistema (se conserva el anterior): " + type(ex).__name__ + " " + str(ex)[:100])
     try:
         import leer_textos
         log("Lectura de notas: " + leer_textos.actualizar(DOCS, log, geo=cargar_geo("geo.json")))

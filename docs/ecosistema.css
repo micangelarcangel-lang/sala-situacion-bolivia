@@ -1,0 +1,160 @@
+/* Ecosistema (portada): presentación del sistema, pulso, etapas de la gestión de la información, rastro de un dato y crecimiento.
+   Base: solo variables de tema (--card, --ink, --mut, --line…), así se ve bien en los cuatro estilos y en claro/oscuro.
+   Cristal (el de fábrica): vidrio translúcido sobre el fondo vivo. Letra mínima 11 px (prueba automática). */
+
+/* ───── presentación (franja superior) ───── */
+.eco-hero{margin:2px 0 18px}
+.eco-h{position:relative;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);border:1px solid var(--line);border-radius:22px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.eco-h-l{padding:22px 26px 20px;min-width:0}
+.eco-h-r{padding:20px 22px 18px;border-left:1px solid var(--line);background:color-mix(in srgb,var(--soft) 55%,transparent);min-width:0}
+.eco-eye{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.eco-live{display:inline-flex;align-items:center;gap:7px;padding:3px 11px 3px 9px;border-radius:99px;border:1px solid color-mix(in srgb,#2fd37f 45%,transparent);background:color-mix(in srgb,#2fd37f 14%,transparent);color:var(--ink);letter-spacing:.05em}
+.eco-live i{width:8px;height:8px;border-radius:50%;background:#2fd37f;box-shadow:0 0 0 0 rgba(47,211,127,.7);animation:eco-pulso 2.2s infinite}
+@keyframes eco-pulso{70%{box-shadow:0 0 0 8px rgba(47,211,127,0)}100%{box-shadow:0 0 0 0 rgba(47,211,127,0)}}
+.eco-t{margin:12px 0 9px;font-size:clamp(25px,2.6vw,36px);line-height:1.12;font-weight:800;letter-spacing:-.018em;text-wrap:balance;display:block}
+.eco-t em{display:inline-block;font-style:normal;background:linear-gradient(90deg,#63b8ff,#6fe3cf 52%,#b79cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-theme=light] .eco-t em{background:linear-gradient(90deg,#0b5cad,#0a8a8a 52%,#6a3fd0);-webkit-background-clip:text;background-clip:text}
+.eco-sub{margin:0 0 15px;max-width:66ch;font-size:14.5px;line-height:1.55;color:var(--mut)}
+.eco-prop{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eco-p{display:flex;gap:11px;align-items:flex-start;padding:10px 12px;border:1px solid color-mix(in srgb,var(--c) 34%,var(--line));border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,transparent),transparent 72%);transition:transform .2s,border-color .2s}
+.eco-p:hover{transform:translateY(-2px);border-color:var(--c)}
+.eco-pi{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--c) 92%,#fff),color-mix(in srgb,var(--c) 68%,#000));box-shadow:0 4px 12px color-mix(in srgb,var(--c) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.35)}
+.eco-pi svg{width:21px;height:21px}
+.eco-p b{display:block;font-size:14.5px;line-height:1.2}
+.eco-p div span{display:block;margin-top:2px;font-size:12.5px;line-height:1.4;color:var(--mut)}
+.eco-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.eco-x{margin-left:auto;border:0;background:transparent;color:var(--mut);font:inherit;font-size:12px;font-weight:600;letter-spacing:.03em;text-transform:none;cursor:pointer;padding:3px 4px;border-radius:6px}
+.eco-x:hover{color:var(--ink);text-decoration:underline}
+.eco-x:focus-visible,.eco-cta a:focus-visible,.eco-st a:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+
+/* pulso: cifras vivas, cada una con su ficha de metadatos */
+.eco-ph{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.eco-ph b{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut)}
+.eco-ph span{font-size:12px;color:var(--mut)}
+.eco-vit{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.eco-v{position:relative;padding:10px 30px 9px 13px;border-radius:12px;border:1px solid var(--line);border-left:3px solid var(--c);background:color-mix(in srgb,var(--card) 72%,transparent);min-width:0}
+.eco-n{font-size:29px;font-weight:800;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.eco-n small{font-size:14px;font-weight:600;color:var(--mut);margin-left:3px;letter-spacing:0}
+.eco-l{margin-top:3px;font-size:12.5px;font-weight:700;line-height:1.25}
+.eco-d{margin-top:1px;font-size:12px;line-height:1.35;color:var(--mut)}
+.eco-sd{font-style:italic;font-weight:600;color:var(--mut);font-size:15px;letter-spacing:0}
+
+.eco-gs{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:10px 14px;border-radius:12px;border:1px dashed color-mix(in srgb,var(--c) 50%,var(--line));background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--ink);text-decoration:none!important;transition:border-color .2s,transform .2s}
+.eco-gs:hover{border-color:var(--c);transform:translateY(-2px)}
+.eco-gs b{display:block;font-size:13.5px}
+.eco-gs span{display:block;margin-top:1px;font-size:12px;line-height:1.35;color:var(--mut)}
+.eco-gs .eco-sp{flex:none;width:112px;height:40px;margin:0}
+.eco-gs:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+
+/* botón ⓘ y ficha de metadatos */
+.eco-i{position:absolute;top:7px;right:7px;width:21px;height:21px;border-radius:50%;border:1px solid color-mix(in srgb,var(--mut) 50%,transparent);background:transparent;color:var(--mut);font:italic 700 12px/1 Georgia,"Times New Roman",serif;cursor:pointer;display:grid;place-items:center;padding:0}
+.eco-i::after{content:"";position:absolute;inset:-9px}
+.eco-i:hover,.eco-i[aria-expanded=true]{background:var(--brand2);border-color:var(--brand2);color:#fff}
+.eco-i:focus-visible{outline:2px solid var(--brand2);outline-offset:2px}
+/* !important: vida.css fuerza «body > :not(#fondo){position:relative}» (especificidad de id) y sacaría la ficha de su sitio */
+.eco-pop{position:absolute!important;z-index:90;width:min(350px,calc(100vw - 20px));padding:14px 16px 13px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.5);font-size:12.5px;line-height:1.45}
+.eco-pop h4{margin:0 0 6px;padding-right:22px;font-size:14px;line-height:1.25}
+.eco-pop dl{margin:0}
+.eco-pop dt{margin-top:8px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.eco-pop dd{margin:1px 0 0}
+.eco-pop .eco-cz{position:absolute;top:8px;right:8px;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--mut);font-size:17px;line-height:1;cursor:pointer}
+.eco-pop .eco-cz:hover{background:var(--soft);color:var(--ink)}
+
+/* franja mínima cuando se oculta la presentación */
+.eco-min{display:none;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--shadow);font-size:13px}
+.eco-min b{font-size:14px}
+.eco-min span{color:var(--mut)}
+.eco-hero.min .eco-h{display:none}.eco-hero.min .eco-min{display:flex}
+
+/* ───── etapas de la gestión de la información ───── */
+.eco-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-bottom:16px}
+.eco-st{position:relative;display:flex;flex-direction:column;padding:14px 15px 12px;border-radius:16px;border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:linear-gradient(170deg,color-mix(in srgb,var(--c) 15%,var(--card)),var(--card) 64%);box-shadow:var(--shadow);transition:transform .2s,border-color .2s;min-width:0}
+.eco-st:hover{transform:translateY(-3px);border-color:var(--c)}
+.eco-st:not(:last-child)::after{content:"";position:absolute;top:46px;right:-14px;width:9px;height:9px;border-top:3px solid var(--c);border-right:3px solid var(--c);transform:rotate(45deg);opacity:.9}
+.eco-sh{display:flex;align-items:center;gap:9px;margin-bottom:9px;padding-right:24px}
+.eco-no{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:800;background:var(--c);color:#06142a}
+.eco-si{flex:none;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 16%,transparent)}
+.eco-si svg{width:19px;height:19px}
+.eco-st h3{margin:0;font-size:16px;line-height:1.2;font-weight:800}
+.eco-st .eco-n{margin-top:6px;font-size:28px}
+.eco-st .eco-l{font-weight:600;color:var(--mut)}
+.eco-st p{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--mut)}
+.eco-st .eco-f{margin-top:auto;padding-top:9px;font-size:12px;line-height:1.4;color:var(--mut)}
+.eco-st .eco-f b{color:var(--ink)}
+.eco-st>.eco-i{top:12px;right:12px}
+.eco-seg{display:flex;height:9px;border-radius:99px;overflow:hidden;margin:9px 0 5px;background:var(--line)}
+.eco-seg i{display:block;height:100%}
+.eco-leg{display:flex;flex-wrap:wrap;gap:3px 11px;font-size:11.5px;color:var(--mut)}
+.eco-leg b{color:var(--ink);font-variant-numeric:tabular-nums}
+.eco-leg i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
+.eco-std{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+.eco-std span{padding:1px 8px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:color-mix(in srgb,var(--soft) 80%,transparent);color:var(--ink)}
+
+/* ───── cobertura, calidad y rastro ───── */
+.eco-card h2{margin-bottom:2px}
+.eco-card .cap{margin-bottom:6px}
+.eco-rows{display:grid;gap:8px;margin-top:10px}
+.eco-r{display:grid;grid-template-columns:116px minmax(0,1fr) 62px;align-items:center;gap:9px;font-size:12.5px;line-height:1.25}
+.eco-r .eco-tr{height:10px;border-radius:99px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}
+.eco-r .eco-tr i{display:block;height:100%;border-radius:99px;background:var(--c)}
+.eco-r em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.eco-nota{margin:10px 0 0;font-size:12px;line-height:1.45;color:var(--mut)}
+.eco-nota a{font-weight:600}
+.eco-sub2{margin:12px 0 -2px;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.eco-tz{list-style:none;margin:11px 0 0 6px;padding:0 0 0 14px;border-left:2px solid color-mix(in srgb,var(--brand2) 55%,var(--line))}
+.eco-tz li{position:relative;padding:0 0 9px 8px;font-size:12.5px;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.eco-tz li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--brand2);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand2) 26%,transparent)}
+.eco-tz b{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.eco-chip{display:inline-block;margin:2px 4px 0 0;padding:1px 9px;border-radius:99px;font-size:11.5px;font-weight:600;border:1px solid var(--line);background:color-mix(in srgb,var(--soft) 80%,transparent)}
+.eco-id{font:11.5px/1.35 ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
+.eco-tt{display:block;margin:10px 0 0;font-size:13.5px;font-weight:700;line-height:1.3;color:var(--ink)}
+
+/* ───── crecimiento ───── */
+.eco-gr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:10px}
+.eco-g{padding:11px 13px 9px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 62%,transparent);min-width:0}
+.eco-gl{font-size:12.5px;font-weight:700;line-height:1.25}
+.eco-g .eco-n{margin-top:4px;font-size:26px}
+.eco-gd{margin-top:1px;font-size:12px;color:var(--mut);line-height:1.35}
+.eco-sp{position:relative;margin-top:7px;height:54px;color:var(--c)}
+.eco-sp svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.eco-sp .a{fill:color-mix(in srgb,var(--c) 24%,transparent);stroke:none}
+.eco-sp .l{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.eco-sp i{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 28%,transparent)}
+.eco-sf{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:3px}
+
+/* ───── adaptación ───── */
+@media(max-width:1179px){.eco-flow{grid-template-columns:repeat(3,minmax(0,1fr))}.eco-st:not(:last-child)::after{display:none}.eco-gr{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:899px){.eco-h{grid-template-columns:1fr}.eco-h-r{border-left:0;border-top:1px solid var(--line)}.eco-h-l{padding:18px 18px 16px}.eco-h-r{padding:16px 18px}}
+@media(max-width:699px){.eco-flow{grid-template-columns:1fr}.eco-vit{grid-template-columns:1fr 1fr}.eco-n{font-size:25px}.eco-t{font-size:25px}.eco-r{grid-template-columns:104px minmax(0,1fr) 58px}
+  /* celular: los cuatro propósitos van en una fila que se desliza (ahorra ~600 px de pantalla antes del parte de situación) */
+  .eco-prop{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+  .eco-prop::-webkit-scrollbar{display:none}
+  .eco-p{flex:0 0 80%;scroll-snap-align:start}}
+@media(max-width:479px){.eco-vit{gap:8px}.eco-v{padding:9px 24px 8px 11px}.eco-n{font-size:23px}.eco-d{font-size:11.5px}.eco-gr{grid-template-columns:1fr}}
+@media(max-width:339px){.eco-vit{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.eco-live i{animation:none}.eco-p,.eco-st{transition:none}.eco-p:hover,.eco-st:hover{transform:none}}
+:root[data-mov=off] .eco-live i{animation:none}
+
+/* ───── estilo cristal: vidrio sobre el fondo vivo ───── */
+:root[data-estilo=cristal] body.portada .eco-h{background:linear-gradient(135deg,rgba(13,34,74,.50),rgba(7,18,44,.38));border-color:rgba(122,178,255,.34);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 18px 50px rgba(2,8,24,.45),inset 0 1px 0 rgba(255,255,255,.14)}
+:root[data-estilo=cristal] body.portada .eco-h-r{background:rgba(6,16,38,.30);border-left-color:rgba(122,178,255,.22)}
+:root[data-estilo=cristal] body.portada .eco-v,
+:root[data-estilo=cristal] body.portada .eco-g{background:rgba(255,255,255,.06);border-color:rgba(160,200,255,.20);border-left-color:var(--c)}
+:root[data-estilo=cristal] body.portada .eco-g{border-left-color:rgba(160,200,255,.20)}
+:root[data-estilo=cristal] body.portada .eco-st{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 22%,rgba(9,22,50,.62)),rgba(8,19,44,.58) 66%);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 12px 34px rgba(2,8,24,.36),inset 0 1px 0 rgba(255,255,255,.12)}
+:root[data-estilo=cristal] body.portada .eco-min{background:color-mix(in srgb,var(--card) 70%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-estilo=cristal][data-theme=light] body.portada .eco-h{background:linear-gradient(135deg,rgba(255,255,255,.84),rgba(238,246,255,.70));border-color:rgba(60,110,190,.30);box-shadow:0 16px 44px rgba(40,70,130,.18),inset 0 1px 0 #fff}
+:root[data-estilo=cristal][data-theme=light] body.portada .eco-h-r{background:rgba(232,242,255,.55);border-left-color:rgba(60,110,190,.20)}
+:root[data-estilo=cristal][data-theme=light] body.portada .eco-v,
+:root[data-estilo=cristal][data-theme=light] body.portada .eco-g{background:rgba(255,255,255,.72);border-color:rgba(60,110,190,.22);border-left-color:var(--c)}
+:root[data-estilo=cristal][data-theme=light] body.portada .eco-g{border-left-color:rgba(60,110,190,.22)}
+:root[data-estilo=cristal][data-theme=light] body.portada .eco-st{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 16%,rgba(255,255,255,.88)),rgba(255,255,255,.80) 66%);box-shadow:0 10px 30px rgba(40,70,130,.14),inset 0 1px 0 #fff}
+:root[data-estilo=cristal][data-theme=light] body.portada .eco-p{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 12%,rgba(255,255,255,.7)),rgba(255,255,255,.5) 72%)}
+
+/* equipo lento (portada.js activa html.lite): sin desenfoque, fondos más opacos */
+html.lite .eco-h,html.lite .eco-st,html.lite .eco-min{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite:root[data-estilo=cristal] body.portada .eco-h{background:rgba(10,24,54,.9)}
+html.lite:root[data-estilo=cristal] body.portada .eco-st{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 18%,rgb(11,24,52)),rgb(10,22,48) 66%)}
+html.lite:root[data-estilo=cristal][data-theme=light] body.portada .eco-h{background:rgba(255,255,255,.95)}
+html.lite:root[data-estilo=cristal][data-theme=light] body.portada .eco-st{background:linear-gradient(170deg,color-mix(in srgb,var(--c) 14%,#fff),#fff 66%)}
+@media print{.eco-cta,.eco-x,.eco-i,.eco-min{display:none!important}.eco-h,.eco-st{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}}
