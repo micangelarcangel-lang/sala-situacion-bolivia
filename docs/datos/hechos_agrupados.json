@@ -80,6 +80,26 @@
   "enlaces": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQWxMZFZENmRIT05lTFlEelF3XzBTUFJUeGxPUkM2MGtVUjZkeExBZmhWYjc4NFc0Znh0M2tIWHFBWGMteUJkZHBKMzdnU1FvSExaR0l6N0VhNnBIN1RUQVFSbVRSZGJLSkJsX3hvWjdyNDZfTjl2Tlg0cHpaeFl6WjVxTHNoTWtPdjZXelp0VVdpdkxBSFdGMmlxUDJVMnZoWVpKSXhoR29ka2JNQ3AwbGd4RGd0cGVuckZpZw?oc=5"
  },
  {
+  "hecho_id": "noticia:1hbylwg",
+  "fecha_hora_local": "2026-12-11 21:06",
+  "ts_ms": 1797037587000,
+  "titulo": "Tres puntos de bloqueo continúan activos en carreteras de Santa Cruz - Red Uno",
+  "tipo_amenaza": "antropogénica",
+  "nivel_num": 0,
+  "nivel_preliminar": "verde",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 7,
+  "fuentes": "El Deber; Red Uno",
+  "lat": -17.781,
+  "lon": -63.139,
+  "lugar": "Santa Cruz, Santa Cruz",
+  "departamento": "Santa Cruz",
+  "municipio": "Santa Cruz de la Sierra",
+  "enlaces": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNaC1PcHNSSDBwdng0bVp2X0tFTGhva0xfRGk4NGdzWkJ3THNXd3hKVlFOTW9FV0JKUnNrbTBYZ3Iza0YtX1N5dmNtd3l6Q2Vnd3ZNellsT3Q4SWphZHNmb0RXenYtY1kzdV9DTEdvaHluZktCRnJhVmRSM2dyV1R3LVVndWJNYVhDWXhXRFh5eUZSTmNzVUFzWGJoMDZaeTY3R3VIRWhBZ1YtT0VsYW9HTElVdEdzdnJQelE?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxNdWE4c18xalJBNkl1M2Z3SGVieGhEMS00SUltREh0dU1CNXhSd3M5MzFpWU9qS2hkQWdiTGRyZ2RTZktOMUFFaDY1QzJlTnktUXBOM0k4a0NyRjRTM2F3RmdOclVCVnUwOTdwOGM3b0VxRE5GLWYwalJvaklkd1FPdGVCVERsNGlRbElOYzZOVVg2dkFDQzljZ2JoNHVOWXhlVVE5dEVBQTVtRmpTdDF6cEh2cw?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxOWS0yOUtGWEVRQWRJSXBqeTcyaHFPeXlyS0dEeDlpZEpGd242eTdxWkdzZWhtRFg1SE9rUzRFQzJmX09IT05EZ25NUnVwX2dBT0pIcUp0TUxJVUw3Z2VnQmsxZkJWMHFNVnZRb19GX2VYVmlFVlpOdGZ3MERpQTB1b3hCZlN1NDh6bF9XX0tzTkVfbk54SUphY3BVMTB4S0ZERDA0U1hReXFfM3JRbU1JWVFNaw?oc=5"
+ },
+ {
   "hecho_id": "clima:Sucre:2026-12-12:viento:1",
   "fecha_hora_local": "2026-12-11 21:05",
   "ts_ms": 1797037535856,
@@ -150,14 +170,14 @@
   "fallecidos_max": 0,
   "heridos_max": 0,
   "cifras_discrepantes": "no",
-  "n_notas": 6,
+  "n_notas": 4,
   "fuentes": "La Patria Bolivia; Red Uno",
   "lat": -17.781,
   "lon": -63.139,
   "lugar": "Santa Cruz, Santa Cruz",
   "departamento": "Santa Cruz",
   "municipio": "Santa Cruz de la Sierra",
-  "enlaces": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNeGV2cENpUHlUc05IUzJNQXJTX18tTGl6anNiYXBrMWxRNDhrc3dIYUg2SW5VSzA2YmgyY3ltY2FWNExoOFVKTGUzaUViaDJxZlJ2al9xN0hiZk9rQm5PQW5saF9CT19IR3g0ZHRvQ1kxbWdVSFpPdXpTREJFbjNyMy1jWkE0cTdrMk90aWJjaXlwcmFpcjNzLVJ6SkxaZHpWUVdOaWJ0bkduaGNEci1uQ1dnMDBzclFuR0xCVjhpdFEyVFVoVWdxYXUzaWZhZnRER3c?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxNdWE4c18xalJBNkl1M2Z3SGVieGhEMS00SUltREh0dU1CNXhSd3M5MzFpWU9qS2hkQWdiTGRyZ2RTZktOMUFFaDY1QzJlTnktUXBOM0k4a0NyRjRTM2F3RmdOclVCVnUwOTdwOGM3b0VxRE5GLWYwalJvaklkd1FPdGVCVERsNGlRbElOYzZOVVg2dkFDQzljZ2JoNHVOWXhlVVE5dEVBQTVtRmpTdDF6cEh2cw?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxOWS0yOUtGWEVRQWRJSXBqeTcyaHFPeXlyS0dEeDlpZEpGd242eTdxWkdzZWhtRFg1SE9rUzRFQzJmX09IT05EZ25NUnVwX2dBT0pIcUp0TUxJVUw3Z2VnQmsxZkJWMHFNVnZRb19GX2VYVmlFVlpOdGZ3MERpQTB1b3hCZlN1NDh6bF9XX0tzTkVfbk54SUphY3BVMTB4S0ZERDA0U1hReXFfM3JRbU1JWVFNaw?oc=5"
+  "enlaces": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNeGV2cENpUHlUc05IUzJNQXJTX18tTGl6anNiYXBrMWxRNDhrc3dIYUg2SW5VSzA2YmgyY3ltY2FWNExoOFVKTGUzaUViaDJxZlJ2al9xN0hiZk9rQm5PQW5saF9CT19IR3g0ZHRvQ1kxbWdVSFpPdXpTREJFbjNyMy1jWkE0cTdrMk90aWJjaXlwcmFpcjNzLVJ6SkxaZHpWUVdOaWJ0bkduaGNEci1uQ1dnMDBzclFuR0xCVjhpdFEyVFVoVWdxYXUzaWZhZnRER3c?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxPdnRpYXlHTEJRdDdXWldFYmRpZDVyMzNMU3NBQlZ6OHpmYi1KOXJjQ3EwWTZNNGI1QjF6Y1I2aTRjZWRXbExCa0lkcThva0FEU1hRMzd2YU9aYjB5RDZHa3VXMXVzdnowY2VRck9qMFdWYnhyWE9iZHdvUVFUaDBqTEZEOEdtelRON1RZaDBmYjZqLWdWcU45bGlzc0FuVGhWdWN0Rkg2SkFqek9wUDBDOEwyZw?oc=5 | https://news.google.com/rss/articles/CBMirgFBVV95cUxOT2U5S3NqNnNqQTctSnpXSHQxa1M5UFV4b0d5ZVJ0LUxLeFVoYnVIYmVLdGd5dFJzclhOUXA3MHNOZUxTQkMyY1h1NG52bnh3N282M3VtbHhpQjZGWHRGSlBUdFZqYXZPcWZ6MWpNQXhObjlBUkk5WmUwbmNyS05fVnJDaEVKQU5vQ2laU1QxbnByTkl0OEVIMmY1cDRab3loQ25KaldPZFFkRV9tdnc?oc=5"
  },
  {
   "hecho_id": "clima:Santa Cruz:2026-12-11:viento:1",
@@ -650,14 +670,14 @@
   "fallecidos_max": 0,
   "heridos_max": 0,
   "cifras_discrepantes": "no",
-  "n_notas": 3,
+  "n_notas": 2,
   "fuentes": "Red Uno",
   "lat": -17.781,
   "lon": -63.139,
   "lugar": "Santa Cruz, Santa Cruz",
   "departamento": "Santa Cruz",
   "municipio": "Santa Cruz de la Sierra",
-  "enlaces": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTS1CZ21UZnJnaEVlWks3OWhEeGNrbEN1OEJCODFOMVJIUzNZaDhBWlVJb29JclA2aGY2TUJZQWYwb2hmUDJZZzZlZ2VkSHdFN2J4X0xNLVBaLV9MbHMwb052WXdvYUdpeEtlWkZxWjFJcUc2ZW1DVlJNSG8wVHZYaTEtbTQ5TVhEYl90eFhiclJhcmNzNm1HTmI1UzZTYTVoNHA4Njd3SThTcTNsbExXMjhvY2ZieTVESjFQdGc1eEI2ZlNMZnc?oc=5 | https://news.google.com/rss/articles/CBMixgFBVV95cUxPMVNHOHkzMG5rQVR5NGd4ai1IeGFSR3ZCRWJuMDgzMGdDVXZ4dktna2ZZVDlKaFhNVzE2Z2VnQXZqckNIYmpiLWRuU3ozVVZQYnNMVkpuLTBaVmwtS2w1djN6V3JUWUxZX25wd0VxWExBUmNaRUFsdTVnUmpycnZKTXFpa1JjOXNXZzY3T3FLN19kblBXdElBQmJ1czhSYlI3V3VoRF9wMHNKdHh4VnhSdnl2ZnhJTnMyQzVVMnpESGFrbDlEdEE?oc=5 | https://news.google.com/rss/articles/CBMi2AFBVV95cUxPVHZiaTRkQkVvS1JmT0tPcFl4WmVJX0cxOU9mWjlRYUZpTE4taUJzRi1rQzlwMHNsY2hEZ09jM3JvNGp5RXNxelNzRjJremVhdHkxX1FqMlNXSHV1ZkpIZUIxdDRrMVJyOE85UTF0Sl9XckpoRTNaR3g1SlYxc2hrVjc4MVRoTE1fXzM2VDZ2QU5ZYWthNjNrTkZOVVZlSGJUNlJQZHMxZzFZS0RkM1AtZjAxZzNuR0RlZ2R5NkJmcVBqNUhmN1FubjNaaUw2enFsbjB0TlhUODQ?oc=5"
+  "enlaces": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTS1CZ21UZnJnaEVlWks3OWhEeGNrbEN1OEJCODFOMVJIUzNZaDhBWlVJb29JclA2aGY2TUJZQWYwb2hmUDJZZzZlZ2VkSHdFN2J4X0xNLVBaLV9MbHMwb052WXdvYUdpeEtlWkZxWjFJcUc2ZW1DVlJNSG8wVHZYaTEtbTQ5TVhEYl90eFhiclJhcmNzNm1HTmI1UzZTYTVoNHA4Njd3SThTcTNsbExXMjhvY2ZieTVESjFQdGc1eEI2ZlNMZnc?oc=5 | https://news.google.com/rss/articles/CBMixgFBVV95cUxPMVNHOHkzMG5rQVR5NGd4ai1IeGFSR3ZCRWJuMDgzMGdDVXZ4dktna2ZZVDlKaFhNVzE2Z2VnQXZqckNIYmpiLWRuU3ozVVZQYnNMVkpuLTBaVmwtS2w1djN6V3JUWUxZX25wd0VxWExBUmNaRUFsdTVnUmpycnZKTXFpa1JjOXNXZzY3T3FLN19kblBXdElBQmJ1czhSYlI3V3VoRF9wMHNKdHh4VnhSdnl2ZnhJTnMyQzVVMnpESGFrbDlEdEE?oc=5"
  },
  {
   "hecho_id": "noticia:3dv7b0",
@@ -1840,26 +1860,6 @@
   "enlaces": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRG5DcGlna2tMRGlxTjdZbkl2WUZHUTE4bnVIM3kyVmZ0aEs0Y21Ndk9uZjlOMFYxRkQ2VWhOT2FKQVEwUTZWdkg4LWk3RWcyTUM2eHpNZU1zZHVJbER6cDhRcVRoaDdGT2tUeGoxZC1sNWM2aDhERkNOa2poS0hnUG14WnRVbTIzS1JhaHplUlBKTERzX1YzUUNVbHRrU1VtdFNqSnZNZlpkSm9nSFhoSkdB?oc=5 | https://news.google.com/rss/articles/CBMiygFBVV95cUxOMmRjSnYzWDdndm12ZmxaR3l1d0RRRE1rZDN0N2FoZGNTUjVJNThkYVlkZVpqRlFzWDdtLVVyVUlsUHRiaWtic2EwMVJGSkFURGNJY3JDcE9rVzNkODVWOVJhdkVPejlqUHMtaUhVdUVTM2JsaWhWOVB0ajFMUXZtVEV0Z2xHUWR4N1VGSGlNSWIzemRMUmtRY3Q3cXkxLUVKM0oxLTg0d0VOSVhmTTZQallsNXJ5R1Y1R25EUEhhWW1wTWlCRktEcUJ3?oc=5 | https://news.google.com/rss/articles/CBMivAFBVV95cUxQaXppY1R4VHJJZ3M5R245dFlrT2R4Zkd5WTFvSUlfVjRMc1pDS2pHdXVOUlRXdWl4V0xfWFVoWDhFck5ET1E1YXdQTDBoeVhvY2EzQUVVTGJacmFmQ3JXOUU1c0M5LVo2bzdqLU1hMGRkQWVBRzBWZTJtaWR6THNSa3hhdFU5NXlXdWUxUlFJaWN2UDRmN2R0dGJoX3NCNjdpUWNOTUNVR1BrT3BubHhDU1VSczVxdHBxQnJKVA?oc=5"
  },
  {
-  "hecho_id": "noticia:146aql1",
-  "fecha_hora_local": "2026-12-03 14:35",
-  "ts_ms": 1796322959000,
-  "titulo": "Aumentan a 6 los bloqueos en Bolivia; Santa Cruz concentra 4 puntos de protesta - El Deber",
-  "tipo_amenaza": "antropogénica",
-  "nivel_num": 0,
-  "nivel_preliminar": "verde",
-  "fallecidos_max": 0,
-  "heridos_max": 0,
-  "cifras_discrepantes": "no",
-  "n_notas": 1,
-  "fuentes": "El Deber",
-  "lat": -17.781,
-  "lon": -63.139,
-  "lugar": "Santa Cruz, Santa Cruz",
-  "departamento": "Santa Cruz",
-  "municipio": "Santa Cruz de la Sierra",
-  "enlaces": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVEl6LUNRRF9SZWxEQTM5YTdYRU9jVGVOd1V2R1pyZ1N1V2trZlhibVB1cFZISUxyMXRvZW13UFZYOTdnYWh4SjNyVDlYSnVwNXBGZzFuXzZrZk9kZm9XODRlRjlRUHFNc1piazNxa2JZRENrTllRNlUtdHhzX0F2QkE3dDhfNC1HLVJIT2ZieWlMd05VZUZURlM0ZFVVSENiY3NpbndNcmQ?oc=5"
- },
- {
   "hecho_id": "noticia:156fmax",
   "fecha_hora_local": "2026-12-03 14:06",
   "ts_ms": 1796321196000,
@@ -1938,26 +1938,6 @@
   "departamento": "Chuquisaca",
   "municipio": "Sucre",
   "enlaces": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNUDFmaHdMRERyY0hhUG56bWpwWnh5OVRrVmkxSVpDLThfZVRFcXVMSFFjSzdreDlxbUFqeFVtSUI2Y0pqczkzSi1CdzROcjVfY1lOSTh3RFFud0Y3OFJlemcwMlhYcGVOaENBS1htWVRjYWRkNDg3Ni1DT1VUcDJhQ2ZkRkh3MHBkY0QzbkgxcFBrWUVGSkpJVUlEcGlXY1Y3Sm1BVjlGbEg5M0ExczNSazE0enl4dks4TVl0SQ?oc=5"
- },
- {
-  "hecho_id": "noticia:1k65zzb",
-  "fecha_hora_local": "2026-12-03 12:04",
-  "ts_ms": 1796313885000,
-  "titulo": "Reportan nuevo punto de bloqueo en Tres Cruces y ya suman cuatro en Santa Cruz - Red Uno",
-  "tipo_amenaza": "antropogénica",
-  "nivel_num": 0,
-  "nivel_preliminar": "verde",
-  "fallecidos_max": 0,
-  "heridos_max": 0,
-  "cifras_discrepantes": "no",
-  "n_notas": 1,
-  "fuentes": "Red Uno",
-  "lat": -17.781,
-  "lon": -63.139,
-  "lugar": "Santa Cruz, Santa Cruz",
-  "departamento": "Santa Cruz",
-  "municipio": "Santa Cruz de la Sierra",
-  "enlaces": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQdlJ3UlJJOGpldnpldmhwaTl6Z202QnpwdlhkWGNPYXdrTENNQmVMWHdmRnF5S2c2bDB3blN0SFhpZ1p1OFYtMnV6RGc0cktzOE5TMTZIM01VYURVX2FEQTBpb0ZPQTR5dm41cjBmSjNNalBUTU1iZ18xVjBodUxLRFFWbDJwWHQxMlhNM3NXRnFOSzJUTmFiS3dVQl95STVRSThiOVNQTUNNOFhYaTh6T1VrUWdvZDJoWjlIU3p2Zmlyal9RSUE?oc=5"
  },
  {
   "hecho_id": "noticia:j9yt1s",
@@ -8550,7 +8530,7 @@
   "fallecidos_max": 1,
   "heridos_max": 0,
   "cifras_discrepantes": "no",
-  "n_notas": 8,
+  "n_notas": 7,
   "fuentes": "ABI - Agencia Boliviana de Información; EL DÍA - Noticias de Bolivia para el mundo; Opinión Bolivia; Red Uno",
   "lat": -17.39,
   "lon": -66.16,
