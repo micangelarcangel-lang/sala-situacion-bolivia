@@ -1132,9 +1132,9 @@
    "San Joaquín (Beni)": 6
   }
  },
- "actualizado": "2026-12-11T23:46:23.886587Z",
+ "actualizado": "2026-12-12T02:52:20.245637Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 569,
- "slack_dia": "2026-12-11"
+ "detecciones_fuera_de_limites": 455,
+ "slack_dia": "2026-12-12"
 }
