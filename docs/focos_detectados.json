@@ -1,12 +1,5 @@
 {
  "dias": {
-  "2026-10-26": {
-   "Beni": 234,
-   "Pando": 58,
-   "Santa Cruz": 12,
-   "La Paz": 130,
-   "Potosí": 1
-  },
   "2026-10-27": {
    "Santa Cruz": 24,
    "Beni": 30,
@@ -394,26 +387,15 @@
    "Cochabamba": 1,
    "La Paz": 31,
    "Pando": 1
+  },
+  "2026-12-12": {
+   "Santa Cruz": 181,
+   "Cochabamba": 6,
+   "Beni": 33,
+   "La Paz": 2
   }
  },
  "municipios": {
-  "2026-10-26": {
-   "Ixiamas (La Paz)": 130,
-   "Santa Rosa (Beni)": 66,
-   "Exaltación (Beni)": 50,
-   "Riberalta (Beni)": 34,
-   "Bella Flor (Pando)": 32,
-   "Reyes (Beni)": 24,
-   "San Ramón (Beni)": 19,
-   "Santa Ana (Beni)": 16,
-   "Magdalena (Beni)": 15,
-   "Bolpebra (Pando)": 15,
-   "Guayaramerín (Beni)": 6,
-   "Filadelfia (Pando)": 6,
-   "Santa Rosa (Pando)": 4,
-   "Concepción (Santa Cruz)": 4,
-   "Ascención de Guarayos (Santa Cruz)": 3
-  },
   "2026-10-27": {
    "Concepción (Santa Cruz)": 10,
    "San Ignacio (Santa Cruz)": 8,
@@ -1130,11 +1112,28 @@
    "Magdalena (Beni)": 8,
    "Exaltación (Beni)": 7,
    "San Joaquín (Beni)": 6
+  },
+  "2026-12-12": {
+   "San Miguel (Santa Cruz)": 110,
+   "San José (Santa Cruz)": 37,
+   "Concepción (Santa Cruz)": 9,
+   "San Ignacio (Santa Cruz)": 9,
+   "Reyes (Beni)": 8,
+   "Pailón (Santa Cruz)": 7,
+   "Villa Tunari (Cochabamba)": 6,
+   "Loreto (Beni)": 6,
+   "Huacaraje (Beni)": 4,
+   "Baures (Beni)": 4,
+   "Magdalena (Beni)": 4,
+   "Charagua (Santa Cruz)": 3,
+   "Yapacaní (Santa Cruz)": 3,
+   "Santa Rosa (Beni)": 3,
+   "Santa Rosa (Santa Cruz)": 2
   }
  },
- "actualizado": "2026-12-12T05:58:21.147133Z",
+ "actualizado": "2026-12-12T09:06:37.547268Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 455,
+ "detecciones_fuera_de_limites": 467,
  "slack_dia": "2026-12-12"
 }
