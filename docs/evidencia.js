@@ -1,19 +1,21 @@
-/* Evidencia: triangulación por familias de fuentes INDEPENDIENTES (institucional, instrumental, satélite, modelo, prensa), por tipo de evento.
+/* Evidencia: triangulación por familias de fuentes INDEPENDIENTES (oficial nacional, satélite, internacional, modelo, prensa: las mismas de SALA.TRI), por tipo de evento.
    Solo usa los archivos reales del sistema. Sin dato → "sin señal"; familia que no existe para el tipo → "sin fuente conectada" (punto ciego). */
 var EVI = (function () {
   var S = SALA, X = S2, DIA = 864e5;
+  /* las cinco familias son las de SALA.TRI (lib.js, espejo de triangulacion.py): una sola taxonomía en todo el sistema */
   var FAM = [
-    {k: "ofi", n: "Institucional", c: "#4c8dff", d: "Avisos y boletines oficiales"},
-    {k: "ins", n: "Instrumental", c: "#a67cff", d: "Sensores (sismógrafos)"},
+    {k: "ofi", n: "Oficial nacional", c: "#4c8dff", d: "SENAMHI, Observatorio San Calixto, Ministerio de Salud"},
     {k: "sat", n: "Satélite", c: "#ff8a3d", d: "NASA FIRMS"},
-    {k: "mod", n: "Modelo", c: "#19b8a6", d: "Pronósticos y índices"},
+    {k: "int", n: "Internacional", c: "#a67cff", d: "USGS, GDACS, NASA EONET"},
+    {k: "mod", n: "Modelo", c: "#19b8a6", d: "Pronósticos e índices"},
     {k: "pre", n: "Prensa", c: "#8d98ab", d: "Notas de medios"}
   ];
   var FC = {}; FAM.forEach(function (f) { FC[f.k] = f; });
-  var MAPF = {senamhi: "ofi", epidemiologia: "ofi", gdacs: "ofi", sismo: "ins", usgs: "ins", foco: "sat", eonet: "sat", modelo: "mod", caudal: "mod", sequia: "mod", prensa: "pre"};
+  var CLAVE = {"Oficial nacional": "ofi", "Satélite": "sat", "Internacional": "int", "Modelo": "mod", "Prensa": "pre"}, MAPF = {};
+  Object.keys(S.TRI.familiaDe).forEach(function (o) { MAPF[o] = CLAVE[S.TRI.familiaDe[o]]; });
   var TIPOS = [["geológica", "Geológica"], ["meteorológica", "Meteorológica"], ["hidrológica", "Hidrológica"], ["climatológica", "Climatológica"], ["biológica", "Biológica"], ["tecnológica", "Tecnológica"], ["antropogénica", "Antropogénica"], ["otra", "Sin clasificar"]];
   /* cada tipo de evento ordena las familias según lo que más pesa en él */
-  var ORDEN = {"geológica": ["ins", "pre", "ofi", "sat", "mod"], "meteorológica": ["ofi", "mod", "pre", "sat", "ins"], "hidrológica": ["mod", "ofi", "pre", "sat", "ins"], "climatológica": ["sat", "mod", "pre", "ofi", "ins"], "biológica": ["ofi", "pre", "mod", "sat", "ins"], "tecnológica": ["pre", "ofi", "mod", "sat", "ins"], "antropogénica": ["pre", "ofi", "mod", "sat", "ins"]};
+  var ORDEN = {"geológica": ["ofi", "int", "pre", "sat", "mod"], "meteorológica": ["ofi", "mod", "int", "pre", "sat"], "hidrológica": ["mod", "ofi", "int", "pre", "sat"], "climatológica": ["sat", "mod", "int", "pre", "ofi"], "biológica": ["ofi", "int", "pre", "mod", "sat"], "tecnológica": ["pre", "ofi", "int", "mod", "sat"], "antropogénica": ["pre", "ofi", "int", "mod", "sat"]};
   var CV = ["#8d98ab", "#f5b700", "#f26a1b", "#d7263d", "#a3004d"];
   function esc(s) { return S.esc(s == null ? "" : String(s)); }
   function fmt(n) { return n == null ? "—" : Number(n).toLocaleString("es-BO"); }
@@ -27,7 +29,7 @@ var EVI = (function () {
     var h = {}; TIPOS.forEach(function (t) { h[t[0]] = {}; });
     (D.ev || []).forEach(function (e) { var f = MAPF[e.origen], c = h[e.categoria] ? e.categoria : "otra"; if (f) h[c][f] = 1; });
     if (((D.senamhi_alertas || {}).alertas || []).length) { h["meteorológica"].ofi = 1; h["hidrológica"].ofi = 1; }
-    if (((D.sismos_oficiales || {}).sismos || []).length) h["geológica"].ins = 1;
+    if (((D.sismos_oficiales || {}).sismos || []).length) h["geológica"].ofi = 1;
     if (((D.focos_puntos || {}).puntos || []).length) h["climatológica"].sat = 1;
     if (((D.caudales || {}).puntos || []).length) h["hidrológica"].mod = 1;
     if (D.sequia && D.sequia.departamentos) h["climatológica"].mod = 1;
@@ -50,7 +52,7 @@ var EVI = (function () {
         r.items.push({t: (a.nivel || "").toLowerCase() + " · " + (a.fenomeno || a.titulo), s: "hasta " + fechaC(a.fin) + " · " + ((a.municipios || []).length ? (a.n_municipios || a.municipios.length) + " municipios" : dd.length ? dd.join(", ") : "sin zonas ubicadas"), u: a.url || a.pdf});
       });
       vig.forEach(function (a) { dep((a.departamentos && a.departamentos.length) ? a.departamentos : depsDe(a.municipios)); });
-    } else if (fam === "ins" && tipo === "geológica") {
+    } else if (fam === "ofi" && tipo === "geológica") {
       var q = ((D.sismos_oficiales || {}).sismos || []).map(function (s) { s._t = new Date(String(s.fecha_local).replace(" ", "T") + "-04:00").getTime(); return s; }).filter(function (s) { return s._t >= Date.now() - 7 * DIA; });
       var q4 = q.filter(function (s) { return s.mag >= 4; }).sort(function (a, b) { return b.mag - a.mag; });
       r.n = q4.length; r.unit = "sismos M ≥ 4,0"; r.nota = q.length + " sismos en total (San Calixto, 7 d)";
@@ -70,7 +72,7 @@ var EVI = (function () {
       if (!sq.length) r.nota = "Índice calculado para " + Object.keys(Q).length + " departamentos";
     } else {
       var dias = fam === "pre" ? 7 : fam === "mod" ? 3 : 30, L = ev(D, tipo, fam, dias).sort(function (a, b) { return b.ts - a.ts; });
-      r.n = L.length; r.unit = fam === "pre" ? "notas de prensa (7 d)" : fam === "mod" ? "pronósticos de modelo" : "publicaciones oficiales (30 d)";
+      r.n = L.length; r.unit = fam === "pre" ? "notas de prensa (7 d)" : fam === "mod" ? "pronósticos de modelo" : fam === "int" ? "reportes internacionales (30 d)" : "publicaciones oficiales (30 d)";
       if (fam === "pre") { var loc = L.filter(function (e) { return e.lat != null || (e.departamentos || []).length; }).length; r.nota = loc + " con ubicación"; }
       L.forEach(function (e) { dep(e.departamentos); });
       L.slice(0, 3).forEach(function (e) { r.items.push({t: cut(e.titulo, 90), s: (e.fuente || "") + " · " + X.ago(e.ts), u: "evento.html?id=" + encodeURIComponent(e.id)}); });
@@ -112,7 +114,7 @@ var EVI = (function () {
     else if (sig.length === 1) { bd = "Una sola fuente"; bc = CV[1]; sb = 'Solo <b>' + FC[sig[0]].n.toLowerCase() + '</b> ve algo: queda <b>por confirmar</b>.'; }
     else if (coin.length) { bd = "Coinciden " + sig.length + " de " + nH; bc = CV[Math.min(sig.length, 4)]; sb = 'Mismo lugar: ' + coin.slice(0, 3).map(function (d) { return '<b>' + esc(d) + '</b>'; }).join(", ") + '.'; }
     else { bd = "Lugares distintos"; bc = CV[1]; sb = 'Hay señal en ' + sig.length + ' fuentes, pero no coinciden en el mismo lugar.'; }
-    var ICF = {ofi: "shield", ins: "pulse", sat: "radar", mod: "cube", pre: "news"};
+    var ICF = {ofi: "shield", sat: "radar", int: "globe", mod: "cube", pre: "news"};
     var h = '<section class="ev-p" style="--c:' + col + '"><div class="ev-top"><div><div class="ev-eye">Corroboración de fuentes independientes · últimos 7 días</div><div class="ev-lec"><span class="ev-bd" style="--v:' + bc + '"><i></i>' + bd + '</span><span class="ev-sb">' + sb + '</span></div></div><div class="ev-acc"><a class="btn s" href="centro.html">Todos los tipos</a></div></div><div class="ev-fams">';
     ord.forEach(function (f) {
       var c = FC[f];

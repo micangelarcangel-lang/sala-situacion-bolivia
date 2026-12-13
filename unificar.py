@@ -3,6 +3,7 @@
 Salida: docs/eventos_unificados.json (acumulativo, 400 días), docs/datos/eventos_unificados.csv, docs/geo_dep.json (mapa simplificado para las fichas).
 Cada registro: id, origen, categoria, titulo, ts (ms), nivel (0-3 o null), nivel_txt, oficial, lugar, departamentos[], lat, lon, detalle, fuente, url, cifras{}"""
 import os, re, csv, json, time, datetime as dt
+import triangulacion as TRI          # la escala, la regla y la taxonomía de fuentes viven ahí (una sola vez)
 
 TZ = dt.timezone(dt.timedelta(hours=-4))
 NIV = {"VERDE": 0, "AMARILLA": 1, "AMARILLO": 1, "NARANJA": 2, "ROJA": 3, "ROJO": 3}
@@ -63,19 +64,9 @@ def _norm(t):
     return re.sub(r"[^a-z0-9 ]", " ", "".join(c for c in unicodedata.normalize("NFD", str(t or "").lower()) if unicodedata.category(c) != "Mn")).strip()
 
 
-_MEDIO_CANON = {"la patria": "La Patria", "opinion": "Opinión", "el diario": "El Diario", "el dia": "El Día", "el deber": "El Deber", "red uno": "Red Uno", "unitel": "Unitel",
-                "eju tv": "Eju.tv", "brujula digital": "Brújula Digital", "la razon": "La Razón", "los tiempos": "Los Tiempos", "correo del sur": "Correo del Sur", "el potosi": "El Potosí",
-                "anf agencia de noticias fides": "ANF", "fides": "Fides", "erbol": "Erbol", "vision 360": "Visión 360", "oxigeno": "Oxígeno", "atb": "ATB", "el mundo": "El Mundo"}
-
-
 def canon_medio(m):
-    """Nombre único del medio (La Patria = La Patria Bolivia) para que un mismo medio no cuente como dos fuentes. Devuelve '' si no es un medio periodístico."""
-    n = _norm(m)
-    if not n or re.search(r"amazon|vietnam|crprensa|msn|yahoo|google|facebook|youtube|tiktok", n):
-        return ""
-    for _ in range(3):
-        n = re.sub(r" (noticias de bolivia para el mundo|bolivia|bo|digital|online|en linea)$", "", n).strip()
-    return _MEDIO_CANON.get(n) or " ".join(w.capitalize() if len(w) > 2 else w for w in n.split())
+    """Nombre único del medio (La Patria = La Patria Bolivia; El Deber = Eldeber Com) para que un mismo medio no cuente como dos fuentes. '' si no es un medio periodístico."""
+    return TRI.canon_medio(m)
 
 
 def _fuente_extranjera(f):
@@ -157,6 +148,7 @@ def desde_prensa(docs, ubicar, geo=None):
             k = _norm(titulo)[:70]
             if k in vistos and abs(vistos[k]["ts"] - r["ts"]) <= 72 * 3600000:
                 a = vistos[k]
+                TRI.une_notas(a, r)          # mismo titular: queda registrado que es la misma nota en dos medios (una sola fuente)
                 a["cifras"]["notas"] = a["cifras"].get("notas", 1) + r["cifras"]["notas"]
                 _suma_cifras(a, r)
                 a["ts_ult"] = max(a.get("ts_ult", a["ts"]), r["ts"])
@@ -240,6 +232,7 @@ def fusion_semantica(evs):
         if destino is None:
             grupos.append({"ev": r, "tk": set(tk), "es": set(es), "dp": set(dp), "th": _temas(ti)}); res.append(r); continue
         a = destino["ev"]
+        TRI.une_notas(a, r)
         a["medios"] = sorted(set(a.get("medios", [])) | set(r.get("medios", [])))
         _suma_cifras(a, r)
         a["ts_ult"] = max(a.get("ts_ult", a["ts"]), r.get("ts_ult", r["ts"]))
@@ -395,8 +388,7 @@ def desde_caudales(docs):
     return out
 
 
-FAM = {"eonet": "Internacional", "prensa": "Prensa", "reporte": "Oficial nacional", "senamhi": "Oficial nacional", "sismo": "Oficial nacional", "epidemiologia": "Oficial nacional", "foco": "Satélite", "gdacs": "Satélite / GDACS",
-       "usgs": "Internacional", "modelo": "Modelo", "sequia": "Modelo", "caudal": "Modelo"}
+FAM = TRI.FAMILIA_DE          # una sola taxonomía de fuentes (definida en triangulacion.py)
 
 
 # ---------------------------------------------------------------- triangulación con modelo de lenguaje (embeddings multilingües)
@@ -468,6 +460,7 @@ def fusion_embeddings(evs, docs=None, log=print):
             if ea and eb and not (ea & eb) and S_[i, j] < 0.85:
                 continue    # nombres propios distintos: probablemente hechos distintos
             absorbido[j] = i
+            TRI.une_notas(a, b)
             a["medios"] = sorted(set(a.get("medios", [])) | set(b.get("medios", [])))
             _suma_cifras(a, b)
             a["alias"] = sorted(set(a.get("alias", [])) | {b["id"]} | set(b.get("alias", [])))
@@ -486,28 +479,10 @@ def fusion_embeddings(evs, docs=None, log=print):
     return [e for k, e in enumerate(evs) if not (e["origen"] == "prensa" and prensa.index(e) in absorbido)]
 
 
-def _puntaje_ev(fam, medios):
-    """Credibilidad combinada 0–100 (criterio editorial del sistema): oficial .95 · satélite .85 · internacional .8 · modelo .5 · cada medio de prensa según su peso."""
-    w = {"Oficial nacional": .95, "Satélite": .85, "Internacional": .8, "Modelo": .5}
-    p = 1.0
-    for f in fam:
-        if f in w:
-            p *= 1 - w[f]
-    try:
-        import transito as T
-        for m in (medios or ()):
-            p *= 1 - T._cred(m)
-        if "Prensa" in fam and not medios:
-            p *= 1 - 0.6
-    except Exception:
-        pass
-    return round(100 * (1 - p))
-
-
 def triangular(evs):
-    """Triangulación: cuántas FUENTES INDEPENDIENTES respaldan un evento.
-    Cada medio de prensa distinto que cuenta el mismo hecho suma 1; cada familia no periodística (oficial nacional, satélite, internacional, modelo)
-    con evento relacionado (misma categoría, departamento compatible, ≤72 h) suma 1.  Alta ≥ 3 · Media 2 · Baja 1."""
+    """Triangulación: cuántas FUENTES INDEPENDIENTES respaldan un evento, con la regla única de triangulacion.py.
+    Cada medio de prensa distinto que cuenta el mismo hecho suma 1 (varios medios con el mismo titular de agencia suman 1); cada familia no periodística
+    (oficial nacional, satélite, internacional, modelo) con evento relacionado (misma categoría, departamento compatible, ≤72 h) suma 1.  Alta ≥ 3 · Media 2 · Baja 1."""
     def ventana(e):
         return 15 * 86400000 if e["origen"] in ("sequia", "caudal") else 72 * 3600000
     for e in evs:
@@ -541,9 +516,12 @@ def triangular(evs):
             fam.add(FAM.get(o["origen"], "Otra")); rel += 1
             if o["origen"] == "prensa":
                 medios |= set()
-        fuentes = len(fam - {"Prensa"}) + (max(len(medios), 1) if "Prensa" in fam else 0)
-        niv = "Alta" if fuentes >= 3 else "Media" if fuentes == 2 else "Baja"
-        e["confianza"] = {"nivel": niv, "familias": sorted(fam), "relacionados": rel, "medios": len(medios), "fuentes_independientes": fuentes, "puntaje": _puntaje_ev(fam, medios)}
+        orig = TRI.origenes(TRI.notas_de(e), medios) if e["origen"] == "prensa" else []
+        n_prensa = len(orig) if orig else (1 if "Prensa" in fam else 0)
+        ev_ = TRI.evaluar(n_prensa, fam)
+        e["confianza"] = {"nivel": ev_["nivel"], "familias": sorted(fam), "relacionados": rel, "medios": len(medios), "origenes": n_prensa, "copias": max(0, len(medios) - len(orig)) if orig else 0,
+                          "fuentes_independientes": ev_["fuentes"], "puntaje": TRI.puntaje(fam, orig, "Prensa" in fam and not orig)}
+        TRI.compactar(e)
     return evs
 
 

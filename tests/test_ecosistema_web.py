@@ -52,14 +52,18 @@ class Montaje(unittest.TestCase):
         self.assertIn("window.ECO", a[i - 20:i], "si ecosistema.js no carga, la portada debe seguir funcionando")
 
     def test_la_regla_de_confianza_se_describe_como_en_el_codigo(self):
-        """unificar.triangular: cada medio de prensa distinto + cada familia no periodística; Alta ≥ 3, Media 2, Baja 1."""
+        """La regla (cada medio de prensa distinto + cada familia no periodística; Alta ≥ 3, Media 2, Baja 1) vive solo en triangulacion.py."""
         for n in ("fuentes.html", "index.html"):
             t = _leer(n)
             self.assertNotIn("3 medios de prensa distintos", t)
             self.assertNotIn("Alta</b> = 3 o más familias", t)
         self.assertIn("fuentes independientes", _leer("fuentes.html"))
+        with open(os.path.join(RAIZ, "triangulacion.py"), encoding="utf-8") as f:
+            self.assertIn('"Alta" if n >= UMBRAL_ALTA else "Media" if n >= UMBRAL_MEDIA else "Baja"', f.read())
         with open(os.path.join(RAIZ, "unificar.py"), encoding="utf-8") as f:
-            self.assertIn('"Alta" if fuentes >= 3 else "Media" if fuentes == 2 else "Baja"', f.read())
+            u = f.read()
+        self.assertIn("TRI.evaluar(", u, "unificar usa la regla única, no su propia copia")
+        self.assertNotIn('"Alta" if', u)
 
 
 class Fichas(unittest.TestCase):

@@ -29,7 +29,7 @@ var TERR = (function () {
           var AD = HX.map(function (h) {
             return {id: h.id, titulo: h.ti, ts: h.ts, ts_ult: h.tu, ultima_nota: h.tu, categoria: h.t, tipo: h.s || undefined, departamentos: h.d || [], lugar: h.lu, lat: h.la, lon: h.lo, url: h.u,
               cifras: {fallecidos: h.fal || 0, heridos: h.her || 0, familias: h.fam || 0, notas: h.n || 1}, medios: h.md || [], fuente: (h.md || [])[0] || "", origen: /^reporte:/.test(h.id) ? "reporte" : "prensa",
-              oficial: !!h.of, nivel: h.nv, nivel_txt: h.nt, confianza: {nivel: {"confirmado": "Alta", "probable": "Media"}[h.cf] || "Baja"}, cf: h.cf, co: h.co || [], pr: h.pr, _hx: 1};
+              oficial: !!h.of, nivel: h.nv, nivel_txt: h.nt, confianza: {nivel: h.nc || "Baja", fuentes_independientes: h.fi || 1, puntaje: h.pu}, nc: h.nc, co: h.co || [], pr: h.pr, _hx: 1};
           });
           D.ev = D.ev.filter(function (e) { return !NOM[e.id]; }).concat(AD);   /* las notas que no entraron en ningún hecho se conservan: nada se pierde */
           D.hxMotor = true;

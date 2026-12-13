@@ -75,7 +75,20 @@ var SALA = (function () {
     var q = function (v) { v = v == null ? "" : String(v); return /[",\n;]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     return "﻿" + [cab.join(",")].concat(filas.map(function (e) { return [e.id, fecha(e.ts), e.origen, e.categoria, e.titulo, e.nivel_txt, e.oficial ? "sí" : "no", e.lugar, (e.departamentos || []).join("; "), e.lat == null ? "" : e.lat, e.lon == null ? "" : e.lon, e.fuente, e.url, JSON.stringify(e.cifras || {}), (e.detalle || "").slice(0, 600)].map(q).join(","); })).join("\r\n");
   }
+  /*TRI:inicio — la escala y la regla de triangulación son UNA: se definen en triangulacion.py y una prueba comprueba que este bloque coincide con ella*/
+  var TRI = {
+    niveles: ["Alta", "Media", "Baja"], umbralAlta: 3, umbralMedia: 2,
+    regla: "Alta: 3 o más fuentes independientes · Media: 2 · Baja: 1. Fuente independiente = un medio distinto (varios medios con el mismo titular de agencia cuentan una vez, y un medio con dos nombres también) o una familia de fuente distinta (oficial nacional, satélite, internacional, modelo).",
+    color: {Alta: "#2e9e5b", Media: "#f5b700", Baja: "#8896ab"},      // relleno de gráficos y marcas
+    texto: {Alta: "#1b8a4e", Media: "#b7791f", Baja: "#6b7a90"},      // texto y bordes (contraste sobre fondo claro y oscuro)
+    queEs: {Alta: "3 o más fuentes independientes respaldan el hecho.", Media: "2 fuentes independientes lo respaldan.", Baja: "Una sola fuente por ahora: no significa que sea falso, sino que aún no lo respalda otra."},
+    familias: ["Oficial nacional", "Satélite", "Internacional", "Modelo", "Prensa"],
+    familiaDe: {"reporte": "Oficial nacional", "senamhi": "Oficial nacional", "sismo": "Oficial nacional", "epidemiologia": "Oficial nacional", "foco": "Satélite", "eonet": "Internacional", "gdacs": "Internacional", "usgs": "Internacional", "modelo": "Modelo", "sequia": "Modelo", "caudal": "Modelo", "prensa": "Prensa"}
+  };
+  TRI.familia = function (origen) { return TRI.familiaDe[origen] || "Otra"; };
+  TRI.nivel = function (n) { return n >= TRI.umbralAlta ? "Alta" : n >= TRI.umbralMedia ? "Media" : "Baja"; };
+  /*TRI:fin*/
   var URL_PEDIR = "https://script.google.com/macros/s/AKfycbzxWSLP0Vz_vJdugCpOngN-uYVsTEwW9b64phK1Q-xdmLJwiUhGhrUHqLp3srPE5sP0/exec?pedir=1";
   return {DEPS: DEPS, CAT: CAT, COLCAT: COLCAT, ORIGEN: ORIGEN, NIVTXT: NIVTXT, esc: esc, fecha: fecha, diaKey: diaKey, badgeNivel: badgeNivel, badgeOrigen: badgeOrigen, urlOk: urlOk, cargar: cargar,
-    mapaSVG: mapaSVG, barrasH: barrasH, serieDiaria: serieDiaria, leyenda: leyenda, descargar: descargar, csv: csv, URL_PEDIR: URL_PEDIR};
+    mapaSVG: mapaSVG, barrasH: barrasH, serieDiaria: serieDiaria, leyenda: leyenda, descargar: descargar, csv: csv, URL_PEDIR: URL_PEDIR, TRI: TRI};
 })();

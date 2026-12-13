@@ -6,13 +6,15 @@ Un hecho es algo que ya ocurrió o está ocurriendo en Bolivia (no una alerta, u
 explicativa). Para cada nota el clasificador (clasificador.py) decide el tipo de peligro y el estado; aquí se hace el resto:
   · se descartan las notas que no son de riesgo, las que no son un hecho ocurrido y las que no tienen lugar en Bolivia;
   · las notas del mismo hecho se agrupan (mismo tipo, mismo lugar, actividad cercana, titulares parecidos);
-  · se triangula: ¿lo corrobora un aviso oficial, el satélite, el modelo o un reporte oficial en la misma zona y fechas?;
+  · se triangula con la regla única de triangulacion.py (Alta ≥ 3 fuentes independientes, Media 2, Baja 1): cada medio distinto y cada familia
+    (aviso oficial, satélite, modelo o reporte oficial en la misma zona y fechas) suma una fuente;
   · se calcula la prioridad (0-100): impacto, número de medios, corroboración y actividad reciente;
   · se listan los hechos dudosos para que una persona los revise (así el modelo aprende).
 Salida: docs/hechos.json
 """
 import os, re, json, time, hashlib
 import clasificador as C
+import triangulacion as TRI              # una sola escala (Alta/Media/Baja) y una sola regla para eventos y hechos
 
 DIA = 86400000
 DEPS = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"]
@@ -208,17 +210,6 @@ def icono(tipo, sub):
     return d.get(sub) or d.get("") or "otr"
 
 
-def confirmacion(h):
-    """Triangulación en tres niveles. Confirmado: reporte oficial, o varios medios más una fuente independiente, o muchos medios.
-    Probable: varios medios, o una fuente independiente, o impacto informado. Sin corroborar: un solo medio y nada más."""
-    ind = len(h["co"])
-    if h["of"] or (ind >= 1 and h["m"] >= 2) or h["m"] >= 4:
-        return "confirmado"
-    if h["m"] >= 2 or ind >= 1 or h["fam"] or h["fal"] or h["her"] or h["dec"]:
-        return "probable"
-    return "sin corroborar"
-
-
 def prioridad(h, ahora):
     horas = max(0, (ahora - h["tu"]) / 3600000)
     rec = 1. if horas < 12 else .75 if horas < 48 else .4 if horas < 24 * 7 else .1
@@ -248,7 +239,13 @@ def construir(eventos, preds, ahora=None, dias=30):
         rep = [e for e in es if e.get("origen") == "reporte"]
         base = (rep or sorted(es, key=lambda e: -((e.get("cifras") or {}).get("notas") or 1)))[0]
         deps = set(d for e in es for d in (e.get("departamentos") or []))
-        medios = sorted({m for e in es for m in (e.get("medios") or [e.get("fuente")]) if m})
+        prensa = [e for e in es if e.get("origen") == "prensa"]
+        nombres = {}
+        for e in prensa:                    # medios de prensa distintos (un medio con dos nombres cuenta una vez); la fuente oficial no es un «medio»
+            for m in (e.get("medios") or [e.get("fuente")]):
+                if m and TRI.canon_medio(m):
+                    nombres.setdefault(TRI.clave_medio(m), TRI.canon_medio(m))
+        medios = sorted(nombres.values())
         t0, t1 = min(e["ts"] for e in es), max(e.get("ts_ult") or e["ts"] for e in es)
         cf = lambda k: max(((e.get("cifras") or {}).get(k) or 0) for e in es)
         con_lat = [e for e in es if e.get("lat") is not None]
@@ -261,7 +258,12 @@ def construir(eventos, preds, ahora=None, dias=30):
              "p": [round(min(c["pt"] for c in g), 2), round(min(c["pe"] for c in g), 2)], "u": next((e.get("url") for e in es if e.get("url") and e.get("origen") == "prensa"), ""),
              "fr": (rep[0].get("fuente_citada") if rep else ""), "ids": [e["id"] for e in es][:12], "ia": any(e.get("ia") for e in es), "en": _enlaces(es)}
         h["co"] = _corrobora(tipo, deps, t0, t1, otros)
-        h["cf"] = confirmacion(h); h["ic"] = icono(tipo, h["s"])
+        orig = TRI.origenes([n for e in prensa for n in TRI.notas_de(e)], medios)
+        fams = {TRI.familia(c["o"]) for c in h["co"]} | ({"Oficial nacional"} if rep else set())
+        tri = TRI.evaluar(len(orig), fams)
+        h["fi"] = tri["fuentes"]; h["nc"] = tri["nivel"]; h["pu"] = TRI.puntaje(fams, orig)      # fuentes independientes · nivel (Alta/Media/Baja) · credibilidad 0–100
+        h["_or"] = [[o["clave"], o["medio"], o["ts"], len(o["copias"])] for o in orig]            # privado: lo usa aprendizaje.py y no se publica
+        h["ic"] = icono(tipo, h["s"])
         h["k"] = hashlib.sha1(f'{tipo}|{C.norm(h["lu"] or (h["d"] or [""])[0])}|{time.strftime("%Y-%m-%d", time.gmtime(t0 / 1000 - 4 * 3600))}'.encode()).hexdigest()[:10]
         h["pr"] = prioridad(h, ahora)
         hechos.append(h)
@@ -314,7 +316,8 @@ def generar(docs, ahora=None, log=print):
         pass
     est = _j(os.path.join(docs, "ml_estado.json"), {})
     meta = {"generado": ahora, "version_modelo": C.VERSION, "entrenamiento": modelo.n, "calidad": {k: est.get(k) for k in ("generado", "n_revisados", "tipo", "estado") if est.get(k) is not None}}
-    json.dump({"generado": ahora, "modelo": meta, "hechos": hechos, "revisar": revisar(ev, preds, ahora)}, open(os.path.join(docs, "hechos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    publicos = [{k: v for k, v in h.items() if k != "_or"} for h in hechos]
+    json.dump({"generado": ahora, "modelo": meta, "hechos": publicos, "revisar": revisar(ev, preds, ahora)}, open(os.path.join(docs, "hechos.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     por = {}
     for h in hechos:
         por[h["t"]] = por.get(h["t"], 0) + 1

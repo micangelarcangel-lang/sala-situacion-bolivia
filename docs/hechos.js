@@ -7,11 +7,9 @@ var HECHOS = (function () {
   "use strict";
   var S = window.SALA, DIA = 864e5, REPO = "micangelarcangel-lang/sala-situacion-bolivia";
   var NOMT = {"geológica": "Geológica", "meteorológica": "Meteorológica", "hidrológica": "Hidrológica", "climatológica": "Climatológica", "biológica": "Biológica", "tecnológica": "Tecnológica", "antropogénica": "Antropogénica"};
-  var CFC = {"confirmado": "#1b8a4e", "probable": "#b7791f", "sin corroborar": "#6b7a90"};
-  var CFT = {"confirmado": "Reporte oficial, o varios medios más una fuente independiente (aviso oficial, sensor, satélite o modelo), o muchos medios.",
-             "probable": "Varios medios, o una fuente independiente, o impacto informado.", "sin corroborar": "Un solo medio y ninguna otra fuente por ahora."};
+  var TRI = S.TRI;      // una sola escala de confianza (Alta/Media/Baja) y una sola regla: la misma de eventos, módulos, avisos e informes (lib.js ↔ triangulacion.py)
   var NIVC = {"Roja": "#d7263d", "Naranja": "#f26a1b", "Amarilla": "#f5b700", "Verde": "#1b8a4e"};
-  var DATA = null, TIPO = "", MAP = null, ST = {per: 14, cf: "pc", todos: true, mapa: true, lista: false}, VIS = [], PUESTA = false;
+  var DATA = null, TIPO = "", MAP = null, ST = {per: 14, nc: "am", todos: true, mapa: true, lista: false}, VIS = [], PUESTA = false;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function dec(t) { var x = document.createElement("textarea"); x.innerHTML = String(t || ""); return x.value.replace(/ /g, " ").replace(/\s+/g, " ").trim(); }
   function hace(ms) { var h = (Date.now() - ms) / 36e5; return h < 1 ? "hace menos de 1 h" : h < 48 ? "hace " + Math.round(h) + " h" : "hace " + Math.round(h / 24) + " días"; }
@@ -30,8 +28,8 @@ var HECHOS = (function () {
     return (DATA.hechos || []).filter(function (h) {
       if (TIPO && h.t !== TIPO) return false;
       if ((h.tu || 0) < lim) return false;
-      if (ST.cf === "c" && h.cf !== "confirmado") return false;
-      if (ST.cf === "pc" && h.cf === "sin corroborar" && h.pr < 25) return false;
+      if (ST.nc === "a" && h.nc !== "Alta") return false;
+      if (ST.nc === "am" && h.nc === "Baja" && h.pr < 25) return false;
       return true;
     });
   }
@@ -46,10 +44,10 @@ var HECHOS = (function () {
     return p;
   }
   function chips(h) {
-    var o = [chip(h.cf, CFC[h.cf] || "#6b7a90", CFT[h.cf])];
+    var o = [chip("Confianza " + (h.nc || "Baja").toLowerCase(), TRI.texto[h.nc] || TRI.texto.Baja, (TRI.queEs[h.nc] || TRI.queEs.Baja) + " (" + (h.fi || 1) + " fuente" + (h.fi === 1 ? "" : "s") + " independiente" + (h.fi === 1 ? "" : "s") + ")")];
     if (h.nt) { var k = Object.keys(NIVC).filter(function (n) { return h.nt.indexOf(n) === 0; })[0]; if (k) o.push(chip(esc(h.nt.length > 34 ? k + " (prelim.)" : h.nt), NIVC[k], "Nivel estimado por el sistema; no es un nivel oficial")); }
     impacto(h).forEach(function (t) { o.push(chip(t, "#475569")); });
-    o.push(chip(h.of ? "reporte oficial" : h.m + (h.m === 1 ? " medio" : " medios"), h.of ? "#1d4ed8" : "#64748b", h.n + " nota(s) de prensa agrupadas"));
+    o.push(chip(h.of ? "reporte oficial" : h.m + (h.m === 1 ? " medio" : " medios"), h.of ? "#1d4ed8" : "#64748b", h.n + " nota(s) de prensa agrupadas; " + (h.fi || 1) + " fuente(s) independiente(s)"));
     (h.co || []).forEach(function (c) { o.push(chip("✓ " + esc(c.r), "#0f766e", "Fuente independiente en la misma zona y fechas: " + (c.t || ""))); });
     return o.join("");
   }
@@ -69,28 +67,28 @@ var HECHOS = (function () {
   function pie() {
     var m = DATA.modelo || {}, q = m.calidad || {}, t = q.tipo && q.tipo.exactitud, e = q.estado && q.estado.exactitud;
     return '<div class="hx-f">Detectado por un clasificador de aprendizaje automático entrenado con ' + (m.entrenamiento && m.entrenamiento.gold != null ? fmt(m.entrenamiento.gold + (m.entrenamiento.correcciones || 0)) : "cientos de") + ' titulares revisados' +
-      (t != null ? " (acierta el tipo en " + Math.round(t * 100) + " % y el estado en " + Math.round((e || 0) * 100) + " % en validación cruzada)" : "") + '. Información preliminar de prensa y fuentes abiertas: el nivel es estimado y la ubicación es la del lugar nombrado en la nota. Actualizado ' + hace(DATA.generado) + '.</div>';
+      (t != null ? " (acierta el tipo en " + Math.round(t * 100) + " % y el estado en " + Math.round((e || 0) * 100) + " % en validación cruzada)" : "") + '. Confianza: ' + esc(TRI.regla) + ' Información preliminar de prensa y fuentes abiertas: el nivel es estimado y la ubicación es la del lugar nombrado en la nota. Actualizado ' + hace(DATA.generado) + '.</div>';
   }
   function pastilla(h) {
-    var c = CFC[h.cf] || "#6b7a90", im = impacto(h);
-    return '<button type="button" class="hx-p" data-k="' + esc(h.k) + '" style="--c:' + c + '" title="' + esc(dec(h.ti) + " — " + h.cf) + '"><span class="hx-ic">' + ico(h.ic, 24) + '</span><span class="hx-pt"><b>' + esc(h.lu || (h.d && h.d[0]) || "Bolivia") + '</b><small>' +
+    var c = TRI.texto[h.nc] || TRI.texto.Baja, im = impacto(h);
+    return '<button type="button" class="hx-p" data-k="' + esc(h.k) + '" style="--c:' + c + '" title="' + esc(dec(h.ti) + " — confianza " + (h.nc || "Baja").toLowerCase()) + '"><span class="hx-ic">' + ico(h.ic, 24) + '</span><span class="hx-pt"><b>' + esc(h.lu || (h.d && h.d[0]) || "Bolivia") + '</b><small>' +
       hace(h.tu).replace("hace ", "") + (im.length ? " · " + esc(im[0]) : "") + "</small></span></button>";
   }
   function render() {
     var box = document.getElementById("hxBox"); if (!box || !DATA) return;
     VIS = filtra().sort(function (a, b) { return b.pr - a.pr || b.tu - a.tu; });
-    var nc = VIS.filter(function (h) { return h.cf === "confirmado"; }).length, np = VIS.filter(function (h) { return h.cf === "probable"; }).length;
+    var na = VIS.filter(function (h) { return h.nc === "Alta"; }).length, nm = VIS.filter(function (h) { return h.nc === "Media"; }).length;
     var lista = ST.lista ? VIS : [];
     box.className = "card hx" + (ST.lista ? " hx-abierta" : "");
-    box.innerHTML = '<div class="hx-h"><span class="hx-tt">' + ico(VIS[0] ? VIS[0].ic : "otr", 20) + ' Hechos en curso · ' + (NOMT[TIPO] || "") + '</span><span class="hx-n"><b>' + VIS.length + '</b> en ' + ST.per + ' días · <span style="color:' + CFC.confirmado + '">' + nc + ' confirmados</span> · <span style="color:' + CFC.probable + '">' + np + ' probables</span></span>' +
+    box.innerHTML = '<div class="hx-h"><span class="hx-tt">' + ico(VIS[0] ? VIS[0].ic : "otr", 20) + ' Hechos en curso · ' + (NOMT[TIPO] || "") + '</span><span class="hx-n"><b>' + VIS.length + '</b> en ' + ST.per + ' días · <span style="color:' + TRI.texto.Alta + '">' + na + ' con confianza alta</span> · <span style="color:' + TRI.texto.Media + '">' + nm + ' media</span></span>' +
       '<div class="hx-ctl"><label>Período <select id="hxPer">' + [7, 14, 30].map(function (d) { return '<option value="' + d + '"' + (d === ST.per ? " selected" : "") + ">" + d + " días</option>"; }).join("") + '</select></label>' +
-      '<label>Mostrar <select id="hxCf"><option value="pc"' + (ST.cf === "pc" ? " selected" : "") + '>Confirmados y probables</option><option value="c"' + (ST.cf === "c" ? " selected" : "") + '>Solo confirmados</option><option value="t"' + (ST.cf === "t" ? " selected" : "") + '>Todos</option></select></label>' +
+      '<label>Mostrar <select id="hxCf"><option value="am"' + (ST.nc === "am" ? " selected" : "") + '>Confianza alta y media</option><option value="a"' + (ST.nc === "a" ? " selected" : "") + '>Solo confianza alta</option><option value="t"' + (ST.nc === "t" ? " selected" : "") + '>Todos</option></select></label>' +
       '<label class="hx-sw"><input type="checkbox" id="hxMapa"' + (ST.mapa ? " checked" : "") + '> En el mapa</label><button type="button" class="hx-mas" id="hxLista">' + (ST.lista ? "Ocultar detalle" : "Ver detalle") + '</button></div></div>' +
       (VIS.length ? '<div class="hx-tira">' + VIS.slice(0, 14).map(pastilla).join("") + "</div>" : '<div class="hx-v">Sin hechos de este tipo con este filtro. Pruebe «Todos» o un período más largo.</div>') +
       (ST.lista ? '<div class="hx-det"><ul class="hx-l">' + lista.map(fila).join("") + "</ul>" + revisar() + pie() + "</div>" : "");
     var $ = function (i) { return document.getElementById(i); };
     $("hxPer").onchange = function () { ST.per = +this.value; render(); capa(); };
-    $("hxCf").onchange = function () { ST.cf = this.value; render(); capa(); };
+    $("hxCf").onchange = function () { ST.nc = this.value; render(); capa(); };
     $("hxMapa").onchange = function () { ST.mapa = this.checked; vis(); };
     $("hxLista").onclick = function () { ST.lista = !ST.lista; render(); };
     [].forEach.call(box.querySelectorAll(".hx-p"), function (b) { b.onclick = function () { if (MAP) volar(b.dataset.k); else { ST.lista = true; render(); resalta(b.dataset.k); } }; });

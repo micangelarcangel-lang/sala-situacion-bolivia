@@ -17,7 +17,7 @@ var TEC = (function () {
     ["col", "Colapso de estructura", /colaps|se derrumb|se desplom|desplom|cae (el|un|una) (puente|muro|techo|edificio|losa)|puente.{0,20}(cae|colaps)|sufre (un )?derrumbe|(edificio|construcci[oó]n|obra).{0,40}derrumbe/i],
     ["dre", "Derrame o contaminación", /derrame|fuga de (petr|combustible|crudo|amon|cloro|qu[ií]mic)|relaves?|vertido|cianuro|mercurio|contamina\w+ (del|de|el|la) (r[ií]o|agua|suelo|lago|laguna)|(r[ií]o|agua|suelo|lago).{0,30}contamina/i]
   ];
-  var CFT = {"confirmado": "Confirmado", "probable": "Probable", "sin corroborar": "Sin corroborar"}, CFC = {"confirmado": "#2e9e5b", "probable": "#e08a00", "sin corroborar": "#7b8794"};
+  var TRI = S.TRI;      // escala única de confianza (Alta/Media/Baja), la misma de todo el sistema
   var TN = {}; TIPOS.forEach(function (t) { TN[t[0]] = t[1]; });
   var COL = {exp: "#ff8a4c", inc: "#ff5d8f", col: "#9aa7b8", dre: "#2fc6dd", ind: "#f0b429"};
   function $(i) { return document.getElementById(i); }
@@ -42,7 +42,7 @@ var TEC = (function () {
     HE = ((HD && HD.hechos) || []).filter(function (x) { return x.t === "tecnológica" && TN[x.ic]; }).map(function (x) {
       var muni = x.la != null && !!x.lu && !/\(departamento\)/.test(x.lu), fa = x.fal || 0, he = x.her || 0, vic = fa + he;
       var h = {id: x.id, k: x.ic, t0: x.ts, t1: x.tu, titulo: lim(x.ti), url: x.u, nm: x.m || 0, n: x.n || 0, d: (x.d || [])[0] || "", lat: muni ? x.la : null, lon: muni ? x.lo : null, m: muni, lug: x.lu || "", fa: fa, he: he, vic: vic,
-        s: fa > 0 || vic >= 5 ? (vic >= 5 ? 3 : 2) : he > 0 ? 1 : 0, cf: x.cf, pr: x.pr, of: x.of, co: x.co || [], md: x.md || [],
+        s: fa > 0 || vic >= 5 ? (vic >= 5 ? 3 : 2) : he > 0 ? 1 : 0, nc: x.nc, fi: x.fi || 1, pr: x.pr, of: x.of, co: x.co || [], md: x.md || [],
         enl: (x.ids || []).map(function (i) { return ev[i]; }).filter(Boolean).slice(0, 6).map(function (e) { return {t: lim(e.titulo), f: e.fuente, u: e.url}; })};
       if (h.m && T.donde) { var mu = T.donde(h.lat, h.lon); if (mu) { h.mn = mu.n; h.d = mu.d || h.d; h.lug = mu.n + (h.d ? ", " + h.d : ""); } }
       if (!h.lug) h.lug = h.d ? h.d + " (departamento)" : "sin ubicar";
@@ -57,11 +57,11 @@ var TEC = (function () {
   /* ---------- tarjetas ---------- */
   function pulso() {
     var L = lista(true), cv = L.filter(function (h) { return h.vic > 0; }), fa = L.reduce(function (a, h) { return a + h.fa; }, 0), he = L.reduce(function (a, h) { return a + h.he; }, 0), ct = {}; L.forEach(function (h) { ct[h.k] = (ct[h.k] || 0) + 1; });
-    var ul = L.slice().sort(function (a, b) { return b.t1 - a.t1; })[0], c2 = L.filter(function (h) { return h.cf === "confirmado" || h.cf === "probable"; }).length, per = st.per ? st.per + " días" : "período disponible", h = "";
+    var ul = L.slice().sort(function (a, b) { return b.t1 - a.t1; })[0], c2 = L.filter(function (h) { return h.nc === "Alta" || h.nc === "Media"; }).length, per = st.per ? st.per + " días" : "período disponible", h = "";
     h += tarjeta("#ff8a4c", "bolt", "Hechos detectados · " + per, fmt(L.length) + ' <small>hechos</small>', cv.length ? '<b>' + cv.length + ' con víctimas</b>: ' + fa + ' fallecido(s) y ' + he + ' herido(s) según la prensa.' : 'Ninguno con víctimas informadas.', '<div class="nota" style="margin-top:4px">Solo prensa: no hay fuente oficial abierta. Preliminar.</div>');
     h += tarjeta("#c2255c", "list", "Por tipo", top(ct, 1).length ? esc(TN[top(ct, 1)[0]].split(" o ")[0]) + ' <small>' + ct[top(ct, 1)[0]] + '</small>' : "—", top(ct, 5).length ? top(ct, 5).map(function (k) { return '<span style="display:inline-flex;align-items:center;gap:4px;margin:2px 10px 2px 0">' + M.ico(k, 16) + esc(TN[k]) + ' <b>' + ct[k] + '</b></span>'; }).join("") : 'Sin hechos en este período y lugar.', "");
     h += tarjeta("#0b7285", "clock", "Último hecho", ul ? ahora(ul.t1) : "—", ul ? '<b>' + esc(ul.titulo.slice(0, 110)) + '</b><br>' + esc(ul.lug) : 'Sin hechos.', "");
-    h += tarjeta(c2 === L.length && L.length ? "#2e9e5b" : "#e08a00", "check", "Corroboración", fmt(c2) + ' <small>de ' + fmt(L.length) + ' confirmados o probables</small>', L.length - c2 ? (L.length - c2) + ' hecho(s) sin corroborar: un solo medio y ninguna fuente oficial o instrumental que lo respalde.' : 'Todos confirmados o probables.', '<div class="nota" style="margin-top:4px">Confirmado = reporte oficial, 2 o más medios con una fuente independiente, o 4 o más medios; probable = 2 medios, una fuente independiente o víctimas informadas.</div>');
+    h += tarjeta(c2 === L.length && L.length ? "#2e9e5b" : "#e08a00", "check", "Corroboración", fmt(c2) + ' <small>de ' + fmt(L.length) + ' con confianza alta o media</small>', L.length - c2 ? (L.length - c2) + ' hecho(s) con confianza baja: una sola fuente por ahora, sin otro medio ni fuente oficial que lo respalde.' : 'Todos con confianza alta o media.', '<div class="nota" style="margin-top:4px">' + esc(TRI.regla) + '</div>');
     $("tPul").innerHTML = h;
   }
 
@@ -144,9 +144,9 @@ var TEC = (function () {
     var h = SEL && SEL.id ? HE.filter(function (x) { return x.id === SEL.id; })[0] : null;
     if (h) {
       el.innerHTML = '<div class="xc gfi"><div class="gfi-h"><div style="display:flex;gap:10px;align-items:center">' + M.ico(h.k, 34) + '<div><h3>' + esc(TN[h.k]) + '</h3><div class="nota">' + esc(h.lug) + ' · ' + fch(h.t0) + ' · ' + ahora(h.t1) + '</div></div></div></div>' +
-        '<p style="margin:8px 0"><b>' + esc(h.titulo) + '</b></p><div class="gpars">' + dato("Fallecidos", h.fa ? h.fa : "ninguno informado") + dato("Heridos", h.he ? h.he : "ninguno informado") + dato("Confirmación", CFT[h.cf] || "—") + dato("Medios", h.nm) + dato("Notas agrupadas", h.n) + '</div>' +
+        '<p style="margin:8px 0"><b>' + esc(h.titulo) + '</b></p><div class="gpars">' + dato("Fallecidos", h.fa ? h.fa : "ninguno informado") + dato("Heridos", h.he ? h.he : "ninguno informado") + dato("Confianza", (h.nc || "Baja") + " · " + h.fi + (h.fi === 1 ? " fuente independiente" : " fuentes independientes")) + dato("Medios", h.nm) + dato("Notas agrupadas", h.n) + '</div>' +
         '<div class="gsec">Notas</div>' + h.enl.map(function (e) { return '<div class="nota" style="margin:4px 0"><a href="' + esc(S.urlOk(e.u)) + '" target="_blank" rel="noopener">' + esc(e.t.slice(0, 110)) + '</a> · ' + esc(e.f || "") + '</div>'; }).join("") +
-        '<div class="nota" style="margin-top:8px">' + chip(h.nm >= 2 ? "Corroborado por " + h.nm + " medios" : "Un solo medio", h.nm >= 2 ? "#2e9e5b" : "#e08a00") + ' Cifras tomadas de los titulares; la prensa puede variar. <b>Ubicación = ' + (h.m ? 'centro del municipio mencionado' : 'departamento mencionado') + ', no el punto exacto:</b> por eso no se calcula población expuesta.</div></div>';
+        '<div class="nota" style="margin-top:8px">' + chip(h.fi >= 2 ? "Respaldado por " + h.fi + " fuentes independientes" : "Una sola fuente por ahora", h.fi >= 2 ? TRI.texto.Alta : TRI.texto.Media) + ' Cifras tomadas de los titulares; la prensa puede variar. <b>Ubicación = ' + (h.m ? 'centro del municipio mencionado' : 'departamento mencionado') + ', no el punto exacto:</b> por eso no se calcula población expuesta.</div></div>';
       return;
     }
     if (SEL && SEL.d) {
@@ -159,8 +159,8 @@ var TEC = (function () {
   function tabla() {
     var L = lista().filter(function (h) { return !SEL || !SEL.d || h.d === SEL.d; });
     $("tTab").innerHTML = '<div class="card" style="margin-top:12px"><h3>Hechos detectados</h3><p class="nota">Cada fila agrupa las notas de prensa del mismo hecho. Sin fuente oficial: confianza según cuántos medios lo reportan.</p>' +
-      (L.length ? '<table class="mlist"><tr><th title="Fecha de la primera nota detectada, no necesariamente del hecho">Fecha (1.ª nota)</th><th>Tipo</th><th>Hecho</th><th>Lugar</th><th>Víctimas</th><th title="Confirmado, probable o sin corroborar (triangulación del motor)">Confirmación</th></tr>' + L.map(function (h) {
-        return '<tr data-id="' + h.id + '" style="cursor:pointer"' + (SEL && SEL.id === h.id ? ' class="sel"' : "") + '><td>' + fch(h.t0) + '</td><td>' + M.ico(h.k, 18) + ' ' + esc(TN[h.k]) + '</td><td>' + esc(h.titulo.slice(0, 120)) + '</td><td>' + esc(h.lug) + '</td><td>' + (h.vic ? '<b>' + h.fa + ' fall. / ' + h.he + ' her.</b>' : "—") + '</td><td>' + chip(CFT[h.cf] || "—", CFC[h.cf] || "#7b8794", h.nm + (h.nm === 1 ? " medio" : " medios") + (h.co && h.co.length ? " + fuente independiente" : "")) + '</td></tr>'; }).join("") + '</table>' : '<p class="nota">Sin hechos en este período y lugar.</p>') +
+      (L.length ? '<table class="mlist"><tr><th title="Fecha de la primera nota detectada, no necesariamente del hecho">Fecha (1.ª nota)</th><th>Tipo</th><th>Hecho</th><th>Lugar</th><th>Víctimas</th><th title="Alta, media o baja según las fuentes independientes que lo respaldan (triangulación del motor)">Confianza</th></tr>' + L.map(function (h) {
+        return '<tr data-id="' + h.id + '" style="cursor:pointer"' + (SEL && SEL.id === h.id ? ' class="sel"' : "") + '><td>' + fch(h.t0) + '</td><td>' + M.ico(h.k, 18) + ' ' + esc(TN[h.k]) + '</td><td>' + esc(h.titulo.slice(0, 120)) + '</td><td>' + esc(h.lug) + '</td><td>' + (h.vic ? '<b>' + h.fa + ' fall. / ' + h.he + ' her.</b>' : "—") + '</td><td>' + chip(h.nc || "Baja", TRI.texto[h.nc] || TRI.texto.Baja, h.nm + (h.nm === 1 ? " medio" : " medios") + " · " + h.fi + (h.fi === 1 ? " fuente independiente" : " fuentes independientes")) + '</td></tr>'; }).join("") + '</table>' : '<p class="nota">Sin hechos en este período y lugar.</p>') +
       (function () { var q = MOD && MOD.calidad, c = q && q.tipo ? Math.round(q.tipo.exactitud * 100) : null; return '<p class="nota" style="margin-top:8px"><b>Cómo se decide qué es un hecho:</b> el motor único de la Sala clasifica cada nota con un modelo de aprendizaje automático' + (c ? ' (acierto del tipo ≈ ' + c + ' % en validación cruzada con ' + q.n_revisados + ' titulares revisados; etiquetas aún sin validar por el CCES)' : '') + ', descarta otros países, alertas, prevención y opinión, agrupa las notas del mismo hecho y lo cruza con fuentes no periodísticas. ' + (NREV ? NREV + ' nota(s) de baja confianza quedan en revisión. ' : '') + 'Si un hecho está mal clasificado, use «¿Mal clasificado?» en el panel de Hechos de otro módulo: el modelo aprende de esa corrección.</p></div>'; })();
     [].forEach.call($("tTab").querySelectorAll("tr[data-id]"), function (r) { r.onclick = function () { SEL = {id: r.dataset.id}; var h = HE.filter(function (x) { return x.id === r.dataset.id; })[0]; if (h && h.lat != null && map && map._ok) map.easeTo({center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), 8), duration: 700}); detalle(); tabla(); }; });
   }

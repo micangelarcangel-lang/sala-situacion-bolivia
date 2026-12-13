@@ -38,8 +38,8 @@ class T(unittest.TestCase):
 
     def test_hecho_agrupa_notas_y_reporte_oficial(self):
         ah = 1_800_000_000_000
-        mk = lambda i, t, ts, **k: dict({"id": i, "origen": "prensa", "titulo": t, "ts": ts, "ts_ult": ts, "lugar": "Tipuani", "departamentos": ["La Paz"], "lat": -15.5, "lon": -68, "medios": ["A"], "cifras": {}}, **k)
-        ev = [mk("a", "Tipuani bajo el agua por la inundación del río", ah - 3600000), mk("b", "Inundación en Tipuani: familias afectadas por el desborde", ah - 1800000, medios=["B"]),
+        mk = lambda i, t, ts, **k: dict({"id": i, "origen": "prensa", "titulo": t, "ts": ts, "ts_ult": ts, "lugar": "Tipuani", "departamentos": ["La Paz"], "lat": -15.5, "lon": -68, "medios": ["Unitel"], "cifras": {}}, **k)
+        ev = [mk("a", "Tipuani bajo el agua por la inundación del río", ah - 3600000), mk("b", "Inundación en Tipuani: familias afectadas por el desborde", ah - 1800000, medios=["Opinión"]),
               mk("c", "Tipuani se declara en zona de desastre por inundaciones", ah - 900000, origen="reporte", categoria="hidrológica", cifras={"familias": 180, "declaratoria": True}, nivel=2, nivel_txt="Naranja"),
               mk("d", "Pronostican lluvias intensas en Tipuani", ah - 600000)]
         pr = {"a": {"tipo": "hidrológica", "p_tipo": .9, "alt": "meteorológica", "estado": "ocurrido", "p_estado": .9},
@@ -47,11 +47,13 @@ class T(unittest.TestCase):
               "d": {"tipo": "meteorológica", "p_tipo": .9, "alt": "hidrológica", "estado": "alerta", "p_estado": .9}}
         H = M.construir(ev, pr, ahora=ah)
         self.assertEqual(len(H), 1)                       # el pronóstico (alerta) no es un hecho; las 3 notas son un solo hecho
-        self.assertTrue(H[0]["of"]); self.assertEqual(H[0]["fam"], 180); self.assertEqual(H[0]["cf"], "confirmado")
+        self.assertTrue(H[0]["of"]); self.assertEqual(H[0]["fam"], 180)
+        self.assertEqual((H[0]["nc"], H[0]["fi"]), ("Alta", 3))     # reporte oficial + 2 medios con titulares distintos = 3 fuentes independientes
+        self.assertNotIn("cf", H[0])                                # la escala confirmado/probable/sin corroborar ya no existe
 
     def test_notificar_no_repite(self):
         import notificar as N
-        h = {"k": "x1", "tu": 1000, "pr": 60, "nv": 2, "cf": "confirmado", "of": False}
+        h = {"k": "x1", "tu": 1000, "pr": 60, "nv": 2, "nc": "Alta", "of": False}
         av, est = N.decidir([h], {}, 2000)
         self.assertEqual(len(av), 1)
         av2, est2 = N.decidir([h], est, 3000)

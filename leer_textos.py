@@ -140,7 +140,7 @@ def _fusionar_por_tramo(hechos, horas=36):
         base["cifras_discrepantes"] = bool(base.get("cifras_discrepantes") or h.get("fallecidos") != base.get("fallecidos"))
         base["ultima_nota"] = max(base.get("ultima_nota") or base["ts"], h.get("ultima_nota") or h["ts"])
         nm = base["n_medios"]
-        base["confianza"] = dict(base.get("confianza") or {}, nivel="Alta" if nm >= 3 else "Media" if nm == 2 else "Baja", puntaje=T._puntaje(base["medios"]),
+        base["confianza"] = dict(base.get("confianza") or {}, **T.confianza_de(base["notas"], base["medios"]),
                                  razon=f"{nm} medios distintos cuentan el mismo hecho (unidos por la misma carretera en el texto de las notas)" + ("; los medios difieren en el número de fallecidos." if base["cifras_discrepantes"] else "."))
         if not base.get("imagen") and h.get("imagen"):
             for c in ("imagen", "imagen_medio", "imagen_url"):

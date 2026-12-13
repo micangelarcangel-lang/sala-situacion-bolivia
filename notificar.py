@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """Notificación de hechos nuevos o que suben de gravedad, a partir de docs/hechos.json.
 Se avisa (Slack y correo, si están configurados) cuando un hecho OCURRIDO de riesgo:
-  · es nuevo y es importante (prioridad alta, o reporte oficial, o confirmado con nivel Naranja/Roja), o
-  · ya se avisó pero subió de nivel o pasó a «confirmado».
+  · es nuevo y es importante (prioridad alta, o reporte oficial, o confianza Alta con nivel Naranja/Roja), o
+  · ya se avisó pero subió de nivel o pasó a confianza Alta.
 La primera vez que corre (sin docs/notificados.json) solo registra lo que ya existe, para no inundar de avisos viejos.
-Estado: docs/notificados.json {clave: {t, nv, cf}} (se depura a los 30 días)."""
+Estado: docs/notificados.json {clave: {t, nv, nc}} (se depura a los 30 días). La confianza (Alta/Media/Baja) es la escala única de triangulacion.py."""
 import os, json, time, html
 
 UMBRAL = 40
@@ -14,7 +14,7 @@ PAG = {"geológica": "geologica", "meteorológica": "meteorologica", "hidrológi
 
 
 def importante(h):
-    return h.get("pr", 0) >= UMBRAL or h.get("of") or (h.get("cf") == "confirmado" and (h.get("nv") or 0) >= 2)
+    return h.get("pr", 0) >= UMBRAL or h.get("of") or (h.get("nc") == "Alta" and (h.get("nv") or 0) >= 2)
 
 
 def decidir(hechos, previo, ahora, inicial=False):
@@ -26,13 +26,15 @@ def decidir(hechos, previo, ahora, inicial=False):
         if not k or (ahora - h["tu"]) > 2 * DIA:
             continue
         v = est.get(k)
+        if v is not None and "nc" not in v:      # estado del formato anterior: se toma el nivel actual como punto de partida para no repetir avisos
+            est[k] = v = {"t": v.get("t", ahora), "nv": v.get("nv", 0), "nc": h.get("nc")}
         if v is None:
-            est[k] = {"t": ahora, "nv": h.get("nv") or 0, "cf": h.get("cf")}
+            est[k] = {"t": ahora, "nv": h.get("nv") or 0, "nc": h.get("nc")}
             if importante(h) and not inicial:
                 avisar.append((h, "nuevo"))
-        elif importante(h) and ((h.get("nv") or 0) > v.get("nv", 0) or (h.get("cf") == "confirmado" and v.get("cf") != "confirmado")):
-            motivo = "subió de nivel" if (h.get("nv") or 0) > v.get("nv", 0) else "ahora está confirmado"
-            est[k] = {"t": ahora, "nv": h.get("nv") or 0, "cf": h.get("cf")}
+        elif importante(h) and ((h.get("nv") or 0) > v.get("nv", 0) or (h.get("nc") == "Alta" and v.get("nc") != "Alta")):
+            motivo = "subió de nivel" if (h.get("nv") or 0) > v.get("nv", 0) else "ahora tiene confianza Alta"
+            est[k] = {"t": ahora, "nv": h.get("nv") or 0, "nc": h.get("nc")}
             avisar.append((h, motivo))
     return avisar, est
 
@@ -48,10 +50,10 @@ def _impacto(h):
 
 def _linea(h, motivo, base):
     lug = ", ".join(x for x in [h.get("lu"), ", ".join(h.get("d") or [])] if x)
-    s = f'*{NOM.get(h["t"], h["t"])}* · {h.get("nt") or "sin nivel"} · {h["cf"]} ({motivo})\n{h["ti"]}\n{lug}'
+    s = f'*{NOM.get(h["t"], h["t"])}* · {h.get("nt") or "sin nivel"} · confianza {h.get("nc") or "Baja"} ({motivo})\n{h["ti"]}\n{lug}'
     im = _impacto(h)
     if im: s += f"\nImpacto informado: {im}"
-    s += f'\n{h["m"]} medio(s)' + (f' · corroboran: {", ".join(c["r"] for c in h["co"])}' if h["co"] else "") + (" · reporte oficial" if h.get("of") else "")
+    s += f'\n{h["m"]} medio(s), {h.get("fi", h["m"])} fuente(s) independiente(s)' + (f' · corroboran: {", ".join(c["r"] for c in h["co"])}' if h["co"] else "") + (" · reporte oficial" if h.get("of") else "")
     pg = PAG.get(h["t"])
     if pg: s += f"\n{base}{pg}.html"
     return s

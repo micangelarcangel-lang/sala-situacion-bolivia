@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """Tránsito y accidentes: detecta hechos viales en la prensa, une las notas que cuentan el MISMO hecho
-y le asigna un nivel de confianza según cuántos medios independientes lo respaldan.
+y le asigna un nivel de confianza según cuántas fuentes independientes lo respaldan (regla única de triangulacion.py).
 Salida: docs/transito.json (acumulativo) y docs/datos/transito_hechos.csv
-Confianza: Alta = 3 o más medios distintos · Media = 2 · Baja = 1 (siempre 'preliminar': no hay fuente oficial abierta de Policía/ABC/SUMA)."""
+Confianza: Alta = 3 o más fuentes independientes · Media = 2 · Baja = 1; varios medios con el mismo titular suman una sola (siempre 'preliminar': no hay fuente oficial abierta de Policía/ABC/SUMA)."""
 import re, os, csv, json, time, hashlib, unicodedata, datetime as dt
+import triangulacion as TRI          # escala, regla y peso de cada medio: una sola vez para todo el sistema
 
 TZ = dt.timezone(dt.timedelta(hours=-4))
 DEPS = ["La Paz", "Cochabamba", "Santa Cruz", "Oruro", "Potosí", "Chuquisaca", "Tarija", "Beni", "Pando"]
@@ -249,20 +250,20 @@ def _fusion_semantica(grupos, docs=None, umbral=0.75, horas=24):
     return [g for k, g in enumerate(grupos) if k not in absorbido]
 
 def _cred(medio):
-    m = norm(medio)
-    if any(k in m for k in ("abi agencia", "ministerio", "senamhi", "policia", "gobierno")):
-        return 0.9
-    if any(k in m for k in ("red uno", "unitel", "el deber", "los tiempos", "opinion", "la razon", "el dia", "pagina siete", "la patria", "correo del sur", "el potosi", "el diario", "brujula", "vision 360", "atb", "bolivision", "eju")):
-        return 0.7
-    return 0.5
+    """Peso de un medio en la credibilidad (peso editorial inicial ajustado por lo que el sistema aprende de él; ver triangulacion.py y aprendizaje.py)."""
+    return TRI.peso(medio)
 
 
 def _puntaje(medios):
-    """Credibilidad combinada 0–100: 1 − Π(1 − w) con w = peso editorial de cada medio distinto (criterio del sistema, no medición)."""
-    p = 1.0
-    for m in medios:
-        p *= 1 - _cred(m)
-    return round(100 * (1 - p))
+    """Credibilidad combinada 0–100 de medios distintos: 1 − Π(1 − peso)."""
+    return TRI.puntaje((), [{"medio": m} for m in medios])
+
+
+def confianza_de(notas, medios):
+    """Nivel (Alta/Media/Baja), credibilidad y fuentes independientes de un hecho de tránsito con la regla única: varios medios con el mismo titular suman una sola."""
+    orig = TRI.origenes([[n.get("fuente") or n.get("medio") or "", int((n.get("ts") or 0) / 1000), TRI.huella(_limpio(n.get("titulo")))] for n in notas], medios)
+    no = len(orig) or len(medios)
+    return {"nivel": TRI.nivel(no), "puntaje": TRI.puntaje((), orig), "origenes": no}
 
 
 def _hecho(g):
@@ -289,9 +290,9 @@ def _hecho(g):
             cuenta[d] = cuenta.get(d, 0) + 1
     dep_h = max(cuenta, key=lambda d: (cuenta[d], -DEPS.index(d))) if cuenta else ""
     nm = len(medios)
-    conf = "Alta" if nm >= 3 else "Media" if nm == 2 else "Baja"
-    pt = _puntaje(medios)
-    razon = (f"{nm} medios distintos cuentan el mismo hecho" if nm > 1 else "Un solo medio lo reporta") + "; sin confirmación de Policía/SUMA/ABC (no hay fuente oficial abierta)."
+    cc = confianza_de(ns, medios)
+    conf, pt, no = cc["nivel"], cc["puntaje"], cc["origenes"]
+    razon = (f"{nm} medios distintos cuentan el mismo hecho" if nm > 1 else "Un solo medio lo reporta") + (f" ({no} fuente{'s' if no != 1 else ''} independiente{'s' if no != 1 else ''}: algunos repiten el mismo titular)" if no < nm else "") + "; sin confirmación de Policía/SUMA/ABC (no hay fuente oficial abierta)."
     if len(vf) > 1 or len(vh) > 1:
         razon += " Los medios difieren en las cifras (se muestra el máximo)."
     enl, vistos = [], set()
@@ -304,7 +305,7 @@ def _hecho(g):
     return {"id": hid, "ts": ns[0]["ts"], "ultima_nota": ns[-1]["ts"], "titulo": _limpio(rep["titulo"]), "tipo": cls["tipo"], "vehiculo": cls["vehiculo"], "tramo": cls["tramo"],
             "departamento": dep_h, "lugar": lugar or dep_h, "lat": lat, "lon": lon, "metodo_ubicacion": metodo,
             "fallecidos": max(vf) if vf else 0, "heridos": max(vh) if vh else 0, "cifras_discrepantes": len(vf) > 1 or len(vh) > 1,
-            "medios": medios, "n_medios": nm, "n_notas": len(ns), "confianza": {"nivel": conf, "razon": razon + f" Puntaje de credibilidad {pt}/100.", "puntaje": pt}, "enlaces": enl[:8],
+            "medios": medios, "n_medios": nm, "n_notas": len(ns), "confianza": {"nivel": conf, "razon": razon + f" Puntaje de credibilidad {pt}/100.", "puntaje": pt, "origenes": no}, "enlaces": enl[:8],
             "notas": [{"id": str(n["id"]), "ts": n["ts"], "medio": n.get("fuente") or "", "titulo": _limpio(n["titulo"]), "url": n.get("url") or "", "fall": n.get("fall") or 0, "her": n.get("her") or 0} for n in ns]}
 
 

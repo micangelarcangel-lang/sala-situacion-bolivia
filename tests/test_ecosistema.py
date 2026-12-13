@@ -86,14 +86,16 @@ class PruebaClasificadorYHechos(unittest.TestCase):
         self.assertIn("CCES", c["nota"])                             # la cifra no se presenta como validada
 
     def test_hechos_resumen(self):
-        H = {"hechos": [{"n": 3, "md": ["a", "b"], "cf": "confirmado", "en": [1], "u": "", "co": [1]},
-                        {"n": 2, "md": ["b", "c"], "cf": "probable", "en": [], "u": "https://x", "co": []},
-                        {"n": 1, "md": [], "cf": "sin corroborar", "en": [], "u": "", "co": []}]}
+        H = {"hechos": [{"n": 3, "md": ["a", "b"], "nc": "Alta", "en": [1], "u": "", "co": [1]},
+                        {"n": 2, "md": ["b", "c"], "nc": "Media", "en": [], "u": "https://x", "co": []},
+                        {"n": 1, "md": [], "nc": "Baja", "en": [], "u": "", "co": []}]}
         r = E.hechos_resumen(H)
         self.assertEqual((r["total"], r["notas"], r["medios"]), (3, 6, 3))
         self.assertEqual(r["con_enlace"], 2)
         self.assertEqual(r["con_corroboracion"], 1)
-        self.assertEqual(r["por_confianza"], {"confirmado": 1, "probable": 1, "sin corroborar": 1})
+        self.assertEqual(r["por_confianza"], {"Alta": 1, "Media": 1, "Baja": 1})      # una sola escala, la de triangulacion.py
+        viejo = E.hechos_resumen({"hechos": [{"n": 1, "md": [], "cf": "confirmado"}]})   # archivo de antes de la escala única
+        self.assertEqual(viejo["por_confianza"], {"Alta": 0, "Media": 0, "Baja": 0, "sin dato": 1})
         self.assertIsNone(E.hechos_resumen(None))
         self.assertIsNone(E.hechos_resumen({"hechos": "no es lista"}))
 

@@ -7,7 +7,7 @@ Sitio: https://micangelarcangel-lang.github.io/sala-situacion-bolivia/
 
 ## Principios
 - **Nunca se inventa un dato.** Lo que falta se muestra como "sin dato" o "sin fuente conectada".
-- **Triangulación:** la confianza de un evento depende de cuántas fuentes *independientes* coinciden: cada medio de prensa distinto y cada familia no periodística (oficial nacional, satélite, internacional, modelo) cuenta una. Alta = 3 o más, Media = 2, Baja = 1 (sin confirmar).
+- **Triangulación (una sola escala, automática):** la confianza depende de cuántas fuentes *independientes* coinciden: cada medio de prensa distinto (un medio con dos nombres cuenta uno; los que repiten el mismo titular de agencia cuentan uno) y cada familia no periodística (oficial nacional, satélite, internacional, modelo) cuenta una. **Alta** = 3 o más, **Media** = 2, **Baja** = 1 (no es falso: aún no lo respalda otra fuente). La regla vive solo en `triangulacion.py` y una prueba comprueba que `docs/lib.js` (`SALA.TRI`) dice lo mismo. «Confirmado», «probable» y «sin corroborar» quedan reservados para las definiciones de caso epidemiológico.
 - **Índice de riesgo relativo** (tipo INFORM) entre municipios; no es una probabilidad. Pesos y cortes por validar con el CCES.
 
 ## Estructura
@@ -18,6 +18,7 @@ Sitio: https://micangelarcangel-lang.github.io/sala-situacion-bolivia/
 | `docs/centro.html` | Centro de mando: dónde coinciden hoy las fuentes independientes. |
 | `docs/modulo.html`, `geologica.html`, `meteorologica.html`, `hidrologica.html` | Un diseño por tipo de evento. |
 | `ejecutar.py` y módulos `*.py` | Motor: recolecta (SENAMHI, sismos, NASA FIRMS, caudales, prensa, OPS/OMS…), depura (`depurar.py`), unifica hechos (`unificar.py`) y genera informes PDF. |
+| `triangulacion.py` | Definición única de la escala Alta / Media / Baja, de las familias de fuentes y de la identidad de los medios (qué cuenta como fuente independiente). |
 | `riesgo_diario.js` | Calcula el índice de riesgo diario ejecutando **el mismo código del sitio** (`docs/territorio.js`) sobre `docs/`. |
 
 ## Flujos automáticos (`.github/workflows/`)

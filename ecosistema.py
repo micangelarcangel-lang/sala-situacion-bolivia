@@ -11,6 +11,7 @@ La portada lo lee para contar de qué se trata el sistema con cifras reales. Nun
 y la portada muestra «sin dato». Todas las cifras salen de contar o dividir lo que ya existe; ninguna se estima.
 """
 import os, json, time, datetime
+import triangulacion as TRI
 
 TZ_BOLIVIA = datetime.timezone(datetime.timedelta(hours=-4))   # sin horario de verano
 MAX_DIAS = 400
@@ -95,10 +96,11 @@ def hechos_resumen(hechos):
     H = (hechos or {}).get("hechos")
     if not isinstance(H, list):
         return None
-    conf = {}
+    conf = {n: 0 for n in TRI.NIVELES}                      # la escala única del sistema (triangulacion.py)
     medios = set()
     for h in H:
-        conf[h.get("cf") or "sin dato"] = conf.get(h.get("cf") or "sin dato", 0) + 1
+        nv = h.get("nc") if h.get("nc") in conf else "sin dato"
+        conf[nv] = conf.get(nv, 0) + 1
         medios.update(h.get("md") or [])
     return {"total": len(H), "notas": sum(int(h.get("n") or 0) for h in H), "medios": len(medios),
             "con_enlace": sum(1 for h in H if h.get("en") or str(h.get("u") or "").startswith("http")),
