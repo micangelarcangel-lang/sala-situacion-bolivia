@@ -220,6 +220,26 @@
   "enlaces": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTUE0VER4SjJYSHJ4WFRrYXZTRFh5cVhTXzk3c2ZUUkt0akt5aE95di1ZQTRIcG9sXzNxcDRUblNQcmd2b1NVeUZtdEdramc0QWlycFFLSXo2V3h1S0FuT1U1ZDVLbDgtc3J2WWZLQ0NHOUFFS3JGYTRNQ1A1aFM3aFdvNXFwZVhmcFJxSXU1ZGFmVDFaYjRsNGtnaEtpa0ZCUHRyZDl6YWU5N2xtR2RYVnA5UjRNcHFNWHp0c1BHWkZXaEp3U1lDVU90X3hVVjBSbWhvZTVtemNCQQ?oc=5 | https://news.google.com/rss/articles/CBMiugFBVV95cUxNaC1PcHNSSDBwdng0bVp2X0tFTGhva0xfRGk4NGdzWkJ3THNXd3hKVlFOTW9FV0JKUnNrbTBYZ3Iza0YtX1N5dmNtd3l6Q2Vnd3ZNellsT3Q4SWphZHNmb0RXenYtY1kzdV9DTEdvaHluZktCRnJhVmRSM2dyV1R3LVVndWJNYVhDWXhXRFh5eUZSTmNzVUFzWGJoMDZaeTY3R3VIRWhBZ1YtT0VsYW9HTElVdEdzdnJQelE?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxNdWE4c18xalJBNkl1M2Z3SGVieGhEMS00SUltREh0dU1CNXhSd3M5MzFpWU9qS2hkQWdiTGRyZ2RTZktOMUFFaDY1QzJlTnktUXBOM0k4a0NyRjRTM2F3RmdOclVCVnUwOTdwOGM3b0VxRE5GLWYwalJvaklkd1FPdGVCVERsNGlRbElOYzZOVVg2dkFDQzljZ2JoNHVOWXhlVVE5dEVBQTVtRmpTdDF6cEh2cw?oc=5"
  },
  {
+  "hecho_id": "noticia:hzs847",
+  "fecha_hora_local": "2026-12-12 09:07",
+  "ts_ms": 1797080873000,
+  "titulo": "A un año de la riada en El Torno, advierten que la zona sigue en riesgo - eju.tv",
+  "tipo_amenaza": "hidrológica",
+  "nivel_num": 0,
+  "nivel_preliminar": "verde",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 2,
+  "fuentes": "Red Uno; eju.tv",
+  "lat": -18.044,
+  "lon": -63.434,
+  "lugar": "El Torno, Santa Cruz",
+  "departamento": "Santa Cruz",
+  "municipio": "El Torno",
+  "enlaces": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQUkNoWWhrZ2ktUzRVTU1IOGNocmktYjNZOFpfT3JVd1owRWZaQVB2bzJybk5qUGlQVGt2OVZyS1g1MHhvenpDajhKWXkxOXI3QmlFdVlRaXJhSzUySU5RNnQzZ0lVNlFjN01COUI0ZlJidkxFMndsZlJqNzhXWlhDRlliUUxSMjRRei1yV1pVTWE1QS14eEV3Qjhn?oc=5 | https://news.google.com/rss/articles/CBMivAFBVV95cUxPQWxMZFZENmRIT05lTFlEelF3XzBTUFJUeGxPUkM2MGtVUjZkeExBZmhWYjc4NFc0Znh0M2tIWHFBWGMteUJkZHBKMzdnU1FvSExaR0l6N0VhNnBIN1RUQVFSbVRSZGJLSkJsX3hvWjdyNDZfTjl2Tlg0cHpaeFl6WjVxTHNoTWtPdjZXelp0VVdpdkxBSFdGMmlxUDJVMnZoWVpKSXhoR29ka2JNQ3AwbGd4RGd0cGVuckZpZw?oc=5"
+ },
+ {
   "hecho_id": "noticia:19qqtko",
   "fecha_hora_local": "2026-12-12 02:18",
   "ts_ms": 1797056280000,
@@ -278,26 +298,6 @@
   "departamento": "Oruro",
   "municipio": "Oruro",
   "enlaces": "https://open-meteo.com/"
- },
- {
-  "hecho_id": "noticia:nbcb60",
-  "fecha_hora_local": "2026-12-12 00:07",
-  "ts_ms": 1797048450000,
-  "titulo": "A un año de la riada en El Torno, advierten que la zona sigue en riesgo - Red Uno",
-  "tipo_amenaza": "hidrológica",
-  "nivel_num": 0,
-  "nivel_preliminar": "verde",
-  "fallecidos_max": 0,
-  "heridos_max": 0,
-  "cifras_discrepantes": "no",
-  "n_notas": 1,
-  "fuentes": "Red Uno",
-  "lat": -18.044,
-  "lon": -63.434,
-  "lugar": "El Torno, Santa Cruz",
-  "departamento": "Santa Cruz",
-  "municipio": "El Torno",
-  "enlaces": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQWxMZFZENmRIT05lTFlEelF3XzBTUFJUeGxPUkM2MGtVUjZkeExBZmhWYjc4NFc0Znh0M2tIWHFBWGMteUJkZHBKMzdnU1FvSExaR0l6N0VhNnBIN1RUQVFSbVRSZGJLSkJsX3hvWjdyNDZfTjl2Tlg0cHpaeFl6WjVxTHNoTWtPdjZXelp0VVdpdkxBSFdGMmlxUDJVMnZoWVpKSXhoR29ka2JNQ3AwbGd4RGd0cGVuckZpZw?oc=5"
  },
  {
   "hecho_id": "clima:Sucre:2026-12-12:viento:1",

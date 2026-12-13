@@ -1,11 +1,5 @@
 {
  "dias": {
-  "2026-10-27": {
-   "Santa Cruz": 24,
-   "Beni": 30,
-   "Pando": 1,
-   "Chuquisaca": 1
-  },
   "2026-10-28": {
    "Beni": 87,
    "Santa Cruz": 163,
@@ -395,25 +389,12 @@
    "La Paz": 43,
    "Chuquisaca": 6,
    "Oruro": 3
+  },
+  "2026-12-13": {
+   "Santa Cruz": 1
   }
  },
  "municipios": {
-  "2026-10-27": {
-   "Concepción (Santa Cruz)": 10,
-   "San Ignacio (Santa Cruz)": 8,
-   "San Andrés (Beni)": 8,
-   "Exaltación (Beni)": 8,
-   "Magdalena (Beni)": 7,
-   "San José (Santa Cruz)": 4,
-   "Reyes (Beni)": 3,
-   "Guayaramerín (Beni)": 2,
-   "San Matías (Santa Cruz)": 1,
-   "Puerto Siles (Beni)": 1,
-   "Filadelfia (Pando)": 1,
-   "Riberalta (Beni)": 1,
-   "Sucre (Chuquisaca)": 1,
-   "Pailón (Santa Cruz)": 1
-  },
   "2026-10-28": {
    "San Ignacio (Santa Cruz)": 100,
    "Exaltación (Beni)": 54,
@@ -1131,9 +1112,12 @@
    "Magdalena (Beni)": 10,
    "Charagua (Santa Cruz)": 9,
    "Urubicha (Santa Cruz)": 8
+  },
+  "2026-12-13": {
+   "San Matías (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-13T03:50:22.387463Z",
+ "actualizado": "2026-12-13T06:59:57.452656Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
  "detecciones_fuera_de_limites": 496,
