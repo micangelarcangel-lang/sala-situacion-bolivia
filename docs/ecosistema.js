@@ -341,7 +341,7 @@ var ECO = (function () {
       if (!idx.length) return "";
       nt++;
       var a = v[idx[0]], z = v[idx[idx.length - 1]], sp = spark(v), da = Hs[idx[0]].dia, dz = Hs[idx[idx.length - 1]].dia, dl = z - a;
-      return '<div class="eco-g" style="--c:' + q[1] + '"><div class="eco-gl">' + q[0] + '</div><div class="eco-n">' + num(z) + '</div><div class="eco-gd">' + (dl === 0 ? "sin cambios" : (dl > 0 ? "+" : "−") + nf(Math.abs(dl))) + " desde el " + dm(da) + "</div>" +
+      return '<div class="eco-g" style="--c:' + q[1] + '"><div class="eco-gl">' + q[0] + '</div><div class="eco-n">' + num(z) + '</div><div class="eco-gd">' + (idx.length === 1 ? "primer día de medición" : (dl === 0 ? "sin cambios" : (dl > 0 ? "+" : "−") + nf(Math.abs(dl))) + " desde el " + dm(da)) + "</div>" +
         (sp ? '<div class="eco-sp" role="img" aria-label="' + esc(q[0]) + ": de " + nf(a) + " el " + dm(da) + " a " + nf(z) + " el " + dm(dz) + '"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="' + sp.a + '"/><path class="l" d="' + sp.l + '"/></svg><i style="left:' + sp.x.toFixed(1) + "%;top:" + sp.y.toFixed(1) + '%"></i></div>' : "") +
         '<div class="eco-sf"><span>' + dm(da) + "</span><span>" + dm(dz) + "</span></div></div>";
     }).join("");
@@ -377,7 +377,7 @@ var ECO = (function () {
     else {
       var mx = Math.max.apply(null, V.map(function (v) { return v.info || 0; })) || 1, nc = A.variables_criticas || 0, ne = A.variables_evaluadas || V.length;
       body = '<div class="eco-rows">' + V.map(function (v) {
-        var d = v.sig ? "<b>señal</b> · más respaldado: <b>" + esc((v.alto || {}).c) + "</b> " + pct((v.alto || {}).p) + " % (" + nf((v.alto || {}).n) + ")" + (v.bajo ? "<br>menos: <b>" + esc(v.bajo.c) + "</b> " + pct(v.bajo.p) + " % (" + nf(v.bajo.n) + ")" : "") : "dentro del ruido: con estos casos no se distingue del azar";
+        var d = v.sig ? "<b>señal</b>" + (v.alto ? " · más respaldado: <b>" + esc(v.alto.c) + "</b> " + pct(v.alto.p) + " % (" + nf(v.alto.n) + ")" : "") + (v.bajo ? "<br>menos: <b>" + esc(v.bajo.c) + "</b> " + pct(v.bajo.p) + " % (" + nf(v.bajo.n) + ")" : "") : "dentro del ruido: con estos casos no se distingue del azar";
         return '<div class="eco-vr' + (v.sig ? "" : " ruido") + '"><div class="eco-r" style="--c:' + (v.sig ? "#a67cff" : "#9aa5b8") + '"><span>' + esc(cap1(v.v)) + '</span><span class="eco-tr"><i style="width:' + Math.max(2, (v.info || 0) / mx * 100).toFixed(1) + '%"></i></span><em>' + dec(v.info, 2) + " bits</em></div>" + '<p class="eco-vd">' + d + "</p></div>";
       }).join("") + "</div>" +
         '<p class="eco-nota"><b>' + nf(nc) + " de " + nf(ne) + "</b> variables superan al azar" + (nc ? " y se consideran críticas" : ": aún ninguna es crítica") + ". Se mide cuánto ayuda cada una a anticipar que un hecho será respaldado por una fuente oficial, satelital o internacional (0 bits = no ayuda), con <b>" + nf(V[0].n) + "</b> hechos cerrados de tipos con canal oficial. Es asociación, no causa; el ranking se reordena solo con más casos.</p>";
@@ -431,6 +431,6 @@ var ECO = (function () {
     }
   });
 
-  return {pintar: pintar, META: META, pct: pct, spark: spark, elegir: elegir, cliente: cliente};
+  return {pintar: pintar, META: META, pct: pct, spark: spark, elegir: elegir, cliente: cliente, aprender: aprender, crece: tCrece};
 })();
 window.ECO = ECO;

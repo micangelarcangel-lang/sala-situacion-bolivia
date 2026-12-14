@@ -78,6 +78,7 @@ class Fichas(unittest.TestCase):
         usados |= set(re.findall(r'\bvital\("([a-z0-9_]+)"', self.js))
         usados |= set(re.findall(r'etapa\(\d, "#[0-9a-f]{6}", "[a-z]+", "[^"]+", "([a-z0-9_]+)"', self.js))
         esperados = {"portales", "eventos30", "confianza", "enlace", "hechos", "clasificador", "cobertura", "rastro", "crecimiento",
+                     "a_medios", "a_variables", "a_calibracion",
                      "e_captar", "e_clasificar", "e_unificar", "e_triangular", "e_publicar"}
         self.assertTrue(esperados <= usados, "faltan fichas usadas: %s" % (esperados - usados))
         meta = self._meta()
@@ -145,13 +146,35 @@ def _arnes():
     return ("""
       var cls = function () { return {add(){}, remove(){}, toggle(){}}; };
       global.window = {addEventListener(){}, pageXOffset: 0, pageYOffset: 0, innerHeight: 800,
-        SALA: {esc: function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }, fecha: function (ms) { return "f" + ms; }},
+        SALA: {esc: function (s) { return String(s).replace(/[&<>"']/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }, fecha: function (ms) { return "f" + ms; }, diaKey: function (ms) { return "2026-12-12"; }},
         S2: {ic: function (n) { return "<svg data-ic='" + n + "'></svg>"; }}};
       global.document = {addEventListener(){}, getElementById(){ return null; }, body: {}, documentElement: {clientWidth: 1200}};
       global.localStorage = {getItem(){ return null; }, setItem(){}};
       global.fetch = function () { return Promise.reject(new Error("sin red")); };
       require("vm").runInThisContext(require("fs").readFileSync(%s, "utf8"));
     """ % json.dumps(os.path.join(DOCS, "ecosistema.js")))
+
+
+def _aprendizaje(**cambios):
+    """Lo que el motor escribe en ecosistema.json → actual.aprendizaje (forma real de producción, recortada)."""
+    a = {"desde": 1797242041234, "actualizado": 1797264665828, "hechos_cerrados": 248, "con_medios": 248, "resueltos": 101,
+         "medios": {"con_historial": 57, "etapas": {"En prueba": 38, "En consolidación": 12, "Consolidada": 7}, "observados": 217,
+                    "candidatos": 9, "descubiertos": 0, "promedio_respaldo": .825},
+         "consolidados": [{"nom": "Brújula Digital", "n": 31, "resp": .944, "ic": [.838, .994]},
+                          {"nom": "Unitel", "n": 40, "resp": .89, "ic": [.769, .96]}],
+         "variables": [
+             {"v": "tipo de peligro", "info": .1326, "n": 101, "base": .812, "p": .0015, "sig": True,
+              "alto": {"c": "climatológica", "p": 1.0, "n": 30}, "bajo": {"c": "geológica", "p": .6, "n": 20}},
+             {"v": "departamento", "info": .0438, "n": 101, "base": .812, "p": 1.0, "sig": False,
+              "alto": {"c": "La Paz", "p": .955, "n": 22}, "bajo": {"c": "Cochabamba", "p": .765, "n": 17}}],
+         "variables_evaluadas": 7, "variables_criticas": 1,
+         "calibracion": {"vigente": 3, "sugerido": None, "suficiente": True,
+                         "minimos": {"resueltos": 60, "por_clase": 15, "margen_j": .1, "alfa": .05},
+                         "por_umbral": {"2": {"n": 101, "sens": .463, "esp": .579, "vpp": .826, "vpn": .2, "j": .042},
+                                        "3": {"n": 101, "sens": .317, "esp": .737, "vpp": .839, "vpn": .2, "j": .054},
+                                        "4": {"n": 101, "sens": .256, "esp": .895, "vpp": .913, "vpn": .218, "j": .151}}}}
+    a.update(cambios)
+    return {"actual": {"aprendizaje": a}}
 
 
 @unittest.skipUnless(NODE, "node no disponible")
@@ -191,6 +214,119 @@ class FuncionesPuras(unittest.TestCase):
         self.assertEqual(self._js(solo_prensa), "a", "si ninguno tiene dos familias, se muestra el mejor disponible")
         self.assertIsNone(self._js("ECO.elegir([])"))
         self.assertIsNone(self._js("""ECO.elegir([{id: "x", url: "", categoria: "geológica", ts: 1, confianza: {familias: ["Prensa"]}}])"""), "sin enlace no hay rastro que mostrar")
+
+    # ───── «Aprender y consolidar»: las tres tarjetas de la portada ─────
+    def _tarjetas(self, J):
+        return self._js("ECO.aprender(%s)" % json.dumps(J, ensure_ascii=False))
+
+    def test_tarjetas_de_aprendizaje_con_datos(self):
+        h = self._tarjetas(_aprendizaje())
+        self.assertIn("Aprender y consolidar", h)
+        for ficha in ("a_medios", "a_variables", "a_calibracion"):
+            self.assertIn('data-m="%s"' % ficha, h, "cada tarjeta lleva su ficha de metadatos")
+        self.assertIn("Brújula Digital", h)
+        self.assertIn("94 %", h, "el respaldo se muestra como porcentaje entero")
+        self.assertIn("<b>57</b> medios con historial, a partir de <b>248</b> hechos cerrados desde el 12/12", h)
+        self.assertIn("no mide si dicen la verdad", h, "el límite de las etiquetas débiles va a la vista")
+        self.assertIn('href="fuentes.html#apr"', h)
+        for malo in ("undefined", "NaN", "null"):
+            self.assertNotIn(malo, h)
+
+    def test_variables_separan_senal_y_ruido(self):
+        h = self._tarjetas(_aprendizaje())
+        self.assertEqual(h.count('class="eco-vr"'), 1)
+        self.assertEqual(h.count('class="eco-vr ruido"'), 1)
+        self.assertIn("<b>1 de 7</b> variables superan al azar y se consideran críticas", h)
+        senal = h[h.index('class="eco-vr"'):]
+        senal = senal[:senal.index("</p>")]
+        self.assertIn("más respaldado: <b>climatológica</b> 100 % (30)", senal)
+        self.assertIn("menos: <b>geológica</b> 60 % (20)", senal)
+        self.assertIn("0,13 bits", h)
+        ruido = h[h.index('class="eco-vr ruido"'):]
+        ruido = ruido[:ruido.index("</p>")]
+        self.assertIn("dentro del ruido", ruido)
+        for no in ("más respaldado", "La Paz", "Cochabamba"):
+            self.assertNotIn(no, ruido, "lo que no supera al azar no se presenta como más o menos respaldado")
+
+    def test_variable_con_senal_sin_categorias_no_rompe(self):
+        a = _aprendizaje()["actual"]["aprendizaje"]
+        a["variables"] = [{"v": "tipo de peligro", "info": .2, "n": 40, "p": .001, "sig": True}]
+        h = self._tarjetas({"actual": {"aprendizaje": a}})
+        self.assertIn("<b>señal</b>", h)
+        self.assertNotIn("undefined", h)
+
+    def test_ninguna_variable_critica_se_dice_asi(self):
+        a = _aprendizaje()["actual"]["aprendizaje"]
+        a["variables"] = [dict(v, sig=False) for v in a["variables"]]
+        a["variables_criticas"] = 0
+        h = self._tarjetas({"actual": {"aprendizaje": a}})
+        self.assertIn("<b>0 de 7</b> variables superan al azar: aún ninguna es crítica", h)
+        self.assertNotIn('class="eco-vr"', h)
+
+    def test_calibracion_marca_la_vigente_y_no_cambia_sola(self):
+        h = self._tarjetas(_aprendizaje())
+        self.assertEqual(h.count("Alta · vigente"), 1)
+        i = h.index("Alta · vigente")
+        self.assertIn("3 o más", h[i - 80:i], "la etiqueta «vigente» va en la fila del umbral que está en uso")
+        self.assertEqual(h.count('<span class="eco-tag">Media</span>'), 1)
+        self.assertIn("discrimina poco", h, "con J máximo de 0,15 contar medios separa poco el respaldo oficial")
+        self.assertIn("J máximo 0,15", h)
+        self.assertIn("Se mantiene el umbral vigente", h)
+        self.assertNotIn("Umbral sugerido", h)
+
+    def test_calibracion_sugiere_pero_decide_el_cces(self):
+        a = _aprendizaje()["actual"]["aprendizaje"]
+        a["calibracion"]["sugerido"] = 4
+        h = self._tarjetas({"actual": {"aprendizaje": a}})
+        self.assertIn("Umbral sugerido: <b>4 medios</b>", h)
+        self.assertIn("La decisión es del CCES: el sistema no lo cambia solo.", h)
+        self.assertEqual(h.count("Alta · vigente"), 1, "sugerir no mueve el umbral vigente")
+
+    def test_calibracion_con_pocos_casos_no_sugiere(self):
+        a = _aprendizaje()["actual"]["aprendizaje"]
+        c = a["calibracion"]
+        c["suficiente"] = False
+        for d in c["por_umbral"].values():
+            d["n"] = 12
+        h = self._tarjetas({"actual": {"aprendizaje": a}})
+        self.assertIn("Aún no hay casos para sugerir un umbral: hacen falta 60 hechos resueltos, con 15 o más de cada clase (van 12).", h)
+        self.assertNotIn("Umbral sugerido", h)
+
+    def test_calibracion_con_buena_separacion_lo_dice(self):
+        a = _aprendizaje()["actual"]["aprendizaje"]
+        a["calibracion"]["por_umbral"]["3"]["j"] = .35
+        h = self._tarjetas({"actual": {"aprendizaje": a}})
+        self.assertIn("separa el respaldo oficial", h)
+        self.assertNotIn("discrimina poco", h)
+
+    def test_sin_aprendizaje_cada_tarjeta_dice_que_aun_no_hay(self):
+        for J in (None, {}, {"actual": {}}, {"actual": {"aprendizaje": None}}, {"actual": {"aprendizaje": {"medios": {"con_historial": 0}}}}):
+            h = self._tarjetas(J)
+            self.assertIn("aún no hay medios con historial", h)
+            self.assertIn("aún no alcanzan", h)
+            self.assertIn("La calibración necesita hechos cerrados de tipos con canal oficial: aún no hay.", h)
+            self.assertNotIn("undefined", h)
+            self.assertNotIn("NaN", h)
+
+    def test_nombres_de_medios_se_escapan(self):
+        a = _aprendizaje()["actual"]["aprendizaje"]
+        a["consolidados"][0]["nom"] = '<img src=x onerror="alert(1)">'
+        h = self._tarjetas({"actual": {"aprendizaje": a}})
+        self.assertNotIn("<img", h)
+        self.assertIn("&lt;img", h)
+
+    def test_serie_de_un_solo_dia_dice_primer_dia_de_medicion(self):
+        base = {"portales": 144, "plataformas": 5, "con_lectura": 73, "hechos": 419}
+        hist = [dict(base, dia="2026-12-13", eventos=5000),
+                dict(base, dia="2026-12-14", eventos=5446, medios_hist=57, consolidados=7, hechos_cerrados=248)]
+        h = self._js("ECO.crece(%s)" % json.dumps({"historial": hist}))
+        self.assertEqual(h.count("primer día de medición"), 2, "medios consolidados y hechos cerrados empiezan ese día: no hay con qué compararlos")
+        self.assertIn("sin cambios desde el 13/12", h)
+        self.assertIn("+446 desde el 13/12", h)
+        self.assertIn("Medios consolidados", h)
+        self.assertIn("Hechos cerrados aprendidos", h)
+        self.assertEqual(h.count('class="eco-g"'), 6)
+        self.assertIn("eco-gr g6", h)
 
 
 # ───────────── recorrido real en un navegador (si hay) ─────────────
