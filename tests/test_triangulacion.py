@@ -254,7 +254,7 @@ class SinCopias(unittest.TestCase):
             if os.path.dirname(ruta) != RAIZ or os.path.basename(ruta) == "triangulacion.py":
                 continue
             with open(ruta, encoding="utf-8") as f:
-            t = f.read()
+                t = f.read()
             self.assertIsNone(re.search(r"""["']Alta["']\s+if\b""", t), os.path.basename(ruta) + " define su propia regla de nivel")
             self.assertNotIn("sin corroborar", t.lower(), os.path.basename(ruta))
             self.assertIsNone(re.search(r"""\[\s*["']cf["']\s*\]|\.get\(\s*["']cf["']""", t), os.path.basename(ruta) + " usa el campo «cf» de la escala antigua")
@@ -263,7 +263,7 @@ class SinCopias(unittest.TestCase):
         prohibido = ["sin corroborar", "Confirmado o probable", "Confirmados o probables", "Un solo medio: sin confirmar", "Satélite / GDACS"]
         for ruta in list(self.archivos("docs", ".js")) + list(self.archivos("docs", ".html")):
             with open(ruta, encoding="utf-8") as f:
-            t = f.read()
+                t = f.read()
             for p in prohibido:
                 self.assertNotIn(p.lower(), t.lower(), "%s contiene «%s»" % (os.path.basename(ruta), p))
             self.assertIsNone(re.search(r"\b(CFN|CFC|CFT)\b", t), os.path.basename(ruta) + " conserva una tabla de confianza propia")
