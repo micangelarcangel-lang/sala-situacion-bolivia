@@ -1,67 +1,66 @@
 {
- "actualizado": "2026-12-14T05:17:06.975140Z",
- "dia": "2026-12-13",
+ "actualizado": "2026-12-14T08:17:39.015339Z",
+ "dia": "2026-12-14",
  "complejos": [
   {
-   "n": 149,
-   "frp_mw": 10390.5,
-   "lat": -16.551,
-   "lon": -61.503,
-   "departamento": "Santa Cruz",
-   "municipio": "San Miguel",
-   "municipios": [
-    "San Miguel"
-   ],
-   "bbox": [
-    -61.537,
-    -16.567,
-    -61.474,
-    -16.529
-   ],
-   "id": "2026-12-13:1"
-  },
-  {
-   "n": 13,
-   "frp_mw": 896.7,
-   "lat": -18.278,
-   "lon": -63.393,
+   "n": 15,
+   "frp_mw": 780.8,
+   "lat": -18.266,
+   "lon": -63.388,
    "departamento": "Santa Cruz",
    "municipio": "Cabezas",
    "municipios": [
     "Cabezas"
    ],
    "bbox": [
-    -63.468,
-    -18.371,
-    -63.334,
+    -63.395,
+    -18.312,
+    -63.344,
     -18.258
    ],
-   "id": "2026-12-13:2"
+   "id": "2026-12-14:1"
   },
   {
-   "n": 75,
-   "frp_mw": 833.6,
-   "lat": -14.352,
-   "lon": -67.296,
-   "departamento": "Beni",
-   "municipio": "Reyes",
+   "n": 22,
+   "frp_mw": 444.0,
+   "lat": -15.981,
+   "lon": -60.388,
+   "departamento": "Santa Cruz",
+   "municipio": "San Ignacio",
    "municipios": [
-    "Reyes",
-    "Puerto Menor de Rurrenabaque"
+    "San Ignacio"
    ],
    "bbox": [
-    -67.403,
-    -14.446,
-    -67.204,
-    -14.029
+    -60.398,
+    -15.989,
+    -60.379,
+    -15.977
    ],
-   "id": "2026-12-13:3"
+   "id": "2026-12-14:2"
   },
   {
-   "n": 76,
-   "frp_mw": 719.4,
-   "lat": -16.165,
-   "lon": -64.893,
+   "n": 13,
+   "frp_mw": 352.3,
+   "lat": -17.644,
+   "lon": -61.178,
+   "departamento": "Santa Cruz",
+   "municipio": "Pailón",
+   "municipios": [
+    "Pailón"
+   ],
+   "bbox": [
+    -61.181,
+    -17.649,
+    -61.171,
+    -17.639
+   ],
+   "id": "2026-12-14:3"
+  },
+  {
+   "n": 53,
+   "frp_mw": 345.8,
+   "lat": -16.175,
+   "lon": -64.898,
    "departamento": "Cochabamba",
    "municipio": "Villa Tunari",
    "municipios": [
@@ -74,122 +73,101 @@
     -64.766,
     -16.041
    ],
-   "id": "2026-12-13:4"
+   "id": "2026-12-14:4"
   },
   {
-   "n": 26,
-   "frp_mw": 497.1,
-   "lat": -17.66,
-   "lon": -61.129,
+   "n": 14,
+   "frp_mw": 302.0,
+   "lat": -16.815,
+   "lon": -60.942,
+   "departamento": "Santa Cruz",
+   "municipio": "San Miguel",
+   "municipios": [
+    "San Miguel"
+   ],
+   "bbox": [
+    -60.946,
+    -16.822,
+    -60.935,
+    -16.81
+   ],
+   "id": "2026-12-14:5"
+  },
+  {
+   "n": 41,
+   "frp_mw": 279.0,
+   "lat": -16.548,
+   "lon": -61.495,
+   "departamento": "Santa Cruz",
+   "municipio": "San Miguel",
+   "municipios": [
+    "San Miguel"
+   ],
+   "bbox": [
+    -61.515,
+    -16.562,
+    -61.474,
+    -16.542
+   ],
+   "id": "2026-12-14:6"
+  },
+  {
+   "n": 9,
+   "frp_mw": 252.8,
+   "lat": -17.843,
+   "lon": -60.824,
    "departamento": "Santa Cruz",
    "municipio": "San José",
    "municipios": [
-    "San José",
-    "Pailón"
+    "San José"
    ],
    "bbox": [
-    -61.181,
-    -17.708,
-    -60.993,
-    -17.637
+    -60.83,
+    -17.848,
+    -60.801,
+    -17.821
    ],
-   "id": "2026-12-13:5"
+   "id": "2026-12-14:7"
   },
   {
-   "n": 15,
-   "frp_mw": 430.2,
-   "lat": -15.981,
-   "lon": -60.388,
+   "n": 16,
+   "frp_mw": 179.5,
+   "lat": -17.245,
+   "lon": -60.175,
    "departamento": "Santa Cruz",
-   "municipio": "San Ignacio",
+   "municipio": "San José",
    "municipios": [
-    "San Ignacio"
+    "San José"
    ],
    "bbox": [
-    -60.395,
-    -15.987,
-    -60.379,
-    -15.977
+    -60.196,
+    -17.303,
+    -60.135,
+    -17.213
    ],
-   "id": "2026-12-13:6"
+   "id": "2026-12-14:8"
   },
   {
-   "n": 34,
-   "frp_mw": 380.9,
-   "lat": -14.369,
-   "lon": -67.063,
-   "departamento": "Beni",
-   "municipio": "Reyes",
-   "municipios": [
-    "Reyes"
-   ],
-   "bbox": [
-    -67.098,
-    -14.395,
-    -67.037,
-    -14.348
-   ],
-   "id": "2026-12-13:7"
-  },
-  {
-   "n": 26,
-   "frp_mw": 229.5,
-   "lat": -16.064,
-   "lon": -65.223,
+   "n": 27,
+   "frp_mw": 177.9,
+   "lat": -16.074,
+   "lon": -65.217,
    "departamento": "Beni",
    "municipio": "Loreto",
    "municipios": [
     "Loreto"
    ],
    "bbox": [
-    -65.273,
-    -16.104,
-    -65.201,
+    -65.268,
+    -16.12,
+    -65.202,
     -16.002
    ],
-   "id": "2026-12-13:8"
+   "id": "2026-12-14:9"
   },
   {
-   "n": 39,
-   "frp_mw": 206.1,
-   "lat": -16.335,
-   "lon": -61.296,
-   "departamento": "Santa Cruz",
-   "municipio": "San Miguel",
-   "municipios": [
-    "San Miguel",
-    "San Ignacio"
-   ],
-   "bbox": [
-    -61.567,
-    -16.457,
-    -61.128,
-    -16.247
-   ],
-   "id": "2026-12-13:9"
-  },
-  {
-   "n": 21,
-   "frp_mw": 184.6,
-   "lat": -13.466,
-   "lon": -63.412,
-   "departamento": "Beni",
-   "municipio": "Baures",
-   "municipios": [
-    "Baures",
-    "Magdalena"
-   ],
-   "bbox": [
-    -63.439,
-    -13.516,
-    -63.347,
-    -13.354
-   ],
-   "id": "2026-12-13:10"
-  },
-  {
-   "n": 15,
-   "frp_mw": 171.0,
+   "n": 16,
+   "frp_mw": 172.7,
    "lat": -16.245,
    "lon": -64.346,
    "departamento": "Santa Cruz",
@@ -198,48 +176,48 @@
     "Yapacaní"
    ],
    "bbox": [
-    -64.353,
+    -64.355,
     -16.25,
     -64.336,
     -16.235
    ],
-   "id": "2026-12-13:11"
+   "id": "2026-12-14:10"
   },
   {
-   "n": 21,
-   "frp_mw": 159.7,
-   "lat": -15.988,
-   "lon": -60.885,
+   "n": 16,
+   "frp_mw": 170.6,
+   "lat": -18.138,
+   "lon": -62.336,
    "departamento": "Santa Cruz",
-   "municipio": "San Ignacio",
+   "municipio": "Charagua",
    "municipios": [
-    "San Ignacio"
+    "Charagua"
    ],
    "bbox": [
-    -60.998,
-    -16.086,
-    -60.751,
-    -15.911
+    -62.343,
+    -18.147,
+    -62.33,
+    -18.131
    ],
-   "id": "2026-12-13:12"
+   "id": "2026-12-14:11"
   },
   {
-   "n": 9,
-   "frp_mw": 134.1,
-   "lat": -16.354,
-   "lon": -62.7,
-   "departamento": "Santa Cruz",
-   "municipio": "El Puente",
+   "n": 48,
+   "frp_mw": 159.2,
+   "lat": -21.877,
+   "lon": -63.236,
+   "departamento": "Tarija",
+   "municipio": "Yacuiba",
    "municipios": [
-    "El Puente"
+    "Yacuiba"
    ],
    "bbox": [
-    -62.703,
-    -16.361,
-    -62.695,
-    -16.35
+    -63.246,
+    -21.891,
+    -63.221,
+    -21.864
    ],
-   "id": "2026-12-13:13"
+   "id": "2026-12-14:12"
   },
   {
    "n": 9,
@@ -257,206 +235,153 @@
     -65.755,
     -13.719
    ],
-   "id": "2026-12-13:14"
-  },
-  {
-   "n": 8,
-   "frp_mw": 115.7,
-   "lat": -18.14,
-   "lon": -62.337,
-   "departamento": "Santa Cruz",
-   "municipio": "Charagua",
-   "municipios": [
-    "Charagua"
-   ],
-   "bbox": [
-    -62.343,
-    -18.147,
-    -62.332,
-    -18.136
-   ],
-   "id": "2026-12-13:15"
-  },
-  {
-   "n": 9,
-   "frp_mw": 110.9,
-   "lat": -14.115,
-   "lon": -63.792,
-   "departamento": "Beni",
-   "municipio": "Huacaraje",
-   "municipios": [
-    "Huacaraje"
-   ],
-   "bbox": [
-    -63.8,
-    -14.121,
-    -63.784,
-    -14.106
-   ],
-   "id": "2026-12-13:16"
-  },
-  {
-   "n": 8,
-   "frp_mw": 98.3,
-   "lat": -16.936,
-   "lon": -63.635,
-   "departamento": "Santa Cruz",
-   "municipio": "Santa Rosa",
-   "municipios": [
-    "Santa Rosa"
-   ],
-   "bbox": [
-    -63.647,
-    -16.945,
-    -63.632,
-    -16.933
-   ],
-   "id": "2026-12-13:17"
+   "id": "2026-12-14:13"
   },
   {
    "n": 15,
-   "frp_mw": 86.6,
-   "lat": -16.741,
-   "lon": -62.294,
+   "frp_mw": 114.9,
+   "lat": -16.613,
+   "lon": -64.074,
    "departamento": "Santa Cruz",
-   "municipio": "Concepción",
+   "municipio": "Yapacaní",
    "municipios": [
-    "Concepción"
+    "Yapacaní",
+    "San Juan"
    ],
    "bbox": [
-    -62.296,
-    -16.747,
-    -62.29,
-    -16.737
+    -64.231,
+    -16.792,
+    -64.027,
+    -16.513
    ],
-   "id": "2026-12-13:18"
+   "id": "2026-12-14:14"
   },
   {
-   "n": 10,
-   "frp_mw": 81.3,
-   "lat": -14.895,
-   "lon": -67.049,
-   "departamento": "Beni",
-   "municipio": "San Borja",
-   "municipios": [
-    "San Borja",
-    "Puerto Menor de Rurrenabaque"
-   ],
-   "bbox": [
-    -67.133,
-    -14.967,
-    -66.935,
-    -14.853
-   ],
-   "id": "2026-12-13:19"
-  },
-  {
-   "n": 8,
-   "frp_mw": 65.7,
-   "lat": -15.787,
-   "lon": -65.129,
-   "departamento": "Beni",
-   "municipio": "Loreto",
-   "municipios": [
-    "Loreto"
-   ],
-   "bbox": [
-    -65.132,
-    -15.791,
-    -65.116,
-    -15.781
-   ],
-   "id": "2026-12-13:20"
-  },
-  {
-   "n": 9,
-   "frp_mw": 47.0,
-   "lat": -14.796,
-   "lon": -66.513,
-   "departamento": "Beni",
-   "municipio": "Santa Ana",
-   "municipios": [
-    "Santa Ana"
-   ],
-   "bbox": [
-    -66.524,
-    -14.8,
-    -66.504,
-    -14.791
-   ],
-   "id": "2026-12-13:21"
-  },
-  {
-   "n": 13,
-   "frp_mw": 42.0,
-   "lat": -17.566,
-   "lon": -59.699,
-   "departamento": "Santa Cruz",
-   "municipio": "San José",
-   "municipios": [
-    "San José"
-   ],
-   "bbox": [
-    -59.723,
-    -17.586,
-    -59.676,
-    -17.543
-   ],
-   "id": "2026-12-13:22"
-  },
-  {
-   "n": 8,
-   "frp_mw": 35.2,
-   "lat": -15.676,
-   "lon": -60.362,
+   "n": 18,
+   "frp_mw": 114.5,
+   "lat": -16.007,
+   "lon": -60.857,
    "departamento": "Santa Cruz",
    "municipio": "San Ignacio",
    "municipios": [
     "San Ignacio"
    ],
    "bbox": [
-    -60.366,
-    -15.69,
-    -60.358,
-    -15.66
+    -60.998,
+    -16.086,
+    -60.751,
+    -15.911
    ],
-   "id": "2026-12-13:23"
+   "id": "2026-12-14:15"
+  },
+  {
+   "n": 12,
+   "frp_mw": 84.1,
+   "lat": -19.619,
+   "lon": -63.009,
+   "departamento": "Santa Cruz",
+   "municipio": "Charagua",
+   "municipios": [
+    "Charagua"
+   ],
+   "bbox": [
+    -63.017,
+    -19.626,
+    -63.003,
+    -19.603
+   ],
+   "id": "2026-12-14:16"
   },
   {
    "n": 8,
-   "frp_mw": 29.7,
-   "lat": -17.84,
-   "lon": -60.229,
+   "frp_mw": 80.9,
+   "lat": -14.414,
+   "lon": -67.222,
+   "departamento": "Beni",
+   "municipio": "Reyes",
+   "municipios": [
+    "Reyes"
+   ],
+   "bbox": [
+    -67.238,
+    -14.419,
+    -67.204,
+    -14.409
+   ],
+   "id": "2026-12-14:17"
+  },
+  {
+   "n": 9,
+   "frp_mw": 53.7,
+   "lat": -16.662,
+   "lon": -62.993,
+   "departamento": "Santa Cruz",
+   "municipio": "San Julián",
+   "municipios": [
+    "San Julián"
+   ],
+   "bbox": [
+    -62.999,
+    -16.667,
+    -62.99,
+    -16.655
+   ],
+   "id": "2026-12-14:18"
+  },
+  {
+   "n": 9,
+   "frp_mw": 33.5,
+   "lat": -17.426,
+   "lon": -61.231,
    "departamento": "Santa Cruz",
    "municipio": "San José",
    "municipios": [
-    "San José"
+    "San José",
+    "Pailón"
    ],
    "bbox": [
-    -60.234,
-    -17.841,
-    -60.225,
-    -17.838
+    -61.236,
+    -17.434,
+    -61.225,
+    -17.42
    ],
-   "id": "2026-12-13:24"
+   "id": "2026-12-14:19"
   },
   {
-   "n": 8,
-   "frp_mw": 15.2,
-   "lat": -16.533,
-   "lon": -64.22,
-   "departamento": "Santa Cruz",
-   "municipio": "Yapacaní",
+   "n": 14,
+   "frp_mw": 32.9,
+   "lat": -13.491,
+   "lon": -63.402,
+   "departamento": "Beni",
+   "municipio": "Baures",
    "municipios": [
-    "Yapacaní"
+    "Baures"
    ],
    "bbox": [
-    -64.231,
-    -16.554,
-    -64.211,
-    -16.511
+    -63.421,
+    -13.498,
+    -63.395,
+    -13.474
    ],
-   "id": "2026-12-13:25"
+   "id": "2026-12-14:20"
+  },
+  {
+   "n": 11,
+   "frp_mw": 29.8,
+   "lat": -15.566,
+   "lon": -62.161,
+   "departamento": "Santa Cruz",
+   "municipio": "Concepción",
+   "municipios": [
+    "Concepción"
+   ],
+   "bbox": [
+    -62.189,
+    -15.585,
+    -62.147,
+    -15.544
+   ],
+   "id": "2026-12-14:21"
   }
  ]
 }
