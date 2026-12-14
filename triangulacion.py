@@ -56,7 +56,8 @@ _COLA = {"com", "bo", "digital", "online", "web", "net", "org", "info", "bolivia
 _ALIAS = {"abiagenciabolivianadeinformacion": "abi", "abiagenciaestatal": "abi", "agenciabolivianadeinformacion": "abi",
           "anfagenciadenoticiasfides": "anf", "noticiasfides": "anf", "agenciadenoticiasfides": "anf",
           "fm": "fmbolivia",                                   # «FM Bolivia» pierde «Bolivia» como sufijo y quedaría «fm»
-          "urgentebo": "urgente", "hoybolivia": "hoy"}         # «Urgente.bo» y «Hoy Bolivia» aparecen también pegados al dominio (hallados en las notas reales)
+          "urgentebo": "urgente", "hoybolivia": "hoy",         # «Urgente.bo» y «Hoy Bolivia» aparecen también pegados al dominio (hallados en las notas reales)
+          "redpat": "pat", "ministeriodesaludydeportes": "minsalud"}   # «Red PAT» es PAT; el Ministerio de Salud figura así en el buscador de noticias
 _NOMBRES = ["La Patria", "Opinión", "El Diario", "El Día", "El Deber", "Red Uno", "Unitel", "Eju.tv", "Brújula Digital", "La Razón", "Los Tiempos", "Correo del Sur", "El Potosí",
             "ANF", "Fides", "Erbol", "Visión 360", "Oxígeno", "ATB", "El Mundo", "Página Siete", "El Nuevo Cambio", "FM Bolivia", "ABI", "El Alteño", "Radio Panamericana",
             "Bolivisión", "PAT", "Gigavisión", "Urgente.bo", "Hoy Bolivia", "Bolivia.com"]
@@ -208,6 +209,16 @@ def cargar_pesos(mult):
     """Multiplicadores por medio aprendidos (clave_medio → factor). Sin tabla, rige el peso editorial inicial."""
     _MULT.clear()
     _MULT.update({k: float(v) for k, v in (mult or {}).items()})
+
+
+def cargar_aprendizaje(docs):
+    """Multiplicadores por medio aprendidos (docs/aprendizaje.json). Sin archivo o con un error se usan los pesos iniciales: aprender nunca detiene el ciclo."""
+    try:
+        import json, os
+        with open(os.path.join(docs, "aprendizaje.json"), encoding="utf-8") as f:
+            cargar_pesos(json.load(f).get("pesos") or {})
+    except Exception:
+        cargar_pesos({})
 
 
 def peso_inicial(medio):

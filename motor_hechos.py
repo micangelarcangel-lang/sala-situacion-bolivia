@@ -262,7 +262,7 @@ def construir(eventos, preds, ahora=None, dias=30):
         fams = {TRI.familia(c["o"]) for c in h["co"]} | ({"Oficial nacional"} if rep else set())
         tri = TRI.evaluar(len(orig), fams)
         h["fi"] = tri["fuentes"]; h["nc"] = tri["nivel"]; h["pu"] = TRI.puntaje(fams, orig)      # fuentes independientes · nivel (Alta/Media/Baja) · credibilidad 0–100
-        h["_or"] = [[o["clave"], o["medio"], o["ts"], len(o["copias"])] for o in orig]            # privado: lo usa aprendizaje.py y no se publica
+        h["_or"] = [[o["clave"], o["medio"], o["ts"], list(o["copias"])] for o in orig]          # privado: lo usa aprendizaje.py (quién publicó primero y quién copió) y no se publica
         h["ic"] = icono(tipo, h["s"])
         h["k"] = hashlib.sha1(f'{tipo}|{C.norm(h["lu"] or (h["d"] or [""])[0])}|{time.strftime("%Y-%m-%d", time.gmtime(t0 / 1000 - 4 * 3600))}'.encode()).hexdigest()[:10]
         h["pr"] = prioridad(h, ahora)
@@ -308,7 +308,13 @@ def generar(docs, ahora=None, log=print):
         ia = (ia or "") + (f" · IA revisó {len(jui)} notas, cambió {agente_ia.aplicar(ev, preds, jui)}" if jui else "")
     except Exception as e:
         ia = " · agente IA: " + type(e).__name__
+    TRI.cargar_aprendizaje(docs)            # el peso de cada medio en la credibilidad lo ajusta lo aprendido (aprendizaje.py); sin archivo, los pesos iniciales
     hechos = construir(ev, preds, ahora)
+    try:    # aprendizaje permanente: los hechos cerrados se suman una sola vez a los contadores por medio y por variable
+        import aprendizaje
+        ia += " · aprendizaje: " + aprendizaje.actualizar(docs, hechos, ev, ahora)
+    except Exception as e:
+        ia += " · aprendizaje: " + type(e).__name__ + " " + str(e)[:80]
     try:
         nf = fotos_hechos(docs, hechos, ahora)
         ia += f" · {nf} hechos con fotografía del medio"

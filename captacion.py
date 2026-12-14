@@ -444,9 +444,34 @@ def descubrir_dominio(nombre, horas=72, buscar=None, leer=None):
     return None, []
 
 
+MIN_NOTAS_BOLIVIA = 3         # un medio nuevo solo se suma si al menos 3 de las notas leídas hablan de Bolivia...
+MIN_PARTE_BOLIVIA = 0.25      # ...y son al menos la cuarta parte de las que se pudieron leer (un medio extranjero que cita a Bolivia de vez en cuando no pasa)
+
+
+def es_boliviano(L, geo):
+    """¿Las notas de este sitio hablan de Bolivia? Cuenta las que nombran a Bolivia o a un municipio o departamento del país.
+    Sin lista de lugares (geo) no se puede comprobar y la respuesta es no: el sistema no suma un sitio que no sabe verificar."""
+    if not L or geo is None:
+        return False
+    import busqueda                                                   # igual que en captar(): se importa aquí; un error de importación debe verse, no esconderse
+    n = 0
+    for r in L:
+        t = r[0] or ""
+        if re.search(r"\bbolivi", t, re.I):
+            n += 1
+            continue
+        try:
+            if busqueda.ubicar_por_nombre(geo, t)[0] is not None:
+                n += 1
+        except Exception:                                             # una nota que no se pueda ubicar no tumba la verificación: simplemente no cuenta
+            continue
+    return n >= MIN_NOTAS_BOLIVIA and n / len(L) >= MIN_PARTE_BOLIVIA
+
+
 def _descubiertos(docs):
     try:
-        return json.load(open(os.path.join(docs, "portales_descubiertos.json"), encoding="utf-8"))
+        with open(os.path.join(docs, "portales_descubiertos.json"), encoding="utf-8") as f:
+            return json.load(f)
     except Exception:
         return {"urls": {}, "intentos": {}}
 
@@ -466,8 +491,14 @@ def _vigente(p, url_actual):
     return p
 
 
-def seleccionar(previo, ahora_ms, portales=None, nucleo=None, tope=TOPE_ROTACION):
-    """Qué portales se leen en esta ejecución: el núcleo siempre; del resto, los nunca leídos y luego los leídos hace más tiempo.
+EXPLORACION_MS = 12 * 3_600_000      # ningún portal queda sin leerse más de 12 horas, valga lo que valga
+DECAIMIENTO = 0.995                  # memoria del rendimiento de cada portal: unas 200 lecturas (días), no toda la historia
+
+
+def seleccionar(previo, ahora_ms, portales=None, nucleo=None, tope=TOPE_ROTACION, valor=None):
+    """Qué portales se leen en esta ejecución: el núcleo siempre; del resto, los nunca leídos y luego los que más urgen.
+    Urgencia = tiempo desde la última lectura × valor del portal (aprendizaje.valor_portales: 0,25–2; sin datos vale 1 y queda la rotación de siempre,
+    los menos recientes primero). Un portal con más de 12 horas sin leerse pasa siempre adelante: lo aprendido reordena, no deja a nadie fuera.
     Un portal con FALLOS_PAUSA fallos seguidos se reintenta solo si pasó un día. Devuelve la lista de nombres."""
     portales = PORTALES if portales is None else portales
     nucleo = NUCLEO if nucleo is None else nucleo
@@ -479,7 +510,9 @@ def seleccionar(previo, ahora_ms, portales=None, nucleo=None, tope=TOPE_ROTACION
         p = _vigente(previo.get(n), portales.get(n))
         if (p.get("fallos") or 0) >= FALLOS_PAUSA and ahora_ms - (p.get("ultima") or 0) < 86400000:
             continue
-        resto.append((p.get("ultima") or 0, n))
+        edad = ahora_ms - (p.get("ultima") or 0)
+        urg = edad * (valor or {}).get(n, 1.0)
+        resto.append((-(1e18 + edad) if edad >= EXPLORACION_MS else -urg, n))
     resto.sort()
     return sel + [n for _, n in resto[:tope]]
 
@@ -532,8 +565,15 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
     for n_, u_ in (desc.get("urls") or {}).items():          # dominios que el sistema ya encontró y verificó
         if n_ in allp:
             allp[n_] = u_
+    for n_, u_ in (desc.get("nuevos") or {}).items():        # medios que el aprendizaje encontró en las notas, verificó y ya se siguen
+        allp.setdefault(n_, u_)
     previo = _estado_previo(docs)
-    sel = seleccionar(previo, ahora, allp)
+    try:
+        import aprendizaje
+        valor = aprendizaje.valor_portales(docs, previo, list(allp))
+    except Exception:
+        valor = None
+    sel = seleccionar(previo, ahora, allp, valor=valor)
     P = {n: allp[n] for n in sel}
     estado, eventos, vistos = {}, [], set()
 
@@ -580,6 +620,32 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
                     if u:
                         desc.setdefault("urls", {})[n] = u; allp[n] = u; nuevos_dom += 1
                         res = [(n, L, "descubierto: " + u, 0.0, "") if r[0] == n else r for r in res]
+            try:
+                json.dump(desc, open(os.path.join(docs, "portales_descubiertos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            except Exception:
+                pass
+    # medios que aparecen en las notas y no están en el registro: el aprendizaje los propone, aquí se busca su sitio y se verifica con una lectura (máx. 2 por ejecución)
+    nuevos_med = 0
+    if time.time() < fin_global - 45:
+        try:
+            import aprendizaje
+            pend = aprendizaje.por_descubrir(docs, ahora, tope=2)
+        except Exception:
+            pend = []
+        if pend:
+            def _desc2(kv):
+                return kv, descubrir_dominio(kv[1], horas)
+            with ThreadPoolExecutor(max_workers=2) as ex:
+                for (clave, nombre), (u, L) in ex.map(_desc2, pend):
+                    i = desc.setdefault("nuevos_intentos", {}).setdefault(clave, {"t": 0, "n": 0})
+                    i["t"] = ahora
+                    if u and es_boliviano(L, geo):
+                        desc.setdefault("nuevos", {})[nombre] = u; allp[nombre] = u; nuevos_med += 1
+                        res.append((nombre, L, "descubierto: " + u, 0.0, ""))
+                        i.pop("motivo", None)
+                    else:
+                        i["n"] = (i.get("n") or 0) + 1
+                        i["motivo"] = "sus notas no son de Bolivia" if u else "sin sitio verificado"
             try:
                 json.dump(desc, open(os.path.join(docs, "portales_descubiertos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             except Exception:
@@ -631,7 +697,9 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
         estado[nombre] = {"categoria": CATEGORIA.get(nombre, "prensa"), "url": allp.get(nombre, ""), "metodo": met or "ninguno", "leidas": len(L), "con_peligro": nuevas.get(nombre, 0),
                           "por_modelo": rescat.get(nombre, 0), "segundos": seg, "error": err,
                           "ultima": p.get("ultima", 0) if omitido else ahora, "ultima_ok": ahora if ok else p.get("ultima_ok", 0),
-                          "fallos": p.get("fallos", 0) if omitido else (0 if ok else (p.get("fallos") or 0) + 1)}
+                          "fallos": p.get("fallos", 0) if omitido else (0 if ok else (p.get("fallos") or 0) + 1),
+                          "lec": p.get("lec", 0) if omitido else round((p.get("lec") or 0) * DECAIMIENTO + 1, 3),                      # lecturas y notas relevantes con memoria que decae:
+                          "pel": p.get("pel", 0) if omitido else round((p.get("pel") or 0) * DECAIMIENTO + nuevas.get(nombre, 0), 3)}   # base de la lectura adaptativa
     for nombre, p in previo.items():                     # los portales que no tocaron turno conservan su última lectura
         if nombre in allp and nombre not in estado:
             estado[nombre] = dict(p, categoria=CATEGORIA.get(nombre, p.get("categoria", "prensa")), en_turno=False)
@@ -645,7 +713,7 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
             redes_estado[nombre] = {"cuentas": redes, "lectura": est}
     seg_total = round(time.time() - t_ini, 1)
     ejec = {"portales_en_turno": len(P), "portales_registrados": len(allp), "notas_leidas": sum(leidas_por.values()), "publicaciones_redes": sum(len(r[1]) for r in rr),
-            "pasan_por_palabras": n_regla, "rescatadas_por_modelo": n_modelo, "dominios_descubiertos": nuevos_dom, "dominios_descubiertos_total": len(desc.get("urls") or {}), "umbral_modelo": UMBRAL_MODELO,
+            "pasan_por_palabras": n_regla, "rescatadas_por_modelo": n_modelo, "dominios_descubiertos": nuevos_dom, "dominios_descubiertos_total": len(desc.get("urls") or {}), "medios_descubiertos": nuevos_med, "medios_descubiertos_total": len(desc.get("nuevos") or {}), "umbral_modelo": UMBRAL_MODELO,
             "modelo": ("entrenado con %d ejemplos" % _MODELO.get("n", 0)) if modelo is not None else ("sin modelo: " + _MODELO.get("err", "no disponible")), "segundos": seg_total}
     try:
         json.dump({"generado": ahora, "ejecucion": ejec, "portales": estado, "redes": redes_estado}, open(os.path.join(docs, "captacion_estado.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

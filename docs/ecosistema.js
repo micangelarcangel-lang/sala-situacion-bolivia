@@ -73,11 +73,29 @@ var ECO = (function () {
       d: "En cada ciclo; el ejemplo cambia con los datos.",
       e: "El rastro prueba de dónde salió el dato, no que sea cierto."},
     crecimiento: {t: "Crecimiento del ecosistema", k: "i",
-      a: "Cómo evolucionan en el tiempo las fuentes registradas, las que se leen, los eventos y los hechos.",
+      a: "Cómo evolucionan en el tiempo las fuentes registradas, las que se leen, los eventos, los hechos y lo aprendido (medios consolidados y hechos cerrados).",
       b: "Una fila por día (hora de Bolivia) con el último estado del día. Fuentes registradas = portales + plataformas epidemiológicas. Las barras parten de cero.",
       c: "ecosistema.json · ecosistema.py",
       d: "En cada ciclo; la fila del día se reemplaza.",
-      e: "Las filas anteriores al primer ciclo con este módulo se reconstruyeron del historial de versiones del repositorio, con las mismas definiciones. «Eventos en la base» cuenta lo que hay en eventos_unificados.json cada día."},
+      e: "Las filas anteriores al primer ciclo con este módulo se reconstruyeron del historial de versiones del repositorio, con las mismas definiciones. «Eventos en la base» cuenta lo que hay en eventos_unificados.json cada día. Las series de aprendizaje empiezan el día en que se activó el módulo: antes no existían y no se reconstruyen."},
+    a_medios: {t: "Medios que consolidan", k: "i",
+      a: "Con qué frecuencia otra fuente independiente respalda los hechos en que aparece cada medio de prensa, y en qué etapa de consolidación está su historial.",
+      b: "Cuando un hecho se cierra (7 días sin actividad) se suma una sola vez a los contadores de cada medio que lo publicó. Respaldo = (hechos respaldados + 6 × promedio de todos los medios) / (hechos + 6): con pocos casos un medio se parece al promedio. «Respaldado» = lo recogió otro medio independiente o una fuente oficial, satelital o internacional (un modelo no confirma). Etapas: en prueba (menos de 8 hechos), en consolidación (8 a 24) y consolidada (25 o más). Desde 8 hechos, el respaldo ajusta entre 0,75 y 1,25 el peso del medio en el puntaje de credibilidad (no cambia el nivel Alta, Media o Baja, que solo cuenta fuentes).",
+      c: "aprendizaje.json · aprendizaje.py",
+      d: "En cada ciclo (≈ 15 min). Los contadores se acumulan y nunca se reinician.",
+      e: "Mide respaldo posterior, no veracidad: un hecho sin respaldo no es falso, y un medio local sin competencia puede parecer poco respaldado. No hay verdad de referencia validada por el CCES. La copia solo se detecta si el titular es casi idéntico."},
+    a_variables: {t: "Variables críticas", k: "i",
+      a: "Qué características de un hecho se asocian con que termine respaldado por una fuente oficial, satelital o internacional.",
+      b: "Información mutua, en bits, entre cada variable (tipo de peligro, departamento, medios independientes, clase del primer medio, cifras, rapidez de la segunda fuente y fiabilidad media de los medios) y el respaldo posterior: 0 = la variable no ayuda a anticiparlo. Se calcula con hechos cerrados de los tipos que tienen canal oficial (geológica, meteorológica, hidrológica, climatológica y biológica). Una variable solo se llama «crítica» si su relación con el respaldo supera al azar (prueba G de independencia, con corrección de Bonferroni por las siete variables comparadas, p < 0,05); con pocos casos casi cualquier variable parece útil por casualidad. Solo se nombran categorías con 15 hechos o más.",
+      c: "aprendizaje.json · aprendizaje.py",
+      d: "En cada ciclo; crece con cada hecho que se cierra.",
+      e: "Asociación, no causa. El tipo de peligro pesa en parte porque algunas amenazas (por ejemplo, los focos de calor) siempre las registra un satélite. Etiquetas débiles: no hay verdad de referencia validada por el CCES."},
+    a_calibracion: {t: "Calibración del nivel de confianza", k: "i",
+      a: "Qué tan bien separa el criterio «n medios independientes o más» a los hechos que luego respalda una fuente oficial, satelital o internacional de los que no.",
+      b: "Para n = 2, 3 y 4: sensibilidad = respaldados que el criterio ya marcaba / respaldados; especificidad = no respaldados que dejó fuera / no respaldados; VPP = respaldados entre los que marcó. J de Youden = sensibilidad + especificidad − 1 (0 = no discrimina, 1 = perfecto). Solo se sugiere otro umbral con 60 hechos resueltos o más, 15 o más de cada clase y una mejora de J de 0,10 o más. Bajo 0,2 se lee como «discrimina poco» (criterio del sistema).",
+      c: "aprendizaje.json · aprendizaje.py",
+      d: "En cada ciclo; crece con cada hecho que se cierra.",
+      e: "Etiquetas débiles: «respaldo posterior» no es «verdad». Los umbrales vigentes (Alta: 3 o más, Media: 2) no se cambian solos: el sistema mide y sugiere; cambiarlos exige validación del CCES."},
     e_captar: {t: "Etapa 1 · Captar", k: "e",
       a: "Lee portales de medios e instituciones, plataformas epidemiológicas y fuentes técnicas (sismos, satélite, modelos, avisos oficiales).",
       b: "Cada corrida lee el núcleo de medios y, por turnos, el resto del registro (los menos recientes primero). Lo que bloquea la lectura automática se declara «sin acceso»: no se rellena.",
@@ -313,22 +331,85 @@ var ECO = (function () {
       ["Fuentes registradas", "#4da3ff", function (f) { return f.portales == null ? null : f.portales + (f.plataformas || 0); }, "portales + plataformas epidemiológicas"],
       ["Con lectura vigente", "#19b8a6", function (f) { return f.con_lectura; }, "portales que se pudieron leer ese día"],
       ["Eventos en la base", "#f5b700", function (f) { return f.eventos; }, "eventos unificados de todas las fuentes"],
-      ["Hechos unificados", "#a67cff", function (f) { return f.hechos; }, "notas de prensa y reportes agrupados"]
+      ["Hechos unificados", "#a67cff", function (f) { return f.hechos; }, "notas de prensa y reportes agrupados"],
+      ["Medios consolidados", "#1d6fb8", function (f) { return f.consolidados == null ? null : f.consolidados; }, "medios con 25 o más hechos cerrados"],
+      ["Hechos cerrados aprendidos", "#e0559a", function (f) { return f.hechos_cerrados == null ? null : f.hechos_cerrados; }, "hechos que ya enseñaron a la sala (acumulado)"]
     ];
-    var d0 = Hs[0].dia, d1 = Hs[Hs.length - 1].dia;
+    var d0 = Hs[0].dia, d1 = Hs[Hs.length - 1].dia, nt = 0;
     var t = def.map(function (q) {
       var v = Hs.map(q[2]), idx = []; v.forEach(function (y, i) { if (y != null) idx.push(i); });
       if (!idx.length) return "";
+      nt++;
       var a = v[idx[0]], z = v[idx[idx.length - 1]], sp = spark(v), da = Hs[idx[0]].dia, dz = Hs[idx[idx.length - 1]].dia, dl = z - a;
       return '<div class="eco-g" style="--c:' + q[1] + '"><div class="eco-gl">' + q[0] + '</div><div class="eco-n">' + num(z) + '</div><div class="eco-gd">' + (dl === 0 ? "sin cambios" : (dl > 0 ? "+" : "−") + nf(Math.abs(dl))) + " desde el " + dm(da) + "</div>" +
         (sp ? '<div class="eco-sp" role="img" aria-label="' + esc(q[0]) + ": de " + nf(a) + " el " + dm(da) + " a " + nf(z) + " el " + dm(dz) + '"><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path class="a" d="' + sp.a + '"/><path class="l" d="' + sp.l + '"/></svg><i style="left:' + sp.x.toFixed(1) + "%;top:" + sp.y.toFixed(1) + '%"></i></div>' : "") +
         '<div class="eco-sf"><span>' + dm(da) + "</span><span>" + dm(dz) + "</span></div></div>";
     }).join("");
-    return '<div class="card eco-card" id="ecoCrec">' + ib("crecimiento") + cab + '<div class="cap">' + Hs.length + " días de historia (" + dm(d0) + " – " + dm(d1) + "). Las fuentes y los eventos se suman solos; nadie los carga a mano. " + '<span style="color:var(--mut)">Las barras parten de cero.</span></div><div class="eco-gr">' + t + "</div></div>";
+    return '<div class="card eco-card" id="ecoCrec">' + ib("crecimiento") + cab + '<div class="cap">' + Hs.length + " días de historia (" + dm(d0) + " – " + dm(d1) + "). Las fuentes y los eventos se suman solos; nadie los carga a mano. " + '<span style="color:var(--mut)">Las barras parten de cero.</span></div><div class="eco-gr' + (nt > 4 ? " g6" : "") + '">' + t + "</div></div>";
+  }
+  /* ---------- aprender y consolidar ---------- */
+  var ETAPA = [["En prueba", "#9fb4d1"], ["En consolidación", "#4da3ff"], ["Consolidada", "#1d6fb8"]];
+  function dec(x, n) { return x == null || isNaN(x) ? "s/d" : Number(x).toFixed(n == null ? 2 : n).replace(".", ","); }
+  function cap1(t) { t = String(t || ""); return t.charAt(0).toUpperCase() + t.slice(1); }
+  function tMedios(J) {
+    var A = get(J, "actual.aprendizaje"), M = A && A.medios, body;
+    var cab = '<h2><span class="i">' + X.ic("news") + "</span>¿Qué medios consolidan?</h2>";
+    if (!M || !M.con_historial) body = vacio("El aprendizaje empieza con los hechos que se cierran (7 días sin actividad): aún no hay medios con historial.");
+    else {
+      var E = M.etapas || {}, tot = ETAPA.reduce(function (a, e) { return a + (E[e[0]] || 0); }, 0) || 1;
+      var seg = '<div class="eco-seg" role="img" aria-label="' + esc(ETAPA.map(function (e) { return e[0] + " " + (E[e[0]] || 0); }).join(", ")) + '">' +
+        ETAPA.map(function (e) { return '<i style="width:' + (E[e[0]] || 0) / tot * 100 + "%;background:" + e[1] + '"></i>'; }).join("") + "</div>" +
+        '<div class="eco-leg">' + ETAPA.map(function (e) { return '<span><i style="background:' + e[1] + '"></i>' + e[0] + " <b>" + nf(E[e[0]] || 0) + "</b></span>"; }).join("") + "</div>";
+      var C = A.consolidados || [];
+      var filas = C.length ? '<div class="eco-sub2">Más respaldados entre los consolidados</div><div class="eco-rows">' + C.map(function (m) {
+        var ic = m.ic || [];
+        return '<div class="eco-r" style="--c:#1d6fb8" title="Intervalo de confianza 95 %: ' + esc(pct(ic[0]) + " a " + pct(ic[1])) + ' %"><span>' + esc(m.nom) + "<small>" + nf(m.n) + ' hechos</small></span><span class="eco-tr"><i style="width:' + Math.max(0, Math.min(100, (m.resp || 0) * 100)).toFixed(1) + '%"></i></span><em>' + pct(m.resp) + " %</em></div>";
+      }).join("") + "</div>" : '<p class="eco-nota">Ningún medio llega aún a 25 hechos cerrados: todos están en prueba o en consolidación.</p>';
+      body = seg + filas + '<p class="eco-nota"><b>' + nf(M.con_historial) + "</b> medios con historial, a partir de <b>" + nf(A.hechos_cerrados) + "</b> hechos cerrados" + (A.desde ? " desde el " + dm(S.diaKey(A.desde)) : "") + ". Respaldo = parte de sus hechos que otra fuente independiente también recogió; <b>no mide si dicen la verdad</b>. " +
+        (M.candidatos ? "Otros " + nf(M.candidatos) + " medios aparecen en las notas y aún no se siguen: la sala busca su sitio y los suma si sus notas son de Bolivia. " : "") + '<a href="fuentes.html#apr">Ranking de todos los medios →</a></p>';
+    }
+    return '<div class="card eco-card">' + ib("a_medios") + cab + '<div class="cap">Cuántos de sus hechos respaldó después otra fuente independiente; cada medio gana peso con su historial.</div>' + body + "</div>";
+  }
+  function tVariables(J) {
+    var A = get(J, "actual.aprendizaje"), V = (A && A.variables) || [], body;
+    var cab = '<h2><span class="i">' + X.ic("cube") + "</span>¿Qué variables importan?</h2>";
+    if (!V.length) body = vacio("Las variables críticas se calculan con hechos cerrados de tipos que tienen canal oficial (hace falta un mínimo de 15): aún no alcanzan.");
+    else {
+      var mx = Math.max.apply(null, V.map(function (v) { return v.info || 0; })) || 1, nc = A.variables_criticas || 0, ne = A.variables_evaluadas || V.length;
+      body = '<div class="eco-rows">' + V.map(function (v) {
+        var d = v.sig ? "<b>señal</b> · más respaldado: <b>" + esc((v.alto || {}).c) + "</b> " + pct((v.alto || {}).p) + " % (" + nf((v.alto || {}).n) + ")" + (v.bajo ? "<br>menos: <b>" + esc(v.bajo.c) + "</b> " + pct(v.bajo.p) + " % (" + nf(v.bajo.n) + ")" : "") : "dentro del ruido: con estos casos no se distingue del azar";
+        return '<div class="eco-vr' + (v.sig ? "" : " ruido") + '"><div class="eco-r" style="--c:' + (v.sig ? "#a67cff" : "#9aa5b8") + '"><span>' + esc(cap1(v.v)) + '</span><span class="eco-tr"><i style="width:' + Math.max(2, (v.info || 0) / mx * 100).toFixed(1) + '%"></i></span><em>' + dec(v.info, 2) + " bits</em></div>" + '<p class="eco-vd">' + d + "</p></div>";
+      }).join("") + "</div>" +
+        '<p class="eco-nota"><b>' + nf(nc) + " de " + nf(ne) + "</b> variables superan al azar" + (nc ? " y se consideran críticas" : ": aún ninguna es crítica") + ". Se mide cuánto ayuda cada una a anticipar que un hecho será respaldado por una fuente oficial, satelital o internacional (0 bits = no ayuda), con <b>" + nf(V[0].n) + "</b> hechos cerrados de tipos con canal oficial. Es asociación, no causa; el ranking se reordena solo con más casos.</p>";
+    }
+    return '<div class="card eco-card">' + ib("a_variables") + cab + '<div class="cap">Qué características se asocian con que un hecho quede respaldado, separando la señal del ruido.</div>' + body + "</div>";
+  }
+  function tCalibra(J) {
+    var A = get(J, "actual.aprendizaje"), K = A && A.calibracion, U = K && K.por_umbral ? Object.keys(K.por_umbral).sort() : [], body;
+    var cab = '<h2><span class="i">' + X.ic("target") + "</span>¿Discrimina bien el nivel?</h2>";
+    if (!U.length) body = vacio("La calibración necesita hechos cerrados de tipos con canal oficial: aún no hay.");
+    else {
+      var jmax = 0, nmax = 0, mn = K.minimos || {};
+      var tb = '<div class="eco-tb" role="table" aria-label="Calibración del criterio de medios independientes"><div class="eco-rw h" role="row"><span role="columnheader">Medios independientes</span><span role="columnheader" title="Sensibilidad">Sens.</span><span role="columnheader" title="Especificidad">Esp.</span><span role="columnheader" title="Valor predictivo positivo">VPP</span><span role="columnheader" title="Índice J de Youden">J</span></div>' + U.map(function (u) {
+        var d = K.por_umbral[u] || {}, vig = Number(u) === K.vigente;
+        jmax = Math.max(jmax, d.j || 0); nmax = Math.max(nmax, d.n || 0);
+        return '<div class="eco-rw' + (vig ? " vig" : "") + '" role="row"><span role="cell">' + esc(u) + " o más" + (vig ? ' <span class="eco-tag">Alta · vigente</span>' : Number(u) === 2 ? ' <span class="eco-tag">Media</span>' : "") + '</span><span role="cell">' + pnum(d.sens) + '</span><span role="cell">' + pnum(d.esp) + '</span><span role="cell">' + pnum(d.vpp) + '</span><span role="cell">' + dec(d.j, 2) + "</span></div>";
+      }).join("") + "</div>";
+      var estado = K.sugerido ? "Umbral sugerido: <b>" + esc(K.sugerido) + " medios</b>, porque mejora J en " + dec(mn.margen_j, 2) + " o más. La decisión es del CCES: el sistema no lo cambia solo."
+        : K.suficiente ? "Se mantiene el umbral vigente: ninguna alternativa mejora J en " + dec(mn.margen_j, 2) + " o más."
+        : "Aún no hay casos para sugerir un umbral: hacen falta " + nf(mn.resueltos) + " hechos resueltos, con " + nf(mn.por_clase) + " o más de cada clase (van " + nf(nmax) + ").";
+      var lect = "Con <b>" + nf(nmax) + "</b> hechos resueltos, contar medios " + (jmax < .2 ? "<b>discrimina poco</b> el respaldo oficial" : "separa el respaldo oficial") + " (J máximo " + dec(jmax, 2) + "; 0 = no discrimina, 1 = perfecto). ";
+      body = tb + '<p class="eco-nota">' + lect + estado + " Respaldo posterior no es verdad: son etiquetas débiles.</p>";
+    }
+    return '<div class="card eco-card">' + ib("a_calibracion") + cab + '<div class="cap">Qué tan bien separa el número de medios a los hechos que luego respalda una fuente oficial.</div>' + body + "</div>";
+  }
+  function aprender(J) {
+    return '<div class="eco-aph"><h3>Aprender y consolidar</h3><p>La sala aprende de cada hecho que se cierra: qué medios lo respaldan, qué variables lo anticipan y qué tan bien separa su escala de confianza. Con eso reordena la lectura de portales (ninguno queda más de 12 horas sin leerse), ajusta el peso de cada medio en la credibilidad y propone medios nuevos a seguir. Mide y sugiere: los umbrales de la escala solo los cambia el CCES.</p></div>' +
+      '<div class="grid g3" style="margin-bottom:16px">' + tMedios(J) + tVariables(J) + tCalibra(J) + "</div>";
   }
   function seccion(c, J) {
     var el = document.getElementById("ecoSec"); if (!el) return;
-    el.innerHTML = flujo(c, J) + '<div class="grid g3" style="margin-bottom:16px">' + tCobertura(J) + tCalidad(J) + tRastro(c) + "</div>" + tCrece(J);
+    el.innerHTML = flujo(c, J) + '<div class="grid g3" style="margin-bottom:16px">' + tCobertura(J) + tCalidad(J) + tRastro(c) + "</div>" + aprender(J) + tCrece(J);
     el.querySelectorAll(".eco-card").forEach(function (x) { x.style.position = "relative"; });
     el.querySelectorAll(".eco-card > .eco-i").forEach(function (x) { x.style.top = "14px"; x.style.right = "14px"; });
   }

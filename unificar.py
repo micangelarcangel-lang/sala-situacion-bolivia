@@ -602,6 +602,7 @@ def actualizar(docs, geo=None, retener_dias=400):
         todos = sorted(fusion_embeddings(todos, docs), key=lambda e: -e["ts"])
     except Exception as ex:
         print("Triangulación por modelo de lenguaje falló (se conserva la de reglas): " + type(ex).__name__ + " " + str(ex)[:100])
+    TRI.cargar_aprendizaje(docs)
     triangular(todos)
     json.dump({"generado": int(time.time() * 1000), "n": len(todos), "eventos": todos}, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     os.makedirs(os.path.join(docs, "datos"), exist_ok=True)
