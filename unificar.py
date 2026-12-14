@@ -278,7 +278,7 @@ def desde_sismos(docs):
                     "ts": ts, "nivel": None, "nivel_txt": "Sin nivel (magnitud y profundidad)", "oficial": True, "lugar": f"{s.get('provincia','')}, {s.get('departamento','')}",
                     "departamentos": [s.get("departamento")] if s.get("departamento") else [], "lat": s.get("lat"), "lon": s.get("lon"),
                     "detalle": ("Posiblemente sentido por la población (M≥4,0 y profundidad ≤100 km)." if sent else "Poco probable que haya sido sentido (magnitud <4,0 o profundidad >100 km)."),
-                    "fuente": "Observatorio San Calixto", "url": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
+                    "fuente": "Observatorio San Calixto", "url": s.get("url") or "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
                     "cifras": {"magnitud": s["mag"], "profundidad_km": s["prof_km"]}})
     return out
 

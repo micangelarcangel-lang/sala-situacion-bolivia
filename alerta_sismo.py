@@ -1,8 +1,9 @@
 """Alerta de sismo: M >= 4,0 y profundidad <= 100 km (San Calixto), con municipios en el entorno.
 Uso:  python alerta_sismo.py --probar     (muestra el mensaje, no envía ni guarda estado)
       python alerta_sismo.py              (envía por correo los sismos nuevos y los marca como avisados)
-NO está conectado a ningún cron ni a sala.yml: la integración al flujo automático de main requiere aprobación."""
+Se ejecuta en cada ciclo de sala.yml (paso «Alerta de sismo»). No avisa sismos de más de 48 h (sismos.HORAS_AVISO): los marca como vistos."""
 import json, math, os, sys
+import sismos
 MAG_MIN, PROF_MAX = 4.0, 100.0
 ESTADO = "docs/alerta_sismo_estado.json"
 
@@ -46,6 +47,9 @@ def main():
     if primera:  # primera ejecución: marca lo ya ocurrido sin enviar, para no inundar el correo
         visto = {s["id"] for s in sis}; os.makedirs("docs", exist_ok=True); json.dump(sorted(visto), open(ESTADO, "w")); print("estado inicial creado:", len(visto)); return
     nuevos = [s for s in sis if s["mag"] >= MAG_MIN and s["prof_km"] <= PROF_MAX and s["id"] not in visto]
+    # tras una caída de la fuente llegan juntos sismos de hace días: se marcan como vistos pero no se avisan (misma regla que el aviso a Slack)
+    atrasados = [s for s in nuevos if not sismos.reciente(s)]
+    nuevos = [s for s in nuevos if sismos.reciente(s)]
     if probar and not nuevos:  # para la prueba, usa el mayor sismo del registro
         nuevos = sorted(sis, key=lambda s: -s["mag"])[:1]
     for s in nuevos:
@@ -54,7 +58,9 @@ def main():
             import correo; correo.enviar(t, "<p>" + c.replace("\n", "<br>") + "</p>", c, [], log=print)
         visto.add(s["id"])
     if not probar:
-        json.dump(sorted(visto), open(ESTADO, "w"))
-    print("sismos avisados:", len(nuevos))
+        visto |= {s["id"] for s in atrasados}
+        with open(ESTADO, "w") as f:
+            json.dump(sorted(visto), f)
+    print("sismos avisados:", len(nuevos), ("· sin aviso por tener más de %d h: %d" % (sismos.HORAS_AVISO, len(atrasados))) if atrasados else "")
 
 if __name__ == "__main__": main()
