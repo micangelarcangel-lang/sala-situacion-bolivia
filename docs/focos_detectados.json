@@ -393,10 +393,15 @@
    "Chuquisaca": 6
   },
   "2026-12-14": {
-   "Santa Cruz": 174,
-   "Beni": 33,
-   "Cochabamba": 1,
-   "Tarija": 48
+   "Santa Cruz": 325,
+   "Beni": 528,
+   "Cochabamba": 14,
+   "Tarija": 48,
+   "Potosí": 1,
+   "Chuquisaca": 1,
+   "Oruro": 1,
+   "La Paz": 9,
+   "Pando": 1
   }
  },
  "municipios": {
@@ -1119,26 +1124,26 @@
    "San Juan (Santa Cruz)": 8
   },
   "2026-12-14": {
+   "Reyes (Beni)": 209,
+   "San Borja (Beni)": 79,
+   "San José (Santa Cruz)": 52,
+   "Puerto Menor de Rurrenabaque (Beni)": 51,
    "Yacuiba (Tarija)": 48,
-   "San José (Santa Cruz)": 35,
-   "Charagua (Santa Cruz)": 26,
-   "San Miguel (Santa Cruz)": 18,
-   "San Ignacio (Santa Cruz)": 16,
-   "Loreto (Beni)": 13,
-   "Baures (Beni)": 13,
-   "Concepción (Santa Cruz)": 11,
-   "Pailón (Santa Cruz)": 10,
-   "Cabezas (Santa Cruz)": 9,
-   "San Julián (Santa Cruz)": 6,
-   "San Juan (Santa Cruz)": 5,
-   "San Rafael (Santa Cruz)": 5,
-   "Yapacaní (Santa Cruz)": 5,
-   "San Matías (Santa Cruz)": 5
+   "Santa Ana (Beni)": 46,
+   "Santa Rosa (Santa Cruz)": 42,
+   "Baures (Beni)": 39,
+   "Loreto (Beni)": 36,
+   "Charagua (Santa Cruz)": 33,
+   "San Ignacio (Santa Cruz)": 25,
+   "San Miguel (Santa Cruz)": 24,
+   "Concepción (Santa Cruz)": 21,
+   "Exaltación (Beni)": 21,
+   "Cabezas (Santa Cruz)": 20
   }
  },
- "actualizado": "2026-12-14T17:41:09.575117Z",
+ "actualizado": "2026-12-14T20:47:17.023073Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 533,
+ "detecciones_fuera_de_limites": 580,
  "slack_dia": "2026-12-14"
 }
