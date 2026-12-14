@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "clima:Potosí:2026-12-14:viento:1",
+  "fecha_hora_local": "2026-12-13 22:05",
+  "ts_ms": 1797213931515,
+  "titulo": "Potosí 2026-12-14: 61.9 km/h de ráfagas pronosticadas",
+  "tipo_amenaza": "meteorológica",
+  "nivel_num": 1,
+  "nivel_preliminar": "amarilla",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 1,
+  "fuentes": "Open-Meteo (pronóstico)",
+  "lat": -19.58,
+  "lon": -65.75,
+  "lugar": "Potosí",
+  "departamento": "Potosí",
+  "municipio": "Potosí",
+  "enlaces": "https://open-meteo.com/"
+ },
+ {
   "hecho_id": "noticia:fowvsn",
   "fecha_hora_local": "2026-12-13 20:19",
   "ts_ms": 1797207555000,
@@ -198,6 +218,26 @@
   "departamento": "Oruro",
   "municipio": "Oruro",
   "enlaces": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSkVZUzlIc0NYLUp6a0ZEU0VfSUFta1FTdkttLUQycU9uZC1QakZTNnBXUHFmUlFEbzR4dEt2XzdUSndoaVFWclJMaVdJUlhZTHYtVEtTUy1aNDFQSjVQRTF3Qk01R1ZCUEJKN2ZmODg0RS1LTThTdlhuV2I2bkFXWThUUUlDdkI0M3dXOFpKUEpwdHdvLVo4bVN3dVEzSUhncEFZSHBrQWdVdFJJZnE2TGh0dW1yZmx5Tk1fOWJQeGFwMDR1?oc=5 | https://news.google.com/rss/articles/CBMijAFBVV95cUxPSDRqSjZNYmVWOS1xNDc1SHI0UXl1QVZFd3VQSV9JWl93YXZYVUFSdm91b3h2ZzhaVzNDMV83T1NCUzFGV1pUS0NEeGYwZmxsR3VEeVRmZmp4STdoSXptVjBxZUw4aHdYcVZELTNWemotMkM4TGg4cUdTdllhamRGbFNBaGZuNmR3VG1nTQ?oc=5 | https://news.google.com/rss/articles/CBMiygFBVV95cUxQVHc5dlBKbzJsTjlmWDFXcVA1OHNIR2hMdXBzRHFEWkxiU1I2TkNtUXVITVlqUjZIenZOYTBPVFU2SlkzSHlMVlZuX0dqaXhWUVRyOXNEYUNrclBYR201Z2FBSHgxR1FmMlp6UEdGQW5RNmJWRVR6UE1MNExjNC1lZWNsVUJfaE5vaDJKdjdBSVJYM2MtRXBta3EyUkJ2OEFRRnZuR0NMT1RKdGEzbThWSmZjOUJFc1RWQldCRWlQQnJxelhOUFUwb2h3?oc=5"
+ },
+ {
+  "hecho_id": "noticia:5no35e",
+  "fecha_hora_local": "2026-12-13 16:26",
+  "ts_ms": 1797193588000,
+  "titulo": "17 detenidos por bloqueos en Yapacaní enfrentan audiencia cautelar en Santa Cruz - Red Uno",
+  "tipo_amenaza": "antropogénica",
+  "nivel_num": 0,
+  "nivel_preliminar": "verde",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 3,
+  "fuentes": "Red Uno",
+  "lat": -16.716,
+  "lon": -64.461,
+  "lugar": "Yapacaní, Santa Cruz",
+  "departamento": "Santa Cruz",
+  "municipio": "Yapacaní",
+  "enlaces": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPLVhndGNUbm9SdU1BNG9kYlZjaFdmS1g0OWliMFFoZ29zU2pfck9nTXQwcGIzZFVMMzlIT2FMTWlGeXZWbUpfcjJtZmZYczhzdDJoV1c2cDgtMjNfbWJCOG9MZFlRbjVzLUhDSVNWTVJTMWxxbm14TTBzeGpVbEJaM3JuUFN3R2FOSWVMTklZSTZjSDdmNmpEZTBuU3pzUnM5SnNheEdCVWVYb2o2MzJHNnVJTTFRdmRsX2pRQlZHS2dkaVplQ213UTBBWi1KaU9QOXc?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxNdWE4c18xalJBNkl1M2Z3SGVieGhEMS00SUltREh0dU1CNXhSd3M5MzFpWU9qS2hkQWdiTGRyZ2RTZktOMUFFaDY1QzJlTnktUXBOM0k4a0NyRjRTM2F3RmdOclVCVnUwOTdwOGM3b0VxRE5GLWYwalJvaklkd1FPdGVCVERsNGlRbElOYzZOVVg2dkFDQzljZ2JoNHVOWXhlVVE5dEVBQTVtRmpTdDF6cEh2cw?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxOWS0yOUtGWEVRQWRJSXBqeTcyaHFPeXlyS0dEeDlpZEpGd242eTdxWkdzZWhtRFg1SE9rUzRFQzJmX09IT05EZ25NUnVwX2dBT0pIcUp0TUxJVUw3Z2VnQmsxZkJWMHFNVnZRb19GX2VYVmlFVlpOdGZ3MERpQTB1b3hCZlN1NDh6bF9XX0tzTkVfbk54SUphY3BVMTB4S0ZERDA0U1hReXFfM3JRbU1JWVFNaw?oc=5"
  },
  {
   "hecho_id": "noticia:l5uruy",
@@ -510,14 +550,14 @@
   "fallecidos_max": 0,
   "heridos_max": 0,
   "cifras_discrepantes": "no",
-  "n_notas": 5,
+  "n_notas": 3,
   "fuentes": "El Deber; Red Uno",
   "lat": -17.781,
   "lon": -63.139,
   "lugar": "Santa Cruz, Santa Cruz",
   "departamento": "Santa Cruz",
   "municipio": "Santa Cruz de la Sierra",
-  "enlaces": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTUE0VER4SjJYSHJ4WFRrYXZTRFh5cVhTXzk3c2ZUUkt0akt5aE95di1ZQTRIcG9sXzNxcDRUblNQcmd2b1NVeUZtdEdramc0QWlycFFLSXo2V3h1S0FuT1U1ZDVLbDgtc3J2WWZLQ0NHOUFFS3JGYTRNQ1A1aFM3aFdvNXFwZVhmcFJxSXU1ZGFmVDFaYjRsNGtnaEtpa0ZCUHRyZDl6YWU5N2xtR2RYVnA5UjRNcHFNWHp0c1BHWkZXaEp3U1lDVU90X3hVVjBSbWhvZTVtemNCQQ?oc=5 | https://news.google.com/rss/articles/CBMiugFBVV95cUxNaC1PcHNSSDBwdng0bVp2X0tFTGhva0xfRGk4NGdzWkJ3THNXd3hKVlFOTW9FV0JKUnNrbTBYZ3Iza0YtX1N5dmNtd3l6Q2Vnd3ZNellsT3Q4SWphZHNmb0RXenYtY1kzdV9DTEdvaHluZktCRnJhVmRSM2dyV1R3LVVndWJNYVhDWXhXRFh5eUZSTmNzVUFzWGJoMDZaeTY3R3VIRWhBZ1YtT0VsYW9HTElVdEdzdnJQelE?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxNdWE4c18xalJBNkl1M2Z3SGVieGhEMS00SUltREh0dU1CNXhSd3M5MzFpWU9qS2hkQWdiTGRyZ2RTZktOMUFFaDY1QzJlTnktUXBOM0k4a0NyRjRTM2F3RmdOclVCVnUwOTdwOGM3b0VxRE5GLWYwalJvaklkd1FPdGVCVERsNGlRbElOYzZOVVg2dkFDQzljZ2JoNHVOWXhlVVE5dEVBQTVtRmpTdDF6cEh2cw?oc=5"
+  "enlaces": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQTUE0VER4SjJYSHJ4WFRrYXZTRFh5cVhTXzk3c2ZUUkt0akt5aE95di1ZQTRIcG9sXzNxcDRUblNQcmd2b1NVeUZtdEdramc0QWlycFFLSXo2V3h1S0FuT1U1ZDVLbDgtc3J2WWZLQ0NHOUFFS3JGYTRNQ1A1aFM3aFdvNXFwZVhmcFJxSXU1ZGFmVDFaYjRsNGtnaEtpa0ZCUHRyZDl6YWU5N2xtR2RYVnA5UjRNcHFNWHp0c1BHWkZXaEp3U1lDVU90X3hVVjBSbWhvZTVtemNCQQ?oc=5 | https://news.google.com/rss/articles/CBMiugFBVV95cUxNaC1PcHNSSDBwdng0bVp2X0tFTGhva0xfRGk4NGdzWkJ3THNXd3hKVlFOTW9FV0JKUnNrbTBYZ3Iza0YtX1N5dmNtd3l6Q2Vnd3ZNellsT3Q4SWphZHNmb0RXenYtY1kzdV9DTEdvaHluZktCRnJhVmRSM2dyV1R3LVVndWJNYVhDWXhXRFh5eUZSTmNzVUFzWGJoMDZaeTY3R3VIRWhBZ1YtT0VsYW9HTElVdEdzdnJQelE?oc=5 | https://news.google.com/rss/articles/CBMiqAFBVV95cUxPVEl6LUNRRF9SZWxEQTM5YTdYRU9jVGVOd1V2R1pyZ1N1V2trZlhibVB1cFZISUxyMXRvZW13UFZYOTdnYWh4SjNyVDlYSnVwNXBGZzFuXzZrZk9kZm9XODRlRjlRUHFNc1piazNxa2JZRENrTllRNlUtdHhzX0F2QkE3dDhfNC1HLVJIT2ZieWlMd05VZUZURlM0ZFVVSENiY3NpbndNcmQ?oc=5"
  },
  {
   "hecho_id": "noticia:19qqtko",
