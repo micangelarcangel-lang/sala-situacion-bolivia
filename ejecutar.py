@@ -123,6 +123,31 @@ def base_url():
     return f"https://{o.lower()}.github.io/{n}/"
 
 
+def guardar_estado_fuentes(docs, fuentes, rapido, ahora_ms, avisar_fn=None, puede_avisar=True):
+    """Escribe docs/estado_fuentes.json con el seguimiento de fallas de cada fuente y avisa a Slack las que llevan horas sin leerse
+    (vigilancia_fuentes). Devuelve la lista guardada."""
+    ruta = os.path.join(docs, "estado_fuentes.json")
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            ant = json.load(f).get("fuentes", [])
+    except Exception:
+        ant = []
+    if rapido:   # el ciclo rápido no vuelve a leer las fuentes pesadas: se conserva su último estado en vez de borrarlo del tablero
+        hoy = {x["nombre"] for x in fuentes}
+        fuentes = [x for x in ant if x.get("nombre") not in hoy] + fuentes
+    aviso = None
+    try:
+        import vigilancia_fuentes
+        fuentes, aviso = vigilancia_fuentes.seguir(fuentes, ant, ahora_ms, puede_avisar=puede_avisar, url=base_url())
+    except Exception as ex:   # el seguimiento nunca debe impedir que se guarde el estado
+        log("Seguimiento de fuentes no disponible: " + type(ex).__name__ + " " + str(ex)[:80])
+    with open(ruta, "w", encoding="utf-8") as f:
+        json.dump({"generado": ahora_ms, "fuentes": fuentes}, f, ensure_ascii=False)
+    if aviso and avisar_fn:   # primero se guarda la marca de «avisada» y después se avisa: si Slack falla, no se repite cada ciclo
+        avisar_fn(aviso)
+    return fuentes
+
+
 def indice_reportes():
     import re as _re
     pdfs = sorted([f for f in os.listdir(REP) if f.endswith(".pdf")], reverse=True)
@@ -360,16 +385,9 @@ def main():
     FUENTES.append({"nombre": "Prensa boliviana (Google Noticias)", "institucion": "Medios de comunicación", "estado": "ok",
                     "detalle": f"{len(todos)} notas descargadas, {len(evs)} relevantes, {len(tablero)} hechos", "segundos": 0, "ts": ahora_ms})
     try:
-        if RAPIDO:   # el ciclo rápido no vuelve a leer las fuentes pesadas: se conserva su último estado en vez de borrarlo del tablero
-            try:
-                _ant = json.load(open(os.path.join(DOCS, "estado_fuentes.json"), encoding="utf-8")).get("fuentes", [])
-                _hoy = {f["nombre"] for f in FUENTES}
-                FUENTES = [f for f in _ant if f.get("nombre") not in _hoy] + FUENTES
-            except Exception:
-                pass
-        json.dump({"generado": ahora_ms, "fuentes": FUENTES}, open(os.path.join(DOCS, "estado_fuentes.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    except Exception:
-        pass
+        FUENTES = guardar_estado_fuentes(DOCS, FUENTES, RAPIDO, ahora_ms, avisar, bool(os.environ.get("SLACK_WEBHOOK", "").strip()))
+    except Exception as ex:
+        log("No se pudo guardar el estado de las fuentes: " + type(ex).__name__ + " " + str(ex)[:80])
     if not RAPIDO:
         try:
             json.dump({"ultimo_completo": ahora_ms}, open(os.path.join(DOCS, "ciclo_estado.json"), "w"))
