@@ -8,7 +8,7 @@ import sys
 
 import focos
 
-LIMITE_TEXTO = 1800
+LIMITE_TEXTO = 9000
 
 
 def mirar(etiqueta, f, url):
@@ -31,9 +31,11 @@ def mirar(etiqueta, f, url):
     print("SONDA   líneas con «incendios forestales»:", claves[:4] or "ninguna")
     dias = focos.parsear(texto)
     print("SONDA   focos.parsear(): %d días, %d filas" % (len(dias), sum(len(v) for v in dias.values())))
-    print("SONDA   texto (inicio):")
-    for ln in texto[:LIMITE_TEXTO].splitlines():
-        print("SONDA     |", ln[:150])
+    for dia, filas in sorted(dias.items()):
+        print("SONDA   lector → %s: %d filas · %s" % (dia, len(filas), "; ".join("%s/%s=%s" % (x["departamento"], x["region"], x["propension"]) for x in filas)[:700]))
+    print("SONDA   texto (sin líneas vacías):")
+    for ln in [x for x in texto.splitlines() if x.strip()][:260]:
+        print("SONDA     |", ln[:170])
 
 
 def main():
