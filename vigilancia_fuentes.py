@@ -14,8 +14,9 @@ y devuelve un solo mensaje para Slack con las fuentes a las que toca avisar y la
 Calendario de avisos (para no insistir a diario con una fuente de temporada): el primero a las 12 h seguidas con error; después a las 24 h del
 anterior, luego a las 72 h y de ahí en adelante cada 7 días. Una lectura correcta reinicia la cuenta: una fuente que falla a ratos no avisa.
 «Sin acceso automático» no se avisa: ya está declarado como límite en el tablero.
-Límite: vigila las fuentes que registra el ciclo principal (ejecutar.reg); una fuente que se congela sin dar error, o los flujos que corren
-aparte (aire, derrumbes, lagos…), no entran aquí."""
+Límite: vigila las fuentes que registra el ciclo principal (ejecutar.reg); una fuente que se congela sin dar error no entra aquí. Los flujos que
+corren aparte (aire, derrumbes, lagos…) los vigila frescura.py con este mismo calendario: `seguir_flujos` cuenta la falla desde su último dato
+(`falla_desde`) y avisa al llegar a su propio límite (`umbral_h`) en vez de a las 12 h."""
 import datetime
 
 UMBRAL_H = 12
@@ -42,7 +43,7 @@ def _slack(t):
 
 
 def _toca(f, ahora_ms):
-    if f.get("estado") != "error" or ahora_ms - f["desde"] < UMBRAL_H * HORA_MS:
+    if f.get("estado") != "error" or ahora_ms - f["desde"] < f.get("umbral_h", UMBRAL_H) * HORA_MS:
         return False
     n = f.get("avisos", 0)
     if n == 0:
@@ -51,8 +52,8 @@ def _toca(f, ahora_ms):
     return ahora_ms - f["avisada"] >= espera * HORA_MS
 
 
-def seguir(fuentes, previas, ahora_ms, puede_avisar=True, url=""):
-    """Anota en cada fuente desde cuándo falla. Devuelve (fuentes, mensaje o None). Si no se puede avisar (sin canal), no se marca nada como avisado."""
+def _seguir(fuentes, previas, ahora_ms, puede_avisar):
+    """Anota en cada fuente desde cuándo falla. Devuelve (fuentes, las que toca avisar, las que se recuperaron tras un aviso)."""
     prev = {p.get("nombre"): dict(p) for p in (previas or [])}   # copia: las fuentes pueden ser los mismos objetos que las previas
     fallando, recuperadas = [], []
     for f in fuentes:
@@ -61,7 +62,7 @@ def seguir(fuentes, previas, ahora_ms, puede_avisar=True, url=""):
         if estado == "ok":
             if p.get("avisada") and p.get("desde"):
                 recuperadas.append((f["nombre"], ahora_ms - p["desde"]))
-            for k in ("desde", "desde_aprox", "avisos", "avisada"):
+            for k in ("desde", "desde_aprox", "avisos", "avisada", "falla_desde", "umbral_h"):
                 f.pop(k, None)
             f["ult_ok"] = f.get("ts") or ahora_ms
         elif estado == "error":
@@ -83,6 +84,9 @@ def seguir(fuentes, previas, ahora_ms, puede_avisar=True, url=""):
                     f.pop("desde_aprox", None)
                 for k in ("avisos", "avisada"):
                     f.pop(k, None)
+            if f.get("falla_desde"):   # quien sabe desde cuándo falla (un flujo, con la fecha de su último dato) lo dice: vale más que «desde que lo vimos»
+                f["desde"] = f.pop("falla_desde")
+                f.pop("desde_aprox", None)
             ok_previo = p.get("ult_ok") or (p.get("ts") if p.get("estado") == "ok" else None)
             if ok_previo:
                 f["ult_ok"] = ok_previo
@@ -90,7 +94,19 @@ def seguir(fuentes, previas, ahora_ms, puede_avisar=True, url=""):
                 f["avisos"] = f.get("avisos", 0) + 1
                 f["avisada"] = ahora_ms
                 fallando.append(f)
+    return fuentes, fallando, recuperadas
+
+
+def seguir(fuentes, previas, ahora_ms, puede_avisar=True, url=""):
+    """Anota en cada fuente desde cuándo falla. Devuelve (fuentes, mensaje o None). Si no se puede avisar (sin canal), no se marca nada como avisado."""
+    fuentes, fallando, recuperadas = _seguir(fuentes, previas, ahora_ms, puede_avisar)
     return fuentes, mensaje(fallando, recuperadas, ahora_ms, url) if puede_avisar else None
+
+
+def seguir_flujos(flujos, previas, ahora_ms, puede_avisar=True, url=""):
+    """Lo mismo para los flujos que corren aparte (frescura.revisar): la falla cuenta desde su último dato y el mensaje habla de datos sin actualizar."""
+    flujos, fallando, recuperadas = _seguir(flujos, previas, ahora_ms, puede_avisar)
+    return flujos, mensaje_flujos(fallando, recuperadas, ahora_ms, url) if puede_avisar else None
 
 
 def mensaje(fallando, recuperadas, ahora_ms, url=""):
@@ -106,4 +122,24 @@ def mensaje(fallando, recuperadas, ahora_ms, url=""):
         partes.append("\n".join(lin))
     if recuperadas:
         partes.append(":white_check_mark: *Fuente recuperada*: " + "; ".join("%s volvió a leerse tras %s con error" % (_slack(n), _dur(d)) for n, d in recuperadas))
+    return "\n\n".join(partes) or None
+
+
+def _url_slack(u):
+    return str(u).replace(" ", "%20").replace("<", "%3C").replace(">", "%3E").replace("|", "%7C")
+
+
+def mensaje_flujos(fallando, recuperadas, ahora_ms, url=""):
+    partes = []
+    if fallando:
+        lin = [":hourglass_flowing_sand: *Datos sin actualizar* — el flujo que los publica corre aparte del ciclo principal y dejó de renovarlos; la sala sigue mostrando lo último que publicó."]
+        for f in fallando:
+            ver = (" · <%s|ver ejecuciones>" % _url_slack(f["url_flujo"])) if f.get("url_flujo") else ""
+            lin.append("• *%s* (%s): sin actualizarse desde hace %s (%s, hora de La Paz) · %s%s" % (
+                _slack(f["nombre"]), _slack(f.get("flujo", "")), _dur(ahora_ms - f["desde"]), _hora(f["desde"]), _slack(f.get("detalle", "")), ver))
+        if url:
+            lin.append("Estado de cada flujo: " + url + "fuentes.html")
+        partes.append("\n".join(lin))
+    if recuperadas:
+        partes.append(":white_check_mark: *Datos al día de nuevo*: " + "; ".join("%s volvió a actualizarse tras %s sin renovarse" % (_slack(n), _dur(d)) for n, d in recuperadas))
     return "\n\n".join(partes) or None

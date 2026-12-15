@@ -123,26 +123,39 @@ def base_url():
     return f"https://{o.lower()}.github.io/{n}/"
 
 
-def guardar_estado_fuentes(docs, fuentes, rapido, ahora_ms, avisar_fn=None, puede_avisar=True):
-    """Escribe docs/estado_fuentes.json con el seguimiento de fallas de cada fuente y avisa a Slack las que llevan horas sin leerse
-    (vigilancia_fuentes). Devuelve la lista guardada."""
+def guardar_estado_fuentes(docs, fuentes, rapido, ahora_ms, avisar_fn=None, puede_avisar=True, flujos=None):
+    """Escribe docs/estado_fuentes.json con el seguimiento de fallas de cada fuente («fuentes») y de cada flujo que corre aparte («flujos», de
+    frescura.revisar) y avisa a Slack, en un solo mensaje, lo que lleva horas sin leerse o sin actualizarse (vigilancia_fuentes).
+    Con flujos=None (no se pudo revisar la frescura) se conserva lo anterior. Devuelve la lista de fuentes guardada."""
     ruta = os.path.join(docs, "estado_fuentes.json")
     try:
         with open(ruta, encoding="utf-8") as f:
-            ant = json.load(f).get("fuentes", [])
+            previo = json.load(f)
     except Exception:
-        ant = []
+        previo = {}
+    ant, ant_flujos = previo.get("fuentes", []), previo.get("flujos", [])
     if rapido:   # el ciclo rápido no vuelve a leer las fuentes pesadas: se conserva su último estado en vez de borrarlo del tablero
         hoy = {x["nombre"] for x in fuentes}
         fuentes = [x for x in ant if x.get("nombre") not in hoy] + fuentes
-    aviso = None
+    avisos = []
     try:
         import vigilancia_fuentes
         fuentes, aviso = vigilancia_fuentes.seguir(fuentes, ant, ahora_ms, puede_avisar=puede_avisar, url=base_url())
+        avisos.append(aviso)
     except Exception as ex:   # el seguimiento nunca debe impedir que se guarde el estado
         log("Seguimiento de fuentes no disponible: " + type(ex).__name__ + " " + str(ex)[:80])
+    if flujos is None:
+        flujos = ant_flujos
+    else:
+        try:
+            import vigilancia_fuentes
+            flujos, aviso = vigilancia_fuentes.seguir_flujos(flujos, ant_flujos, ahora_ms, puede_avisar=puede_avisar, url=base_url())
+            avisos.append(aviso)
+        except Exception as ex:
+            log("Seguimiento de flujos no disponible: " + type(ex).__name__ + " " + str(ex)[:80])
     with open(ruta, "w", encoding="utf-8") as f:
-        json.dump({"generado": ahora_ms, "fuentes": fuentes}, f, ensure_ascii=False)
+        json.dump({"generado": ahora_ms, "fuentes": fuentes, "flujos": flujos}, f, ensure_ascii=False)
+    aviso = "\n\n".join(a for a in avisos if a)
     if aviso and avisar_fn:   # primero se guarda la marca de «avisada» y después se avisa: si Slack falla, no se repite cada ciclo
         avisar_fn(aviso)
     return fuentes
@@ -384,8 +397,15 @@ def main():
         FUENTES.append({"nombre": nom, "institucion": inst, "estado": "sin_acceso", "detalle": why, "segundos": 0, "ts": ahora_ms})
     FUENTES.append({"nombre": "Prensa boliviana (Google Noticias)", "institucion": "Medios de comunicación", "estado": "ok",
                     "detalle": f"{len(todos)} notas descargadas, {len(evs)} relevantes, {len(tablero)} hechos", "segundos": 0, "ts": ahora_ms})
+    try:   # flujos que corren aparte (aire, derrumbes, riesgo, lagos…): se mide la edad de su último dato
+        import frescura
+        FLUJOS = frescura.revisar(DOCS, ahora_ms, os.environ.get("GITHUB_REPOSITORY", ""))
+        log("Flujos aparte: " + frescura.resumen(FLUJOS))
+    except Exception as ex:
+        FLUJOS = None
+        log("Vigilancia de flujos no disponible: " + type(ex).__name__ + " " + str(ex)[:80])
     try:
-        FUENTES = guardar_estado_fuentes(DOCS, FUENTES, RAPIDO, ahora_ms, avisar, bool(os.environ.get("SLACK_WEBHOOK", "").strip()))
+        FUENTES = guardar_estado_fuentes(DOCS, FUENTES, RAPIDO, ahora_ms, avisar, bool(os.environ.get("SLACK_WEBHOOK", "").strip()), FLUJOS)
     except Exception as ex:
         log("No se pudo guardar el estado de las fuentes: " + type(ex).__name__ + " " + str(ex)[:80])
     if not RAPIDO:
