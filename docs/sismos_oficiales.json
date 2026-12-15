@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-15T19:57:29.259900Z",
+ "actualizado": "2026-12-15T20:12:27.252214Z",
  "fuente": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
  "criterio_slack": "M>=4.0 y prof<=100 km, o M>=6.0",
  "sismos": [
@@ -132,6 +132,19 @@
    "fuente": "Observatorio San Calixto",
    "probable_sentido": false,
    "url": "https://www.osc.org.bo/index.php?option=com_content&view=article&id=50&ID=5573"
+  },
+  {
+   "id": "20261208T152333_-17.2_-69.56",
+   "fecha_local": "2026-12-08 15:23:33",
+   "lat": -17.2,
+   "lon": -69.56,
+   "prof_km": 165.8,
+   "mag": 3.5,
+   "provincia": "José Manuel Pando",
+   "departamento": "La Paz",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false,
+   "url": "https://www.osc.org.bo/index.php?option=com_content&view=article&id=50&ID=5592"
   },
   {
    "id": "20261208T075941_-20.766_-65.32",
