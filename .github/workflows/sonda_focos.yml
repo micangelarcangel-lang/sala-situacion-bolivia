@@ -1,0 +1,20 @@
+name: Sonda de focos
+
+# Diagnóstico manual: muestra qué devuelve SENAMHI en el boletín de pronóstico de propagación de incendios y por qué focos.py no lo lee. No modifica datos.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pypdf
+      - run: python sonda_focos.py
