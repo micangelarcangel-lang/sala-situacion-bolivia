@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-15T02:33:36.963501Z",
+ "actualizado": "2026-12-15T23:44:30.903788Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
-  "candidatos": 33,
-  "consultados": 0,
-  "ajustados": 22,
+  "candidatos": 34,
+  "consultados": 1,
+  "ajustados": 23,
   "sin_via": 16,
   "errores": 0,
   "ultimo_error": ""
@@ -12746,6 +12746,132 @@
    "lat0": -16.39,
    "lon0": -67.534,
    "resuelto": "2026-12-14"
+  },
+  "noticia:vivo:ea133f0cb6c1": {
+   "lat": -20.10533,
+   "lon": -64.41611,
+   "dist_ajuste_m": 7766,
+   "precision": "texto",
+   "tramo": [
+    [
+     -64.41611,
+     -20.10533
+    ],
+    [
+     -64.41611,
+     -20.10533
+    ],
+    [
+     -64.41598,
+     -20.10528
+    ],
+    [
+     -64.41568,
+     -20.10516
+    ],
+    [
+     -64.41558,
+     -20.10512
+    ],
+    [
+     -64.41541,
+     -20.10506
+    ],
+    [
+     -64.41473,
+     -20.10495
+    ],
+    [
+     -64.41429,
+     -20.10487
+    ],
+    [
+     -64.41367,
+     -20.10476
+    ],
+    [
+     -64.41329,
+     -20.10475
+    ],
+    [
+     -64.41285,
+     -20.10469
+    ],
+    [
+     -64.41267,
+     -20.10466
+    ],
+    [
+     -64.41246,
+     -20.10464
+    ],
+    [
+     -64.41238,
+     -20.10465
+    ],
+    [
+     -64.41228,
+     -20.10468
+    ],
+    [
+     -64.41218,
+     -20.10477
+    ],
+    [
+     -64.41208,
+     -20.105
+    ],
+    [
+     -64.41205,
+     -20.10515
+    ],
+    [
+     -64.41201,
+     -20.10535
+    ],
+    [
+     -64.41197,
+     -20.10548
+    ],
+    [
+     -64.41191,
+     -20.1057
+    ],
+    [
+     -64.41188,
+     -20.10589
+    ],
+    [
+     -64.41182,
+     -20.10603
+    ],
+    [
+     -64.41172,
+     -20.10618
+    ],
+    [
+     -64.41161,
+     -20.10631
+    ],
+    [
+     -64.41116,
+     -20.10668
+    ],
+    [
+     -64.4109,
+     -20.10689
+    ]
+   ],
+   "via": {
+    "nombre": "RN47: Azurduy",
+    "ref": "F47",
+    "clase": "secondary",
+    "tipo_es": "Secundaria",
+    "osm": "way/444599344"
+   },
+   "lat0": -20.167,
+   "lon0": -64.45085,
+   "resuelto": "2026-12-15"
   }
  }
 }
