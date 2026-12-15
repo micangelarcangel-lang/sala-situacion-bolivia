@@ -1,8 +1,21 @@
 {
- "actualizado": "2026-12-15T18:37:56.207465Z",
+ "actualizado": "2026-12-15T18:53:35.313464Z",
  "fuente": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
  "criterio_slack": "M>=4.0 y prof<=100 km, o M>=6.0",
  "sismos": [
+  {
+   "id": "20261215T135044_-21_-63.18",
+   "fecha_local": "2026-12-15 13:50:44",
+   "lat": -21.0,
+   "lon": -63.18,
+   "prof_km": 627.5,
+   "mag": 4.8,
+   "provincia": "Luis Calvo",
+   "departamento": "Chuquisaca",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false,
+   "url": "https://www.osc.org.bo/index.php?option=com_content&view=article&id=50&ID=5590"
+  },
   {
    "id": "20261211T222012_-20.45_-67.19",
    "fecha_local": "2026-12-11 22:20:12",
