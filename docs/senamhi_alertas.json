@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-14T23:49:50.856546Z",
+ "actualizado": "2026-12-15T00:07:57.829108Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -333,7 +333,7 @@
    "n_municipios": 13,
    "texto": "SE PRONOSTICA ASCENSO DE TEMPERATURAS MÁXIMAS POR ENCIMA DE SUS PROMEDIOS HABITUALES, ALCANZANDO VALORES DE ENTRE 36 °C Y 42 °C. DESDE EL DÍA DOMINGO 13 HASTA EL DÍA LUNES 14 DE DICIEMBRE DE 2026, EN:",
    "numero": "104/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
@@ -345,7 +345,7 @@
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1555.pdf",
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "56/2026",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2,
    "departamentos": [
     "La Paz",
@@ -418,7 +418,7 @@
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1554.pdf",
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "55/2026",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 1,
    "departamentos": [
     "Tarija"
