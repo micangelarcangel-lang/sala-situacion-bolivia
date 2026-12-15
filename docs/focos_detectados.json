@@ -1,13 +1,5 @@
 {
  "dias": {
-  "2026-10-29": {
-   "Santa Cruz": 6,
-   "Potosí": 8,
-   "Oruro": 5,
-   "La Paz": 4,
-   "Cochabamba": 2,
-   "Beni": 25
-  },
   "2026-10-30": {
    "Santa Cruz": 25,
    "Tarija": 13,
@@ -402,26 +394,14 @@
    "Oruro": 1,
    "La Paz": 9,
    "Pando": 1
+  },
+  "2026-12-15": {
+   "Santa Cruz": 101,
+   "Cochabamba": 2,
+   "Beni": 29
   }
  },
  "municipios": {
-  "2026-10-29": {
-   "Exaltación (Beni)": 15,
-   "Santa Rosa (Beni)": 7,
-   "San Ignacio (Santa Cruz)": 3,
-   "Concepción (Santa Cruz)": 3,
-   "Llica (Potosí)": 2,
-   "Sacaca (Potosí)": 2,
-   "Reyes (Beni)": 2,
-   "Carangas (Oruro)": 2,
-   "Calacoto (La Paz)": 2,
-   "Vitiche (Potosí)": 1,
-   "Tomave (Potosí)": 1,
-   "Potosí (Potosí)": 1,
-   "Belén de Andamarca (Oruro)": 1,
-   "Arampampa (Potosí)": 1,
-   "Caracollo (Oruro)": 1
-  },
   "2026-10-30": {
    "Exaltación (Beni)": 16,
    "Yacuiba (Tarija)": 13,
@@ -1139,11 +1119,28 @@
    "Concepción (Santa Cruz)": 21,
    "Exaltación (Beni)": 21,
    "Cabezas (Santa Cruz)": 20
+  },
+  "2026-12-15": {
+   "San José (Santa Cruz)": 25,
+   "Pailón (Santa Cruz)": 17,
+   "Santa Rosa (Santa Cruz)": 14,
+   "San Julián (Santa Cruz)": 14,
+   "Loreto (Beni)": 8,
+   "San Andrés (Beni)": 7,
+   "Reyes (Beni)": 7,
+   "San Ignacio (Santa Cruz)": 5,
+   "San Miguel (Santa Cruz)": 4,
+   "Warnes (Santa Cruz)": 4,
+   "Concepción (Santa Cruz)": 4,
+   "San Juan (Santa Cruz)": 3,
+   "Exaltación (Beni)": 3,
+   "Roboré (Santa Cruz)": 2,
+   "Cuatro Cañadas (Santa Cruz)": 2
   }
  },
- "actualizado": "2026-12-15T06:04:23.978622Z",
+ "actualizado": "2026-12-15T09:10:21.641165Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 564,
+ "detecciones_fuera_de_limites": 570,
  "slack_dia": "2026-12-15"
 }
