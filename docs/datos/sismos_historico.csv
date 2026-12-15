@@ -1,4 +1,6 @@
 ﻿id,fecha_local,lat,lon,prof_km,mag,provincia,departamento,fuente
+20261215T144703_-19.04_-67.54,2026-12-15 14:47:03,-19.04,-67.54,214.3,3.6,Sud Carangas,Oruro,Observatorio San Calixto
+20261215T135044_-21_-63.18,2026-12-15 13:50:44,-21.0,-63.18,627.5,4.8,Luis Calvo,Chuquisaca,Observatorio San Calixto
 20261211T222012_-20.45_-67.19,2026-12-11 22:20:12,-20.45,-67.19,210.3,3.4,Daniel Campos,Potosí,Observatorio San Calixto
 20261211T103955_-19.18_-67.57,2026-12-11 10:39:55,-19.18,-67.57,215.2,4.3,Ladislao Cabrera,Oruro,Observatorio San Calixto
 20261211T010917_-21.37_-67.97,2026-12-11 01:09:17,-21.37,-67.97,149.6,3.2,Nor Lípez,Potosí,Observatorio San Calixto
