@@ -367,7 +367,7 @@
    "La Paz": 26
   },
   "2026-12-11": {
-   "Santa Cruz": 164,
+   "Santa Cruz": 163,
    "Beni": 91,
    "Chuquisaca": 2,
    "Potosí": 6,
@@ -1076,7 +1076,7 @@
    "San Miguel (Santa Cruz)": 28,
    "Charagua (Santa Cruz)": 28,
    "Reyes (Beni)": 26,
-   "San José (Santa Cruz)": 24,
+   "San José (Santa Cruz)": 23,
    "San Ignacio (Santa Cruz)": 23,
    "Loreto (Beni)": 22,
    "Ixiamas (La Paz)": 12,
@@ -1141,9 +1141,9 @@
    "Cabezas (Santa Cruz)": 20
   }
  },
- "actualizado": "2026-12-14T23:54:33.173073Z",
+ "actualizado": "2026-12-15T02:57:30.599259Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 580,
- "slack_dia": "2026-12-14"
+ "detecciones_fuera_de_limites": 564,
+ "slack_dia": "2026-12-15"
 }
