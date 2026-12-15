@@ -1,8 +1,16 @@
 ﻿id,fecha_local,lat,lon,prof_km,mag,provincia,departamento,fuente
+20261211T222012_-20.45_-67.19,2026-12-11 22:20:12,-20.45,-67.19,210.3,3.4,Daniel Campos,Potosí,Observatorio San Calixto
+20261211T103955_-19.18_-67.57,2026-12-11 10:39:55,-19.18,-67.57,215.2,4.3,Ladislao Cabrera,Oruro,Observatorio San Calixto
+20261211T010917_-21.37_-67.97,2026-12-11 01:09:17,-21.37,-67.97,149.6,3.2,Nor Lípez,Potosí,Observatorio San Calixto
+20261210T190049_-20.89_-67.87,2026-12-10 19:00:49,-20.89,-67.87,168.9,3.5,Nor Lípez,Potosí,Observatorio San Calixto
+20261210T133115_-21.15_-67.38,2026-12-10 13:31:15,-21.15,-67.38,171.3,3.0,Nor Lípez,Potosí,Observatorio San Calixto
+20261210T064033_-21.27_-67.9,2026-12-10 06:40:33,-21.27,-67.9,149.9,3.1,Nor Lípez,Potosí,Observatorio San Calixto
+20261209T084140_-21.205_-67.575,2026-12-09 08:41:40,-21.205,-67.575,181.4,3.8,Enrique Baldivieso,Potosí,Observatorio San Calixto
 20261208T224926_-20.53_-67.327,2026-12-08 22:49:26,-20.53,-67.327,213.3,3.1,Daniel Campos,Potosí,Observatorio San Calixto
 20261208T075941_-20.766_-65.32,2026-12-08 07:59:41,-20.766,-65.32,353.5,4.9,Nor Cinti,Chuquisaca,Observatorio San Calixto
 20261207T193159_-19.356_-67.038,2026-12-07 19:31:59,-19.356,-67.038,252.2,3.9,Ladislao Cabrera,Oruro,Observatorio San Calixto
 20261207T153157_-22.646_-67.799,2026-12-07 15:31:57,-22.646,-67.799,151.8,3.8,Sud Lipez,Potosí,Observatorio San Calixto
+20261207T005838_-21.19_-67.46,2026-12-07 00:58:38,-21.19,-67.46,165.0,3.4,Nor Lípez,Potosí,Observatorio San Calixto
 20261205T030517_-21.481_-66.696,2026-12-05 03:05:17,-21.481,-66.696,221.8,3.6,Sud Lipez,Potosí,Observatorio San Calixto
 20261202T222759_-17.699_-68.563,2026-12-02 22:27:59,-17.699,-68.563,207.7,3.0,Pacajes,La Paz,Observatorio San Calixto
 20261201T193213_-22.306_-67.401,2026-12-01 19:32:13,-22.306,-67.401,149.8,3.7,Sud Lipez,Potosí,Observatorio San Calixto
