@@ -16,7 +16,7 @@ El resultado va en docs/estado_fuentes.json, clave «flujos», y se ve en la pá
 Calibración: GitHub retrasa o salta las corridas programadas de estos flujos. El 15/12/2026 el aire (cada 30 min) y los derrumbes (cada 3 h) corrían una
 o dos veces al día, con esperas de hasta 21 h; el aprendizaje, el riesgo y los lagos sí cumplían. Por eso el límite no es la cadencia programada sino el
 doble de la mayor espera observada: más estricto avisaría todos los días por algo que no se detuvo. El atraso crónico no se esconde: queda «Con retraso».
-Si el ciclo principal llegara a disparar estos flujos cuando se atrasan, los límites pueden acercarse a la cadencia con solo cambiar los números.
+Como el ciclo principal los relanza cuando pasan de «retraso_h» (autorreparacion.py), los límites pueden acercarse a la cadencia con solo cambiar los números.
 
 Límites: mide cuándo corrió el flujo, no si sus fuentes respondieron (eso lo dice cada archivo). Los flujos anuales solo se notan a los ~45 días de pasada su
 fecha. Lo que escribe el ciclo principal (incluidos los avisos de SENAMHI) lo cubre la vigilancia de fuentes. Si el propio ciclo se detiene, esto tampoco corre."""
@@ -29,7 +29,7 @@ from collections import namedtuple
 HORA_MS = 3600 * 1000
 FUTURO_H = 2   # una fecha adelantada más de 2 h no es de fiar (p. ej. hora local escrita como UTC): se marca como problema
 
-Flujo = namedtuple("Flujo", "nombre flujo archivo campo cada_h retraso_h limite_h")
+Flujo = namedtuple("Flujo", "nombre flujo archivo campo cada_h retraso_h limite_h auto", defaults=(True,))   # auto: el ciclo principal lo relanza si se atrasa
 
 FLUJOS = (
     Flujo("Calidad del aire (sensores y estaciones)", "aire.yml", "aire_estaciones.json", "actualizado", 0.5, 3, 36),
@@ -101,7 +101,7 @@ def texto_cada(h):
 
 def _entrada(f, docs, ahora_ms, repo):
     e = {"nombre": f.nombre, "institucion": "Flujo aparte (%s)" % f.flujo, "flujo": f.flujo, "archivo": f.archivo, "cada": texto_cada(f.cada_h),
-         "retraso_h": f.retraso_h, "limite_h": f.limite_h, "limite": texto_cada(f.limite_h), "ts": ahora_ms, "segundos": 0}
+         "retraso_h": f.retraso_h, "limite_h": f.limite_h, "limite": texto_cada(f.limite_h), "auto": bool(f.auto), "ts": ahora_ms, "segundos": 0}
     if repo:
         e["url_flujo"] = "https://github.com/%s/actions/workflows/%s" % (repo, f.flujo)
     dato_ms, problema = leer_fecha(docs, f.archivo, f.campo)

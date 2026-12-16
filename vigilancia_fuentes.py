@@ -129,14 +129,31 @@ def _url_slack(u):
     return str(u).replace(" ", "%20").replace("<", "%3C").replace(">", "%3E").replace("|", "%7C")
 
 
+def _relanzado(f, ahora_ms):
+    """Lo que hizo con este flujo la autorreparación (autorreparacion.aplicar), para que el aviso distinga «GitHub no lo corrió» de «corre y falla»."""
+    r = f.get("relanzado") or {}
+    partes = []
+    n = r.get("intentos", 0)
+    if n:
+        partes.append("se intentó relanzar solo %s sin que el dato avanzara (el último intento, hace %s)" % (
+            "1 vez" if n == 1 else "%d veces" % n, _dur(ahora_ms - r.get("ultimo_ms", ahora_ms))))
+    if r.get("estado") == "error" and r.get("motivo"):
+        m = _slack(r["motivo"])
+        partes.append(m[:1].lower() + m[1:])
+    res = (r.get("ejecucion") or {}).get("resultado")
+    if res and res != "success":
+        partes.append("su última ejecución terminó en «%s»" % _slack(res))
+    return (" · " + "; ".join(partes)) if partes else ""
+
+
 def mensaje_flujos(fallando, recuperadas, ahora_ms, url=""):
     partes = []
     if fallando:
         lin = [":hourglass_flowing_sand: *Datos sin actualizar* — el flujo que los publica corre aparte del ciclo principal y dejó de renovarlos; la sala sigue mostrando lo último que publicó."]
         for f in fallando:
             ver = (" · <%s|ver ejecuciones>" % _url_slack(f["url_flujo"])) if f.get("url_flujo") else ""
-            lin.append("• *%s* (%s): sin actualizarse desde hace %s (%s, hora de La Paz) · %s%s" % (
-                _slack(f["nombre"]), _slack(f.get("flujo", "")), _dur(ahora_ms - f["desde"]), _hora(f["desde"]), _slack(f.get("detalle", "")), ver))
+            lin.append("• *%s* (%s): sin actualizarse desde hace %s (%s, hora de La Paz) · %s%s%s" % (
+                _slack(f["nombre"]), _slack(f.get("flujo", "")), _dur(ahora_ms - f["desde"]), _hora(f["desde"]), _slack(f.get("detalle", "")), _relanzado(f, ahora_ms), ver))
         if url:
             lin.append("Estado de cada flujo: " + url + "fuentes.html")
         partes.append("\n".join(lin))

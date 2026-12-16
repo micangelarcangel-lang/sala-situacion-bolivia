@@ -123,9 +123,10 @@ def base_url():
     return f"https://{o.lower()}.github.io/{n}/"
 
 
-def guardar_estado_fuentes(docs, fuentes, rapido, ahora_ms, avisar_fn=None, puede_avisar=True, flujos=None):
+def guardar_estado_fuentes(docs, fuentes, rapido, ahora_ms, avisar_fn=None, puede_avisar=True, flujos=None, reparar_fn=None):
     """Escribe docs/estado_fuentes.json con el seguimiento de fallas de cada fuente («fuentes») y de cada flujo que corre aparte («flujos», de
     frescura.revisar) y avisa a Slack, en un solo mensaje, lo que lleva horas sin leerse o sin actualizarse (vigilancia_fuentes).
+    reparar_fn(flujos, flujos_anteriores) relanza los flujos atrasados (autorreparacion.aplicar) antes del seguimiento, para que el aviso cuente lo hecho.
     Con flujos=None (no se pudo revisar la frescura) se conserva lo anterior. Devuelve la lista de fuentes guardada."""
     ruta = os.path.join(docs, "estado_fuentes.json")
     try:
@@ -147,6 +148,11 @@ def guardar_estado_fuentes(docs, fuentes, rapido, ahora_ms, avisar_fn=None, pued
     if flujos is None:
         flujos = ant_flujos
     else:
+        if reparar_fn:
+            try:
+                flujos = reparar_fn(flujos, ant_flujos) or flujos
+            except Exception as ex:   # relanzar es un extra: si falla, el seguimiento y el aviso siguen igual
+                log("Autorreparación no disponible: " + type(ex).__name__ + " " + str(ex)[:80])
         try:
             import vigilancia_fuentes
             flujos, aviso = vigilancia_fuentes.seguir_flujos(flujos, ant_flujos, ahora_ms, puede_avisar=puede_avisar, url=base_url())
@@ -404,8 +410,14 @@ def main():
     except Exception as ex:
         FLUJOS = None
         log("Vigilancia de flujos no disponible: " + type(ex).__name__ + " " + str(ex)[:80])
+    REPARAR = None   # relanzar los flujos atrasados necesita el permiso del ciclo (GITHUB_TOKEN con actions: write): sin él (pruebas locales) no se toca nada
+    _tok, _repo = os.environ.get("GITHUB_TOKEN", "").strip(), os.environ.get("GITHUB_REPOSITORY", "").strip()
+    if FLUJOS is not None and _tok and _repo:
+        def REPARAR(fl, ant):
+            import autorreparacion
+            return autorreparacion.aplicar(fl, ant, ahora_ms, _repo, _tok, os.environ.get("GITHUB_REF_NAME") or "main", log=log)
     try:
-        FUENTES = guardar_estado_fuentes(DOCS, FUENTES, RAPIDO, ahora_ms, avisar, bool(os.environ.get("SLACK_WEBHOOK", "").strip()), FLUJOS)
+        FUENTES = guardar_estado_fuentes(DOCS, FUENTES, RAPIDO, ahora_ms, avisar, bool(os.environ.get("SLACK_WEBHOOK", "").strip()), FLUJOS, REPARAR)
     except Exception as ex:
         log("No se pudo guardar el estado de las fuentes: " + type(ex).__name__ + " " + str(ex)[:80])
     if not RAPIDO:
