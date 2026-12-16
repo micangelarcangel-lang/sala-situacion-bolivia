@@ -124,7 +124,7 @@ fecha,departamento,municipio,riesgo,amenaza,vulnerabilidad,falta_capacidad,nivel
 2026-12-16,La Paz,Coripata,3.72,2.46,3.8,5.49,Bajo,no
 2026-12-16,La Paz,Corocoro,4.61,3.02,6.74,4.81,Medio,no
 2026-12-16,La Paz,Coroico,4.35,5.02,4.09,4.02,Medio,no
-2026-12-16,La Paz,Curva,6.18,3.18,8.49,8.75,Alto,no
+2026-12-16,La Paz,Curva,6.66,3.98,8.49,8.75,Alto,no
 2026-12-16,La Paz,Desaguadero,1.73,0.25,4,2.61,Muy bajo,no
 2026-12-16,La Paz,El Alto,3.15,9.12,1.91,1.8,Bajo,no
 2026-12-16,La Paz,Escoma,5.22,2.37,8.15,7.34,Medio,no
@@ -167,7 +167,7 @@ fecha,departamento,municipio,riesgo,amenaza,vulnerabilidad,falta_capacidad,nivel
 2026-12-16,La Paz,Santiago de Machaca,5.31,3.02,5.99,8.27,Medio,no
 2026-12-16,La Paz,Sapahaqui,5.88,5.7,7.8,4.56,Medio,no
 2026-12-16,La Paz,Sicasica,4.24,4.77,5.97,2.68,Medio,no
-2026-12-16,La Paz,Sorata,5.37,3.82,6.85,5.91,Medio,no
+2026-12-16,La Paz,Sorata,5.55,4.22,6.85,5.91,Medio,no
 2026-12-16,La Paz,Tacacoma,3.97,1.31,6.42,7.45,Bajo,no
 2026-12-16,La Paz,Taraco,3.38,1.31,6.91,4.26,Bajo,no
 2026-12-16,La Paz,Teoponte,4.48,3.91,5.39,4.26,Medio,no
@@ -258,7 +258,7 @@ fecha,departamento,municipio,riesgo,amenaza,vulnerabilidad,falta_capacidad,nivel
 2026-12-16,Potosí,San Antonio de Esmoruco,4.42,1.98,6.51,6.7,Medio,no
 2026-12-16,Potosí,San Pablo,5.75,5.57,5.44,6.26,Medio,no
 2026-12-16,Potosí,San Pedro,3.74,0.85,9.76,6.3,Bajo,no
-2026-12-16,Potosí,San Pedro de Quemes,3.67,4.37,1.69,6.7,Bajo,no
+2026-12-16,Potosí,San Pedro de Quemes,3.43,3.57,1.69,6.7,Bajo,no
 2026-12-16,Potosí,Tacobamba,6.13,4.48,9.84,5.24,Alto,no
 2026-12-16,Potosí,Tahua,3.71,2.46,3.48,5.95,Bajo,no
 2026-12-16,Potosí,Tinguipaya,6.26,3.91,9.57,6.56,Alto,no
