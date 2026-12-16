@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:lt449u",
+  "fecha_hora_local": "2026-12-15 21:05",
+  "ts_ms": 1797383103000,
+  "titulo": "Crecida de ríos obliga a evacuar a tres familias en el municipio de El Torno - Red Uno",
+  "tipo_amenaza": "hidrológica",
+  "nivel_num": 0,
+  "nivel_preliminar": "verde",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 2,
+  "fuentes": "El Potosí; Red Uno",
+  "lat": -18.044,
+  "lon": -63.434,
+  "lugar": "El Torno, Santa Cruz",
+  "departamento": "Santa Cruz",
+  "municipio": "El Torno",
+  "enlaces": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQZEQzVERMaGYzWXpBSHZ2dkFMRTNHbXhETHQ0cWh3RjY1T0dNRWlWV2psOEhyNlR5blZyaU9ReFRMZUhzUHlacTBWQTVmUUlTbWt2bnEtVURZcU9helVTQlRHMm16MFZhWEV4RVJQV2liMXd6ajhFS2dQdDVEemhLRnE4Nm4zczE0WlRoMHdzVjV0dk1vQk0yTmxjd2lZSUpaQU9IOGhtcVZ6b1B4LWpTREYtLUJSck5ZQUctUkhCb3dGRnll?oc=5 | https://news.google.com/rss/articles/CBMiuwFBVV95cUxQc1VTdF84ZngxNDl2TTF1MV9jaXp6SDgwQUtuZ2QwRU9yX0FSWEF0Y1dpUmlLYUo5cUdXbWFTS0RJb2Z5XzZBWm1CcFdjblRKRjZmT3ZscmFfSTZTQUVsZWF2czFEYW4yM1FmYlhRQ2xZM2d1dGs4emZCVDVIV0FNLWpEeTRnUXlaeUwwTDNCdndmclM5QmpEUWVNZ19yRGVWOC1HRHBkUzhTbXJBU25aMmdkVEhtNDRzLS1J?oc=5"
+ },
+ {
   "hecho_id": "noticia:1osg3dp",
   "fecha_hora_local": "2026-12-15 19:35",
   "ts_ms": 1797377736000,
@@ -4698,26 +4718,6 @@
   "departamento": "Potosí",
   "municipio": "Potosí",
   "enlaces": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVUlVNkpONEFhLUhmTDAwVDdfZ0FwSG00aEt5b3gyTEwxM0V6cFhLR1AyMHI4ZHozczBSYzdsWW9HZlVWaDdqai04dWpZeGNDckNobFZKUTZOcklQekU0dk5fME9YWU8zYnZ6V0xGVzBOWGxKamJuVW93am5hYkhIWDlENF9kWVNBeS1DZ05vRFFZS2lLUkNKVzh6d0Jubzc1Yk85ejY1d2J3MmFIZ05ESWhXbWdEQQ?oc=5"
- },
- {
-  "hecho_id": "noticia:9iyg0s",
-  "fecha_hora_local": "2026-11-26 17:56",
-  "ts_ms": 1795730172000,
-  "titulo": "Reportan 2.795 familias afectadas por lluvias y crecida de ríos en 48 horas - El Potosí",
-  "tipo_amenaza": "hidrológica",
-  "nivel_num": 0,
-  "nivel_preliminar": "verde",
-  "fallecidos_max": 0,
-  "heridos_max": 0,
-  "cifras_discrepantes": "no",
-  "n_notas": 1,
-  "fuentes": "El Potosí",
-  "lat": -19.58,
-  "lon": -65.75,
-  "lugar": "Potosí, Potosí",
-  "departamento": "Potosí",
-  "municipio": "Potosí",
-  "enlaces": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQc1VTdF84ZngxNDl2TTF1MV9jaXp6SDgwQUtuZ2QwRU9yX0FSWEF0Y1dpUmlLYUo5cUdXbWFTS0RJb2Z5XzZBWm1CcFdjblRKRjZmT3ZscmFfSTZTQUVsZWF2czFEYW4yM1FmYlhRQ2xZM2d1dGs4emZCVDVIV0FNLWpEeTRnUXlaeUwwTDNCdndmclM5QmpEUWVNZ19yRGVWOC1HRHBkUzhTbXJBU25aMmdkVEhtNDRzLS1J?oc=5"
  },
  {
   "hecho_id": "noticia:yxximc",
