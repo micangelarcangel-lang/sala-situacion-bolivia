@@ -440,6 +440,17 @@ class Registro(unittest.TestCase):
         self.assertIn("GITHUB_TOKEN", paso, "el token debe llegar al paso que ejecuta el motor")
         self.assertIsNotNone(re.search(r"run: python ejecutar\.py", t))
 
+    def test_cada_flujo_tiene_al_menos_tres_intentos_antes_de_avisar(self):
+        """El aviso por Slack solo vale si el relanzamiento ya tuvo oportunidad: entre «retraso_h» y «limite_h» deben caber tres intentos con la espera creciente."""
+        for f in F.FLUJOS:
+            if not f.auto:
+                continue
+            hasta, t, cuantos = f.limite_h - f.retraso_h, 0.0, 0
+            while t <= hasta and cuantos < 50:
+                cuantos += 1
+                t += A.espera_h(cuantos)
+            self.assertGreaterEqual(cuantos, 3, "%s: entre %s h y %s h solo caben %d intentos" % (f.flujo, f.retraso_h, f.limite_h, cuantos))
+
     def test_el_registro_declara_cuales_se_relanzan(self):
         self.assertTrue(all(isinstance(f.auto, bool) for f in F.FLUJOS))
         nombres = {f.flujo for f in F.FLUJOS if f.auto}

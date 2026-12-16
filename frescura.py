@@ -13,13 +13,15 @@ esa fecha y se compara con tres números por flujo (FLUJOS):
              (en el límite, a las 24 h, a las 72 h y luego cada semana), en el mismo mensaje que las fuentes caídas
 El resultado va en docs/estado_fuentes.json, clave «flujos», y se ve en la página Fuentes.
 
-Calibración: GitHub retrasa o salta las corridas programadas de estos flujos. El 15/12/2026 el aire (cada 30 min) y los derrumbes (cada 3 h) corrían una
-o dos veces al día, con esperas de hasta 21 h; el aprendizaje, el riesgo y los lagos sí cumplían. Por eso el límite no es la cadencia programada sino el
-doble de la mayor espera observada: más estricto avisaría todos los días por algo que no se detuvo. El atraso crónico no se esconde: queda «Con retraso».
-Como el ciclo principal los relanza cuando pasan de «retraso_h» (autorreparacion.py), los límites pueden acercarse a la cadencia con solo cambiar los números.
+Calibración: GitHub retrasa o salta las corridas programadas de estos flujos. Entre el 18/11 y el 16/12/2026 el aire (cada 30 min) y los derrumbes (cada 3 h)
+esperaron hasta 26 h entre una corrida y otra (su mediana fue de ~12 h), el riesgo diario (cada 24 h) hasta 33 h y el aprendizaje ~31 h; los lagos sí cumplían.
+Por eso «retraso_h» no es la cadencia programada sino lo que se tolera antes de intervenir: pasado ese punto el tablero lo marca «Con retraso» y el ciclo principal,
+que corre cada ~15 min, lo relanza por su cuenta (autorreparacion.py, con esperas crecientes entre intentos). «limite_h» deja a ese relanzamiento al menos tres
+intentos antes de avisar por Slack (lo vigila test_autorreparacion): sin actualizar y con relanzamientos que no sirvieron ya no es demora de GitHub, es una falla.
+Los flujos anuales corren cada 2 o 3 de enero: si GitHub deja pasar esa fecha, se relanzan a los 368 días del último dato y se avisa a los 379.
 
-Límites: mide cuándo corrió el flujo, no si sus fuentes respondieron (eso lo dice cada archivo). Los flujos anuales solo se notan a los ~45 días de pasada su
-fecha. Lo que escribe el ciclo principal (incluidos los avisos de SENAMHI) lo cubre la vigilancia de fuentes. Si el propio ciclo se detiene, esto tampoco corre."""
+Límites: mide cuándo corrió el flujo, no si sus fuentes respondieron (eso lo dice cada archivo). Un flujo anual que no corre se nota a los ~3 días de pasada su
+fecha (se relanza) y se avisa a las 2 semanas. Lo que escribe el ciclo principal (incluidos los avisos de SENAMHI) lo cubre la vigilancia de fuentes. Si el propio ciclo se detiene, esto tampoco corre."""
 import datetime
 import json
 import math
@@ -32,13 +34,13 @@ FUTURO_H = 2   # una fecha adelantada más de 2 h no es de fiar (p. ej. hora loc
 Flujo = namedtuple("Flujo", "nombre flujo archivo campo cada_h retraso_h limite_h auto", defaults=(True,))   # auto: el ciclo principal lo relanza si se atrasa
 
 FLUJOS = (
-    Flujo("Calidad del aire (sensores y estaciones)", "aire.yml", "aire_estaciones.json", "actualizado", 0.5, 3, 36),
-    Flujo("Derrumbes sobre las vías", "derrumbes.yml", "derrumbes_via.json", "actualizado", 3, 9, 36),
-    Flujo("Índice de riesgo diario", "riesgo.yml", "riesgo_diario.json", "generado", 24, 30, 48),
+    Flujo("Calidad del aire (sensores y estaciones)", "aire.yml", "aire_estaciones.json", "actualizado", 0.5, 3, 12),
+    Flujo("Derrumbes sobre las vías", "derrumbes.yml", "derrumbes_via.json", "actualizado", 3, 4, 12),
+    Flujo("Índice de riesgo diario", "riesgo.yml", "riesgo_diario.json", "generado", 24, 26, 36),
     Flujo("Lagos (nivel y extensión)", "lagos.yml", "lagos_serie.json", "generado", 168, 192, 240),
-    Flujo("Aprendizaje del clasificador", "aprender.yml", "ml_estado.json", "generado", 24, 30, 72),
-    Flujo("Red hidrológica (ríos, lagos y cuencas)", "hidro_red.yml", "hidro_rios.json", "meta.generado", 8760, 9120, 9840),
-    Flujo("Población: malla de ~1 km", "poblacion.yml", "poblacion_malla_meta.json", "generado", 8760, 9120, 9840),
+    Flujo("Aprendizaje del clasificador", "aprender.yml", "ml_estado.json", "generado", 24, 30, 48),
+    Flujo("Red hidrológica (ríos, lagos y cuencas)", "hidro_red.yml", "hidro_rios.json", "meta.generado", 8760, 8832, 9096),   # 368 y 379 días
+    Flujo("Población: malla de ~1 km", "poblacion.yml", "poblacion_malla_meta.json", "generado", 8760, 8832, 9096),
 )
 
 
@@ -94,7 +96,7 @@ def texto_cada(h):
         return "%d h" % round(h)
     d = h / 24
     a = round(d / 365)
-    if a >= 1 and abs(d - a * 365) <= 20:
+    if a >= 1 and abs(d - a * 365) <= 1:
         return "%d año%s" % (a, "" if a == 1 else "s")
     return "%d días" % round(d)
 
@@ -112,7 +114,10 @@ def _entrada(f, docs, ahora_ms, repo):
         return e
     edad_h = max(0.0, (ahora_ms - dato_ms) / HORA_MS)
     e["dato_ms"] = dato_ms
-    e["detalle"] = "Se espera cada %s; se avisa si pasa de %s sin actualizarse." % (e["cada"], e["limite"])
+    if f.auto:
+        e["detalle"] = "Se espera cada %s; el ciclo principal lo relanza solo desde %s y se avisa si pasa de %s sin actualizarse." % (e["cada"], texto_cada(f.retraso_h), e["limite"])
+    else:
+        e["detalle"] = "Se espera cada %s; se marca «Con retraso» desde %s y se avisa si pasa de %s sin actualizarse." % (e["cada"], texto_cada(f.retraso_h), e["limite"])
     if edad_h >= f.limite_h:
         e.update(estado="error", falla_desde=dato_ms, umbral_h=f.limite_h)   # falla desde su último dato; avisa al llegar al límite
     else:

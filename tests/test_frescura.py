@@ -97,8 +97,15 @@ class Evaluacion(unittest.TestCase):
         self.assertEqual((e["estado"], e["retraso"]), ("ok", False))
         self.assertEqual(e["dato_ms"], T0 - H)
         self.assertNotIn("falla_desde", e)
-        self.assertEqual(e["detalle"], "Se espera cada 30 min; se avisa si pasa de 36 h sin actualizarse.")
+        self.assertEqual(e["detalle"], "Se espera cada 30 min; el ciclo principal lo relanza solo desde 3 h y se avisa si pasa de 36 h sin actualizarse.")
         self.assertEqual((e["nombre"], e["flujo"], e["archivo"], e["cada"], e["limite"]), ("Aire de prueba", "aire.yml", "aire.json", "30 min", "36 h"))
+
+    def test_un_flujo_que_no_se_relanza_lo_dice_en_su_detalle(self):
+        manual = F.Flujo("Manual", "aire.yml", "aire.json", "actualizado", 0.5, 3, 36, False)
+        e = self._una(1, manual)
+        self.assertFalse(e["auto"])
+        self.assertEqual(e["detalle"], "Se espera cada 30 min; se marca «Con retraso» desde 3 h y se avisa si pasa de 36 h sin actualizarse.")
+        self.assertTrue(self._una(1)["auto"])
 
     def test_con_retraso_desde_retraso_h_sin_ser_falla(self):
         for edad in (3, 20, 35.75):
@@ -140,7 +147,8 @@ class Evaluacion(unittest.TestCase):
 
     def test_textos_de_cadencia_y_resumen(self):
         self.assertEqual([F.texto_cada(h) for h in (0.5, 3, 24, 47.6, 168, 240, 8760, 17520)], ["30 min", "3 h", "24 h", "48 h", "7 días", "10 días", "1 año", "2 años"])
-        self.assertEqual([F.texto_cada(h) for h in (9840, 24 * 100, 24 * 370)], ["410 días", "100 días", "1 año"], "un límite de 410 días no se dice «1 año»")
+        self.assertEqual([F.texto_cada(h) for h in (24 * 365, 24 * 366)], ["1 año", "1 año"])
+        self.assertEqual([F.texto_cada(h) for h in (9840, 24 * 100, 24 * 368, 9096)], ["410 días", "100 días", "368 días", "379 días"], "368 o 379 días no se dicen «1 año»")
         with tempfile.TemporaryDirectory() as d:
             publicar(d, "a.json", actualizado=iso(T0 - H))
             publicar(d, "b.json", actualizado=iso(T0 - 5 * H))
@@ -168,6 +176,12 @@ class Registro(unittest.TestCase):
                 texto = fh.read()
             self.assertIn("schedule:", texto, f.flujo + " no tiene corrida programada")
             self.assertTrue(_agrega(texto, f.archivo), f"{f.flujo} no agrega docs/{f.archivo} al guardar")
+
+    def test_la_calibracion_acordada_con_el_tablero(self):
+        """Los números que se le dijeron al CCES: cuándo se relanza cada flujo y cuándo avisa por Slack. Si se cambian, que sea a propósito (y se actualice esto)."""
+        acordado = {"aire.yml": (3, 12), "derrumbes.yml": (4, 12), "riesgo.yml": (26, 36), "lagos.yml": (192, 240), "aprender.yml": (30, 48),
+                    "hidro_red.yml": (368 * 24, 379 * 24), "poblacion.yml": (368 * 24, 379 * 24)}
+        self.assertEqual({f.flujo: (f.retraso_h, f.limite_h) for f in F.FLUJOS}, acordado)
 
     def test_los_numeros_son_coherentes_y_no_se_repite_nada(self):
         for f in F.FLUJOS:
@@ -243,7 +257,7 @@ class Seguimiento(unittest.TestCase):
             msg = avisos[0][1]
             self.assertIn("*Datos sin actualizar*", msg)
             self.assertIn("• *Aire de prueba* (aire.yml): sin actualizarse desde hace 36 h (14/12 05:00, hora de La Paz)", msg)
-            self.assertIn("Se espera cada 30 min; se avisa si pasa de 36 h sin actualizarse.", msg)
+            self.assertIn("Se espera cada 30 min; el ciclo principal lo relanza solo desde 3 h y se avisa si pasa de 36 h sin actualizarse.", msg)
             self.assertIn("<https://github.com/o/r/actions/workflows/aire.yml|ver ejecuciones>", msg)
             self.assertIn("Estado de cada flujo: https://sala.github.io/s/fuentes.html", msg)
 
