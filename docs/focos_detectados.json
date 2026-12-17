@@ -387,10 +387,14 @@
    "Oruro": 7
   },
   "2026-12-17": {
-   "Santa Cruz": 13,
-   "Tarija": 69,
-   "Cochabamba": 1,
-   "Beni": 6
+   "Santa Cruz": 21,
+   "Tarija": 84,
+   "Cochabamba": 4,
+   "Beni": 20,
+   "Potosí": 7,
+   "Chuquisaca": 1,
+   "Oruro": 1,
+   "La Paz": 3
   }
  },
  "municipios": {
@@ -1107,18 +1111,26 @@
    "San Pedro (Santa Cruz)": 1
   },
   "2026-12-17": {
-   "Yacuiba (Tarija)": 68,
-   "Charagua (Santa Cruz)": 12,
-   "Puerto Siles (Beni)": 5,
-   "San José (Santa Cruz)": 1,
-   "Villa Montes (Tarija)": 1,
-   "Capinota (Cochabamba)": 1,
-   "San Joaquín (Beni)": 1
+   "Yacuiba (Tarija)": 80,
+   "Charagua (Santa Cruz)": 14,
+   "Puerto Siles (Beni)": 6,
+   "Riberalta (Beni)": 4,
+   "Ckochas (Potosí)": 3,
+   "San Ignacio (Santa Cruz)": 3,
+   "Huacaraje (Beni)": 3,
+   "Calacoto (La Paz)": 3,
+   "San José (Santa Cruz)": 2,
+   "Padcaya (Tarija)": 2,
+   "Ocurí (Potosí)": 2,
+   "Pocona (Cochabamba)": 2,
+   "Concepción (Santa Cruz)": 2,
+   "Santa Ana (Beni)": 2,
+   "Exaltación (Beni)": 2
   }
  },
- "actualizado": "2026-12-17T18:23:45.999097Z",
+ "actualizado": "2026-12-17T21:26:42.629025Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 552,
+ "detecciones_fuera_de_limites": 555,
  "slack_dia": "2026-12-17"
 }

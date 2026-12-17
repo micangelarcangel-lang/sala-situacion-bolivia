@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-17T18:23:45.999097Z",
+ "actualizado": "2026-12-17T21:26:42.629025Z",
  "dia": "2026-12-17",
  "complejos": [
   {
-   "n": 45,
-   "frp_mw": 749.1,
-   "lat": -21.769,
-   "lon": -63.288,
+   "n": 71,
+   "frp_mw": 1542.7,
+   "lat": -21.726,
+   "lon": -63.252,
    "departamento": "Tarija",
    "municipio": "Yacuiba",
    "municipios": [
@@ -15,16 +15,16 @@
    "bbox": [
     -63.3,
     -21.872,
-    -63.24,
-    -21.76
+    -63.115,
+    -21.572
    ],
    "id": "2026-12-17:1"
   },
   {
-   "n": 10,
-   "frp_mw": 72.6,
+   "n": 11,
+   "frp_mw": 79.3,
    "lat": -18.407,
-   "lon": -62.087,
+   "lon": -62.086,
    "departamento": "Santa Cruz",
    "municipio": "Charagua",
    "municipios": [
@@ -37,24 +37,6 @@
     -18.403
    ],
    "id": "2026-12-17:2"
-  },
-  {
-   "n": 11,
-   "frp_mw": 60.7,
-   "lat": -21.584,
-   "lon": -63.222,
-   "departamento": "Tarija",
-   "municipio": "Yacuiba",
-   "municipios": [
-    "Yacuiba"
-   ],
-   "bbox": [
-    -63.298,
-    -21.591,
-    -63.202,
-    -21.572
-   ],
-   "id": "2026-12-17:3"
   }
  ]
 }
