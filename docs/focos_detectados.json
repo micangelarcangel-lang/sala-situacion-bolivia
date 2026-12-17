@@ -395,7 +395,7 @@
   "2026-12-16": {
    "Tarija": 2,
    "Santa Cruz": 9,
-   "Oruro": 5
+   "Oruro": 7
   }
  },
  "municipios": {
@@ -1119,8 +1119,8 @@
   },
   "2026-12-16": {
    "Charagua (Santa Cruz)": 5,
+   "Sabaya (Oruro)": 4,
    "Yacuiba (Tarija)": 2,
-   "Sabaya (Oruro)": 2,
    "Pailón (Santa Cruz)": 2,
    "Gutiérrez (Santa Cruz)": 1,
    "Corque (Oruro)": 1,
@@ -1129,9 +1129,9 @@
    "San Pedro (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-16T20:44:39.795708Z",
+ "actualizado": "2026-12-16T23:50:35.103327Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 609,
+ "detecciones_fuera_de_limites": 610,
  "slack_dia": "2026-12-16"
 }
