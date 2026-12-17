@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "clima:Santa Cruz:2026-12-18:viento:1",
+  "fecha_hora_local": "2026-12-17 01:05",
+  "ts_ms": 1797483935679,
+  "titulo": "Santa Cruz 2026-12-18: 70.9 km/h de ráfagas pronosticadas",
+  "tipo_amenaza": "meteorológica",
+  "nivel_num": 1,
+  "nivel_preliminar": "amarilla",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 1,
+  "fuentes": "Open-Meteo (pronóstico)",
+  "lat": -17.78,
+  "lon": -63.18,
+  "lugar": "Santa Cruz",
+  "departamento": "Santa Cruz",
+  "municipio": "Santa Cruz de la Sierra",
+  "enlaces": "https://open-meteo.com/"
+ },
+ {
   "hecho_id": "noticia:1nsrivr",
   "fecha_hora_local": "2026-12-16 18:25",
   "ts_ms": 1797459937000,
