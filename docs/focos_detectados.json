@@ -367,10 +367,10 @@
    "Oruro": 3
   },
   "2026-12-13": {
-   "Santa Cruz": 282,
    "Beni": 101,
    "La Paz": 6,
    "Tarija": 3,
+   "Santa Cruz": 281,
    "Cochabamba": 54,
    "Chuquisaca": 6
   },
@@ -1129,9 +1129,9 @@
    "San Pedro (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-16T23:50:35.103327Z",
+ "actualizado": "2026-12-17T02:52:36.292312Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 610,
- "slack_dia": "2026-12-16"
+ "detecciones_fuera_de_limites": 527,
+ "slack_dia": "2026-12-17"
 }

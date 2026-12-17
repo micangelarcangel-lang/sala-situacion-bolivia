@@ -2,6 +2,58 @@
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
   <alert>
+    <identifier>senamhi-61-2026</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-16T19:51:32-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Amenaza hidrológica</event>
+      <urgency>Unknown</urgency>
+      <severity>Unknown</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-16T00:00:00-04:00</effective>
+      <expires>2026-12-22T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 61/2026</headline>
+      <description></description>
+      <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1560.pdf</web>
+      <area>
+        <areaDesc>Bolivia</areaDesc>
+      </area>
+    </info>
+  </alert>
+  <alert>
+    <identifier>senamhi-60-2026</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-16T19:48:45-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Amenaza hidrológica</event>
+      <urgency>Expected</urgency>
+      <severity>Severe</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-16T00:00:00-04:00</effective>
+      <expires>2026-12-22T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 60/2026</headline>
+      <description></description>
+      <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1559.pdf</web>
+      <area>
+        <areaDesc>Bolivia</areaDesc>
+      </area>
+    </info>
+  </alert>
+  <alert>
     <identifier>senamhi-59-2026</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-12-16T19:41:17-04:00</sent>
@@ -24,32 +76,6 @@
       <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1558.pdf</web>
       <area>
         <areaDesc>Bolivia</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
-    <identifier>senamhi-106-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-12-14T12:32:49-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Lluvia con tormenta eléctrica </event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-14T00:00:00-04:00</effective>
-      <expires>2026-12-16T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 106/26 — Lluvia con tormenta eléctrica </headline>
-      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA TARDE DEL DÍA LUNES 14 HASTA EL DÍA MIÉRCOLES 16 DE DICIEMBRE DE 2026, AFECTANDO A:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/666</web>
-      <area>
-        <areaDesc>Charagua (Santa Cruz), San Ignacio (Beni), Santa Ana (Beni), Villa Montes (Tarija), Villa Tunari (Cochabamba), San Andrés (Beni), Yapacaní (Santa Cruz), Pailón (Santa Cruz), Macharetí (Chuquisaca), El Puente (Santa Cruz), San Borja (Beni), Ascención de Guarayos (Santa Cruz), Loreto (Beni), San Javier (Beni), Entre Ríos (Tarija), Cocapata (Cochabamba), Cabezas (Santa Cruz), San Julián (Santa Cruz), Padcaya (Tarija), Cuatro Cañadas (Santa Cruz), Santa Rosa (Santa Cruz), Yacuiba (Tarija), Villa Vaca Guzmán (Chuquisaca), Monteagudo (Chuquisaca), Comarapa (Santa Cruz), Vallegrande (Santa Cruz), Palos Blancos (La Paz), Culpina (Chuquisaca), San Pedro (Santa Cruz), Huacareta (Chuquisaca), Caraparí (Tarija), Gutiérrez (Santa Cruz), La Asunta (La Paz), Chimoré (Cochabamba), Buena Vista (Santa Cruz), Inquisivi (La Paz), Entre Ríos (Cochabamba), Tarija (Tarija), San Lorenzo (Tarija), Puerto Villarroel (Cochabamba), Samaipata (Santa Cruz), Trinidad (Beni), Azurduy (Chuquisaca), Padilla (Chuquisaca</areaDesc>
       </area>
     </info>
   </alert>
