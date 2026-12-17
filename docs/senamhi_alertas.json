@@ -1,7 +1,31 @@
 {
- "actualizado": "2026-12-16T23:45:48.599592Z",
+ "actualizado": "2026-12-17T00:04:17.926624Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
+  {
+   "publicada": "2026-12-16 19:51:32",
+   "inicio": "2026-12-16",
+   "fin": "2026-12-22",
+   "titulo": "AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 61/2026",
+   "nivel": "ROJO",
+   "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1560.pdf",
+   "error_pdf": "HTTPError: HTTP Error 404: Not Found",
+   "numero": "61/2026",
+   "vigente": true,
+   "nivel_num": 3
+  },
+  {
+   "publicada": "2026-12-16 19:48:45",
+   "inicio": "2026-12-16",
+   "fin": "2026-12-22",
+   "titulo": "AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 60/2026",
+   "nivel": "NARANJA",
+   "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1559.pdf",
+   "error_pdf": "HTTPError: HTTP Error 404: Not Found",
+   "numero": "60/2026",
+   "vigente": true,
+   "nivel_num": 2
+  },
   {
    "publicada": "2026-12-16 19:41:17",
    "inicio": "2026-12-16",
@@ -98,7 +122,7 @@
    "n_municipios": 90,
    "texto": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA TARDE DEL DÍA LUNES 14 HASTA EL DÍA MIÉRCOLES 16 DE DICIEMBRE DE 2026, AFECTANDO A:",
    "numero": "106/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
