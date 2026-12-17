@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:6vmtcq",
+  "fecha_hora_local": "2026-12-17 10:24",
+  "ts_ms": 1797517480000,
+  "titulo": "TESTIMONIO DE LA TRAGEDIA | La noche del último miércoles, un fuerte estruendo alarmó a los vecinos del sector de Quinta Boliviana, en el distrito de Ascensión, provincia de Huancavelica. Se trataba de un deslizamiento de tierra de grandes proporciones que sepultó más de 50 viviendas, algunas de ellas con familias en su interior. Tras varias horas de intensas labores de búsqueda y rescate, en las que participaron vecinos, efectivos policiales y bomberos, el Indeci informó sobre un nuevo incremento en la cifra de víctimas mortales, que llegó a 13. Además, cuatro personas continúan desaparecidas y otras 12 resultaron heridas, siete de ellas de gravedad, con lesiones que incluyen luxaciones y fracturas. En medio de la tragedia, los vecinos lloran la pérdida de sus familiares y continúan colaborando en las labores de búsqueda con linternas, picos y otras herramientas, en un esfuerzo por encontrar a las personas que aún permanecen desaparecidas. Asimismo, maquinaria pesada fue movilizada - Facebook",
+  "tipo_amenaza": "geológica",
+  "nivel_num": 1,
+  "nivel_preliminar": "amarilla",
+  "fallecidos_max": 0,
+  "heridos_max": 1,
+  "cifras_discrepantes": "no",
+  "n_notas": 2,
+  "fuentes": "Facebook",
+  "lat": "",
+  "lon": "",
+  "lugar": "",
+  "departamento": "",
+  "municipio": "",
+  "enlaces": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQR1pXVU41Q1Y5Z2JiVHl1TWY0cTR3UVgxaUVzYi1jUFJOYWtvTEJlY3prMHVPRl9wcVJOOXJkbGZIZFBLdC1QSGZEay1LZkN2YlJ1QXE4ejV2VnFTMWNBVzY3U0ZaVkRLZy1XZFZlSnNQSkJrb3Z5c1hoVjZ2ZkNtcnkyRV9DcUdzTDRPdW5KeHpkWmxmb2ViOUNzcnN3VGtHUC1McmFPYzdSTXdaaFI0OUphZkRZLVpCNlNEa3dmU3Z0M2NfX2NmNGQ0b2JIRlFVbnNTWTN4VVphdkR1cWE0ckhxNA?oc=5 | https://news.google.com/rss/articles/CBMi5gFBVV95cUxQLU0tOWctSkxlV2xIcGxTVjNxbXdvdEU3ZDlqUnlVQkY1enYtaWlaQlB3NF95Z2VzWExPSjRHMXFKSVpiZ3pXamZYbE5sUUF3bTZTd3VrcXdWTjZFZTRERWJWWkdzNW13S3RpTTVqTEJ2LXlZcFlSdFUyb1NlZy1ocXRaVDlmOFB0UVA1RFUzX01JdkpYZThVY1YyREhzSWpjZWU2dEdTMkZ3RTRCQW1LbWJFVTBwQzVrZVBJeUtSRXRMVGwydGdYWFJsV1A1V3pZUW9UVEx2QzUxMXlaY2JfUUlpLVNiQQ?oc=5"
+ },
+ {
   "hecho_id": "clima:Santa Cruz:2026-12-18:viento:1",
   "fecha_hora_local": "2026-12-17 01:05",
   "ts_ms": 1797483935679,
