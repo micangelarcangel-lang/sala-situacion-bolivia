@@ -1,8 +1,21 @@
 {
- "actualizado": "2026-12-17T13:28:32.079889Z",
+ "actualizado": "2026-12-17T13:43:53.908650Z",
  "fuente": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
  "criterio_slack": "M>=4.0 y prof<=100 km, o M>=6.0",
  "sismos": [
+  {
+   "id": "20261215T230408_-19.9_-66.77",
+   "fecha_local": "2026-12-15 23:04:08",
+   "lat": -19.9,
+   "lon": -66.77,
+   "prof_km": 227.4,
+   "mag": 3.0,
+   "provincia": "Antonio Quijarro",
+   "departamento": "Potosí",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false,
+   "url": "https://www.osc.org.bo/index.php?option=com_content&view=article&id=50&ID=5594"
+  },
   {
    "id": "20261215T144703_-19.04_-67.54",
    "fecha_local": "2026-12-15 14:47:03",
