@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-18T19:24:57.881229Z",
+ "actualizado": "2026-12-18T22:26:30.780833Z",
  "dia": "2026-12-18",
  "complejos": [
   {
-   "n": 126,
-   "frp_mw": 1810.2,
-   "lat": -21.728,
+   "n": 131,
+   "frp_mw": 1847.0,
+   "lat": -21.73,
    "lon": -63.25,
    "departamento": "Tarija",
    "municipio": "Yacuiba",
@@ -19,6 +19,61 @@
     -21.572
    ],
    "id": "2026-12-18:1"
+  },
+  {
+   "n": 16,
+   "frp_mw": 216.2,
+   "lat": -12.594,
+   "lon": -65.045,
+   "departamento": "Beni",
+   "municipio": "Exaltación",
+   "municipios": [
+    "Exaltación",
+    "Puerto Siles"
+   ],
+   "bbox": [
+    -65.054,
+    -12.602,
+    -65.003,
+    -12.548
+   ],
+   "id": "2026-12-18:2"
+  },
+  {
+   "n": 10,
+   "frp_mw": 195.2,
+   "lat": -12.209,
+   "lon": -65.655,
+   "departamento": "Beni",
+   "municipio": "Exaltación",
+   "municipios": [
+    "Exaltación"
+   ],
+   "bbox": [
+    -65.668,
+    -12.215,
+    -65.65,
+    -12.202
+   ],
+   "id": "2026-12-18:3"
+  },
+  {
+   "n": 11,
+   "frp_mw": 182.8,
+   "lat": -13.591,
+   "lon": -64.73,
+   "departamento": "Beni",
+   "municipio": "San Ramón",
+   "municipios": [
+    "San Ramón"
+   ],
+   "bbox": [
+    -64.736,
+    -13.6,
+    -64.726,
+    -13.583
+   ],
+   "id": "2026-12-18:4"
   },
   {
    "n": 9,
@@ -36,7 +91,43 @@
     -63.091,
     -21.858
    ],
-   "id": "2026-12-18:2"
+   "id": "2026-12-18:5"
+  },
+  {
+   "n": 10,
+   "frp_mw": 133.7,
+   "lat": -12.117,
+   "lon": -65.447,
+   "departamento": "Beni",
+   "municipio": "Exaltación",
+   "municipios": [
+    "Exaltación"
+   ],
+   "bbox": [
+    -65.46,
+    -12.13,
+    -65.432,
+    -12.111
+   ],
+   "id": "2026-12-18:6"
+  },
+  {
+   "n": 10,
+   "frp_mw": 75.7,
+   "lat": -18.699,
+   "lon": -62.921,
+   "departamento": "Santa Cruz",
+   "municipio": "Charagua",
+   "municipios": [
+    "Charagua"
+   ],
+   "bbox": [
+    -62.963,
+    -18.745,
+    -62.813,
+    -18.678
+   ],
+   "id": "2026-12-18:7"
   }
  ]
 }
