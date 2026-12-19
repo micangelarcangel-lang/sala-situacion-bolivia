@@ -269,12 +269,12 @@ class SinCopias(unittest.TestCase):
             self.assertIsNone(re.search(r"\b(CFN|CFC|CFT)\b", t), os.path.basename(ruta) + " conserva una tabla de confianza propia")
 
     def test_las_vistas_de_evidencia_usan_las_familias_de_SALA_TRI(self):
-        for n in ("evidencia.js", "centro.js"):
+        for n in ("evidencia.js", "triangulacion.js"):
             t = leer("docs", n)
             self.assertNotIn('"ins"', t, n)
             self.assertNotIn('n: "Instrumental"', t, n + ": «Instrumental» ya no es una familia de fuentes")
         self.assertIn("S.TRI.familiaDe", leer("docs", "evidencia.js"))
-        self.assertIn("S.TRI.familia(", leer("docs", "centro.js"))
+        self.assertIn("S.TRI.familia(", leer("docs", "triangulacion.js"))
 
 
 if __name__ == "__main__":

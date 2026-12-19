@@ -40,7 +40,8 @@ class Montaje(unittest.TestCase):
             self.assertEqual(len(re.findall(r'id="%s"' % ident, h)), 1, ident)
         self.assertLess(h.index('id="t-res"'), h.index('id="ecoHero"'))
         self.assertLess(h.index('id="ecoHero"'), h.index('class="cmd"'), "la presentación va arriba de todo, antes del parte de situación")
-        self.assertLess(h.index('id="eviM"'), h.index('id="ecoSecT"'), "«Cómo trabaja la sala» sigue a la triangulación por tipo")
+        self.assertNotIn('id="eviM"', h, "la matriz de fuentes vive solo en Triangulación, no en el Parte")
+        self.assertLess(h.index('id="hot"'), h.index('id="ecoSecT"'), "«Cómo trabaja la sala» sigue a «Lo que más se mueve»")
         self.assertLess(h.index('id="ecoSec"'), h.index("Panorama general"))
 
     def test_app_llama_a_eco_con_la_misma_base_que_las_tarjetas(self):

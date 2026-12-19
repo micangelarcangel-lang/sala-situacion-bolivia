@@ -115,7 +115,7 @@ var EVI = (function () {
     else if (coin.length) { bd = "Coinciden " + sig.length + " de " + nH; bc = CV[Math.min(sig.length, 4)]; sb = 'Mismo lugar: ' + coin.slice(0, 3).map(function (d) { return '<b>' + esc(d) + '</b>'; }).join(", ") + '.'; }
     else { bd = "Lugares distintos"; bc = CV[1]; sb = 'Hay señal en ' + sig.length + ' fuentes, pero no coinciden en el mismo lugar.'; }
     var ICF = {ofi: "shield", sat: "radar", int: "globe", mod: "cube", pre: "news"};
-    var h = '<section class="ev-p" style="--c:' + col + '"><div class="ev-top"><div><div class="ev-eye">Corroboración de fuentes independientes · últimos 7 días</div><div class="ev-lec"><span class="ev-bd" style="--v:' + bc + '"><i></i>' + bd + '</span><span class="ev-sb">' + sb + '</span></div></div><div class="ev-acc"><a class="btn s" href="centro.html">Todos los tipos</a></div></div><div class="ev-fams">';
+    var h = '<section class="ev-p" style="--c:' + col + '"><div class="ev-top"><div><div class="ev-eye">Corroboración de fuentes independientes · últimos 7 días</div><div class="ev-lec"><span class="ev-bd" style="--v:' + bc + '"><i></i>' + bd + '</span><span class="ev-sb">' + sb + '</span></div></div><div class="ev-acc"><a class="btn s" href="triangulacion.html">Todos los tipos</a></div></div><div class="ev-fams">';
     ord.forEach(function (f) {
       var c = FC[f];
       if (!H[tipo][f]) { h += '<div class="ev-f nf" style="--c:' + c.c + '" title="Sin fuente conectada de esta familia para ' + esc(tipo) + '"><span class="ev-fi">' + X.ic(ICF[f]) + '</span><b>' + c.n + '</b><div class="ev-v"><span>sin fuente conectada</span></div></div>'; return; }

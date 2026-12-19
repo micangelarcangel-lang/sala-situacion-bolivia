@@ -255,7 +255,9 @@ var S2 = (function () {
   function confBadge(e) {
     var c = e && e.confianza; if (!c) return "";
     var cl = {Alta: "ba", Media: "bm", Baja: "bb"}[c.nivel] || "bb";
-    return '<span class="badge ' + cl + '" title="Triangulación: ' + S.esc((c.familias || []).join(" + ")) + (c.fuentes_independientes ? " · " + c.fuentes_independientes + " fuente(s) independiente(s)" : "") + (c.copias ? " · " + c.copias + " copia(s) de agencia, no suman" : "") + '">Confianza ' + c.nivel.toLowerCase() + '</span>';
+    var tit = "Triangulación: " + S.esc((c.familias || []).join(" + ")) + (c.fuentes_independientes ? " · " + c.fuentes_independientes + " fuente(s) independiente(s)" : "") + (c.copias ? " · " + c.copias + " copia(s) de agencia, no suman" : "");
+    if (e.oficial && c.nivel === "Baja") return '<span class="badge bo" title="Aviso de una fuente oficial; todavía ninguna otra fuente independiente lo respalda. ' + tit + '">Oficial · sin otra fuente</span>';
+    return '<span class="badge ' + cl + '" title="' + tit + '">Confianza ' + c.nivel.toLowerCase() + '</span>';
   }
   function badgeOrigen(e) {
     var o = e.origen;
