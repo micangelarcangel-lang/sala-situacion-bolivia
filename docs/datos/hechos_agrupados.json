@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:2poewl",
+  "fecha_hora_local": "2026-12-19 06:57",
+  "ts_ms": 1797677821000,
+  "titulo": "Explosiones e incendio dejan 14 afectados en La Paz y Cochabamba - El Diario - Bolivia",
+  "tipo_amenaza": "tecnológica",
+  "nivel_num": 2,
+  "nivel_preliminar": "naranja",
+  "fallecidos_max": 0,
+  "heridos_max": 14,
+  "cifras_discrepantes": "no",
+  "n_notas": 3,
+  "fuentes": "El Deber; El Diario - Bolivia; Red Uno",
+  "lat": -16.169,
+  "lon": -68.09,
+  "lugar": "La Paz, La Paz",
+  "departamento": "La Paz",
+  "municipio": "Nuestra Señora de La Paz",
+  "enlaces": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMFd6czNuRlZhOWRfTDFZeTB1RWxjb1MwSXotVXJvdklqVGVycW5KbWpzOTloWVZBUzNYTXY2d0hDTVB2cktlWmJGM3pna0tCMWt1VVRvMzJtdlJ2UmlYeWR1RnpSTmVUMHlHUlFmUUJnN011M1IydDRDZnpVdXpUSnhNNTdpNWJ3R0ZEYVk3OGFIMzJxRDkzdUdLRjUyWHZVVEdSM3pSajBQekdG?oc=5 | https://news.google.com/rss/articles/CBMizgFBVV95cUxPeHVaV0FXUHRRb2ppS2tJbTlpdjZpcGhTM3NTV0FHbnZjSDFyXzhFTno1Z0w0WGRraHJLeE11OUZ6VDdnemdoRG5DdzFhc1htU1FSc2dscXotSFhpV0d0VEd4aTBGRHpLMTNlaExPdWdXMTR5M0tXMnlGVXhLbEZTRk5IUGkxbHBTT3BUelRZOUl6VEs0UXJESHZvd1hiUUd1REhWX1VEa0Rta3ZjZkhYNzVLcHBOeFlqVFRXeUd1VmVBc1psUFA1OV9Wd2w0dw?oc=5 | https://news.google.com/rss/articles/CBMimAFBVV95cUxQOW44dzZSRTlkcGNMc1lhNmE3VHJPNnBYOEZjNHlJZTNNRTdBNmtvcmwza0tnTXc5dzQ4eXlzbGNTclotczJaQm9ZMTVwRDQ1anVJTV8zOEhKdzNrRk1Rb0V3Y2w2NVlxRmdMTkp5bzJzQUNGYTFVY25SZjlqYjQ1NTZGSVY2MEpVUnVFMWVvZ3NJWlFKQVJhbg?oc=5"
+ },
+ {
   "hecho_id": "clima:Santa Cruz:2026-12-20:viento:1",
   "fecha_hora_local": "2026-12-19 03:15",
   "ts_ms": 1797664531882,
@@ -118,26 +138,6 @@
   "departamento": "Oruro",
   "municipio": "Oruro",
   "enlaces": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPSzM0eTd4UkZaS1JjTnlpd2FzTWhKSkFhN3pDRnZZb2J4cC1uOHI1ZF9PVWk2OXM1QkV3WFlqcjVEVGRaU1RSb0NCU3hDNXFYcXJBSmR0Z0tSRnZXOHJNTEx6aklTbnhaaXM1NU5NdjNxeDJXdjJHcjRDd0h0cUs5VUlsUDNaMXNCQjRJajY5T05OYm8?oc=5 | https://news.google.com/rss/articles/CBMioAFBVV95cUxOUDlKbGlyRDh0cDFlRHF0RkNDZnVpTmQ2NTdVU3VESUFGZU9IZ0lvTWdjMnUtSzZ5emFZNHZDT25yUzhRdmNWM3FYeXcwS0VwaU42eWh2YlpyNmczeFAyOUxhUHFlX2pjX01WQjdPZjJfZFdyS0M1aEFKSWpsN21CeHNGcTJleVpqRGhWREctbkF2dTd5ZlE1QS0tUUM3S0d1?oc=5 | https://news.google.com/rss/articles/CBMijgFBVV95cUxNNDQtMG1KT1lLWW5nem9Jbm5JWDZKNlRWZmFmRlBxWDlDeXlSWnJ5d2NsTlpxa0JIS25oVWVZOC1majZVbWhOVDIxR0dLOFlzY2VpVzVoVk1mQnF3dXVwLUFZVHc1UjlXZzF5T05CY3U0ZldLVkw1VzBTek5zanpjQW1xalltWHNiaXI3dTNR?oc=5"
- },
- {
-  "hecho_id": "noticia:1cjcyqh",
-  "fecha_hora_local": "2026-12-18 13:04",
-  "ts_ms": 1797613448000,
-  "titulo": "Explosiones de garrafas en Pampahasi y Sopocachi dejan personas afectadas en La Paz - Red Uno",
-  "tipo_amenaza": "tecnológica",
-  "nivel_num": 0,
-  "nivel_preliminar": "verde",
-  "fallecidos_max": 0,
-  "heridos_max": 0,
-  "cifras_discrepantes": "no",
-  "n_notas": 2,
-  "fuentes": "El Deber; Red Uno",
-  "lat": -16.169,
-  "lon": -68.09,
-  "lugar": "La Paz, La Paz",
-  "departamento": "La Paz",
-  "municipio": "Nuestra Señora de La Paz",
-  "enlaces": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPeHVaV0FXUHRRb2ppS2tJbTlpdjZpcGhTM3NTV0FHbnZjSDFyXzhFTno1Z0w0WGRraHJLeE11OUZ6VDdnemdoRG5DdzFhc1htU1FSc2dscXotSFhpV0d0VEd4aTBGRHpLMTNlaExPdWdXMTR5M0tXMnlGVXhLbEZTRk5IUGkxbHBTT3BUelRZOUl6VEs0UXJESHZvd1hiUUd1REhWX1VEa0Rta3ZjZkhYNzVLcHBOeFlqVFRXeUd1VmVBc1psUFA1OV9Wd2w0dw?oc=5 | https://news.google.com/rss/articles/CBMimAFBVV95cUxQOW44dzZSRTlkcGNMc1lhNmE3VHJPNnBYOEZjNHlJZTNNRTdBNmtvcmwza0tnTXc5dzQ4eXlzbGNTclotczJaQm9ZMTVwRDQ1anVJTV8zOEhKdzNrRk1Rb0V3Y2w2NVlxRmdMTkp5bzJzQUNGYTFVY25SZjlqYjQ1NTZGSVY2MEpVUnVFMWVvZ3NJWlFKQVJhbg?oc=5"
  },
  {
   "hecho_id": "noticia:19xkpqa",
