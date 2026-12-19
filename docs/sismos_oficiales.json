@@ -1,8 +1,21 @@
 {
- "actualizado": "2026-12-19T13:00:28.467680Z",
+ "actualizado": "2026-12-19T13:15:17.108611Z",
  "fuente": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
  "criterio_slack": "M>=4.0 y prof<=100 km, o M>=6.0",
  "sismos": [
+  {
+   "id": "20261219T001909_-19.22_-67.03",
+   "fecha_local": "2026-12-19 00:19:09",
+   "lat": -19.22,
+   "lon": -67.03,
+   "prof_km": 239.8,
+   "mag": 3.7,
+   "provincia": "Ladislao Cabrera",
+   "departamento": "Oruro",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false,
+   "url": "https://www.osc.org.bo/index.php?option=com_content&view=article&id=50&ID=5597"
+  },
   {
    "id": "20261217T202214_-20.99_-67.57",
    "fecha_local": "2026-12-17 20:22:14",
