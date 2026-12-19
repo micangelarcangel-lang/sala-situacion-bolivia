@@ -8,9 +8,9 @@
   var NAV = /*NAV:INICIO*/{
     "areas": [
       {"id": "hoy", "t": "Hoy", "ic": "home", "h": "index.html", "para": "Saber qué pasa ahora y qué exige atención.", "it": [
-        {"id": "parte", "t": "Parte de situación", "h": "index.html", "ic": "home", "para": "Resumen del día: alertas vigentes, tipos de evento y lo que más se mueve.", "k": "resumen portada inicio tablero alertas hoy situacion"},
-        {"id": "centro", "t": "Centro de mando", "h": "centro.html", "ic": "radar", "para": "Priorizar: dónde coinciden hoy varias fuentes independientes.", "k": "triangulacion coincidencia fuentes prioridad confirmar verificar"},
-        {"id": "mapa-vivo", "t": "Mapa en vivo", "h": "index.html#map", "ic": "map", "para": "Avisos, focos de calor, sismos y ríos sobre el mapa, con capas.", "k": "mapa capas focos calor avisos senamhi sismos rios"}
+        {"id": "parte", "t": "Parte de situación", "h": "index.html", "ic": "home", "para": "Leer: qué pasó y qué es lo más grave hoy, con los tipos de evento y lo que más se mueve.", "k": "resumen portada inicio tablero alertas hoy situacion parte boletin leer"},
+        {"id": "triangulacion", "t": "Triangulación", "h": "triangulacion.html", "ic": "radar", "para": "Priorizar: dónde coinciden varias fuentes independientes y qué verificar primero.", "k": "triangulacion centro de mando coincidencia fuentes prioridad confirmar verificar priorizar"},
+        {"id": "mapa-vivo", "t": "Mapa en vivo", "h": "mapa-vivo.html", "ic": "map", "para": "Explorar: dónde está ocurriendo algo ahora, con capas de avisos, focos de calor, sismos y ríos.", "k": "mapa capas focos calor avisos senamhi sismos rios vivo ahora explorar"}
       ]},
       {"id": "amenazas", "t": "Amenazas", "ic": "storm", "cols": 2, "h": "index.html#tipos", "para": "Estudiar un tipo de evento a fondo: mapa, tendencias, registro e informes.", "it": [
         {"id": "geologica", "t": "Geológica", "h": "modulo.html?t=geológica", "cat": "geológica", "ic": "mount", "para": "Sismos, deslizamientos, actividad volcánica.", "k": "sismo sismos terremoto temblor deslizamiento derrumbe volcan erupcion"},
@@ -39,6 +39,7 @@
     ],
     "paginas": {
       "index.html": {"area": "hoy"},
+      "centro.html": {"area": "hoy", "t": "Triangulación", "interna": true},
       "modulo.html": {"area": "amenazas"},
       "geologica.html": {"area": "amenazas", "item": "geologica"},
       "meteorologica.html": {"area": "amenazas", "item": "meteorologica"},
@@ -230,7 +231,7 @@
     if (!s) {
       var rec = jget("sala_pal_rec", []);
       if (rec.length) r = r.concat(rec.slice(0, 5).map(function (x) { x.g = "Recientes"; return x; }));
-      var sug = ["parte", "centro", "explorador", "descargas", "fuentes"];
+      var sug = ["parte", "triangulacion", "mapa-vivo", "explorador", "fuentes"];
       NAV.areas.forEach(function (a) { a.it.forEach(function (it) { if (sug.indexOf(it.id) >= 0) r.push({g: "Sugerencias", t: it.t, s: a.t + " · " + it.para, h: url(it.h), ic: it.ic}); }); });
       return r.concat(accionesPaleta().slice(0, 2).map(function (a) { return {g: "Acciones", t: a.t, s: a.para, fn: a.fn, ic: a.ic}; })).filter(function (x, i, A) { return A.findIndex(function (y) { return y.t === x.t && y.g === x.g; }) === i; });
     }
