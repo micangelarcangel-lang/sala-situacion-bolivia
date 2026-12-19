@@ -1,15 +1,5 @@
 {
  "dias": {
-  "2026-11-02": {
-   "Santa Cruz": 602,
-   "Cochabamba": 35,
-   "La Paz": 49,
-   "Beni": 541,
-   "Potosí": 4,
-   "Chuquisaca": 40,
-   "Tarija": 19,
-   "Pando": 25
-  },
   "2026-11-03": {
    "Beni": 536,
    "Potosí": 3,
@@ -395,26 +385,18 @@
    "Chuquisaca": 2,
    "Potosí": 2,
    "Oruro": 1
+  },
+  "2026-12-19": {
+   "Santa Cruz": 59,
+   "La Paz": 1,
+   "Beni": 15,
+   "Tarija": 54,
+   "Oruro": 3,
+   "Potosí": 2,
+   "Cochabamba": 2
   }
  },
  "municipios": {
-  "2026-11-02": {
-   "Exaltación (Beni)": 159,
-   "San Ignacio (Santa Cruz)": 113,
-   "Concepción (Santa Cruz)": 92,
-   "El Puente (Santa Cruz)": 65,
-   "Ascención de Guarayos (Santa Cruz)": 61,
-   "San Andrés (Beni)": 56,
-   "San Joaquín (Beni)": 52,
-   "Santa Rosa (Beni)": 49,
-   "Reyes (Beni)": 47,
-   "San José (Santa Cruz)": 46,
-   "San Matías (Santa Cruz)": 41,
-   "Puerto Siles (Beni)": 40,
-   "San Javier (Beni)": 38,
-   "Ixiamas (La Paz)": 29,
-   "San Miguel (Santa Cruz)": 28
-  },
   "2026-11-03": {
    "Exaltación (Beni)": 111,
    "San Ignacio (Santa Cruz)": 90,
@@ -1126,11 +1108,28 @@
    "Irupana (La Paz)": 3,
    "Loreto (Beni)": 3,
    "Santa Ana (Beni)": 3
+  },
+  "2026-12-19": {
+   "Yacuiba (Tarija)": 54,
+   "San Ignacio (Santa Cruz)": 17,
+   "Concepción (Santa Cruz)": 15,
+   "Exaltación (Beni)": 12,
+   "San Miguel (Santa Cruz)": 5,
+   "Charagua (Santa Cruz)": 5,
+   "Roboré (Santa Cruz)": 5,
+   "San José (Santa Cruz)": 4,
+   "San Rafael (Santa Cruz)": 3,
+   "San Antonio de Lomerio (Santa Cruz)": 3,
+   "San Ramón (Beni)": 3,
+   "Salinas de Garcí Mendoza (Oruro)": 3,
+   "Pailón (Santa Cruz)": 1,
+   "Viacha (La Paz)": 1,
+   "Ascención de Guarayos (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-19T04:40:23.992476Z",
+ "actualizado": "2026-12-19T07:52:17.833900Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 421,
+ "detecciones_fuera_de_limites": 497,
  "slack_dia": "2026-12-19"
 }
