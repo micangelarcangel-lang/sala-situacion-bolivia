@@ -17,7 +17,37 @@ var SALA = (function () {
   }
   function badgeOrigen(e) { return e.oficial ? '<span class="badge bo">Fuente oficial</span>' : (e.origen === "modelo" ? '<span class="badge bn">Pronóstico de modelo</span>' : '<span class="badge bp">Prensa · preliminar</span>'); }
   function urlOk(u) { return /^https?:\/\//i.test(u || "") ? u : ""; }
-  function cargar(ruta) { return fetch(ruta + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) throw new Error(ruta + " " + r.status); return r.json(); }); }
+  /* ---------- carga instantánea ----------
+     Al abrir, la Sala muestra de inmediato lo último que este navegador ya descargó (Cache API) y consulta la red en segundo plano.
+     Si algo cambió: la página se recarga sola (ya con lo nuevo, también instantáneo) mientras nadie la haya tocado; si ya se está usando,
+     aparece el aviso «Datos nuevos · Actualizar». La primera visita en un navegador espera a la red, como siempre.
+     Si cambia la forma de algún archivo de datos, se sube el número de CACHE para descartar lo guardado. */
+  var CACHE = "sala-datos-v1", T0 = Date.now(), SEGUNDO = 0, CAMBIO = 0, TOCADO = false;
+  ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (ev) { window.addEventListener(ev, function () { TOCADO = true; }, {passive: true, once: true}); });
+  function red(ruta) { return fetch(ruta + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) { var e = new Error(ruta + " " + r.status); e.red = true; throw e; } return r.text(); }); }
+  function guardar(c, ruta, texto) { try { c.put(ruta, new Response(texto, {headers: {"content-type": "application/json"}})).catch(function () {}); } catch (e) {} }
+  function hayNuevo() {
+    var antes = 0; try { antes = +sessionStorage.getItem("sala_recarga") || 0; } catch (e) {}
+    if (!TOCADO && Date.now() - T0 < 90e3 && Date.now() - antes > 120e3) { try { sessionStorage.setItem("sala_recarga", String(Date.now())); } catch (e) {} location.reload(); return; }
+    if (document.getElementById("salaNuevo")) return;
+    var b = document.createElement("button"); b.id = "salaNuevo"; b.type = "button"; b.textContent = "Datos nuevos · Actualizar";
+    b.style.cssText = "position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;background:#1f6feb;color:#fff;border:0;border-radius:24px;padding:10px 20px;font:700 14px Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.4);cursor:pointer";
+    b.onclick = function () { location.reload(); }; document.body.appendChild(b);
+  }
+  function cargar(ruta) {
+    var directo = function () { return red(ruta).then(JSON.parse); };
+    if (!window.caches) return directo();
+    return caches.open(CACHE).then(function (c) {
+      return c.match(ruta, {ignoreVary: true}).then(function (hit) {
+        if (!hit) return red(ruta).then(function (t) { guardar(c, ruta, t); return JSON.parse(t); });
+        return hit.text().then(function (guardado) {
+          SEGUNDO++;
+          red(ruta).then(function (t) { if (t !== guardado) { guardar(c, ruta, t); CAMBIO++; } }).catch(function () {}).then(function () { if (--SEGUNDO === 0 && CAMBIO) hayNuevo(); });
+          return JSON.parse(guardado);
+        });
+      });
+    }).catch(function (e) { if (e && e.red) throw e; return directo(); });
+  }
 
   /* ---------- mapa SVG de Bolivia ---------- */
   var LON0 = -69.7, LON1 = -57.4, LAT0 = -22.95, LAT1 = -9.6, K = 100, SX = Math.cos(16 * Math.PI / 180);

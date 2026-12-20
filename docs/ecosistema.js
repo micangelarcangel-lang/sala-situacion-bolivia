@@ -181,7 +181,7 @@ var ECO = (function () {
   function cargar() {
     if (ST.pidio) return;
     ST.pidio = true;
-    fetch("ecosistema.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    SALA.cargar("ecosistema.json")
       .then(function (j) { ST.json = j && j.actual ? j : null; }, function () { ST.json = null; }).then(pintarYa);
   }
   /* cifras que salen de los eventos de 30 días (misma base que las tarjetas) */
