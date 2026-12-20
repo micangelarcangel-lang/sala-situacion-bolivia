@@ -389,6 +389,18 @@ def actualizar(docs, notas, geo=None):
             if e["id"] not in pool:
                 pool[e["id"]] = {"id": e["id"], "ts": e["ts"], "fuente": e.get("medio"), "titulo": e.get("titulo"), "url": e.get("url"), "fall": e.get("fall"), "her": e.get("her"),
                                  "lat": h.get("lat"), "lon": h.get("lon"), "lugar": h.get("lugar"), "metodo": h.get("metodo_ubicacion"), "nivel": 1}
+    try:   # una nota guardada (o releída) con el sello de LECTURA y no el de publicación vuelve a la fecha que prueba su dirección
+        import fecha_nota as FN_
+        ahora_, n_fix = int(time.time() * 1000), 0
+        reg_ = FN_.Registro(docs, ahora_)
+        for n_ in pool.values():
+            t_ = FN_.corregir_ts(n_.get("ts"), n_.get("url"), reg_, ahora_)
+            if t_ != n_.get("ts"):
+                n_["ts"] = t_; n_fix += 1
+        if n_fix:
+            print(f"tránsito: {n_fix} notas vuelven a su fecha real de publicación")
+    except Exception as ex:
+        print("fechas de tránsito sin revisar:", type(ex).__name__, str(ex)[:80])
     grupos = agrupar(list(pool.values()))
     try:
         grupos = _fusion_semantica(grupos, docs)

@@ -186,5 +186,33 @@ class BaseUnificada(unittest.TestCase):
         self.assertEqual(legitima["ts"], ms(2026, 12, 20, 15))
 
 
+class HistorialDeTransito(unittest.TestCase):
+    """El hecho de tránsito guarda sus notas entre ciclos: una guardada con el sello de lectura debe volver a su fecha real."""
+
+    def test_nota_guardada_con_sello_de_hoy_vuelve_a_su_fecha_y_se_une_al_hecho_original(self):
+        import transito as T
+        docs = tempfile.mkdtemp()
+        ahora = int(time.time() * 1000)
+        hace20 = (datetime.datetime.now(UTC) - datetime.timedelta(days=20)).strftime("%Y%m%d")
+        url = "https://correodelsur.com/sociedad/%s/vuelco-de-bus.html" % hace20
+        titulo = "Vuelco de bus en la ruta La Paz - Oruro deja dos fallecidos y un herido grave"
+        nota = lambda i, ts, medio, u: {"id": i, "ts": ts, "medio": medio, "titulo": titulo, "url": u, "fall": 2, "her": 1}
+        original = FN.en_url(url)
+        hechos = [{"id": "transito:a", "ts": original, "ultima_nota": original, "notas": [nota("n1", original, "Unitel", "https://unitel.bo/n/1")], "lat": None, "lon": None, "lugar": "", "metodo_ubicacion": None},
+                  {"id": "transito:b", "ts": ahora, "ultima_nota": ahora, "notas": [nota("noticia:vivo:r1", ahora, "Correo del Sur", url)], "lat": None, "lon": None, "lugar": "", "metodo_ubicacion": None}]
+        with open(os.path.join(docs, "transito.json"), "w", encoding="utf-8") as fh:
+            json.dump({"hechos": hechos}, fh)
+        orig = (T.fotos, T._fusion_semantica)
+        T.fotos, T._fusion_semantica = (lambda d, h: 0), (lambda g, d: g)        # sin red ni modelo
+        try:
+            T.actualizar(docs, [])
+        finally:
+            T.fotos, T._fusion_semantica = orig
+        res = json.load(open(os.path.join(docs, "transito.json"), encoding="utf-8"))["hechos"]
+        self.assertEqual(len(res), 1, "la nota rejuvenecida debe unirse al hecho de hace 20 días, no abrir uno «de hoy»")
+        self.assertEqual(res[0]["ts"], original)
+        self.assertLess(res[0]["ultima_nota"], ahora - 15 * DIA)
+
+
 if __name__ == "__main__":
     unittest.main()

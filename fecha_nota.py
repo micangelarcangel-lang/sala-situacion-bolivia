@@ -150,6 +150,13 @@ def fecha_conocida(url, registro=None, ahora=None):
     return _valida(en_url(url), ahora) or (registro.fecha(url) if registro else 0)
 
 
+def corregir_ts(ts, url, registro=None, ahora=None):
+    """Fecha de una nota ya guardada: si su dirección (o el registro) prueba que se publicó más de MARGEN_URL_H horas antes de lo
+    guardado, vale esa; si no hay prueba, se deja como estaba."""
+    f = fecha_conocida(url, registro, ahora)
+    return f if f and (ts or 0) - f > MARGEN_URL_H * HORA else ts
+
+
 def resolver_lote(urls, registro, leer=None, tope=25, hilos=6, hasta=None):
     """{dirección: fecha_ms} de las direcciones cuya fecha se logró fijar. Las demás NO aparecen: no se sellan con «ahora»
     (se reintentan en el siguiente ciclo; tras TOPE_INTENTOS lecturas fallidas se queda con la primera vez que se vieron).
