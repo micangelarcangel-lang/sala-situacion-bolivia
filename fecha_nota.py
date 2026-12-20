@@ -150,6 +150,22 @@ def fecha_conocida(url, registro=None, ahora=None):
     return _valida(en_url(url), ahora) or (registro.fecha(url) if registro else 0)
 
 
+_RX_LISTADO = re.compile(r"/(tags?|category|categor[ií]as?|etiquetas?|temas?|author|autor(?:es)?|page|secci[oó]n|secciones|search|buscar|busqueda)(/|$)", re.I)
+
+
+def es_articulo(url):
+    """False para la portada de un sitio y para las páginas de etiqueta, categoría, autor, paginación o búsqueda: listan notas, no son una nota.
+    (Una etiqueta como «Municipio San Julián» o la portada de un centro de comunicaciones no es un hecho ocurrido «hoy».)"""
+    try:
+        from urllib.parse import urlsplit
+        u = urlsplit(url or "")
+    except Exception:
+        return True
+    if (u.path or "/") == "/" and not u.query:
+        return False
+    return not _RX_LISTADO.search(u.path or "")
+
+
 def corregir_ts(ts, url, registro=None, ahora=None):
     """Fecha de una nota ya guardada: si su dirección (o el registro) prueba que se publicó más de MARGEN_URL_H horas antes de lo
     guardado, vale esa; si no hay prueba, se deja como estaba."""

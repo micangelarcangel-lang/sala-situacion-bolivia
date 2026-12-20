@@ -667,6 +667,8 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
     for nombre, L, met, seg, err in res:
         leidas_por[nombre] = len(L)
         for tit, link, ts in L:
+            if not fecha_nota.es_articulo(link):   # portada del sitio, etiqueta, categoría, autor…: listan notas, no son una
+                continue
             cand.append({"portal": nombre, "tit": tit, "det": "", "link": link, "ts": ts, "via": "", "txt": tit})
     modelo = _modelo()
     pg = puerta([c["txt"] for c in cand], [c["tit"] for c in cand], modelo)

@@ -186,6 +186,42 @@ class BaseUnificada(unittest.TestCase):
         self.assertEqual(legitima["ts"], ms(2026, 12, 20, 15))
 
 
+class SoloNotas(unittest.TestCase):
+    """La portada de un sitio y las páginas de etiqueta/categoría no son notas: no pueden aparecer como un hecho «de hoy»."""
+    ARTICULOS = ("https://www.lostiempos.com/actualidad/cochabamba/20261217/sacaba-retiro-mas-122-toneladas", "https://x.bo/?p=12345",
+                 "https://news.google.com/rss/articles/CBMiabc?oc=5", "https://www.youtube.com/shorts/r_12r6B3AEI", "https://t.me/canal/1234",
+                 "https://www.reduno.com.bo/noticias/accidente-de-los-ronisch-20261129211815", "https://x.bo/nacional/seccion-uno-de-la-ley-1234")
+    LISTADOS = ("https://www.oopp.gob.bo/tag/municipio-san-julian/", "https://www.cclp.gob.bo/", "https://x.bo", "https://x.bo/category/politica",
+                "https://x.bo/categoria/sociedad/", "https://x.bo/page/2", "https://x.bo/autor/juan-perez", "https://x.bo/search?q=incendio", "https://x.bo/etiqueta/beni")
+
+    def test_distingue_nota_de_listado(self):
+        for u in self.ARTICULOS:
+            self.assertTrue(FN.es_articulo(u), u)
+        for u in self.LISTADOS:
+            self.assertFalse(FN.es_articulo(u), u)
+
+    def test_la_captacion_no_crea_eventos_de_portadas_ni_etiquetas(self):
+        orig = (K.captar_portal, K.captar_redes, K._modelo, K._navegador, K._leer_pagina)
+        try:
+            K.captar_redes = lambda n, b, h: (n, [], {}, {})
+            K._modelo = lambda: None
+            K._navegador = lambda p, h, tope_s=0: ({}, "")
+            K._leer_pagina = lambda u: meta((datetime.datetime.now(UTC) - datetime.timedelta(hours=1)).isoformat())
+            notas = [("Municipio San Julián", "https://www.oopp.gob.bo/tag/municipio-san-julian/", 0), ("Centro de Comunicaciones La Paz", "https://www.cclp.gob.bo/", 0),
+                     ("Vuelco de bus deja dos fallecidos en la ruta", "https://p/a-1", 0)]
+            K.captar_portal = lambda n, b, h: (n, notas, "portada", 0.1, "")
+            ev = K.captar(tempfile.mkdtemp(), None, 72, log=lambda *a: None, portales={"P": "https://p"})[0]
+            self.assertEqual([e["titulo"][:5] for e in ev], ["Vuelc"])
+        finally:
+            K.captar_portal, K.captar_redes, K._modelo, K._navegador, K._leer_pagina = orig
+
+    def test_la_base_unificada_retira_lo_que_ya_se_colo(self):
+        e = lambda i, o, u: {"id": i, "origen": o, "url": u, "ts": 1, "titulo": "t"}
+        base = [e("a", "prensa", "https://www.oopp.gob.bo/tag/doble-via/"), e("b", "prensa", "https://www.cclp.gob.bo/"), e("c", "prensa", "https://x.bo/n/1"),
+                e("d", "sismo", "https://www.sismologia.gob.bo/"), e("e", "prensa", ""), e("f", "prensa", "https://news.google.com/rss/articles/CBMi?oc=5")]
+        self.assertEqual([x["id"] for x in U.quitar_no_notas(base)], ["c", "d", "e", "f"])
+
+
 class HistorialDeTransito(unittest.TestCase):
     """El hecho de tránsito guarda sus notas entre ciclos: una guardada con el sello de lectura debe volver a su fecha real."""
 

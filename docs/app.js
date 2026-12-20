@@ -1,11 +1,12 @@
 /* Tablero principal — Sala de Situación Bolivia 2.0 */
 (function () {
   var S = SALA, X = S2, D = null, INIT = {}, MAPS = {};
+  var VISTA = (document.body && document.body.getAttribute("data-vista")) || "";   /* «map»: página mapa-vivo.html, que usa solo la sección del mapa */
   var TABS = [["res", "Resumen", "home", "Lo más importante de hoy: tipos de evento, alertas prioritarias y gráficos"], ["map", "Mapa", "map", "Mapa interactivo con capas. Permite llegar hasta municipio"],
     ["sal", "Salud", "virus", "Eventos biológicos: brotes, epidemias, boletín del Ministerio de Salud y alertas OPS/OMS"], ["tra", "Tránsito", "car", "Accidentes detectados en la prensa, con nivel de confianza por número de medios"],
     ["inc", "Incendios", "fire", "Focos de calor por satélite (NASA FIRMS) y complejos de incendio"], ["seq", "Sequías", "sun", "Índice de sequía SPI por departamento"], ["rio", "Ríos", "water", "Caudales de ríos y riesgo de crecida (modelo GloFAS)"],
     ["ev", "Eventos", "list", "Tabla de todos los eventos con filtros por tipo, departamento y municipio; descarga en CSV/Excel/JSON"], ["rep", "Boletines PDF", "doc", "Archivo de los boletines automáticos: alertas, diarios, semanales, mensuales y reportes preliminares"], ["dat", "Descargas", "db", "Descargar la base de datos completa (CSV, Excel, JSON, GeoJSON)"], ["sal2", "Impacto en salud", "heart", "Vista transversal: víctimas de todos los tipos de evento y contexto de salud de Bolivia", "modulo.html?t=salud"]];
-  X.header("index.html");
+  X.header(VISTA ? "mapa-vivo.html" : "index.html");
   var wrap = document.querySelector(".wrap"), IC = {INFO: "info", ALERT: "shield", PULSE: "pulse", MAP: "map", LIST: "list", FIRE: "fire", SUN: "sun", WATER: "water", DL: "dl", DOC: "doc"};
   wrap.innerHTML = wrap.innerHTML.replace(/__I_(\w+)__/g, function (_, k) { return X.ic(IC[k]); });
   function $(id) { return document.getElementById(id); }
@@ -182,12 +183,12 @@
       var cp = ((D.focos_complejos && D.focos_complejos.complejos) || []).map(function (c) { return {type: "Feature", properties: {n: c.n, frp: c.frp_mw, lugar: c.municipio + ", " + c.departamento, id: "complejo:" + c.id + ":" + c.departamento}, geometry: {type: "Point", coordinates: [c.lon, c.lat]}}; });
       m.addSource("comp", {type: "geojson", data: {type: "FeatureCollection", features: cp}});
       m.addLayer({id: "comp", type: "circle", source: "comp", paint: {"circle-radius": ["interpolate", ["linear"], ["get", "n"], 8, 7, 120, 20], "circle-color": "rgba(255,176,46,.10)", "circle-stroke-color": AMB, "circle-stroke-width": 1.6}});
-      var sis = D.sis.filter(function (z) { return z.ts > Date.now() - 7 * DIA; }).map(function (z) { return {type: "Feature", properties: {mag: z.mag, t: z.fecha_local, l: z.provincia + ", " + z.departamento, p: z.prof_km, id: "sismo:" + z.id}, geometry: {type: "Point", coordinates: [z.lon, z.lat]}}; });
+      var sis = D.sis.filter(function (z) { return z.ts > Date.now() - 7 * DIA; }).map(function (z) { return {type: "Feature", properties: {mag: z.mag, t: z.fecha_local, l: z.provincia + ", " + z.departamento, p: z.prof_km, id: "sismo:" + z.id, ts: z.ts}, geometry: {type: "Point", coordinates: [z.lon, z.lat]}}; });
       var PC = ["step", ["coalesce", ["get", "p"], 30], "#d7263d", 70, "#f2a41b", 300, "#5b6cff"], MG = ["interpolate", ["linear"], ["get", "mag"], 2, 3.5, 3, 6, 4, 10, 5, 16, 6, 24];
       m.addSource("sis", {type: "geojson", data: {type: "FeatureCollection", features: sis}});
       m.addLayer({id: "sis-g", type: "circle", source: "sis", paint: {"circle-radius": ["*", MG, 2], "circle-color": PC, "circle-opacity": .14, "circle-blur": 1}});
       m.addLayer({id: "sis", type: "circle", source: "sis", paint: {"circle-radius": MG, "circle-color": PC, "circle-opacity": .2, "circle-stroke-color": PC, "circle-stroke-width": 1.8, "circle-stroke-opacity": .95}});
-      var evs = D.ev.filter(function (e) { return e.lat != null && ["foco", "sismo", "caudal", "modelo"].indexOf(e.origen) < 0; }).map(function (e) { return {type: "Feature", properties: {t: e.titulo, c: e.categoria, id: e.id, l: e.lugar || ""}, geometry: {type: "Point", coordinates: [e.lon, e.lat]}}; });
+      var evs = D.ev.filter(function (e) { return e.lat != null && ["foco", "sismo", "caudal", "modelo"].indexOf(e.origen) < 0; }).map(function (e) { return {type: "Feature", properties: {t: e.titulo, c: e.categoria, id: e.id, l: e.lugar || "", ts: e.ts}, geometry: {type: "Point", coordinates: [e.lon, e.lat]}}; });
       var col = ["match", ["get", "c"]]; Object.keys(S.COLCAT).forEach(function (k) { col.push(k, S.COLCAT[k]); }); col.push("#9aa7bd");
       m.addSource("evs", {type: "geojson", data: {type: "FeatureCollection", features: evs}});
       m.addLayer({id: "evs", type: "symbol", source: "evs", layout: {"icon-image": "ev-d", "icon-size": ["interpolate", ["linear"], ["zoom"], 4, .5, 9, .8], "icon-allow-overlap": true, "icon-ignore-placement": true}, paint: {"icon-color": col, "icon-halo-color": "rgba(5,13,28,.85)", "icon-halo-width": 1}});
@@ -198,6 +199,7 @@
         clic: function (k, i) { var c = D.cau[i]; if (c) location.href = fichaUrl("caudal:" + c.nombre + ":" + c.hoy); }
       });
       hoverEv(m); ligarCapas(m); leyenda();
+      if (VISTA) vivo(m, evs, sis);
     }
     HMAP.carga(listo); m.on("load", listo);
   }
@@ -233,6 +235,40 @@
     if (f === "avisos") h += ["#bfe5c9", "#f9dc6b", "#f7a15e", "#e5576a"].map(function (c, i) { return '<span><i style="background:' + c + '"></i>Aviso ' + S.NIVTXT[i].toLowerCase() + '</span>'; }).join("");
     if (f === "spi") h += SPICLS.map(function (c) { return '<span><i style="background:' + c[1] + '"></i>' + c[0] + '</span>'; }).join("");
     $("legMap").innerHTML = h || '<span>Sin capas de eventos activas: active alguna en «Capas».</span>';
+  }
+  /* ---------- MAPA EN VIVO (mapa-vivo.html): ¿dónde ocurre algo ahora? Ventana de tiempo, resumen y lista de lo último con ubicación ---------- */
+  function vivo(m, evs, sis) {
+    var H = 24, sel = $("mvWin"), NOM = {6: "6 horas", 24: "24 horas", 72: "3 días", 168: "7 días"};
+    function dentro(f) { return f.properties.ts > Date.now() - H * 3600000; }
+    function pinta() {
+      var fe = evs.filter(dentro), fs = sis.filter(dentro), r = $("rgDias"), mx = fs.reduce(function (a, f) { return Math.max(a, +f.properties.mag || 0); }, 0);
+      m.getSource("evs").setData({type: "FeatureCollection", features: fe});
+      m.getSource("sis").setData({type: "FeatureCollection", features: fs});
+      r.value = Math.min(H <= 24 ? 1 : H <= 72 ? 3 : 7, +r.max); if (r.oninput) r.oninput();   /* los focos de calor se registran por día: 6 h y 24 h = último día */
+      var cp = (D.focos_complejos && D.focos_complejos.complejos) || [];
+      $("mvK").innerHTML = kpi("Eventos con ubicación", fe.length, "últimas " + NOM[H], "#2a7fd1", "list") + kpi("Sismos", fs.length, mx ? "el mayor: M " + mx.toFixed(1) : "ninguno en esta ventana", "#d7263d", "pulse") +
+        kpi("Complejos de focos de calor", cp.length, "grupos de detecciones vecinas (NASA FIRMS)", "#f26a1b", "fire") + kpi("Avisos del SENAMHI", (D.avisos || []).length, "vigentes, por municipio", "#c98a00", "shield");
+      var L = fe.map(function (f) { var p = f.properties; return {t: p.t, l: p.l, ts: p.ts, id: p.id, col: S.COLCAT[p.c] || "#9aa7bd", c: f.geometry.coordinates}; })
+        .concat(fs.map(function (f) { var p = f.properties; return {t: "Sismo M " + (+p.mag).toFixed(1), l: p.l, ts: p.ts, id: p.id, col: "#d7263d", c: f.geometry.coordinates}; }))
+        .sort(function (a, b) { return b.ts - a.ts; });
+      $("mvN").textContent = L.length ? L.length + " con ubicación · lo más reciente primero" : "Nada con ubicación en esta ventana";
+      $("mvLista").innerHTML = L.slice(0, 60).map(function (x) {
+        return '<li><button type="button" class="mv-r" data-lon="' + x.c[0] + '" data-lat="' + x.c[1] + '" data-id="' + S.esc(x.id) + '"><i style="background:' + x.col + '"></i><span class="t">' + S.esc(x.t) + '</span><span class="s">' + S.esc(x.l) + (x.l ? " · " : "") + X.ago(x.ts) + '</span></button></li>';
+      }).join("") || '<li class="vacio">Pruebe una ventana más larga: 3 o 7 días.</li>';
+    }
+    sel.onclick = function (e) {
+      var b = e.target.closest("[data-h]"); if (!b) return; H = +b.dataset.h;
+      [].forEach.call(sel.querySelectorAll("[data-h]"), function (x) { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+      pinta();
+    };
+    $("mvLista").onclick = function (e) {
+      var b = e.target.closest(".mv-r"); if (!b) return;
+      var c = [+b.dataset.lon, +b.dataset.lat];
+      [].forEach.call($("mvLista").querySelectorAll(".mv-r.on"), function (x) { x.classList.remove("on"); }); b.classList.add("on");
+      m.flyTo({center: c, zoom: Math.max(m.getZoom(), 8.5), essential: true});
+      m._pop.setLngLat(c).setHTML("<b>" + b.querySelector(".t").innerHTML + "</b>" + b.querySelector(".s").innerHTML + "<br><a href='" + fichaUrl(b.dataset.id) + "'>Abrir informe →</a>").addTo(m);
+    };
+    pinta();
   }
   /* ---------- INCENDIOS ---------- */
   function incendios() {
@@ -585,7 +621,7 @@
     Object.keys(TIPS).forEach(function (q) { [].forEach.call(document.querySelectorAll(q), function (el) { el.setAttribute("data-tip", TIPS[q]); }); });
     [].forEach.call(document.querySelectorAll("a.btn[href='informes.html']"), function (el) { el.setAttribute("data-tip", "Crear un informe PDF de un hecho concreto"); });
     [].forEach.call(document.querySelectorAll(".callout"), function (c) {
-      var d = document.createElement("details"); d.className = "ayuda"; d.innerHTML = "<summary>" + X.ic("info") + "Qué muestra esta pestaña</summary><div class='ayuda-c'>" + c.querySelector("div").innerHTML + "</div>"; c.replaceWith(d);
+      var d = document.createElement("details"); d.className = "ayuda"; d.innerHTML = "<summary>" + X.ic("info") + (VISTA ? "Cómo usar esta página" : "Qué muestra esta pestaña") + "</summary><div class='ayuda-c'>" + c.querySelector("div").innerHTML + "</div>"; c.replaceWith(d);
     });
     [].forEach.call(document.querySelectorAll(".foot a"), function (a) { a.setAttribute("data-tip", a.textContent.indexOf("Descargar") >= 0 ? "Ir a la pestaña Datos" : a.textContent.indexOf("PDF") >= 0 ? "Ir a Reportes PDF" : "Crear un informe específico"); });
   }
@@ -626,7 +662,7 @@
       $("hotL" + i).innerHTML = top.map(function (e) { return '<a href="' + fichaUrl(e.id) + '" title="' + S.esc(e.titulo) + '">' + S.esc(e.titulo.length > 78 ? e.titulo.slice(0, 76) + "…" : e.titulo) + '</a>'; }).join("");
     });
   }
-  $("hotW").onclick = function (e) { var b = e.target.closest("[data-w]"); if (!b) return; HOTW = +b.dataset.w; interes(); };
+  if ($("hotW")) $("hotW").onclick = function (e) { var b = e.target.closest("[data-w]"); if (!b) return; HOTW = +b.dataset.w; interes(); };
 
   /* ---------- Ir a un territorio (menú) y pestañas de «Panorama general» ---------- */
   function menuTerr() {
@@ -648,26 +684,35 @@
 
   /* ---------- pestañas ---------- */
   function mostrar(t) {
-    TABS.forEach(function (x) { if (x[4]) return; $("t-" + x[0]).style.display = x[0] === t ? "" : "none"; });
+    TABS.forEach(function (x) { var el = x[4] ? null : $("t-" + x[0]); if (el) el.style.display = x[0] === t ? "" : "none"; });
     if (D && !INIT[t]) { INIT[t] = 1; ({res: resumen, map: mapaGeneral, sal: salud, inc: incendios, seq: sequia, rio: rios, ev: eventos, tra: transito, rep: reportes, dat: datosTab}[t])(); }
     setTimeout(function () { X.resizeAll(); for (var k in MAPS) try { MAPS[k].resize(); } catch (e) {} }, 40);
-    history.replaceState(null, "", "#" + t);
+    if (!VISTA) history.replaceState(null, "", "#" + t);
   }
-  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (TABS.some(function (t) { return !t[4] && t[0] === h; })) { mostrar(h); window.scrollTo(0, 0); } });
-  window.SALA_GUIA = guia;
+  window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (VISTA) return; if (h === "map") { location.replace("mapa-vivo.html"); return; } if (TABS.some(function (t) { return !t[4] && t[0] === h; })) { mostrar(h); window.scrollTo(0, 0); } });
+  function guiaVivo() {
+    X.tour([
+      {t: "Ventana de tiempo", x: "Elija cuánto mirar hacia atrás: <b>6 horas, 24 horas, 3 o 7 días</b>. El mapa, el resumen y la lista se ajustan a esa ventana.", sel: "#mvWin"},
+      {t: "Capas", x: "Active o apague avisos del SENAMHI, focos de calor, sismos, ríos y otros eventos. La leyenda, bajo las capas, explica lo que se ve.", sel: "#layers"},
+      {t: "Lo último con ubicación", x: "Cada fila es un hecho ubicado en el mapa, el más reciente primero. Toque una para acercarse y abrir su informe.", sel: "#mvLista"}
+    ]);
+  }
+  window.SALA_GUIA = VISTA ? guiaVivo : guia;
   function guia() {
     X.tour([
       {t: "Menú principal", x: "Cinco áreas de trabajo: <b>Hoy</b> (qué pasa ahora), <b>Amenazas</b> (un tipo de evento a fondo), <b>Territorio</b> (un lugar), <b>Informes</b> y <b>Datos y fuentes</b>. Cada menú dice para qué sirve cada opción. <b>Buscar</b> (Ctrl+K) llega a cualquier cosa: «sismo», «dengue», «El Alto».", sel: ".hdr .nv", antes: function () { mostrar("res"); }},
       {t: "Apariencia", x: "Cambie el <b>tema</b> (oscuro o claro), el <b>estilo de los botones</b> (cristal, relieve 3D o plano), el <b>fondo animado</b> y el <b>movimiento</b>.", sel: "#btnAp"},
       {t: "Tipos de evento", x: "Las 7 tarjetas son los tipos de evento de la Ley 602; cada una abre su módulo con mapa, gráficos, registro e informes. La octava reúne <b>todos</b> los eventos.", sel: "#tipos"},
       {t: "Alertas prioritarias", x: "Toque una alerta para abrir su informe, con mapa, tablas y PDF. La etiqueta de <b>confianza</b> indica cuántas fuentes independientes la respaldan.", sel: "#cAlertas"},
-      {t: "Mapa general", x: "Capas a la izquierda y mapa a la derecha: avisos del SENAMHI, sequía por territorio y focos de calor por día.", sel: "#layers", antes: function () { mostrar("map"); }},
       {t: "Tabla de eventos", x: "Filtre por tipo, departamento y municipio, y descargue en CSV, Excel o JSON.", sel: "#fCat", antes: function () { mostrar("ev"); }},
       {t: "Boletines PDF", x: "Archivo de los informes automáticos: alertas inmediatas, diarios (07:00), semanales, mensuales y reportes preliminares de eventos.", sel: "#tRep", antes: function () { mostrar("rep"); }}
     ]);
   }
   X.datos().then(function (d) {
-    D = d; derivar(); pie(); var h = (location.hash || "#res").slice(1); mostrar(TABS.some(function (t) { return !t[4] && t[0] === h; }) ? h : "res"); try { interes(); } catch (e) { console.error("interes", e); }
+    D = d; derivar(); pie();
+    if (VISTA) { mostrar(VISTA); ayudas(); return; }
+    var h = (location.hash || "#res").slice(1); if (h === "map") { location.replace("mapa-vivo.html"); return; }
+    mostrar(TABS.some(function (t) { return !t[4] && t[0] === h; }) ? h : "res"); try { interes(); } catch (e) { console.error("interes", e); }
     ayudas();
   }).catch(function (e) { $("heroT").textContent = "No se pudieron cargar los datos: " + e.message; });
 })();

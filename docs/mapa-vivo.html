@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa en vivo — Sala de Situación Bolivia</title><!--marca:inicio--><link rel="icon" href="marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="marca/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="marca/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0a2a4d"><meta name="application-name" content="Sala de Situación Bolivia"><meta name="description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:type" content="website"><meta property="og:site_name" content="Sala de Situación Bolivia"><meta property="og:locale" content="es_BO"><meta property="og:title" content="Mapa en vivo — Sala de Situación Bolivia"><meta property="og:description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:url" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/mapa-vivo.html"><meta property="og:image" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/marca/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sala de Situación Bolivia: silueta de Bolivia con un pulso de alerta"><meta name="twitter:card" content="summary_large_image"><!--marca:fin-->
+<link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="s2.css?v=863b0ac0">
+<script src="vendor/echarts.min.js"></script><script src="vendor/maplibre-gl.js"></script><script src="lib.js?v=3ff3bafe"></script><script src="s2.js?v=ef5bd027"></script><link rel="stylesheet" href="vida.css?v=6b1fb2ef"><link rel="stylesheet" href="interfaz.css?v=6fe1394a"><link rel="stylesheet" href="portada.css?v=a464d9c5"><link rel="stylesheet" href="ecosistema.css?v=300a598e"><script src="fondo_datos.js?v=53092f4b" defer></script><script src="fondo.js?v=f759bd1e" defer></script><script src="vida.js?v=f81d1eb8" defer></script><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script src="nav.js?v=ce61fa48"></script><!--nav:fin--></head>
+<style>
+.mv-top{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:4px 0 14px}
+.mv-eye{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.mv-q{margin:2px 0 0;font-size:25px;line-height:1.2;font-weight:800}
+#mvWin .chip{padding:7px 16px;font-size:13px}
+#mvK{margin-bottom:14px}
+.mvlayout{display:grid;grid-template-columns:260px minmax(0,1fr) 330px;gap:14px;align-items:start}
+.mvlayout .map{height:calc(100vh - 260px);min-height:540px}
+.mv-side{display:flex;flex-direction:column;height:calc(100vh - 224px);min-height:564px}
+.mv-side h2{margin:0 0 2px}
+#mvLista{list-style:none;margin:8px -4px 0;padding:0 4px 0 0;overflow:auto;flex:1}
+.mv-r{display:grid;grid-template-columns:10px minmax(0,1fr);column-gap:10px;row-gap:1px;width:100%;text-align:left;border:1px solid transparent;background:transparent;color:inherit;padding:9px 8px;border-radius:10px;cursor:pointer;font:inherit;transition:.12s}
+.mv-r:hover,.mv-r.on{background:var(--soft);border-color:var(--line);transform:translateY(-1px)}
+.mv-r i{grid-row:1/3;width:10px;height:10px;border-radius:50%;margin-top:5px}
+.mv-r .t{font-weight:700;font-size:13.5px;line-height:1.3}
+.mv-r .s{font-size:12px;color:var(--mut)}
+#mvLista .vacio{padding:14px 6px;color:var(--mut);font-size:13px}
+@media(max-width:1180px){.mvlayout{grid-template-columns:1fr}.mvlayout .map{height:62vh;min-height:380px}.mv-side{height:auto;min-height:0}#mvLista{max-height:440px}.mv-q{font-size:21px}}
+</style>
+</head>
+<body class="portada" data-vista="map" data-pagina="mapa-vivo.html"><div id="hdr"></div>
+<div class="wrap">
+<section id="t-map">
+ <div class="mv-top">
+  <div><div class="mv-eye">Explorar</div><h1 class="mv-q">¿Dónde está ocurriendo algo ahora?</h1></div>
+  <div class="chips" id="mvWin" role="group" aria-label="Ventana de tiempo"><button type="button" class="chip" data-h="6" aria-pressed="false">6 horas</button><button type="button" class="chip on" data-h="24" aria-pressed="true">24 horas</button><button type="button" class="chip" data-h="72" aria-pressed="false">3 días</button><button type="button" class="chip" data-h="168" aria-pressed="false">7 días</button></div>
+ </div>
+ <div class="grid g4" id="mvK"></div>
+ <div class="callout">__I_INFO__<div><p><b>Cómo usar esta página.</b> Elija arriba cuánto tiempo mirar hacia atrás: el mapa, el resumen y la lista muestran solo lo ocurrido en esa ventana. Parte de lo esencial (eventos y sismos con ubicación, focos de calor y sus complejos); añada contexto desde «Capas»: avisos del SENAMHI por municipio, sequía, ríos y cuencas. Los <b>focos de calor</b> son detecciones satelitales y no confirman un incendio; se registran por día, por eso 6 y 24 horas muestran el último día. Toque una fila de la lista para acercarse a ese hecho; los datos de cada punto aparecen al pasar el cursor.</p></div></div>
+ <div class="mvlayout">
+  <div class="card lay" id="layers"><h2>Capas</h2>
+   <div class="sec">Incendios (NASA FIRMS)</div>
+   <label><input type="checkbox" id="lHeat" checked> Densidad de focos de calor</label>
+   <label><input type="checkbox" id="lComp" checked> Complejos de focos</label>
+   <div class="nota" id="lblDias">Últimos 3 días</div><input type="range" id="rgDias" min="1" max="10" value="3">
+   <div class="nota">Un foco de calor es una detección satelital: puede ser incendio, quema agrícola o industria.</div>
+   <div class="sec">Hidrografía</div>
+   <label><input type="checkbox" id="lRed"> Red de ríos</label>
+   <label><input type="checkbox" id="lCue"> Cuencas</label>
+   <label><input type="checkbox" id="lLag"> Lagos y salares (referencia)</label>
+   <label><input type="checkbox" id="lRio"> Ríos monitoreados: tramo y punto (GloFAS)</label>
+   <div class="sec">Eventos</div>
+   <label><input type="checkbox" id="lSis" checked> Sismos</label>
+   <label><input type="checkbox" id="lEv" checked> Eventos con ubicación (prensa y fuentes oficiales)</label>
+   <div class="sec">Ir a un territorio</div>
+   <select id="mDep" style="width:100%;margin-bottom:6px"><option value="">Todo Bolivia</option></select>
+   <select id="mMun" style="width:100%" disabled><option value="">Todos los municipios</option></select>
+   <div class="sec">Colorear territorio por</div>
+   <label><input type="radio" name="fill" value="none" checked> Nada</label>
+   <label><input type="radio" name="fill" value="avisos"> Avisos SENAMHI (municipios)</label>
+   <label><input type="radio" name="fill" value="spi"> Sequía: SPI-3 (departamentos)</label>
+   <div class="sec">Mapa base</div>
+   <label><input type="checkbox" id="lBase" checked> Calles y relieve (OpenStreetMap)</label>
+   <div class="leg" id="legMap"></div>
+  </div>
+  <div class="card" style="padding:10px"><div class="map" id="mapa"></div><div id="munPanel" style="display:none;margin-top:10px"></div><div class="nota" style="margin-top:6px">Focos de calor: detecciones satelitales VIIRS NOAA-21 (NASA FIRMS); incluyen quemas agrícolas y no equivalen a incendios confirmados. Ríos: modelo GloFAS, no es alerta oficial. Los eventos de prensa se ubican de forma aproximada.</div></div>
+  <aside class="card mv-side" aria-label="Lo último con ubicación"><h2>Lo último con ubicación</h2><div class="nota" id="mvN">Cargando…</div><ul id="mvLista"></ul></aside>
+ </div>
+</section>
+</div>
+<div class="foot" id="foot"></div>
+<script src="evidencia.js?v=f6c343c2"></script><script src="mapaz.js?v=cb5f2061"></script><script src="hidromapa.js?v=20951382"></script><script src="app.js?v=43ed99a5"></script>
+</body></html>

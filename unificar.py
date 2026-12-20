@@ -573,6 +573,13 @@ def conservar_fecha(nuevo, previo):
     return nuevo
 
 
+def quitar_no_notas(eventos):
+    """Saca de lo ya guardado los «eventos» de prensa cuya dirección es la portada de un sitio o una página de etiqueta/categoría/autor
+    (listan notas, no son una). Devuelve la lista limpia."""
+    import fecha_nota as FN
+    return [e for e in eventos if not (e.get("origen") == "prensa" and e.get("url") and str(e["url"]).startswith("http") and not FN.es_articulo(e["url"]))]
+
+
 def corregir_fechas(eventos, registro=None, ahora=None):
     """Baja a su fecha real las notas ya guardadas que fueron rejuvenecidas (sellos «ahora» de ciclos anteriores): la fecha escrita en su
     dirección o la que fijó el registro (docs/fechas_notas.json). Devuelve cuántas corrigió."""
@@ -628,6 +635,12 @@ def actualizar(docs, geo=None, retener_dias=400):
             print(f"Fechas: {corregidas} nota(s) de prensa guardadas con fecha de lectura se llevaron a su fecha real")
     except Exception as ex_:
         print("Corrección de fechas falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
+    try:   # portadas de sitios y páginas de etiqueta/categoría/autor que se colaron como «evento»
+        n0 = len(previo); previo = {e["id"]: e for e in quitar_no_notas(list(previo.values()))}
+        if len(previo) < n0:
+            print(f"Prensa: {n0 - len(previo)} página(s) de portada, etiqueta o categoría retiradas de la base (no son notas)")
+    except Exception as ex_:
+        print("Depuración de portadas falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     lim = int(time.time() * 1000) - retener_dias * 86400000
     todos = sorted([e for e in previo.values() if e["ts"] >= lim], key=lambda e: -e["ts"])
     todos = sorted(fusion_semantica(todos), key=lambda e: -e["ts"])

@@ -17,6 +17,7 @@ Sitio: https://micangelarcangel-lang.github.io/sala-situacion-bolivia/
 | `docs/` | Sitio estático (HTML + JS, sin servidor). Los datos son archivos `docs/*.json` que escribe el motor. |
 | `docs/lib.js`, `s2.js`, `territorio.js`, `evidencia.js` | Utilidades compartidas, cabecera y estilos, capa territorial (339 municipios) y panel de evidencia por familia de fuente. |
 | `docs/triangulacion.html` | Triangulación: dónde coinciden hoy las fuentes independientes y qué verificar primero (antes «Centro de mando»; `centro.html` redirige). |
+| `docs/mapa-vivo.html` | Mapa en vivo: dónde ocurre algo ahora (ventana de 6 h a 7 días, capas, lista de lo último con ubicación). Usa `app.js` en modo `data-vista="map"`; `index.html#map` redirige. |
 | `docs/modulo.html`, `geologica.html`, `meteorologica.html`, `hidrologica.html` | Un diseño por tipo de evento. |
 | `ejecutar.py` y módulos `*.py` | Motor: recolecta (SENAMHI, sismos, NASA FIRMS, caudales, prensa, OPS/OMS…), depura (`depurar.py`), unifica hechos (`unificar.py`) y genera informes PDF. |
 | `triangulacion.py` | Definición única de la escala Alta / Media / Baja, de las familias de fuentes y de la identidad de los medios (qué cuenta como fuente independiente). |

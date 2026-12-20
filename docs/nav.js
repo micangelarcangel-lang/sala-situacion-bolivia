@@ -10,7 +10,7 @@
       {"id": "hoy", "t": "Hoy", "ic": "home", "h": "index.html", "para": "Saber qué pasa ahora y qué exige atención.", "it": [
         {"id": "parte", "t": "Parte de situación", "h": "index.html", "ic": "home", "para": "Leer: qué pasó y qué es lo más grave hoy, con los tipos de evento y lo que más se mueve.", "k": "resumen portada inicio tablero alertas hoy situacion parte boletin leer"},
         {"id": "triangulacion", "t": "Triangulación", "h": "triangulacion.html", "ic": "radar", "para": "Priorizar: dónde coinciden varias fuentes independientes y qué verificar primero.", "k": "triangulacion centro de mando coincidencia fuentes prioridad confirmar verificar priorizar"},
-        {"id": "mapa-vivo", "t": "Mapa en vivo", "h": "index.html#map", "ic": "map", "para": "Explorar: dónde está ocurriendo algo ahora, con capas de avisos, focos de calor, sismos y ríos.", "k": "mapa capas focos calor avisos senamhi sismos rios vivo ahora explorar"}
+        {"id": "mapa-vivo", "t": "Mapa en vivo", "h": "mapa-vivo.html", "ic": "map", "para": "Explorar: dónde está ocurriendo algo ahora, con capas de avisos, focos de calor, sismos y ríos.", "k": "mapa capas focos calor avisos senamhi sismos rios vivo ahora explorar"}
       ]},
       {"id": "amenazas", "t": "Amenazas", "ic": "storm", "cols": 2, "h": "index.html#tipos", "para": "Estudiar un tipo de evento a fondo: mapa, tendencias, registro e informes.", "it": [
         {"id": "geologica", "t": "Geológica", "h": "modulo.html?t=geológica", "cat": "geológica", "ic": "mount", "para": "Sismos, deslizamientos, actividad volcánica.", "k": "sismo sismos terremoto temblor deslizamiento derrumbe volcan erupcion"},
