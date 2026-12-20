@@ -132,6 +132,7 @@ var ECO = (function () {
   function esc(s) { return S.esc(s == null ? "" : String(s)); }
   function nf(n) { return n == null || isNaN(n) ? null : Number(n).toLocaleString("es-BO"); }
   function sd() { return '<span class="eco-sd">sin dato</span>'; }
+  function ph() { return '<span class="eco-sk" role="img" aria-label="calculando"></span>'; }   /* cifra que aún se calcula (llegan los eventos) */
   function num(n, suf) { var s = nf(n); return s == null ? sd() : esc(s) + (suf ? "<small>" + esc(suf) + "</small>" : ""); }
   /* porcentaje de una razón 0–1; con «abajo» nunca redondea hacia 100 (99,97 % se muestra 99,9 %) */
   function pct(x, dec, abajo) {
@@ -186,6 +187,7 @@ var ECO = (function () {
   }
   /* cifras que salen de los eventos de 30 días (misma base que las tarjetas) */
   function cliente(c) {
+    c = c || {};   /* sin eventos todavía: la presentación ya se muestra y estas cifras llegan después */
     var A = c.ev30 || [], n = A.length, conf = c.conf || {}, con = A.filter(function (e) { return ok(e.url); }).length;
     return {n: n, ma: (conf.Alta || 0) + (conf.Media || 0), alta: conf.Alta || 0, media: conf.Media || 0, baja: conf.Baja || 0, enlaces: con, base: (c.ev || []).length};
   }
@@ -201,12 +203,12 @@ var ECO = (function () {
     return '<div class="eco-v" style="--c:' + col + '">' + ib(id) + '<div class="eco-n">' + valor + '</div><div class="eco-l">' + etiqueta + '</div><div class="eco-d">' + detalle + "</div></div>";
   }
   function hero(c, J) {
-    var K = cliente(c), cap = get(J, "actual.captacion") || {}, P = cap.portales, E = cap.plataformas_epi, Hh = get(J, "actual.hechos"), Cl = get(J, "actual.clasificador");
+    var esp = !c, K = cliente(c), cap = get(J, "actual.captacion") || {}, P = cap.portales, E = cap.plataformas_epi, Hh = get(J, "actual.hechos"), Cl = get(J, "actual.clasificador");
     var v = [
       vital("portales", "#4da3ff", P ? num(P.con_lectura, "/ " + nf(P.registrados)) : sd(), "Portales con lectura vigente", E ? nf(E.con_lectura) + " de " + nf(E.registradas) + " plataformas epidemiológicas" : "plataformas epidemiológicas: sin dato"),
-      vital("eventos30", "#19b8a6", K.n ? num(K.n) : sd(), "Eventos únicos, 30 días", (get(J, "actual.base.eventos") != null ? nf(get(J, "actual.base.eventos")) : nf(K.base)) + " en la base completa"),
-      vital("confianza", "#f5b700", K.n ? pnum(K.ma / K.n) : sd(), "Con confianza media o alta", K.n ? nf(K.ma) + " de " + nf(K.n) + " eventos: 2 o más fuentes independientes" : "sin dato"),
-      vital("enlace", "#35c98a", K.n ? pnum(K.enlaces / K.n, 0, true) : sd(), "Con enlace a su fuente", "cada evento guarda su fuente y su fecha"),
+      vital("eventos30", "#19b8a6", K.n ? num(K.n) : (esp ? ph() : sd()), "Eventos únicos, 30 días", (get(J, "actual.base.eventos") != null ? nf(get(J, "actual.base.eventos")) : (esp ? "…" : nf(K.base))) + " en la base completa"),
+      vital("confianza", "#f5b700", K.n ? pnum(K.ma / K.n) : (esp ? ph() : sd()), "Con confianza media o alta", K.n ? nf(K.ma) + " de " + nf(K.n) + " eventos: 2 o más fuentes independientes" : (esp ? "calculando con los eventos de 30 días…" : "sin dato")),
+      vital("enlace", "#35c98a", K.n ? pnum(K.enlaces / K.n, 0, true) : (esp ? ph() : sd()), "Con enlace a su fuente", "cada evento guarda su fuente y su fecha"),
       vital("hechos", "#a67cff", Hh ? num(Hh.total) : sd(), "Hechos unificados", Hh ? "de " + nf(Hh.notas) + " notas de " + nf(Hh.medios) + " medios" : "sin dato"),
       vital("clasificador", "#ff8a3d", Cl && Cl.tipo ? pnum(Cl.tipo.exactitud, 1) : sd(), "Acierto del clasificador", Cl ? "tipo de amenaza · " + nf(Cl.revisados) + " titulares revisados" : "sin dato")
     ].join("");
@@ -416,9 +418,9 @@ var ECO = (function () {
 
   /* ---------- montaje ---------- */
   function pintarYa() {
-    if (!ST.ctx || ST.json === undefined) return;
+    if (ST.json === undefined) return;   /* la presentación no espera a los eventos (1,3 MB): sale con ecosistema.json y se completa cuando llegan */
     cerrar();
-    try { hero(ST.ctx, ST.json); seccion(ST.ctx, ST.json); } catch (e) { if (window.console) console.error("ecosistema:", e); }
+    try { hero(ST.ctx, ST.json); if (ST.ctx) seccion(ST.ctx, ST.json); } catch (e) { if (window.console) console.error("ecosistema:", e); }
   }
   function pintar(ctx) { ST.ctx = ctx; if (ST.json === undefined) cargar(); else pintarYa(); }
 
@@ -430,6 +432,8 @@ var ECO = (function () {
       var t = document.getElementById(b.getAttribute("data-to") || "ecoSecT"); if (t) { ev.preventDefault(); var red = window.matchMedia && matchMedia("(prefers-reduced-motion:reduce)").matches; t.scrollIntoView({behavior: red ? "auto" : "smooth", block: "start"}); }
     }
   });
+
+  if (document.getElementById("ecoHero")) cargar();   /* arranca ya: no espera a que lleguen los eventos */
 
   return {pintar: pintar, META: META, pct: pct, spark: spark, elegir: elegir, cliente: cliente, aprender: aprender, crece: tCrece};
 })();

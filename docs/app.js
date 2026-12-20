@@ -708,7 +708,7 @@
       {t: "Boletines PDF", x: "Archivo de los informes automáticos: alertas inmediatas, diarios (07:00), semanales, mensuales y reportes preliminares de eventos.", sel: "#tRep", antes: function () { mostrar("rep"); }}
     ]);
   }
-  X.datos().then(function (d) {
+  X.datos(function (n, t) { var el = $("cargaEstado"); if (el) el.textContent = "Cargando los datos de la Sala… " + n + " de " + t + " archivos"; }).then(function (d) {
     D = d; derivar(); pie();
     if (VISTA) { mostrar(VISTA); ayudas(); return; }
     var h = (location.hash || "#res").slice(1); if (h === "map") { location.replace("mapa-vivo.html"); return; }

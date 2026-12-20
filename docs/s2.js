@@ -199,9 +199,10 @@ var S2 = (function () {
     return {n30: L.length, n24: d24.length, mx: mx(L), mx24: mx(d24)};
   }
   function conteoTipos(ev, ahora) { var r = {}; S.CAT.slice(0, 7).forEach(function (c) { r[c] = resumenTipo(listaTipo(ev, c, ahora), ahora); }); return r; }
-  function datos() {
+  function datos(avance) {   /* avance(n, total): cuántos archivos llegaron (la portada lo muestra mientras carga) */
     var k = ["eventos_unificados", "transito", "data", "focos_puntos", "focos_complejos", "sequia", "caudales", "sismos_oficiales", "senamhi_alertas", "epidemio_oficial", "focos_propension", "focos_detectados", "estado_fuentes", "textos_hechos"];
-    return Promise.all(k.map(function (n) { return opt(n + ".json"); }).concat([opt("geo_dep.geojson"), opt("geo_mun.geojson"), opt("geo_pais.geojson")])).then(function (r) {
+    var rutas = k.map(function (n) { return n + ".json"; }).concat(["geo_dep.geojson", "geo_mun.geojson", "geo_pais.geojson"]), hechos = 0;
+    return Promise.all(rutas.map(function (ru) { return opt(ru).then(function (x) { if (avance) { try { avance(++hechos, rutas.length); } catch (e) {} } return x; }); })).then(function (r) {
       var o = {}; k.forEach(function (n, i) { o[n] = r[i]; }); o.geoDep = r[k.length]; o.geoMun = r[k.length + 1]; o.geoPais = r[k.length + 2]; o.ev = unirHechos(((o.eventos_unificados && o.eventos_unificados.eventos) || []).filter(function (e) { return !fueraDeAlcance(e); }).map(reclasifica)); try { live(o.eventos_unificados && o.eventos_unificados.generado); } catch (e) {} return o;
     });
   }
