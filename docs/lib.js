@@ -24,7 +24,13 @@ var SALA = (function () {
      Si cambia la forma de algún archivo de datos, se sube el número de CACHE para descartar lo guardado. */
   var CACHE = "sala-datos-v1", T0 = Date.now(), SEGUNDO = 0, CAMBIO = 0, TOCADO = false;
   ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (ev) { window.addEventListener(ev, function () { TOCADO = true; }, {passive: true, once: true}); });
-  function red(ruta) { return fetch(ruta + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) { var e = new Error(ruta + " " + r.status); e.red = true; throw e; } return r.text(); }); }
+  var EN_RED = {};   /* una sola descarga por archivo cuando varias partes de la página lo piden a la vez (el menú y la portada pedían los 6 MB de eventos por separado) */
+  function red(ruta) {
+    if (EN_RED[ruta]) return EN_RED[ruta];
+    var p = EN_RED[ruta] = fetch(ruta + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) { var e = new Error(ruta + " " + r.status); e.red = true; throw e; } return r.text(); });
+    setTimeout(function () { if (EN_RED[ruta] === p) delete EN_RED[ruta]; }, 20e3);
+    return p;
+  }
   function guardar(c, ruta, texto) { try { c.put(ruta, new Response(texto, {headers: {"content-type": "application/json"}})).catch(function () {}); } catch (e) {} }
   function hayNuevo() {
     var antes = 0; try { antes = +sessionStorage.getItem("sala_recarga") || 0; } catch (e) {}

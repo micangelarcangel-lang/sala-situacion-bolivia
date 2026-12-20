@@ -404,7 +404,7 @@
   }
   function cargaContexto() {
     if(!window.fetch)return;
-    function json(n){return fetch(n+"?fondo="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error(n);return r.json();}).catch(function(){return null;});}
+    function json(n){if(window.SALA&&SALA.cargar)return SALA.cargar(n).catch(function(){return null;});/* misma descarga y mismo guardado que el resto de la página: antes bajaba otra vez 7 MB solo para elegir la escena del fondo */return fetch(n+"?fondo="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw Error(n);return r.json();}).catch(function(){return null;});}
     Promise.all([json("senamhi_alertas.json"),json("caudales.json"),json("sequia.json"),json("eventos_unificados.json")]).then(function(r){seleccionaRiesgo({alertas:r[0],rios:r[1],sequia:r[2],eventos:r[3]});});
   }
 
