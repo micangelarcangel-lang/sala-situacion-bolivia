@@ -1129,9 +1129,9 @@
    "San Ramón (Beni)": 5
   }
  },
- "actualizado": "2026-12-19T23:16:43.772449Z",
+ "actualizado": "2026-12-20T02:30:08.913900Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 539,
- "slack_dia": "2026-12-19"
+ "detecciones_fuera_de_limites": 479,
+ "slack_dia": "2026-12-20"
 }
