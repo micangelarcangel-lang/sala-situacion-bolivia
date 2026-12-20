@@ -44,7 +44,7 @@ def _get(url, t=10, n=2_500_000):
     return r.read(n).decode("utf-8", "replace")
 
 
-TOPE_FECHAS = int(os.environ.get("CAPTACION_FECHAS", "25") or 25)     # páginas que se leen por ciclo para fijar la fecha real de notas sin fecha
+TOPE_FECHAS = int(os.environ.get("CAPTACION_FECHAS", "40") or 40)     # páginas que se leen por ciclo para fijar la fecha real de notas sin fecha
 
 
 def _leer_pagina(url):
@@ -680,8 +680,10 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
         tu = fecha_nota.en_url(c["link"])
         if tu and (not c["ts"] or c["ts"] - tu > fecha_nota.MARGEN_URL_H * 3600000):
             c["ts"] = min(tu, ahora)
+    # La lectura de fechas tiene su PROPIO tiempo (45 s): si dependiera del presupuesto de la captación, que los portales suelen agotar,
+    # no se leería ninguna página y las notas sin fecha esperarían para siempre (así ocurrió en el primer ciclo en producción).
     fechas = fecha_nota.resolver_lote([c["link"] for c in aprobadas if not c["ts"]], registro, leer=_leer_pagina, tope=TOPE_FECHAS,
-                                      hasta=min(fin_global - 5, time.time() + 45))
+                                      hasta=time.time() + 45, hilos=8)
     registro.guardar()
     sin_fecha = viejas = 0
     n_regla = n_modelo = 0

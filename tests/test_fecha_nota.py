@@ -156,6 +156,24 @@ class CaptarConFechas(unittest.TestCase):
         self.assertEqual([e["titulo"][:8] for e in ev], ["Incendio"])
         self.assertEqual(ev[0]["ts"], feed)
 
+    def test_la_lectura_de_fechas_tiene_su_propio_tiempo_aunque_los_portales_agoten_el_suyo(self):
+        visto, orig = {}, (FN.resolver_lote, K.TOPE_TOTAL_S)
+        def espia(urls, reg, **kw):
+            visto["hasta"] = kw.get("hasta")
+            return orig[0](urls, reg, **kw)
+        def lento(n, b, h):
+            time.sleep(1.3)                                                       # el portal tarda más que todo el presupuesto de la captación
+            return (n, [("Vuelco de bus deja dos fallecidos en la ruta", "https://p/lento", 0)], "portada", 1.3, "")
+        K._leer_pagina = lambda u: meta((self.ahora - datetime.timedelta(hours=2)).isoformat())
+        FN.resolver_lote, K.TOPE_TOTAL_S = espia, 1
+        try:
+            K.captar_portal = lento
+            ev = K.captar(self.dir, None, 72, log=lambda *a: None, portales={"P": "https://p"})[0]
+        finally:
+            FN.resolver_lote, K.TOPE_TOTAL_S = orig
+        self.assertGreater(visto["hasta"], time.time() + 20, "sin tiempo propio no se lee ninguna página y la nota esperaría para siempre")
+        self.assertEqual(len(ev), 1)
+
 
 class BaseUnificada(unittest.TestCase):
     AHORA = ms(2026, 12, 20, 9)
