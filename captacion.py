@@ -4,6 +4,7 @@ y usa el que funcione. Deja el resultado por portal en docs/captacion_estado.jso
 import re, time, json, os, hashlib, datetime, urllib.request, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
+import fecha_nota
 
 PORTALES = {
     "La Razón": "https://www.la-razon.com", "Opinión": "https://www.opinion.com.bo", "Los Tiempos": "https://www.lostiempos.com", "El Deber": "https://eldeber.com.bo",
@@ -41,6 +42,14 @@ def _get(url, t=10, n=2_500_000):
         raise TimeoutError("presupuesto de tiempo del portal agotado")
     r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=min(t, 12))
     return r.read(n).decode("utf-8", "replace")
+
+
+TOPE_FECHAS = int(os.environ.get("CAPTACION_FECHAS", "25") or 25)     # páginas que se leen por ciclo para fijar la fecha real de notas sin fecha
+
+
+def _leer_pagina(url):
+    """Cabecera de la página de una nota (ahí está la fecha de publicación)."""
+    return _get(url, 6, 150_000)
 
 
 def _ts(s):
@@ -661,6 +670,18 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
             cand.append({"portal": nombre, "tit": tit, "det": "", "link": link, "ts": ts, "via": "", "txt": tit})
     modelo = _modelo()
     pg = puerta([c["txt"] for c in cand], [c["tit"] for c in cand], modelo)
+    # Fecha real de cada nota: una nota sin fecha en el feed NO se sella con la hora de lectura (notas viejas que siguen enlazadas en una
+    # portada reaparecían cada ciclo como «de hoy»). Se toma de su dirección o de su página; si no se logra, espera al siguiente ciclo.
+    registro = fecha_nota.Registro(docs, ahora)
+    aprobadas = [c for c, (pasa, _v, _t) in zip(cand, pg) if pasa]
+    for c in aprobadas:                                    # la fecha de la dirección corrige a un feed que da la de edición
+        tu = fecha_nota.en_url(c["link"])
+        if tu and (not c["ts"] or c["ts"] - tu > fecha_nota.MARGEN_URL_H * 3600000):
+            c["ts"] = min(tu, ahora)
+    fechas = fecha_nota.resolver_lote([c["link"] for c in aprobadas if not c["ts"]], registro, leer=_leer_pagina, tope=TOPE_FECHAS,
+                                      hasta=min(fin_global - 5, time.time() + 45))
+    registro.guardar()
+    sin_fecha = viejas = 0
     n_regla = n_modelo = 0
     nuevas, rescat = {}, {}
     for c, (pasa, via_f, tipo_m) in zip(cand, pg):
@@ -670,6 +691,13 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
         if k in vistos:
             continue
         vistos.add(k)
+        ts = c["ts"] or fechas.get(c["link"])
+        if not ts:
+            sin_fecha += 1                                 # fecha aún no comprobable: se reintenta en el próximo ciclo
+            continue
+        if ts < ahora - horas * 3600000:
+            viejas += 1                                    # nota vieja que sigue enlazada en la portada: no es de hoy
+            continue
         tit, det, link = c["tit"], c["det"], c["link"]
         fa, he = ih.cifras(tit + ". " + det if det and len(det) <= 280 else tit)   # un detalle largo suele mezclar titulares ajenos
         nivel = 3 if (fa >= 10 or he >= 30) else 2 if (fa >= 3 or he >= 10) else 1
@@ -679,7 +707,7 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
         tipo = busqueda.tipo_por_texto(tit + " " + det)
         if tipo == "otra" and tipo_m:
             tipo = tipo_m                      # las palabras clave no lo ven; el modelo sí (lo confirma después el clasificador del motor)
-        e = {"id": "noticia:vivo:" + hashlib.md5(link.encode()).hexdigest()[:12], "ts": c["ts"] or ahora, "fuente": c["portal"], "tipo": tipo,
+        e = {"id": "noticia:vivo:" + hashlib.md5(link.encode()).hexdigest()[:12], "ts": ts, "fuente": c["portal"], "tipo": tipo,
              "nivel": nivel, "titulo": tit, "detalle": det, "url": link, "fall": fa, "her": he, "lat": lat, "lon": lon, "lugar": lugar, "metodo": metodo,
              "canal": CATEGORIA.get(c["portal"], ""), "filtro": via_f}
         if c["via"]:
@@ -713,14 +741,14 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
             redes_estado[nombre] = {"cuentas": redes, "lectura": est}
     seg_total = round(time.time() - t_ini, 1)
     ejec = {"portales_en_turno": len(P), "portales_registrados": len(allp), "notas_leidas": sum(leidas_por.values()), "publicaciones_redes": sum(len(r[1]) for r in rr),
-            "pasan_por_palabras": n_regla, "rescatadas_por_modelo": n_modelo, "dominios_descubiertos": nuevos_dom, "dominios_descubiertos_total": len(desc.get("urls") or {}), "medios_descubiertos": nuevos_med, "medios_descubiertos_total": len(desc.get("nuevos") or {}), "umbral_modelo": UMBRAL_MODELO,
+            "pasan_por_palabras": n_regla, "rescatadas_por_modelo": n_modelo, "sin_fecha_comprobable": sin_fecha, "viejas_descartadas": viejas, "dominios_descubiertos": nuevos_dom, "dominios_descubiertos_total": len(desc.get("urls") or {}), "medios_descubiertos": nuevos_med, "medios_descubiertos_total": len(desc.get("nuevos") or {}), "umbral_modelo": UMBRAL_MODELO,
             "modelo": ("entrenado con %d ejemplos" % _MODELO.get("n", 0)) if modelo is not None else ("sin modelo: " + _MODELO.get("err", "no disponible")), "segundos": seg_total}
     try:
         json.dump({"generado": ahora, "ejecucion": ejec, "portales": estado, "redes": redes_estado}, open(os.path.join(docs, "captacion_estado.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     except Exception:
         pass
     ok = sum(1 for v in estado.values() if v.get("metodo") not in (None, "ninguno"))
-    return eventos, (f"{len(eventos)} notas de peligros ({n_regla} por palabras clave, {n_modelo} rescatadas por el modelo) · {len(P)} portales leídos en esta ejecución "
+    return eventos, (f"{len(eventos)} notas de peligros ({n_regla} por palabras clave, {n_modelo} rescatadas por el modelo; {viejas} viejas descartadas, {sin_fecha} esperan fecha) · {len(P)} portales leídos en esta ejecución "
                      f"({ok}/{len(estado)} con lectura vigente) de {len(allp)} registrados · {seg_total}s")
 
 

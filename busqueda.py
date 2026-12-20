@@ -111,8 +111,9 @@ def buscar_en_vivo(q, horas, geo=None, max_items=40):
             try:
                 ts = int(email.utils.parsedate_to_datetime(it.findtext("pubDate")).timestamp() * 1000)
             except Exception:
-                ts = int(time.time() * 1000)
-            if ts < lim:
+                import fecha_nota
+                ts = fecha_nota.en_url(link)          # sin fecha en el feed: la de la dirección; si tampoco hay, la nota se omite (no se sella «ahora»)
+            if not ts or ts < lim:
                 continue
             f, h = ih.cifras(re.sub(r" - [^-]+$", "", titulo))
             nivel = 3 if (f >= 10 or h >= 30) else 2 if (f >= 3 or h >= 10) else 1

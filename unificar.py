@@ -566,6 +566,32 @@ def indice_territorios(docs):
     return True
 
 
+def conservar_fecha(nuevo, previo):
+    """Una nota de prensa que vuelve a leerse NUNCA se rejuvenece: conserva su fecha más antigua; su última actividad es la más reciente."""
+    nuevo["ts_ult"] = max(nuevo.get("ts_ult", nuevo["ts"]), previo.get("ts_ult", previo["ts"]))
+    nuevo["ts"] = min(nuevo["ts"], previo["ts"])
+    return nuevo
+
+
+def corregir_fechas(eventos, registro=None, ahora=None):
+    """Baja a su fecha real las notas ya guardadas que fueron rejuvenecidas (sellos «ahora» de ciclos anteriores): la fecha escrita en su
+    dirección o la que fijó el registro (docs/fechas_notas.json). Devuelve cuántas corrigió."""
+    import fecha_nota as FN
+    ahora = ahora or int(time.time() * 1000)
+    margen, n = FN.MARGEN_URL_H * 3600000, 0
+    for e in eventos:
+        if e.get("origen") != "prensa" or not e.get("url"):
+            continue
+        t = FN.fecha_conocida(e["url"], registro, ahora)
+        if not t or e["ts"] - t <= margen:
+            continue
+        e["ts"] = t
+        if len(e.get("medios") or []) <= 1 and (e.get("ts_ult") or 0) - t > margen:
+            e["ts_ult"] = t                              # una sola nota: su actividad es su propia fecha (en un hecho con varias notas no se toca)
+        n += 1
+    return n
+
+
 def actualizar(docs, geo=None, retener_dias=400):
     ubicar = None
     if geo:
@@ -592,9 +618,16 @@ def actualizar(docs, geo=None, retener_dias=400):
     nuevos = desde_prensa(docs, ubicar, geo) + desde_senamhi(docs) + desde_sismos(docs) + desde_focos(docs) + desde_complejos(docs) + desde_sequia(docs) + desde_caudales(docs) + desde_reportes(docs, geo) + desde_epi(docs) + desde_extra(docs)
     for e in nuevos:
         p = previo.get(e["id"])
-        if p and e["origen"] == "prensa":   # un hecho que sigue recibiendo notas conserva su última actividad
-            e["ts_ult"] = max(e.get("ts_ult", e["ts"]), p.get("ts_ult", p["ts"]))
+        if p and e["origen"] == "prensa":   # un hecho que sigue recibiendo notas conserva su última actividad; una nota releída no se rejuvenece
+            conservar_fecha(e, p)
         previo[e["id"]] = e
+    try:
+        import fecha_nota
+        corregidas = corregir_fechas(list(previo.values()), fecha_nota.Registro(docs))
+        if corregidas:
+            print(f"Fechas: {corregidas} nota(s) de prensa guardadas con fecha de lectura se llevaron a su fecha real")
+    except Exception as ex_:
+        print("Corrección de fechas falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     lim = int(time.time() * 1000) - retener_dias * 86400000
     todos = sorted([e for e in previo.values() if e["ts"] >= lim], key=lambda e: -e["ts"])
     todos = sorted(fusion_semantica(todos), key=lambda e: -e["ts"])

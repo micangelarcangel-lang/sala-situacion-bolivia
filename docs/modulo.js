@@ -689,7 +689,7 @@
   function fotoCardH(h) {
     var en = (h.enlaces || []).map(function (x) { return '<a href="' + S.esc(S.urlOk(x.u)) + '" target="_blank" rel="noopener">' + S.esc(x.m) + '</a>'; }).join(" · ");
     return '<div class="fcard"><a href="evento.html?id=' + encodeURIComponent(h.id) + '" style="color:inherit;text-decoration:none;display:block">' + (h.imagen ? '<img loading="lazy" referrerpolicy="no-referrer" src="' + S.esc(h.imagen) + '" alt="" onerror="this.style.display=\'none\'">' : '<div class="nofoto">' + X.ic("pulse") + '</div>') +
-      '<div class="fb"><div class="t">' + S.esc(h.titulo) + '</div><div class="m">' + S.fecha(act(h)) + ' · ' + S.esc(h.lugar || (h.departamentos || []).join(", ") || "Bolivia") + '</div>' + (h.imagen ? '<div class="cred">Foto: ' + S.esc(h.imagen_medio || "medio de prensa") + '</div>' : '') + '</div></a>' + (en ? '<div class="fl">Informan: ' + en + '</div>' : '') + '</div>';
+      '<div class="fb"><div class="t">' + S.esc(h.titulo) + '</div><div class="m">' + S.fecha(h.ts) + (act(h) - h.ts > 36 * 36e5 ? ' · última nota ' + S.fecha(act(h)) : '') + ' · ' + S.esc(h.lugar || (h.departamentos || []).join(", ") || "Bolivia") + '</div>' + (h.imagen ? '<div class="cred">Foto: ' + S.esc(h.imagen_medio || "medio de prensa") + '</div>' : '') + '</div></a>' + (en ? '<div class="fl">Informan: ' + en + '</div>' : '') + '</div>';
   }
   function galeria(L30) {
     var rec = L30.slice().sort(function (a, b) { return act(b) - act(a); }), con = rec.filter(function (h) { return h.imagen; }), sin = rec.filter(function (h) { return !h.imagen; }), g = con.slice(0, 9);

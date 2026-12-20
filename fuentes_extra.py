@@ -221,8 +221,9 @@ def gdelt_bolivia(geo=None, horas=72):
                 try:
                     ts = int(datetime.datetime.strptime(a["seendate"], "%Y%m%dT%H%M%SZ").replace(tzinfo=datetime.timezone.utc).timestamp() * 1000)
                 except Exception:
-                    ts = int(time.time() * 1000)
-                if ts < lim:
+                    import fecha_nota
+                    ts = fecha_nota.en_url(link)      # sin fecha: la de la dirección; si tampoco hay, se omite (no se sella «ahora»)
+                if not ts or ts < lim:
                     continue
                 fte = (a.get("domain") or "").replace("www.", "")
                 fa, he = ih.cifras(titulo)

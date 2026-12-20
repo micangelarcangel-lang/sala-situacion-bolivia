@@ -13,6 +13,13 @@ import medios_bolivia as MB
 DIA = 86400000
 
 
+def pagina_de_hoy(url):
+    """Página de mentira cuya cabecera declara que la nota se publicó hace una hora (las pruebas de captación no usan la red)."""
+    import datetime
+    d = datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(hours=1)
+    return '<html><head><meta property="article:published_time" content="%s"></head></html>' % d.isoformat()
+
+
 class Falso:
     """Modelo de mentira: dice «hidrológica» si el título trae «crece» y «ninguno» en lo demás."""
     def predecir(self, textos):
@@ -91,7 +98,8 @@ class Puerta(unittest.TestCase):
 
 class Captar(unittest.TestCase):
     def setUp(self):
-        self.orig = (K.captar_portal, K.captar_redes, K._modelo, K._navegador)
+        self.orig = (K.captar_portal, K.captar_redes, K._modelo, K._navegador, K._leer_pagina)
+        K._leer_pagina = pagina_de_hoy
         notas = {"Portal1": [("Vuelco de bus deja dos fallecidos en la ruta", "https://p1/a?x=1", 0), ("El Mamoré crece sin parar y preocupa a las comunidades", "https://p1/b", 0),
                              ("Real Oruro empata con Bolívar", "https://p1/c", 0)],
                  "Portal2": []}
@@ -102,7 +110,7 @@ class Captar(unittest.TestCase):
         self.dir = tempfile.mkdtemp()
 
     def tearDown(self):
-        K.captar_portal, K.captar_redes, K._modelo, K._navegador = self.orig
+        K.captar_portal, K.captar_redes, K._modelo, K._navegador, K._leer_pagina = self.orig
 
     def test_captacion_completa(self):
         P = {"Portal1": "https://p1", "Portal2": "https://p2"}
@@ -206,9 +214,10 @@ class Descubrimiento(unittest.TestCase):
         self.assertEqual(descubrir(K, "Radio Ilimani", buscar, lambda n, u, h: (n, [("a", "https://x/1", 0)], "rss", 0.1, ""))[0], None)   # solo 1 nota: no se acepta
 
     def test_captar_guarda_dominio_descubierto_y_no_repite_en_una_semana(self):
-        orig = (K.captar_portal, K.captar_redes, K._modelo, K._navegador, K.descubrir_dominio, K.CATEGORIA)
+        orig = (K.captar_portal, K.captar_redes, K._modelo, K._navegador, K.descubrir_dominio, K.CATEGORIA, K._leer_pagina)
         llam = []
         try:
+            K._leer_pagina = pagina_de_hoy
             K.captar_portal = lambda n, b, h: (n, [], "", 0.1, "el portal rechaza la lectura: URLError <urlopen error [Errno -2] Name or service not known>")
             K.captar_redes = lambda n, b, h: (n, [], {}, {})
             K._modelo = lambda: None; K._navegador = lambda p, h, tope_s=0: ({}, "")
@@ -226,7 +235,7 @@ class Descubrimiento(unittest.TestCase):
             K.captar(d, None, 72, log=lambda *a: None, portales={"Muerto": "https://muerto.bo"})
             self.assertEqual(llam, ["Muerto"])                                # ya descubierto: no se vuelve a buscar
         finally:
-            K.captar_portal, K.captar_redes, K._modelo, K._navegador, K.descubrir_dominio, K.CATEGORIA = orig
+            K.captar_portal, K.captar_redes, K._modelo, K._navegador, K.descubrir_dominio, K.CATEGORIA, K._leer_pagina = orig
 
 
 def descubrir(K, n, buscar, leer):
