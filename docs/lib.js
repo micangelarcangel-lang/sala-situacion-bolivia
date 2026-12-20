@@ -27,7 +27,7 @@ var SALA = (function () {
   var EN_RED = {};   /* una sola descarga por archivo cuando varias partes de la página lo piden a la vez (el menú y la portada pedían los 6 MB de eventos por separado) */
   function red(ruta) {
     if (EN_RED[ruta]) return EN_RED[ruta];
-    var p = EN_RED[ruta] = fetch(ruta + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) { var e = new Error(ruta + " " + r.status); e.red = true; throw e; } return r.text(); });
+    var p = EN_RED[ruta] = fetch(ruta + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) { var e = new Error(ruta + " " + r.status); e.red = true; throw e; } return typeof r.text === "function" ? r.text() : r.json().then(function (j) { return JSON.stringify(j); }); });   /* r.json() solo si el entorno no ofrece text() (p. ej. el cálculo diario del índice de riesgo en Node) */
     setTimeout(function () { if (EN_RED[ruta] === p) delete EN_RED[ruta]; }, 20e3);
     return p;
   }

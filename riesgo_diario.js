@@ -19,7 +19,7 @@ const w = dom.window;
 w.fetch = (u) => {
   const f = path.join(DOCS, String(u).split("?")[0]);
   return Promise.resolve(fs.existsSync(f)
-    ? {ok: true, json: () => Promise.resolve(JSON.parse(fs.readFileSync(f, "utf8")))}
+    ? {ok: true, text: () => Promise.resolve(fs.readFileSync(f, "utf8")), json: () => Promise.resolve(JSON.parse(fs.readFileSync(f, "utf8")))}
     : {ok: false, json: () => Promise.resolve(null)});
 };
 for (const f of ["lib.js", "s2.js", "clima.js", "perfil.js", "territorio.js"]) w.eval(fs.readFileSync(path.join(DOCS, f), "utf8") + "\n//# sourceURL=" + f);
