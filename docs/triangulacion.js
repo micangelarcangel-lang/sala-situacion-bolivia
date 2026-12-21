@@ -5,11 +5,11 @@
 var TRIPAG = (function () {
   var S = SALA, X = S2, A, T, DIA = 864e5, AHORA = Date.now(), HOY = S.diaKey(AHORA), map = null, sel = null, TODOS = false, SG = {}, R = {}, LISTA = [], LAB = [], NO = {};
   var FAM = [
-    {k: "ofi", n: "Oficial nacional", d: "SENAMHI, San Calixto (sismos M ≥ 4,0) y Min. Salud", c: "#4c8dff"},
-    {k: "sat", n: "Satélite", d: "NASA FIRMS: focos de calor (últimos 3 días)", c: "#ff8a3d"},
-    {k: "int", n: "Internacional", d: "USGS, GDACS y NASA EONET (7 días)", c: "#a67cff"},
-    {k: "mod", n: "Modelo", d: "GloFAS: ríos sobre el umbral alto P90", c: "#19b8a6"},
-    {k: "pre", n: "Prensa", d: "Notas con ubicación (7 días)", c: "#8d98ab"}
+    {k: "ofi", n: "Oficial nacional", s: "Oficial", i: "shield", d: "SENAMHI, San Calixto (sismos M ≥ 4,0) y Min. Salud", c: "#4c8dff"},
+    {k: "sat", n: "Satélite", s: "Satélite", i: "radar", d: "NASA FIRMS: focos de calor (últimos 3 días)", c: "#ff8a3d"},
+    {k: "int", n: "Internacional", s: "Internac.", i: "globe", d: "USGS, GDACS y NASA EONET (7 días)", c: "#a67cff"},
+    {k: "mod", n: "Modelo", s: "Modelo", i: "cube", d: "GloFAS: ríos sobre el umbral alto P90", c: "#19b8a6"},
+    {k: "pre", n: "Prensa", s: "Prensa", i: "news", d: "Notas con ubicación (7 días)", c: "#8d98ab"}
   ];
   var FC = {}; FAM.forEach(function (f) { FC[f.k] = f; });
   var TIPOS = [["geológica", "Geológica"], ["meteorológica", "Meteorológica"], ["hidrológica", "Hidrológica"], ["climatológica", "Climatológica"], ["biológica", "Biológica"], ["tecnológica", "Tecnológica"], ["antropogénica", "Antropogénica"], ["otra", "Sin clasificar"]];
@@ -80,7 +80,7 @@ var TRIPAG = (function () {
     var D = T.D, h = "";
     h += '<div class="cm-top"><div class="cm-parte" id="cmP"></div></div>';
     h += '<div class="cm-fam" id="cmF" role="list" aria-label="Las cinco familias de fuentes independientes y lo que dice cada una hoy"></div>';
-    h += '<div class="cm-main"><div class="cm-box cm-q"><h2>Dónde coinciden las fuentes</h2><div class="cap" id="cmCap"></div><ol class="cm-rk" id="cmRk"></ol><div class="cm-mas" id="cmMas"></div></div>';
+    h += '<div class="cm-main"><div class="cm-box cm-q"><h2>Dónde coinciden las fuentes</h2><div class="cap" id="cmCap"></div><div class="cm-lg" id="cmLg"></div><div class="cm-rh" id="cmRh" aria-hidden="true"></div><ol class="cm-rk" id="cmRk"></ol><div class="cm-mas" id="cmMas"></div></div>';
     h += '<div class="cm-side"><div class="cm-box"><div class="cm-lh"><h2>Dónde está</h2><button class="btn s" id="cmBol" type="button" data-tip="Volver a la vista de todo el país">Ver toda Bolivia</button></div><div class="cm-mw"><div class="cm-map" id="cmMap"></div><div class="cm-lab" id="cmLab"></div></div><div class="cm-leg" id="cmLeg"></div></div>';
     h += '<div class="cm-box cm-fi" id="cmFi"><div style="color:var(--mut);font-size:13px">Toque un municipio de la lista o del mapa para ver qué dice cada fuente.</div></div></div></div>';
     h += '<section class="cm-mx"><h2>Matriz de evidencia por tipo de evento <span style="font-weight:500;font-size:13px;color:var(--mut)">· últimos 7 días</span></h2><div class="cap">Cuántos hechos distintos aporta cada familia de fuentes. Una trama rayada significa que el sistema no tiene ninguna fuente conectada de esa familia para ese tipo: es un punto ciego.</div><div id="cmM"></div></section>';
@@ -91,10 +91,12 @@ var TRIPAG = (function () {
     var n2 = LISTA.filter(function (o) { return o.n >= 2; }), n1 = LISTA.length - n2.length, top = n2.slice(0, 3);
     var fd = Object.keys(NO.focosDep).sort(function (a, b) { return NO.focosDep[b] - NO.focosDep[a]; })[0], rA = NO.riosAltos;
     var h = '<div class="cm-eye">Triangulación · ' + new Date(AHORA).toLocaleDateString("es-BO", {weekday: "long", day: "numeric", month: "long", timeZone: "America/La_Paz"}) + '</div>';
-    h += '<h1>' + (n2.length ? '<b>' + n2.length + '</b> municipio' + (n2.length > 1 ? 's' : '') + ' con coincidencia de 2 o más familias de fuentes' : 'Ningún municipio con coincidencia de 2 o más familias de fuentes') + '</h1>';
-    if (top.length) h += '<div class="cm-ln"><i style="--c:#d7263d"></i><div>Verifique primero: <b>' + top.map(function (o) { return esc(o.m.n) + ' (' + esc(o.m.d) + ', ' + esc(o.cat) + ')'; }).join('; ') + '</b>. <small>' + n1 + ' municipios más con una sola familia de fuentes: por confirmar.</small></div></div>';
+    h += '<h1><span class="cm-big' + (n2.length ? '' : ' z') + '">' + n2.length + '</span><span>municipio' + (n2.length === 1 ? '' : 's') + ' con coincidencia de 2 o más familias de fuentes</span></h1>';
+    var lk = function (o) { return '<a href="#" class="cm-lk" data-k="' + esc(o.m.k) + '"><b>' + esc(o.m.n) + '</b></a> <small>(' + esc(o.m.d) + ', ' + esc(o.cat) + ')</small>'; };
+    if (top.length) h += '<div class="cm-ln"><i style="--c:#d7263d"></i><div>Verifique primero: ' + top.map(lk).join('; ') + '. <small>' + n1 + ' municipios más con una sola familia de fuentes: por confirmar.</small></div></div>';
     else h += '<div class="cm-ln"><i style="--c:#f5b700"></i><div><small>' + n1 + ' municipios con una sola familia de fuentes: por confirmar.</small></div></div>';
     $("cmP").innerHTML = h;
+    [].forEach.call($("cmP").querySelectorAll(".cm-lk"), function (a) { a.onclick = function (e) { e.preventDefault(); elegir(a.dataset.k, true); verMapa(); }; });
     /* las cinco familias son los «testigos» de la triangulación: cada tarjeta dice qué señala hoy y qué tan fresca es */
     function tarde(a, b) { return (ms(a) || 0) >= (ms(b) || 0) ? a : b; }
     var fu = {ofi: tarde((T.D.senamhi_alertas || {}).actualizado, (T.D.sismos_oficiales || {}).actualizado), sat: (T.D.focos_detectados || {}).actualizado, int: (T.D.eventos_unificados || {}).generado, mod: (T.D.caudales || {}).actualizado, pre: (T.D.eventos_unificados || {}).generado};
@@ -105,22 +107,35 @@ var TRIPAG = (function () {
       mod: [rA.length + '/' + NO.rios.length + ' <small>ríos sobre el umbral P90</small>', rA.length ? rA.map(function (p) { return esc(p.rio); }).join(', ') : ''],
       pre: [fmt(NO.prensa7) + ' <small>notas (7 d)</small>', NO.prensaSinPunto ? fmt(NO.prensaSinPunto) + ' sin coordenadas: no entran en el mapa' : '']
     };
-    $("cmF").innerHTML = FAM.map(function (f) { return '<div class="cm-f" role="listitem" style="--c:' + f.c + '"><b>' + f.n + '</b><strong>' + sg[f.k][0] + '</strong><span>' + f.d + (sg[f.k][1] ? ' · ' + sg[f.k][1] : '') + '</span><em>' + actual(fu[f.k]) + '</em></div>'; }).join("");
+    $("cmF").innerHTML = FAM.map(function (f) { return '<div class="cm-f" role="listitem" style="--c:' + f.c + '"><div class="cm-fh"><i class="cm-k co">' + X.ic(f.i) + '</i><b>' + f.n + '</b></div><strong>' + sg[f.k][0] + '</strong><span>' + f.d + (sg[f.k][1] ? ' · ' + sg[f.k][1] : '') + '</span><em>' + actual(fu[f.k]) + '</em></div>'; }).join("");
   }
-  function chips(o) { return '<span class="cm-ch">' + FAM.map(function (f) { return '<i class="' + (o.f.indexOf(f.k) < 0 ? 'off' : '') + '" style="--c:' + f.c + '" title="' + f.n + '"></i>'; }).join("") + '</span>'; }
+  /* en pantallas angostas el mapa queda debajo de la lista: al elegir algo se lleva la vista hasta él, para que el cambio se vea */
+  function verMapa() { var m = $("cmMap"); if (m && m.scrollIntoView) m.scrollIntoView({block: "center", behavior: "smooth"}); }
+  /* estado de una familia en un municipio: 2 = coincide con otra en el mismo peligro, 1 = señal aislada (por confirmar), 0 = sin señal */
+  function estado(o, k) { if (o.hay.indexOf(k) < 0) return 0; return o.n >= 2 && o.f.indexOf(k) >= 0 ? 2 : 1; }
+  function chip(o, f) {
+    var e = estado(o, f.k), tx = e === 2 ? "coincide en " + o.cat : e === 1 ? (o.n >= 2 ? "señala otro tema" : "señal aislada: por confirmar") : "sin señal";
+    return '<i class="cm-k ' + ["off", "se", "co"][e] + '" style="--c:' + f.c + '" role="img" aria-label="' + f.n + ': ' + tx + '" title="' + f.n + ': ' + tx + '">' + X.ic(f.i) + '</i>';
+  }
+  function chips(o) { return '<span class="cm-ks">' + FAM.map(function (f) { return chip(o, f); }).join("") + '</span>'; }
+  function cabecera() {
+    $("cmRh").innerHTML = '<span></span><span>Municipio</span>' + FAM.map(function (f) { return '<span class="cm-fc" style="--c:' + f.c + '" title="' + f.n + ': ' + f.d + '">' + X.ic(f.i) + '<em>' + f.s + '</em></span>'; }).join("") + '<span class="cm-fc" title="Cuántas familias coinciden en el mismo peligro"><em>Coinc.</em></span>';
+    $("cmLg").innerHTML = FAM.map(function (f) { return '<span style="--c:' + f.c + '" title="' + f.d + '"><i class="cm-k co">' + X.ic(f.i) + '</i>' + f.s + '</span>'; }).join("");
+  }
   function lista() {
     var n2 = LISTA.filter(function (o) { return o.n >= 2; }).length, L = TODOS ? LISTA : LISTA.slice(0, Math.max(10, Math.min(n2, 20))), resto = LISTA.length - L.length;
-    $("cmCap").innerHTML = n2 + ' con 2 o más familias · ' + (LISTA.length - n2) + ' con una. Verifique de arriba hacia abajo: familias que coinciden, gravedad del aviso o río, riesgo base. Una familia = por confirmar.';
-    $("cmRk").innerHTML = L.length ? L.map(function (o, i) { return '<li data-k="' + esc(o.m.k) + '"' + (o.m.k === sel ? ' class="on"' : '') + ' tabindex="0"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + esc(o.m.n) + '</b><small>' + esc(o.m.d) + ' · ' + (o.n >= 2 ? esc(o.cat) : 'una familia') + '</small></span><span style="display:flex;flex-direction:column;gap:4px;align-items:flex-end"><span class="cm-cv" style="--c:' + cv(o.n) + '">' + o.n + '</span>' + chips(o) + '</span></li>'; }).join("") : '<li style="grid-template-columns:1fr;cursor:default"><span style="color:var(--mut);font-size:13px">Hoy ningún municipio tiene señal de ninguna fuente.</span></li>';
+    $("cmCap").innerHTML = n2 + ' con 2 o más familias · ' + (LISTA.length - n2) + ' con una. Verifique de arriba hacia abajo: familias que coinciden, gravedad del aviso o río, riesgo base. <span class="cm-key"><i class="cm-sw"></i> lleno: coincide en el mismo peligro</span><span class="cm-key"><i class="cm-sw se"></i> contorno: señal aislada, por confirmar</span><span class="cm-key"><i class="cm-sw off"></i> vacío: sin señal</span>';
+    $("cmRk").innerHTML = L.length ? L.map(function (o, i) { return '<li data-k="' + esc(o.m.k) + '"' + (o.m.k === sel ? ' class="on"' : '') + ' tabindex="0"><span class="n">' + (i + 1) + '</span><span class="t"><b>' + esc(o.m.n) + '</b><small>' + esc(o.m.d) + ' · ' + (o.n >= 2 ? esc(o.cat) : 'una familia') + '</small></span>' + chips(o) + '<span class="cm-cv" style="--c:' + cv(o.n) + (o.n === 1 ? ';color:#1b1400' : '') + '" title="' + o.n + (o.n === 1 ? ' familia' : ' familias') + '">' + o.n + '</span></li>'; }).join("") : '<li style="grid-template-columns:1fr;cursor:default"><span style="color:var(--mut);font-size:13px">Hoy ningún municipio tiene señal de ninguna fuente.</span></li>';
     $("cmMas").innerHTML = resto > 0 ? '<button class="btn s" id="cmMasB" type="button">Mostrar los ' + resto + ' restantes (una sola familia)</button>' : (TODOS && LISTA.length > 10 ? '<button class="btn s" id="cmMasB" type="button">Mostrar solo los primeros</button>' : "");
     if ($("cmMasB")) $("cmMasB").onclick = function () { TODOS = !TODOS; lista(); };
-    [].forEach.call(document.querySelectorAll("#cmRk li[data-k]"), function (li) { li.onclick = function () { elegir(li.dataset.k, true); }; li.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(li.dataset.k, true); } }; });
+    function ir(k) { elegir(k, true); if (window.matchMedia && matchMedia("(max-width:1100px)").matches) verMapa(); }
+    [].forEach.call(document.querySelectorAll("#cmRk li[data-k]"), function (li) { li.onclick = function () { ir(li.dataset.k); }; li.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ir(li.dataset.k); } }; });
   }
   function ficha() {
     var o = sel && R[sel], box = $("cmFi"); if (!o) { box.innerHTML = '<div style="color:var(--mut);font-size:13px">Toque un municipio del mapa o de la lista para ver qué dice cada fuente.</div>'; return; }
     var s = SG[o.m.k], h = '<h3>' + esc(o.m.n) + ' <small>' + esc(o.m.d) + '</small></h3><div style="margin-top:4px;font-size:12.5px"><span class="cm-cv" style="--c:' + cv(o.n) + '">' + o.n + ' ' + (o.n === 1 ? 'familia' : 'familias') + '</span> &nbsp;riesgo base: <b>' + (o.ri ? esc(o.ri.niv[1]) + ' (' + fmt(o.R, 1) + ')' : 'sin dato') + '</b> <small style="color:var(--mut)">· relativo entre municipios</small></div>' + (o.n >= 2 ? '<div style="margin-top:6px;font-size:12.8px"><b>Coinciden en ' + esc(o.cat) + ':</b> ' + o.f.map(function (k) { return FC[k].n.toLowerCase(); }).join(' + ') + '.</div>' : (o.n === 1 ? '<div style="margin-top:6px;font-size:12.8px;color:var(--mut)">Ningún tipo de peligro tiene dos familias de fuentes aquí: por confirmar.</div>' : ''));
     h += tend(o.m.k);
-    function fila(k, ok, tx) { return '<div class="cm-fr' + (ok ? '' : ' no') + '" style="--c:' + FC[k].c + '"><i></i><div><b>' + FC[k].n + ':</b> ' + tx + '</div></div>'; }
+    function fila(k, ok, tx) { return '<div class="cm-fr' + (ok ? '' : ' no') + '" style="--c:' + FC[k].c + '"><i class="cm-k ' + ["off", "se", "co"][estado(o, k)] + '">' + X.ic(FC[k].i) + '</i><div><b>' + FC[k].n + ':</b> ' + tx + '</div></div>'; }
     var tAv = s.ofi.map(function (a) { return '<a href="' + esc(a.url || a.pdf) + '" target="_blank" rel="noopener">' + esc((a.nivel || "").toLowerCase()) + ' · ' + esc(a.fenomeno || a.titulo) + '</a> (hasta ' + fechaC(a.fin) + ')'; }),
       tSi = s.sis.map(function (q) { return 'sismo M ' + String(q.mag).replace(".", ",") + ', ' + esc(q.fecha_local.slice(5, 10).split("-").reverse().join("/")) + ', prof. ' + fmt(q.prof_km) + ' km (San Calixto)'; });
     h += fila("ofi", tAv.length + tSi.length, tAv.length + tSi.length ? tAv.concat(tSi).join("; ") : 'sin aviso vigente ni sismo M≥4 en 7 días');
@@ -148,23 +163,31 @@ var TRIPAG = (function () {
   }
   function tablaMatriz() { EVI.tabla($("cmM"), T.D); }
 
-  /* ---------- mapa ---------- */
-  function colorFeat(o) { return o.n === 1 ? "#8fa6c8" : o.n ? cv(o.n) : "rgba(0,0,0,0)"; }
-  function geoMun() { return {type: "FeatureCollection", features: T.lista.map(function (m) { var o = R[m.k]; return {type: "Feature", properties: {k: m.k, c: colorFeat(o), o: o.n >= 2 ? .85 : o.n === 1 ? .3 : 0, s: m.k === sel ? 1 : 0}, geometry: m.f.geometry}; })}; }
+  /* ---------- mapa: sin mosaicos de calles (tapaban los colores); solo tierra, límites continuos y el color de la convergencia ---------- */
+  function paleta() { return osc() ? {bg: "#080d16", tierra: "#172131", lm: "#c4b8f0", ld: "#efeaff", lp: "#f3efff", ph: "rgba(5,10,20,.8)", n1: .45} : {bg: "#dde5ef", tierra: "#fbfcfe", lm: "#3b2d6b", ld: "#1d1440", lp: "#241a47", ph: "rgba(255,255,255,.85)", n1: .6}; }
+  function colorFeat(o) { return o.n === 1 ? "#7c97c4" : o.n ? cv(o.n) : "rgba(0,0,0,0)"; }
+  function geoMun() { var K = paleta(); return {type: "FeatureCollection", features: T.lista.map(function (m) { var o = R[m.k]; return {type: "Feature", properties: {k: m.k, c: colorFeat(o), o: o.n >= 2 ? .92 : o.n === 1 ? K.n1 : 0, s: m.k === sel ? 1 : 0}, geometry: m.f.geometry}; })}; }
   function leyenda() {
-    $("cmLeg").innerHTML = [0, 1, 2, 3, 4].map(function (n) { return '<span><i style="background:' + (n === 1 ? "#8fa6c8" : n ? CV[n] : "transparent") + ';opacity:' + (n === 1 ? .5 : 1) + '"></i>' + (n === 1 ? '1 familia (tenue: por confirmar)' : n >= 2 ? CVT[n] + ' sobre el mismo peligro' : 'Sin señal') + '</span>'; }).join("");
+    $("cmLeg").innerHTML = [0, 1, 2, 3, 4].map(function (n) { return '<span><i style="background:' + (n === 1 ? "#7c97c4" : n ? CV[n] : "transparent") + ';opacity:' + (n === 1 ? .6 : 1) + '"></i>' + (n === 0 ? 'Sin señal' : n === 1 ? '1 familia (tenue: por confirmar)' : CVT[n] + ' sobre el mismo peligro') + '</span>'; }).join("");
   }
   function crearMapa() {
-    var d = osc();
-    map = new maplibregl.Map({container: "cmMap", style: {version: 8, sources: {carto: {type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19, attribution: "© colaboradores de OpenStreetMap"}}, layers: [{id: "bg", type: "background", paint: {"background-color": d ? "#0e1420" : "#dfe6ee"}}, {id: "carto", type: "raster", source: "carto", paint: d ? {"raster-opacity": .8, "raster-brightness-max": .82, "raster-saturation": -.2} : {"raster-opacity": .9}}]}, bounds: [[-69.8, -22.9], [-57.4, -9.6]], fitBoundsOptions: {padding: 8}, attributionControl: {compact: true}});
+    var K = paleta(), zz = function (a, b, c) { return ["interpolate", ["linear"], ["zoom"], 3, a, 7, b, 11, c]; };
+    map = new maplibregl.Map({container: "cmMap", style: {version: 8, sources: {}, layers: [{id: "bg", type: "background", paint: {"background-color": K.bg}}]}, bounds: [[-69.8, -22.9], [-57.4, -9.6]], fitBoundsOptions: {padding: 6}, attributionControl: false, dragRotate: false, pitchWithRotate: false});
+    map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right"); map.addControl(new maplibregl.ScaleControl({unit: "metric"}), "bottom-right");
     var pop = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 8});
     map.on("load", function () {
       map.addSource("mun", {type: "geojson", data: geoMun()}); map.addSource("dep", {type: "geojson", data: T.D.geoDep});
+      map.addLayer({id: "tierra", type: "fill", source: "mun", paint: {"fill-color": K.tierra}});
       map.addLayer({id: "mun-f", type: "fill", source: "mun", paint: {"fill-color": ["get", "c"], "fill-opacity": ["get", "o"]}});
-      map.addLayer({id: "mun-l", type: "line", source: "mun", paint: {"line-color": d ? "#c4b8f0" : "#3b2d6b", "line-width": .8, "line-opacity": ["interpolate", ["linear"], ["zoom"], 4, .3, 8, .75], "line-dasharray": [1, 1.9]}});
-      map.addLayer({id: "dep-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": d ? "#efeaff" : "#1d1440", "line-width": 1.6, "line-opacity": .95, "line-dasharray": [5, 1.6, 1.1, 1.6]}});
-      map.addLayer({id: "sel-l", type: "line", source: "mun", filter: ["==", ["get", "s"], 1], paint: {"line-color": "#ffffff", "line-width": 3}});
+      map.addLayer({id: "mun-l", type: "line", source: "mun", paint: {"line-color": K.lm, "line-width": zz(.5, .8, 1.2), "line-opacity": zz(.32, .62, .88)}});
+      map.addLayer({id: "dep-l", type: "line", source: "dep", layout: {"line-join": "round"}, paint: {"line-color": K.ld, "line-width": zz(1.1, 1.7, 2.4), "line-opacity": .92}});
+      if (T.D.geoPais) {
+        map.addSource("pais", {type: "geojson", data: T.D.geoPais}); var lay = {"line-cap": "round", "line-join": "round"};
+        map.addLayer({id: "pais-h", type: "line", source: "pais", layout: lay, paint: {"line-color": K.ph, "line-width": zz(3.2, 5, 8)}});
+        map.addLayer({id: "pais-l", type: "line", source: "pais", layout: lay, paint: {"line-color": K.lp, "line-width": zz(1.4, 2.4, 4)}});
+      }
+      map.addLayer({id: "sel-l", type: "line", source: "mun", filter: ["==", ["get", "s"], 1], paint: {"line-color": "#ffffff", "line-width": 3.2}});
       map.addLayer({id: "sel-l2", type: "line", source: "mun", filter: ["==", ["get", "s"], 1], paint: {"line-color": "#0b4f94", "line-width": 1.3}});
       map.on("mousemove", "mun-f", function (e) { var o = R[e.features[0].properties.k]; if (!o) return; map.getCanvas().style.cursor = "pointer"; pop.setLngLat(e.lngLat).setHTML('<div class="pop"><b style="margin:0">' + esc(o.m.n) + '</b> · ' + esc(o.m.d) + '<br>' + (o.n >= 2 ? 'coinciden ' + o.n + ' familias de fuentes en ' + esc(o.cat) : o.n === 1 ? 'una familia de fuentes (por confirmar)' : 'sin señal hoy') + '</div>').addTo(map); });
       map.on("mouseleave", "mun-f", function () { map.getCanvas().style.cursor = ""; pop.remove(); });
@@ -172,14 +195,34 @@ var TRIPAG = (function () {
       map.on("move", rotular); rotular();
     });
   }
+  /* marcadores con pulso sobre los municipios donde coinciden ≥ 2 familias (y el elegido), con su nombre si cabe; se crean una vez y solo se mueven, para que el pulso no se reinicie al desplazar el mapa */
+  var PIN = {};
   function rotular() {
-    if (!map) return; var e = $("cmLab"), L = LISTA.filter(function (o) { return o.n >= 2; }).slice(0, 6).map(function (o) { return o.m.k; }); if (sel && L.indexOf(sel) < 0) L.push(sel);
-    e.innerHTML = L.map(function (k) { var m = R[k].m, c = A.cenPoly(m.f.geometry), p = map.project(c); return '<span class="' + (k === sel ? "sel" : "") + '" style="left:' + p.x + 'px;top:' + p.y + 'px">' + esc(m.n) + '</span>'; }).join("");
+    if (!map) return;
+    var e = $("cmLab"), W = e.clientWidth, H = e.clientHeight, L = LISTA.filter(function (o) { return o.n >= 2; }).slice(0, 8).map(function (o) { return o.m.k; }), ocu = [], vivos = {}, ps = {};
+    if (sel) { var q = L.indexOf(sel); if (q >= 0) L.splice(q, 1); L.unshift(sel); }
+    /* primero los puntos (ocupan lugar), luego los nombres por prioridad: a la derecha, a la izquierda, debajo o encima, el primero que no tape otro ni se salga del mapa */
+    L.forEach(function (k) { var p = map.project(A.cenPoly(R[k].m.f.geometry)); ps[k] = p; if (p.x > -12 && p.y > -12 && p.x < W + 12 && p.y < H + 12) ocu.push([p.x - 9, p.y - 9, p.x + 9, p.y + 9]); });
+    L.forEach(function (k) {
+      var o = R[k], m = o.m, p = ps[k], on = k === sel, P = PIN[k], lab = null, w = m.n.length * 6.8 + 18, fuera = p.x < -12 || p.y < -12 || p.x > W + 12 || p.y > H + 12;
+      if (!P) { P = PIN[k] = {p: document.createElement("span"), l: document.createElement("span")}; P.l.textContent = m.n; e.appendChild(P.p); e.appendChild(P.l); }
+      vivos[k] = 1;
+      if (!fuera) [[10, 0, ""], [-14 - w, 0, "l"], [-w / 2, 22, "c"], [-w / 2, -22, "c"]].some(function (c) {
+        var x0 = p.x + c[0], y0 = p.y + c[1], caja = [x0, y0 - 12, x0 + w, y0 + 12];
+        if (caja[0] < 0 || caja[2] > W || caja[1] < 0 || caja[3] > H) return false;
+        if (ocu.some(function (b) { return caja[0] < b[2] && caja[2] > b[0] && caja[1] < b[3] && caja[3] > b[1]; })) return false;
+        lab = {caja: caja, cl: c[2], dy: c[1]}; return true;
+      });
+      if (lab) ocu.push(lab.caja);
+      P.p.className = "cm-pin" + (on ? " sel" : ""); P.p.style.cssText = "left:" + p.x.toFixed(1) + "px;top:" + p.y.toFixed(1) + "px;--c:" + cv(o.n) + (fuera ? ";display:none" : "");
+      P.l.className = "cm-lb" + (on ? " sel" : "") + (lab && lab.cl ? " " + lab.cl : ""); P.l.style.cssText = "left:" + p.x.toFixed(1) + "px;top:" + (p.y + (lab ? lab.dy : 0)).toFixed(1) + "px" + (lab ? "" : ";display:none");
+    });
+    Object.keys(PIN).forEach(function (k) { if (!vivos[k]) { PIN[k].p.remove(); PIN[k].l.remove(); delete PIN[k]; } });
   }
   function refrescar() { if (!map || !map.getSource("mun")) return; map.getSource("mun").setData(geoMun()); leyenda(); rotular(); }
   function elegir(k, vuela) {
     sel = k; ficha(); [].forEach.call(document.querySelectorAll("#cmRk li"), function (li) { li.classList.toggle("on", li.dataset.k === k); });
-    if (map && vuela && R[k]) { var b = R[k].m.bb; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: 90, maxZoom: 7.2, duration: 700}); }
+    if (map && vuela && R[k]) { var b = R[k].m.bb; map.fitBounds([[b[0], b[1]], [b[2], b[3]]], {padding: 70, maxZoom: 7.2, duration: 700}); }
     refrescar();
   }
   function iniciar() {
@@ -188,8 +231,8 @@ var TRIPAG = (function () {
       return fetch("riesgo_historial.json?t=" + Date.now()).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (h) { HIST = h; });
     }).then(function () {
       A = TERR.api; A.estilos(); X.header("triangulacion.html"); document.title = "Triangulación — Sala de Situación Bolivia";
-      X.live(T.D.eventos_unificados && T.D.eventos_unificados.generado); calcular(); $("app").innerHTML = html(); parte(); lista(); tablaMatriz(); leyenda(); crearMapa();
-      $("cmBol").onclick = function () { sel = null; ficha(); lista(); map.fitBounds([[-69.8, -22.9], [-57.4, -9.6]], {padding: 8, duration: 600}); refrescar(); };
+      X.live(T.D.eventos_unificados && T.D.eventos_unificados.generado); calcular(); $("app").innerHTML = html(); parte(); cabecera(); lista(); tablaMatriz(); leyenda(); crearMapa();
+      $("cmBol").onclick = function () { sel = null; ficha(); lista(); map.fitBounds([[-69.8, -22.9], [-57.4, -9.6]], {padding: 6, duration: 600}); refrescar(); };
     });
   }
   return {iniciar: iniciar};
