@@ -1,193 +1,17 @@
 {
- "boletin": "20261214",
- "url": "https://senamhi.gob.bo/focoscalor/2026/FC_12_DICIEMBRE_2026/Pron_Focos_Bolivia_20261214.pdf",
- "actualizado": "2026-12-15T10:24:09.365700Z",
+ "boletin": "20261221",
+ "url": "https://senamhi.gob.bo/focoscalor/2026/FC_12_DICIEMBRE_2026/Pron_Focos_Bolivia_20261221.pdf",
+ "actualizado": "2026-12-21T15:46:03.672075Z",
  "pagina": "https://senamhi.gob.bo/index.php/meteorologia/focos-calor",
  "dias": {
-  "2026-12-14": [
+  "2026-12-21": [
    {
     "departamento": "Pando",
     "region": "Amazonia",
     "propension": "Poco Propensa",
     "tmax": [
-     33,
+     34,
      35
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Beni",
-    "region": "Amazonia",
-    "propension": "Poco Propensa",
-    "tmax": [
-     33,
-     34
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Beni",
-    "region": "Llanuras",
-    "propension": "Propensa",
-    "tmax": [
-     32,
-     35
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     20,
-     40
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Beni",
-    "region": "Piedemonte",
-    "propension": "Propensa",
-    "tmax": [
-     33,
-     34
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     20,
-     40
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Chiquitania",
-    "propension": "Propensa",
-    "tmax": [
-     36,
-     42
-    ],
-    "hr": [
-     50,
-     70
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Norte Integrado",
-    "propension": "Propensa",
-    "tmax": [
-     31,
-     36
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     60,
-     90
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Valles",
-    "propension": "Poco Propensa",
-    "tmax": [
-     26,
-     26
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NE",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Chaco",
-    "propension": "Poco Propensa",
-    "tmax": [
-     32,
-     32
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NE",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "La Paz",
-    "region": "Amazonia",
-    "propension": "Propensa",
-    "tmax": [
-     33,
-     34
     ],
     "hr": [
      60,
@@ -199,162 +23,6 @@
     ],
     "direccion": "NO",
     "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "La Paz",
-    "region": "Yungas",
-    "propension": "Poco Propensa",
-    "tmax": [
-     27,
-     35
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NE",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Tarija",
-    "region": "Valles",
-    "propension": "Poco Propensa",
-    "tmax": [
-     25,
-     27
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "SO",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "Tarija",
-    "region": "Chaco",
-    "propension": "Poco Propensa",
-    "tmax": [
-     28,
-     32
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "SO",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Chuquisaca",
-    "region": "Valles",
-    "propension": "Poco Propensa",
-    "tmax": [
-     26,
-     26
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NE",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Chuquisaca",
-    "region": "Chaco",
-    "propension": "Poco Propensa",
-    "tmax": [
-     27,
-     29
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "V",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "Cochabamba",
-    "region": "Trópico de Cochabamba",
-    "propension": "Propensa",
-    "tmax": [
-     29,
-     30
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   }
-  ],
-  "2026-12-15": [
-   {
-    "departamento": "Pando",
-    "region": "Amazonia",
-    "propension": "Poco Propensa",
-    "tmax": [
-     32,
-     34
-    ],
-    "hr": [
-     60,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
      10,
      20
     ]
@@ -365,11 +33,11 @@
     "propension": "Poco Propensa",
     "tmax": [
      33,
-     34
+     35
     ],
     "hr": [
      60,
-     90
+     80
     ],
     "viento_kmh": [
      10,
@@ -384,316 +52,6 @@
    {
     "departamento": "Beni",
     "region": "Llanuras",
-    "propension": "Poco Propensa",
-    "tmax": [
-     31,
-     34
-    ],
-    "hr": [
-     60,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "Beni",
-    "region": "Piedemonte",
-    "propension": "Poco Propensa",
-    "tmax": [
-     31,
-     33
-    ],
-    "hr": [
-     60,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Chiquitania",
-    "propension": "Poco Propensa",
-    "tmax": [
-     32,
-     38
-    ],
-    "hr": [
-     60,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Norte Integrado",
-    "propension": "Propensa",
-    "tmax": [
-     26,
-     31
-    ],
-    "hr": [
-     60,
-     90
-    ],
-    "viento_kmh": [
-     20,
-     40
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Valles",
-    "propension": "Poco Propensa",
-    "tmax": [
-     20,
-     20
-    ],
-    "hr": [
-     50,
-     70
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NE",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Chaco",
-    "propension": "Poco Propensa",
-    "tmax": [
-     25,
-     25
-    ],
-    "hr": [
-     50,
-     70
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "SO",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "La Paz",
-    "region": "Amazonia",
-    "propension": "Poco Propensa",
-    "tmax": [
-     32,
-     33
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "La Paz",
-    "region": "Yungas",
-    "propension": "Poco Propensa",
-    "tmax": [
-     26,
-     34
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NE",
-    "precipitacion_mm": [
-     10,
-     20
-    ]
-   },
-   {
-    "departamento": "Tarija",
-    "region": "Valles",
-    "propension": "Poco Propensa",
-    "tmax": [
-     23,
-     24
-    ],
-    "hr": [
-     60,
-     80
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "SO",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "Tarija",
-    "region": "Chaco",
-    "propension": "Poco Propensa",
-    "tmax": [
-     25,
-     29
-    ],
-    "hr": [
-     60,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "SO",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "Chuquisaca",
-    "region": "Valles",
-    "propension": "Poco Propensa",
-    "tmax": [
-     23,
-     23
-    ],
-    "hr": [
-     50,
-     70
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NE",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "Chuquisaca",
-    "region": "Chaco",
-    "propension": "Poco Propensa",
-    "tmax": [
-     20,
-     22
-    ],
-    "hr": [
-     50,
-     70
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "V",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "Cochabamba",
-    "region": "Trópico de Cochabamba",
-    "propension": "Poco Propensa",
-    "tmax": [
-     27,
-     28
-    ],
-    "hr": [
-     60,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   }
-  ],
-  "2026-12-16": [
-   {
-    "departamento": "Pando",
-    "region": "Amazonia",
-    "propension": "Propensa",
-    "tmax": [
-     32,
-     34
-    ],
-    "hr": [
-     60,
-     70
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "NO",
-    "precipitacion_mm": [
-     0,
-     0
-    ]
-   },
-   {
-    "departamento": "Beni",
-    "region": "Amazonia",
     "propension": "Propensa",
     "tmax": [
      34,
@@ -701,7 +59,7 @@
     ],
     "hr": [
      60,
-     70
+     90
     ],
     "viento_kmh": [
      10,
@@ -715,59 +73,15 @@
    },
    {
     "departamento": "Beni",
-    "region": "Llanuras",
-    "propension": "Poco Propensa",
+    "region": "Piedemonte",
+    "propension": "Propensa",
     "tmax": [
      32,
      35
     ],
     "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "V",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Beni",
-    "region": "Piedemonte",
-    "propension": "Poco Propensa",
-    "tmax": [
-     32,
-     34
-    ],
-    "hr": [
-     70,
-     90
-    ],
-    "viento_kmh": [
-     10,
-     20
-    ],
-    "direccion": "V",
-    "precipitacion_mm": [
-     0,
-     10
-    ]
-   },
-   {
-    "departamento": "Santa Cruz",
-    "region": "Chiquitania",
-    "propension": "Poco Propensa",
-    "tmax": [
-     35,
-     41
-    ],
-    "hr": [
      60,
-     90
+     80
     ],
     "viento_kmh": [
      10,
@@ -776,20 +90,42 @@
     "direccion": "NO",
     "precipitacion_mm": [
      0,
-     10
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Chiquitania",
+    "propension": "Propensa",
+    "tmax": [
+     33,
+     38
+    ],
+    "hr": [
+     50,
+     70
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
     ]
    },
    {
     "departamento": "Santa Cruz",
     "region": "Norte Integrado",
-    "propension": "Propensa",
+    "propension": "Muy Propensa",
     "tmax": [
-     30,
-     35
+     33,
+     36
     ],
     "hr": [
-     70,
-     90
+     40,
+     60
     ],
     "viento_kmh": [
      20,
@@ -798,7 +134,7 @@
     "direccion": "NO",
     "precipitacion_mm": [
      0,
-     10
+     0
     ]
    },
    {
@@ -806,11 +142,343 @@
     "region": "Valles",
     "propension": "Poco Propensa",
     "tmax": [
-     26,
-     26
+     28,
+     28
+    ],
+    "hr": [
+     40,
+     60
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Chaco",
+    "propension": "Propensa",
+    "tmax": [
+     37,
+     37
+    ],
+    "hr": [
+     40,
+     60
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "N",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "La Paz",
+    "region": "Amazonia",
+    "propension": "Propensa",
+    "tmax": [
+     34,
+     35
+    ],
+    "hr": [
+     50,
+     70
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "La Paz",
+    "region": "Yungas",
+    "propension": "Poco Propensa",
+    "tmax": [
+     28,
+     33
+    ],
+    "hr": [
+     70,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   },
+   {
+    "departamento": "Tarija",
+    "region": "Valles",
+    "propension": "Propensa",
+    "tmax": [
+     29,
+     31
+    ],
+    "hr": [
+     40,
+     70
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Tarija",
+    "region": "Chaco",
+    "propension": "Muy Propensa",
+    "tmax": [
+     35,
+     37
+    ],
+    "hr": [
+     30,
+     50
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Chuquisaca",
+    "region": "Valles",
+    "propension": "Poco Propensa",
+    "tmax": [
+     28,
+     29
+    ],
+    "hr": [
+     40,
+     60
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Chuquisaca",
+    "region": "Chaco",
+    "propension": "Muy Propensa",
+    "tmax": [
+     33,
+     35
+    ],
+    "hr": [
+     30,
+     50
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Cochabamba",
+    "region": "Trópico de Cochabamba",
+    "propension": "Poco Propensa",
+    "tmax": [
+     31,
+     32
     ],
     "hr": [
      60,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   }
+  ],
+  "2026-12-22": [
+   {
+    "departamento": "Pando",
+    "region": "Amazonia",
+    "propension": "Propensa",
+    "tmax": [
+     35,
+     36
+    ],
+    "hr": [
+     50,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   },
+   {
+    "departamento": "Beni",
+    "region": "Amazonia",
+    "propension": "Propensa",
+    "tmax": [
+     33,
+     35
+    ],
+    "hr": [
+     50,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   },
+   {
+    "departamento": "Beni",
+    "region": "Llanuras",
+    "propension": "Poco Propensa",
+    "tmax": [
+     34,
+     35
+    ],
+    "hr": [
+     70,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   },
+   {
+    "departamento": "Beni",
+    "region": "Piedemonte",
+    "propension": "Propensa",
+    "tmax": [
+     33,
+     35
+    ],
+    "hr": [
+     50,
+     70
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Chiquitania",
+    "propension": "Propensa",
+    "tmax": [
+     34,
+     39
+    ],
+    "hr": [
+     40,
+     70
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Norte Integrado",
+    "propension": "Muy Propensa",
+    "tmax": [
+     32,
+     35
+    ],
+    "hr": [
+     50,
+     70
+    ],
+    "viento_kmh": [
+     20,
+     40
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Valles",
+    "propension": "Poco Propensa",
+    "tmax": [
+     29,
+     29
+    ],
+    "hr": [
+     50,
      70
     ],
     "viento_kmh": [
@@ -826,14 +494,14 @@
    {
     "departamento": "Santa Cruz",
     "region": "Chaco",
-    "propension": "Poco Propensa",
+    "propension": "Muy Propensa",
     "tmax": [
-     28,
-     28
+     39,
+     39
     ],
     "hr": [
-     50,
-     60
+     30,
+     40
     ],
     "viento_kmh": [
      10,
@@ -850,7 +518,7 @@
     "region": "Amazonia",
     "propension": "Poco Propensa",
     "tmax": [
-     33,
+     34,
      34
     ],
     "hr": [
@@ -872,7 +540,7 @@
     "region": "Yungas",
     "propension": "Poco Propensa",
     "tmax": [
-     27,
+     29,
      34
     ],
     "hr": [
@@ -892,14 +560,14 @@
    {
     "departamento": "Tarija",
     "region": "Valles",
-    "propension": "Poco Propensa",
+    "propension": "Muy Propensa",
     "tmax": [
-     27,
-     28
+     31,
+     33
     ],
     "hr": [
-     50,
-     70
+     30,
+     50
     ],
     "viento_kmh": [
      10,
@@ -914,20 +582,20 @@
    {
     "departamento": "Tarija",
     "region": "Chaco",
-    "propension": "Propensa",
+    "propension": "Muy Propensa",
     "tmax": [
-     30,
-     34
+     37,
+     39
     ],
     "hr": [
-     50,
-     60
+     30,
+     40
     ],
     "viento_kmh": [
      10,
      20
     ],
-    "direccion": "SO",
+    "direccion": "N",
     "precipitacion_mm": [
      0,
      0
@@ -936,14 +604,14 @@
    {
     "departamento": "Chuquisaca",
     "region": "Valles",
-    "propension": "Poco Propensa",
+    "propension": "Muy Propensa",
     "tmax": [
-     26,
-     27
+     29,
+     30
     ],
     "hr": [
-     50,
-     70
+     30,
+     50
     ],
     "viento_kmh": [
      10,
@@ -958,10 +626,10 @@
    {
     "departamento": "Chuquisaca",
     "region": "Chaco",
-    "propension": "Poco Propensa",
+    "propension": "Propensa",
     "tmax": [
-     25,
-     27
+     34,
+     36
     ],
     "hr": [
      50,
@@ -982,8 +650,340 @@
     "region": "Trópico de Cochabamba",
     "propension": "Poco Propensa",
     "tmax": [
-     25,
-     26
+     31,
+     32
+    ],
+    "hr": [
+     70,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   }
+  ],
+  "2026-12-23": [
+   {
+    "departamento": "Pando",
+    "region": "Amazonia",
+    "propension": "Poco Propensa",
+    "tmax": [
+     33,
+     34
+    ],
+    "hr": [
+     70,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   },
+   {
+    "departamento": "Beni",
+    "region": "Amazonia",
+    "propension": "Poco Propensa",
+    "tmax": [
+     31,
+     33
+    ],
+    "hr": [
+     70,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   },
+   {
+    "departamento": "Beni",
+    "region": "Llanuras",
+    "propension": "Propensa",
+    "tmax": [
+     33,
+     35
+    ],
+    "hr": [
+     50,
+     80
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Beni",
+    "region": "Piedemonte",
+    "propension": "Propensa",
+    "tmax": [
+     33,
+     34
+    ],
+    "hr": [
+     50,
+     80
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Chiquitania",
+    "propension": "Propensa",
+    "tmax": [
+     33,
+     39
+    ],
+    "hr": [
+     40,
+     60
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Norte Integrado",
+    "propension": "Muy Propensa",
+    "tmax": [
+     33,
+     36
+    ],
+    "hr": [
+     50,
+     80
+    ],
+    "viento_kmh": [
+     20,
+     40
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Valles",
+    "propension": "Poco Propensa",
+    "tmax": [
+     28,
+     28
+    ],
+    "hr": [
+     50,
+     70
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Santa Cruz",
+    "region": "Chaco",
+    "propension": "Muy Propensa",
+    "tmax": [
+     40,
+     40
+    ],
+    "hr": [
+     30,
+     40
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "N",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "La Paz",
+    "region": "Amazonia",
+    "propension": "Propensa",
+    "tmax": [
+     34,
+     35
+    ],
+    "hr": [
+     70,
+     80
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NO",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "La Paz",
+    "region": "Yungas",
+    "propension": "Poco Propensa",
+    "tmax": [
+     29,
+     33
+    ],
+    "hr": [
+     70,
+     90
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     10
+    ]
+   },
+   {
+    "departamento": "Tarija",
+    "region": "Valles",
+    "propension": "Muy Propensa",
+    "tmax": [
+     32,
+     35
+    ],
+    "hr": [
+     30,
+     50
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "SE",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Tarija",
+    "region": "Chaco",
+    "propension": "Muy Propensa",
+    "tmax": [
+     39,
+     41
+    ],
+    "hr": [
+     30,
+     50
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "N",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Chuquisaca",
+    "region": "Valles",
+    "propension": "Propensa",
+    "tmax": [
+     30,
+     31
+    ],
+    "hr": [
+     40,
+     50
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "NE",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Chuquisaca",
+    "region": "Chaco",
+    "propension": "Propensa",
+    "tmax": [
+     36,
+     38
+    ],
+    "hr": [
+     50,
+     60
+    ],
+    "viento_kmh": [
+     10,
+     20
+    ],
+    "direccion": "N",
+    "precipitacion_mm": [
+     0,
+     0
+    ]
+   },
+   {
+    "departamento": "Cochabamba",
+    "region": "Trópico de Cochabamba",
+    "propension": "Poco Propensa",
+    "tmax": [
+     30,
+     31
     ],
     "hr": [
      70,
@@ -1002,9 +1002,24 @@
   ]
  },
  "muy_propensa": {
-  "2026-12-14": [],
-  "2026-12-15": [],
-  "2026-12-16": []
+  "2026-12-21": [
+   "Norte Integrado (Santa Cruz)",
+   "Chaco (Tarija)",
+   "Chaco (Chuquisaca)"
+  ],
+  "2026-12-22": [
+   "Norte Integrado (Santa Cruz)",
+   "Chaco (Santa Cruz)",
+   "Valles (Tarija)",
+   "Chaco (Tarija)",
+   "Valles (Chuquisaca)"
+  ],
+  "2026-12-23": [
+   "Norte Integrado (Santa Cruz)",
+   "Chaco (Santa Cruz)",
+   "Valles (Tarija)",
+   "Chaco (Tarija)"
+  ]
  },
  "aclaracion": "Pronóstico de condiciones favorables a la propagación; no es conteo de incendios ni declaratoria oficial (SENAMHI)."
 }
