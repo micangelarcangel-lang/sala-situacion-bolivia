@@ -1,8 +1,21 @@
 {
- "actualizado": "2026-12-21T13:21:17.631731Z",
+ "actualizado": "2026-12-21T13:37:00.744216Z",
  "fuente": "https://osc.org.bo/index.php/es/27-sismicidad/51-boletin-sismico",
  "criterio_slack": "M>=4.0 y prof<=100 km, o M>=6.0",
  "sismos": [
+  {
+   "id": "20261221T065755_-22.07_-67.17",
+   "fecha_local": "2026-12-21 06:57:55",
+   "lat": -22.07,
+   "lon": -67.17,
+   "prof_km": 174.5,
+   "mag": 3.1,
+   "provincia": "Sud Lípez",
+   "departamento": "Potosí",
+   "fuente": "Observatorio San Calixto",
+   "probable_sentido": false,
+   "url": "https://www.osc.org.bo/index.php?option=com_content&view=article&id=50&ID=5600"
+  },
   {
    "id": "20261220T164228_-21.21_-67.36",
    "fecha_local": "2026-12-20 16:42:28",
