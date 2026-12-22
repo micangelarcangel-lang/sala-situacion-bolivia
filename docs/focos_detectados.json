@@ -1,12 +1,5 @@
 {
  "dias": {
-  "2026-11-05": {
-   "Santa Cruz": 130,
-   "Pando": 41,
-   "La Paz": 78,
-   "Cochabamba": 2,
-   "Beni": 160
-  },
   "2026-11-06": {
    "Santa Cruz": 230,
    "Beni": 452,
@@ -394,26 +387,13 @@
    "Oruro": 2,
    "Potosí": 3,
    "La Paz": 10
+  },
+  "2026-12-22": {
+   "Santa Cruz": 56,
+   "Beni": 4
   }
  },
  "municipios": {
-  "2026-11-05": {
-   "San Ignacio (Santa Cruz)": 85,
-   "Ixiamas (La Paz)": 71,
-   "Magdalena (Beni)": 29,
-   "Santa Rosa (Beni)": 22,
-   "Exaltación (Beni)": 20,
-   "Ascención de Guarayos (Santa Cruz)": 18,
-   "Loreto (Beni)": 17,
-   "Riberalta (Beni)": 17,
-   "Bella Flor (Pando)": 15,
-   "San Joaquín (Beni)": 14,
-   "San Javier (Beni)": 13,
-   "San Matías (Santa Cruz)": 12,
-   "Bolpebra (Pando)": 10,
-   "San Andrés (Beni)": 8,
-   "Porvenir (Pando)": 7
-  },
   "2026-11-06": {
    "Ixiamas (La Paz)": 108,
    "Exaltación (Beni)": 62,
@@ -1125,11 +1105,23 @@
    "Santa Rosa (Beni)": 8,
    "San Joaquín (Beni)": 7,
    "San Matías (Santa Cruz)": 6
+  },
+  "2026-12-22": {
+   "San Ignacio (Santa Cruz)": 19,
+   "Roboré (Santa Cruz)": 11,
+   "San Matías (Santa Cruz)": 6,
+   "Charagua (Santa Cruz)": 5,
+   "El Carmen Rivero Tórrez (Santa Cruz)": 4,
+   "San José (Santa Cruz)": 4,
+   "San Miguel (Santa Cruz)": 4,
+   "Reyes (Beni)": 4,
+   "San Rafael (Santa Cruz)": 2,
+   "Concepción (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-22T10:33:36.714615Z",
+ "actualizado": "2026-12-22T13:43:51.813371Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 549,
+ "detecciones_fuera_de_limites": 579,
  "slack_dia": "2026-12-22"
 }
