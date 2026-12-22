@@ -1,14 +1,14 @@
 {
- "actualizado": "2026-12-22T19:15:29.866500Z",
+ "actualizado": "2026-12-22T19:36:44.249747Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
   "candidatos": 36,
   "consultados": 1,
-  "ajustados": 23,
+  "ajustados": 24,
   "sin_via": 21,
-  "errores": 1,
-  "ultimo_error": "RuntimeError: overpass.private.coffee JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+  "errores": 0,
+  "ultimo_error": ""
  },
  "items": {
   "noticia:vivo:3303ded091fe": {
@@ -12907,6 +12907,164 @@
    "resuelto": "2026-12-22",
    "precision": "sin_via",
    "motivo": "la nota no habla de una carretera o camino"
+  },
+  "noticia:pwlazl": {
+   "lat": -16.58292,
+   "lon": -65.52107,
+   "dist_ajuste_m": 5927,
+   "precision": "cercana",
+   "tramo": [
+    [
+     -65.53466,
+     -16.59966
+    ],
+    [
+     -65.53386,
+     -16.59942
+    ],
+    [
+     -65.53119,
+     -16.59862
+    ],
+    [
+     -65.53112,
+     -16.59858
+    ],
+    [
+     -65.53081,
+     -16.5984
+    ],
+    [
+     -65.53024,
+     -16.59794
+    ],
+    [
+     -65.52989,
+     -16.59766
+    ],
+    [
+     -65.52958,
+     -16.59726
+    ],
+    [
+     -65.52932,
+     -16.5969
+    ],
+    [
+     -65.52916,
+     -16.59679
+    ],
+    [
+     -65.52806,
+     -16.59636
+    ],
+    [
+     -65.52744,
+     -16.59539
+    ],
+    [
+     -65.52737,
+     -16.59529
+    ],
+    [
+     -65.52649,
+     -16.59294
+    ],
+    [
+     -65.52565,
+     -16.59046
+    ],
+    [
+     -65.52536,
+     -16.58975
+    ],
+    [
+     -65.5252,
+     -16.58939
+    ],
+    [
+     -65.5249,
+     -16.58896
+    ],
+    [
+     -65.52448,
+     -16.58829
+    ],
+    [
+     -65.52418,
+     -16.58782
+    ],
+    [
+     -65.52399,
+     -16.58757
+    ],
+    [
+     -65.52378,
+     -16.58736
+    ],
+    [
+     -65.52365,
+     -16.58726
+    ],
+    [
+     -65.52358,
+     -16.58714
+    ],
+    [
+     -65.52349,
+     -16.58683
+    ],
+    [
+     -65.5234,
+     -16.58663
+    ],
+    [
+     -65.52322,
+     -16.58632
+    ],
+    [
+     -65.52264,
+     -16.58544
+    ],
+    [
+     -65.52236,
+     -16.58498
+    ],
+    [
+     -65.52209,
+     -16.58454
+    ],
+    [
+     -65.52142,
+     -16.58348
+    ],
+    [
+     -65.52107,
+     -16.58292
+    ],
+    [
+     -65.52092,
+     -16.58266
+    ],
+    [
+     -65.52048,
+     -16.58196
+    ],
+    [
+     -65.52045,
+     -16.58193
+    ]
+   ],
+   "via": {
+    "nombre": "",
+    "ref": "",
+    "clase": "tertiary",
+    "tipo_es": "Terciaria",
+    "osm": "way/323831981"
+   },
+   "lat0": -16.556,
+   "lon0": -65.569,
+   "resuelto": "2026-12-22"
   }
  }
 }
