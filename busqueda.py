@@ -39,6 +39,30 @@ GENTILICIOS = [(re.compile(r"\b(?:capital|ciudad|zona|region|valle|barrio|munici
     (r"chuquisaquen[oa]s?", "Chuquisaca"), (r"tarijen[oa]s?", "Tarija"), (r"benian[oa]s?", "Beni"), (r"pandin[oa]s?", "Pando"))]
 
 
+# La prensa no siempre usa el nombre oficial del municipio del mapa: «Nuestra Señora de La Paz» es «la ciudad de La Paz» y «Santa Cruz de la Sierra» es «la ciudad de Santa Cruz».
+# Sin esta tabla ningún «ciudad de La Paz» se ubicaba en la ciudad: caía al centro del departamento (~170 km). Solo se usan pistas de ciudad o de barrio: «La Paz» a secas
+# puede ser el departamento, una carretera (La Paz–Oruro) o una institución.
+_BARRIOS_LP = r"seguencoma|sequencoma|sopocachi|obrajes|calacoto|achumani|irpavi|cota cota|chuquiaguillo|llojeta|munaypata|villa copacabana|pura pura|mallasa|hampaturi"
+ALIAS_MUNICIPIO = [(re.compile(rx), nombre) for rx, nombre in (
+    (r"\b(?:ciudad|urbe|hoyada|sede de gobierno)(?: de)?(?: la)? paz\b|\bsede de gobierno\b|\bzona (?:sur|norte|central|este|oeste) de(?: la ciudad de)? la paz\b|\b(?:" + _BARRIOS_LP + r")\b", "Nuestra Señora de La Paz"),
+    (r"\bciudad de santa cruz\b|\bcapital crucen[oa]\b", "Santa Cruz de la Sierra"))]
+
+
+def _por_alias(t, mun):
+    """Municipio nombrado por su nombre de prensa (ver ALIAS_MUNICIPIO), o None. `t` ya está normalizado."""
+    for rx, nombre in ALIAS_MUNICIPIO:
+        if rx.search(t):
+            for nn, lat, lon, nom, d in mun:
+                if nom == nombre:
+                    return lat, lon, f"{nom}, {d}", "nombre de ciudad o barrio en el titular"
+    return None
+
+
+# El punto representativo del polígono no siempre cae en la ciudad: el municipio de La Paz llega ~60 km al norte (Zongo) y su punto quedaba en (-16,17; -68,09). Para las ciudades
+# cuyo nombre la prensa usa como lugar del hecho se fija el centro urbano.
+CENTRO_URBANO = {"Nuestra Señora de La Paz": (-16.4957, -68.1336), "Santa Cruz de la Sierra": (-17.7834, -63.1821)}
+
+
 def _indice(geo):
     k = id(geo)
     if k in _IDX:
@@ -51,7 +75,8 @@ def _indice(geo):
         nn = norm(u["n"])
         if len(nn) >= 5 and conteo[nn] == 1:  # solo nombres únicos y no demasiado cortos
             p = u["_s"].representative_point()
-            mun.append((nn, p.y, p.x, u["n"], u["d"]))
+            la, lo = CENTRO_URBANO.get(u["n"], (p.y, p.x))
+            mun.append((nn, la, lo, u["n"], u["d"]))
     dep = []
     for u in geo["dep"]:
         p = u["_s"].representative_point()
@@ -73,6 +98,9 @@ def ubicar_por_nombre(geo, texto):
             mejor = (len(nn), k, lat, lon, nombre, d)
     if mejor:
         return mejor[2], mejor[3], f"{mejor[4]}, {mejor[5]}", "nombre de municipio en el titular"
+    alias = _por_alias(t, mun)
+    if alias:
+        return alias
     for nn, lat, lon, nombre in dep:
         if " " + nn + " " in t:
             return lat, lon, nombre + " (departamento)", "nombre de departamento en el titular (aprox.)"

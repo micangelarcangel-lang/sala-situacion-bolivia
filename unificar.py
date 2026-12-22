@@ -172,6 +172,40 @@ def desde_prensa(docs, ubicar, geo=None):
 _DEPN = {"cochabamba", "santa", "potosi", "oruro", "tarija", "beni", "pando", "chuquisaca", "paz", "alto", "sucre", "bolivia", "carretera", "accidente", "heridos", "choque"}
 
 
+def _precision(e):
+    """3 = municipio, ciudad o barrio nombrado (o coordenada de la fuente); 1 = solo departamento (aproximado); 0 = sin ubicar. Una coordenada sin método es solo un departamento."""
+    m = e.get("metodo") or ""
+    if e.get("lat") is None or m == "sin ubicar":
+        return 0 if e.get("lat") is None else 1
+    return 1 if ("departamento" in m or "gentilicio" in m) else 3
+
+
+def reubicar(evs, geo):
+    """La ubicación se calculó cuando la nota entró, con las reglas de ese día; las reglas mejoran. Los hechos de prensa sin ubicar o solo con departamento se ubican de nuevo con TODAS
+    las notas del hecho: la primera nota rara vez nombra el lugar y otra sí («ALTO SEQÜENCOMA», «la ciudad de La Paz»). Gana el lugar que más notas nombran; nunca se baja de precisión
+    y el lugar sale siempre del texto de alguna nota (no se infiere ni se inventa)."""
+    import busqueda
+    n = 0
+    for e in evs:
+        if e.get("origen") != "prensa" or _precision(e) >= 3:
+            continue
+        textos = [(e.get("titulo") or "") + " " + (e.get("detalle") or "")] + [x[2] for x in (e.get("notas") or []) if isinstance(x, (list, tuple)) and len(x) > 2 and isinstance(x[2], str)]
+        votos = {}
+        for t in textos:
+            lat, lon, lugar, met = busqueda.ubicar_por_nombre(geo, t)
+            if lat is not None and ("municipio" in met or "ciudad o barrio" in met):
+                votos[(lat, lon, lugar, met)] = votos.get((lat, lon, lugar, met), 0) + 1
+        if not votos:
+            continue
+        (lat, lon, lugar, met), _v = max(votos.items(), key=lambda kv: kv[1])
+        e["lat"], e["lon"], e["lugar"], e["metodo"] = lat, lon, lugar, met
+        dep = lugar.rsplit(", ", 1)[-1] if ", " in lugar else ""
+        if dep:
+            e["departamentos"] = [dep]
+        n += 1
+    return n
+
+
 def _temas(t):
     try:
         import depurar
@@ -238,7 +272,11 @@ def fusion_semantica(evs):
         a["ts_ult"] = max(a.get("ts_ult", a["ts"]), r.get("ts_ult", r["ts"]))
         a["alias"] = sorted(set(a.get("alias", [])) | {r["id"]} | set(r.get("alias", [])))
         a["cifras"]["notas"] = 1 + len(a["alias"])
-        a["lat"] = a["lat"] if a["lat"] is not None else r["lat"]; a["lon"] = a["lon"] if a["lon"] is not None else r["lon"]
+        if _precision(r) > _precision(a):       # la nota que se une nombra mejor el lugar: el hecho toma su ubicación completa (antes se mezclaban coordenadas de una nota con el lugar de otra)
+            for k in ("lat", "lon", "lugar", "metodo"):
+                a[k] = r.get(k, a.get(k))
+            if r.get("departamentos"):
+                a["departamentos"] = r["departamentos"]
         destino["tk"] |= tk; destino["es"] |= es; destino["dp"] |= dp; destino["th"] |= _temas(ti)
         if not a["departamentos"]:
             a["departamentos"] = r.get("departamentos") or []
@@ -466,7 +504,11 @@ def fusion_embeddings(evs, docs=None, log=print):
             a["alias"] = sorted(set(a.get("alias", [])) | {b["id"]} | set(b.get("alias", [])))
             a["cifras"]["notas"] = 1 + len(a["alias"])
             a["ts_ult"] = max(a.get("ts_ult", a["ts"]), b.get("ts_ult", b["ts"]))
-            a["lat"] = a["lat"] if a["lat"] is not None else b["lat"]; a["lon"] = a["lon"] if a["lon"] is not None else b["lon"]
+            if _precision(b) > _precision(a):       # igual que en la fusión por reglas: el hecho toma la ubicación completa de la nota mejor ubicada
+                for k in ("lat", "lon", "lugar", "metodo"):
+                    a[k] = b.get(k, a.get(k))
+                if b.get("departamentos"):
+                    a["departamentos"] = b["departamentos"]
             if not a["departamentos"]:
                 a["departamentos"] = b.get("departamentos") or []
             log_u.append({"similitud": round(float(S_[i, j]), 3), "a": a["titulo"][:110], "b": b["titulo"][:110], "indicio": sorted(esp | ent)[:4] or "misma cifra de víctimas"})
@@ -648,6 +690,13 @@ def actualizar(docs, geo=None, retener_dias=400):
         todos = sorted(fusion_embeddings(todos, docs), key=lambda e: -e["ts"])
     except Exception as ex:
         print("Triangulación por modelo de lenguaje falló (se conserva la de reglas): " + type(ex).__name__ + " " + str(ex)[:100])
+    if geo:
+        try:
+            _r = reubicar(todos, geo)
+            if _r:
+                print(f"Ubicación: {_r} hecho(s) de prensa pasaron de «sin ubicar» o departamento a municipio, ciudad o barrio con las reglas vigentes")
+        except Exception as ex_:
+            print("Reubicación falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     TRI.cargar_aprendizaje(docs)
     triangular(todos)
     json.dump({"generado": int(time.time() * 1000), "n": len(todos), "eventos": todos}, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

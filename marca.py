@@ -213,7 +213,7 @@ def _hash(nombre):
 
 def bloque_nav():
     """Hoja y guion de la navegación común (manifiesto único en nav.js). Va al FINAL del <head> para ganar a las hojas anteriores."""
-    return '<!--nav:inicio--><link rel="stylesheet" href="nav.css?v=%s"><script src="nav.js?v=%s"></script><!--nav:fin-->' % (_hash("nav.css"), _hash("nav.js"))
+    return '<!--nav:inicio--><link rel="stylesheet" href="nav.css?v=%s"><script defer src="nav.js?v=%s"></script><!--nav:fin-->' % (_hash("nav.css"), _hash("nav.js"))
 
 
 def versiones(t):
@@ -222,6 +222,31 @@ def versiones(t):
         nombre = m.group(2)
         return '%s="%s?v=%s"' % (m.group(1), nombre, _hash(nombre)) if os.path.exists(os.path.join(DOCS, nombre)) else m.group(0)
     return re.sub(r'(src|href)="([A-Za-z0-9_\-]+\.(?:js|css))\?v=[^"]*"', f, t)
+
+
+def diferir(t):
+    """Todo <script src> lleva «defer»: espera a que el HTML esté leído y conserva su orden. Los guiones pesados del <head> (echarts 1 MB, maplibre 0,8 MB, las
+    librerías propias) bloqueaban la primera pintura: en un celular de gama media (1,6 Mbps, CPU 4 veces más lenta) la pantalla seguía en blanco 4,3 s antes de
+    mostrar nada. Con defer el esqueleto y los textos se pintan en cuanto llega el HTML y las hojas de estilo."""
+    def f(m):
+        tag = m.group(0)
+        if re.search(r"\s(defer|async)(\s|>|=)", tag) or re.search(r'type\s*=\s*["\']module', tag):
+            return tag
+        return tag.replace("<script", "<script defer", 1)
+    return re.sub(r"<script\b[^>]*\ssrc=[^>]*>", f, t)
+
+
+def esperar_guiones(t):
+    """Los guiones en línea del cuerpo (BIO.iniciar(), TERR.dep(…), (function(){ var S=SALA… })()) usan las librerías diferidas: se envuelven en DOMContentLoaded,
+    que ocurre cuando ya corrieron todas. Quedan como están los del <head> y los que solo fijan banderas antes de cargar los módulos (window.HECHOS_SIN_*)."""
+    i = t.find("</head>")
+    cabeza, cuerpo = (t[:i], t[i:]) if i >= 0 else ("", t)
+    def f(m):
+        attrs, js = m.group(1), m.group(2)
+        if "type=" in attrs or "HECHOS_SIN_" in js or js.lstrip().startswith('document.addEventListener("DOMContentLoaded"'):
+            return m.group(0)
+        return '<script%s>document.addEventListener("DOMContentLoaded",function(){%s\n});</script>' % (attrs, js)
+    return cabeza + re.sub(r"<script(?![^>]*\ssrc=)([^>]*)>(.*?)</script>", f, cuerpo, flags=re.S)
 
 
 def cabeceras():
@@ -246,7 +271,7 @@ def cabeceras():
             nuevo = re.sub(r"<!--nav:inicio-->.*?<!--nav:fin-->", lambda _: bn, nuevo, flags=re.S)
         else:
             nuevo = nuevo.replace("</head>", bn + "</head>", 1)
-        nuevo = versiones(nuevo)
+        nuevo = esperar_guiones(diferir(versiones(nuevo)))
         if nuevo != t:
             open(ruta, "w", encoding="utf-8").write(nuevo)
             n += 1

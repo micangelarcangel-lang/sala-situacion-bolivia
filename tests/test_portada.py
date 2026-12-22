@@ -33,9 +33,9 @@ class Montaje(unittest.TestCase):
         h = _leer("index.html")
         self.assertIn('<body class="portada">', h)
         self.assertTrue(re.search(r'<link rel="stylesheet" href="portada\.css\?v=[0-9a-f]+">', h), "portada.css sin versión (?v=): ejecute marca.py")
-        self.assertTrue(re.search(r'<script src="portada\.js\?v=[0-9a-f]+"></script>', h), "portada.js sin versión (?v=): ejecute marca.py")
+        self.assertTrue(re.search(r'<script (?:defer )?src="portada\.js\?v=[0-9a-f]+"></script>', h), "portada.js sin versión (?v=): ejecute marca.py")
         self.assertTrue(h.index("interfaz.css") < h.index("portada.css"), "portada.css debe cargarse después de interfaz.css")
-        self.assertTrue(h.index("portada.js") < h.index('<script src="app.js'), "portada.js debe cargarse antes de app.js (ICT)")
+        self.assertTrue(h.index("portada.js") < h.index('src="app.js'), "portada.js debe cargarse antes de app.js (ICT)")
 
     def test_las_tarjetas_usan_los_iconos_propios_con_respaldo(self):
         a = _leer("app.js")

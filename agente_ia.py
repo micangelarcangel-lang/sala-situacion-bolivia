@@ -284,6 +284,13 @@ def evaluar(clave, ahora, n=30, llamar=_llamar):
             "acuerdo_estado": round(ok_e / len(con_est), 3) if con_est else None, "nota": "Acuerdo con ejemplos etiquetados por Claude (no validados por el CCES); muestra pequeña."}
 
 
+def _nombrado(mun, texto):
+    """El municipio que propone el agente solo se acepta si la nota lo nombra. Sin esto, «ALTO SEQÜENCOMA» (barrio de la ciudad de La Paz) se registró como «El Alto»."""
+    import busqueda
+    m, t = busqueda.norm(mun), " " + busqueda.norm(texto) + " "
+    return bool(m) and (" " + m + " ") in t
+
+
 def aplicar(eventos, preds, juicios):
     """Incorpora los veredictos del agente SOLO donde el modelo duda (p_tipo < .75): ajusta tipo y estado en preds (probabilidad .8 y marca ia) y completa departamento,
     lugar y víctimas si la nota no los tenía. Donde el modelo está seguro y el agente discrepa, se conserva el modelo y se anota la discrepancia (ia_discrepa).
@@ -307,7 +314,7 @@ def aplicar(eventos, preds, juicios):
         if j["hecho"] and p["tipo"] == j["tipo"]:
             if j["dep"] and not e.get("departamentos"):
                 e["departamentos"] = [j["dep"]]; cambio = True
-            if j["mun"] and j["dep"] and not e.get("lugar"):
+            if j["mun"] and j["dep"] and not e.get("lugar") and _nombrado(j["mun"], (e.get("titulo") or "") + " " + (e.get("detalle") or "")):
                 e["lugar"] = j["mun"]; cambio = True
             cf = e.setdefault("cifras", {})
             for k, v in (("fallecidos", j["fa"]), ("heridos", j["he"])):

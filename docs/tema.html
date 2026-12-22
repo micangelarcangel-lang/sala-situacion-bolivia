@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Informe por tema — Sala de Situación Bolivia</title><!--marca:inicio--><link rel="icon" href="marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="marca/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="marca/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0a2a4d"><meta name="application-name" content="Sala de Situación Bolivia"><meta name="description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:type" content="website"><meta property="og:site_name" content="Sala de Situación Bolivia"><meta property="og:locale" content="es_BO"><meta property="og:title" content="Informe por tema — Sala de Situación Bolivia"><meta property="og:description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:url" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/tema.html"><meta property="og:image" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/marca/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sala de Situación Bolivia: silueta de Bolivia con un pulso de alerta"><meta name="twitter:card" content="summary_large_image"><!--marca:fin-->
 <link rel="stylesheet" href="vendor/maplibre-gl.css"><link rel="stylesheet" href="s2.css?v=863b0ac0">
-<script src="vendor/echarts.min.js"></script><script src="vendor/maplibre-gl.js"></script><script src="lib.js?v=d576b4c2"></script><script src="s2.js?v=e2191664"></script><link rel="stylesheet" href="vida.css?v=6b1fb2ef"><script src="fondo_datos.js?v=53092f4b" defer></script><script src="fondo.js?v=f759bd1e" defer></script><script src="vida.js?v=f81d1eb8" defer></script><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script src="nav.js?v=ce61fa48"></script><!--nav:fin--></head>
+<script defer src="vendor/echarts.min.js"></script><script defer src="vendor/maplibre-gl.js"></script><script defer src="lib.js?v=d576b4c2"></script><script defer src="s2.js?v=e2191664"></script><link rel="stylesheet" href="vida.css?v=6b1fb2ef"><script src="fondo_datos.js?v=53092f4b" defer></script><script src="fondo.js?v=f759bd1e" defer></script><script src="vida.js?v=f81d1eb8" defer></script><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script defer src="nav.js?v=ce61fa48"></script><!--nav:fin--></head>
 <body><div id="hdr"></div><div class="wrap">
 <div class="card noimp" style="border-top:5px solid #8e24aa">
  <a class="nota" href="informes.html">← Generar informe</a><h2 style="font-size:18px;margin-top:6px">Informe por tema</h2>
@@ -17,13 +17,26 @@
 </div>
 <div id="out"></div>
 </div>
-<script>
+<script>document.addEventListener("DOMContentLoaded",function(){
 (function () {
-  var S = SALA, X = S2, $ = function (i) { return document.getElementById(i); }, DIA = 864e5, D = {}, ITEMS = [], F = [], PROF = null, QACT = "";
+  var S = SALA, X = S2, $ = function (i) { return document.getElementById(i); }, DIA = 864e5, D = {}, ITEMS = [], F = [], PROF = null, QACT = "", CORR = "";
   X.header("informes.html");
   function norm(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
   function slug(q) { return norm(q).replace(/ /g, "_").slice(0, 60) || "tema"; }
-  function coincide(txt, q) { var t = norm(txt), ok = true; norm(q).split(" ").forEach(function (w) { if (w.length < 3) return; var r = w.length > 5 && w.slice(-1) === "s" ? w.slice(0, -1) : w; if (t.indexOf(r.slice(0, 7)) < 0) ok = false; }); return ok; }
+  /* distancia de edición con transposiciones (OSA), con tope: «insendio» está a 1 de «incendio» */
+  function ed(a, b, m) { var la = a.length, lb = b.length, d = [], i, j, c; if (Math.abs(la - lb) > m) return m + 1; for (i = 0; i <= la; i++) d[i] = [i]; for (j = 1; j <= lb; j++) d[0][j] = j;
+    for (i = 1; i <= la; i++) for (j = 1; j <= lb; j++) { c = a[i - 1] === b[j - 1] ? 0 : 1; d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
+    return d[la][lb]; }
+  function raiz(w) { return w.length > 5 && w.slice(-1) === "s" ? w.slice(0, -1) : w; }
+  function coincide(txt, q, aprox) { var t = norm(txt), tk = null, ok = true;
+    norm(q).split(" ").forEach(function (w) { if (w.length < 3 || !ok) return; var r = raiz(w); if (t.indexOf(r.slice(0, 7)) >= 0) return;
+      if (aprox && r.length >= 5) { tk = tk || t.split(" "); var m = r.length >= 9 ? 2 : 1; for (var i = 0; i < tk.length; i++) { var x = tk[i]; if (x.length >= 4 && Math.abs(x.length - r.length) <= m + 1 && (ed(x, r, m) <= m || ed(x.slice(0, r.length), r, m) <= m)) return; } }
+      ok = false; });
+    return ok; }
+  /* vocabulario de los titulares para sugerir «¿quiso decir…?» */
+  var VOC = null;
+  function vocabulario() { if (VOC) return VOC; VOC = {}; D.ev.concat(D.tr).forEach(function (e) { norm(e.titulo).split(" ").forEach(function (w) { if (w.length >= 4) VOC[w] = (VOC[w] || 0) + 1; }); }); return VOC; }
+  function corregir(q) { var V = vocabulario(), cambio = false, out = norm(q).split(" ").map(function (w) { if (w.length < 5 || V[w] || V[raiz(w)]) return w; var m = w.length >= 9 ? 2 : 1, mejor = "", n = 0; Object.keys(V).forEach(function (x) { if (Math.abs(x.length - w.length) <= m && V[x] > n && ed(x, w, m) <= m) { mejor = x; n = V[x]; } }); if (mejor) { cambio = true; return mejor; } return w; }).join(" "); return cambio ? out : ""; }
   function p(u) { return fetch(u + "?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return null; }); }
   S.DEPS.forEach(function (d) { var o = document.createElement("option"); o.textContent = d; $("dep").appendChild(o); });
   ["sismos", "dengue", "sarampión", "influenza", "ébola", "accidente", "bloqueo", "incendio", "sequía", "inundación", "intoxicación", "rabia"].forEach(function (t) { var b = document.createElement("button"); b.className = "chip"; b.textContent = t; b.onclick = function () { $("q").value = t; buscar(); }; $("sug").appendChild(b); });
@@ -36,23 +49,31 @@
   $("go").onclick = buscar; $("q").onkeydown = function (e) { if (e.key === "Enter") buscar(); }; $("per").onchange = $("dep").onchange = function () { if (QACT) pinta(); };
   function dep(t, d) { var o = []; S.DEPS.forEach(function (x) { if (norm(t).indexOf(norm(x)) >= 0) o.push(x); }); return (d && d.length ? d : o); }
   function buscar() {
-    var q = $("q").value.trim(); if (!q) return; QACT = q; ITEMS = []; var vistos = {};
-    function add(it) { var k = norm(it.titulo).slice(0, 55); if (vistos[k]) { var a = vistos[k]; a.medios = a.medios.concat(it.medios.filter(function (m) { return a.medios.indexOf(m) < 0; })); a.enlaces = a.enlaces.concat(it.enlaces); a.conf = a.medios.length >= 3 ? "Alta" : a.medios.length === 2 ? "Media" : a.conf; return; } vistos[k] = it; ITEMS.push(it); }
-    function cf(n, pt) { return n >= 3 ? "Alta" : n === 2 ? "Media" : "Baja"; }
+    var q = $("q").value.trim(); if (!q) return; QACT = q; CORR = ""; recolecta(false); if (!ITEMS.length && !(D.oficiales || []).length) { CORR = corregir(q); recolecta(true); }
+    traer(q);
+  }
+  var vistos = {};
+  function add(it) { var k = norm(it.titulo).slice(0, 55); if (vistos[k]) { var a = vistos[k]; a.medios = a.medios.concat(it.medios.filter(function (m) { return a.medios.indexOf(m) < 0; })); a.enlaces = a.enlaces.concat(it.enlaces); a.conf = a.medios.length >= 3 ? "Alta" : a.medios.length === 2 ? "Media" : a.conf; return; } vistos[k] = it; ITEMS.push(it); }
+  function cf(n, pt) { return n >= 3 ? "Alta" : n === 2 ? "Media" : "Baja"; }
+  function recolecta(aprox) {
+    var q = QACT; ITEMS = []; vistos = {};
     D.ev.forEach(function (e) {
-      if (e.origen === "modelo" || e.origen === "foco" || e.origen === "sequia" || !coincide(e.titulo + " " + (e.detalle || "") + " " + (e.lugar || ""), q)) return;
+      if (e.origen === "modelo" || e.origen === "foco" || e.origen === "sequia" || !coincide(e.titulo + " " + (e.detalle || "") + " " + (e.lugar || ""), q, aprox)) return;
       var med = (e.medios && e.medios.length) ? e.medios : (e.fuente ? [e.fuente] : []), c = e.confianza || {};
       add({ts: e.ts, titulo: e.titulo, medios: med, deps: e.departamentos || [], lugar: e.lugar || "", fall: (e.cifras || {}).fallecidos || 0, her: (e.cifras || {}).heridos || 0, cat: e.categoria, origen: S.ORIGEN[e.origen] || e.origen, oficial: !!e.oficial,
         conf: e.origen === "prensa" ? cf(med.length) : (c.nivel || "Baja"), pt: c.puntaje, lat: e.lat, lon: e.lon, enlaces: e.url ? [{medio: e.fuente, url: e.url}] : []});
     });
     D.tr.forEach(function (h) {
-      if (!coincide(h.titulo + " " + (h.notas || []).map(function (n) { return n.titulo; }).join(" "), q)) return;
+      if (!coincide(h.titulo + " " + (h.notas || []).map(function (n) { return n.titulo; }).join(" "), q, aprox)) return;
       add({ts: h.ts, titulo: h.titulo, medios: h.medios || [], deps: h.departamento ? [h.departamento] : [], lugar: h.lugar || "", fall: h.fallecidos, her: h.heridos, cat: "antropogénica", origen: "Prensa (tránsito)", oficial: false, conf: h.confianza.nivel, pt: h.confianza.puntaje, lat: h.lat, lon: h.lon, enlaces: h.enlaces || []});
     });
     var oficiales = [];
-    ((D.epi.internacional) || []).forEach(function (x) { if (coincide((x.titulo || "") + " " + (x.resumen || ""), q)) oficiales.push({fuente: x.fuente, titulo: x.titulo, fecha: x.fecha, url: x.url}); });
-    ((D.epi.boletines) || []).forEach(function (b) { (b.frases || []).forEach(function (f) { if (coincide(f, q)) oficiales.push({fuente: "Boletín epidemiológico MSyD, semana " + b.semana, titulo: f, fecha: b.periodo, url: b.url}); }); });
+    ((D.epi.internacional) || []).forEach(function (x) { if (coincide((x.titulo || "") + " " + (x.resumen || ""), q, aprox)) oficiales.push({fuente: x.fuente, titulo: x.titulo, fecha: x.fecha, url: x.url}); });
+    ((D.epi.boletines) || []).forEach(function (b) { (b.frases || []).forEach(function (f) { if (coincide(f, q, aprox)) oficiales.push({fuente: "Boletín epidemiológico MSyD, semana " + b.semana, titulo: f, fecha: b.periodo, url: b.url}); }); });
     D.oficiales = oficiales;
+  }
+  function traer(q) {
+    var oficiales = D.oficiales;
     p("temas/" + slug(q) + ".json").then(function (P) {
       PROF = P;
       if (P) {
@@ -70,10 +91,10 @@
     var of = (D.oficiales || []).filter(function (o) { return true; });
     var primero = F.length ? F[F.length - 1].ts : null;
     var h = '<div class="card" style="margin-top:16px;border-left:6px solid #8e24aa"><div class="nota">Informe por tema · generado ' + S.fecha(now) + '</div><h1 style="font-size:24px;margin:4px 0">«' + S.esc(QACT) + '» en Bolivia' + (dp ? ' — ' + S.esc(dp) : '') + '</h1>' +
-      '<div class="nota">' + (per >= 9999 ? "Todo el historial" : "Últimos " + (per === 365 ? "12 meses" : per + " días")) + '. ' + (PROF ? 'Incluye búsqueda ampliada en prensa boliviana (' + S.fecha(PROF.generado) + ', ' + PROF.notas + ' notas leídas).' : 'Solo lo registrado por la plataforma desde que empezó a funcionar.') + ' Información preliminar; la confirmación oficial corresponde a las autoridades.</div></div>';
+      '<div class="nota">' + (per >= 9999 ? "Todo el historial" : "Últimos " + (per === 365 ? "12 meses" : per + " días")) + '. ' + (PROF ? 'Incluye búsqueda ampliada en prensa boliviana (' + S.fecha(PROF.generado) + ', ' + PROF.notas + ' notas leídas).' : 'Solo lo registrado por la plataforma desde que empezó a funcionar.') + ' Información preliminar; la confirmación oficial corresponde a las autoridades.' + (CORR ? ' <b>No hubo coincidencias exactas: se buscó con ortografía aproximada («' + S.esc(CORR) + '»).</b>' : '') + '</div></div>';
     h += '<div class="grid g4" style="margin:16px 0">' + [["Hechos encontrados", F.length, "notas del mismo hecho ya unidas", "#8e24aa", "list"], ["Medios distintos", nm, "que lo reportan", "#1d6fb8", "doc"], ["Con confianza media o alta", okc, "2 o más fuentes independientes", "#2e9e5b", "shield"], ["Publicaciones oficiales", of.length, "OPS/OMS y Min. Salud", "#0aa3a3", "info"]].map(function (k) { return '<div class="card kpi" style="--k:' + k[3] + '"><div class="ic" style="color:' + k[3] + '">' + X.ic(k[4]) + '</div><div class="l">' + k[0] + '</div><div class="v">' + k[1] + '</div><div class="d">' + k[2] + '</div></div>'; }).join("") + '</div>';
     if (!F.length && !of.length) {
-      h += '<div class="card"><h2>Sin resultados todavía</h2><p>La plataforma no tiene registrado nada sobre «' + S.esc(QACT) + '» en este período. Esto no significa que no haya ocurrido: solo que aún no se ha buscado.</p>' +
+      h += '<div class="card"><h2>Sin resultados todavía</h2>' + (corregir(QACT) ? '<p><b>¿Quiso decir <a href="tema.html?q=' + encodeURIComponent(corregir(QACT)) + '">«' + S.esc(corregir(QACT)) + '»</a>?</b></p>' : '') + '<p>La plataforma no tiene registrado nada sobre «' + S.esc(QACT) + '» en este período. Esto no significa que no haya ocurrido: solo que aún no se ha buscado.</p>' +
         '<p><b>Qué hacer:</b> pulse <b>«Ampliar con prensa del último año»</b>, escriba el mismo tema en el formulario y espere 3–5 minutos; luego vuelva a esta página y busque otra vez. También puede probar con una sola palabra (por ejemplo «sarampion»).</p>' + ampliar() + '</div>';
       $("out").innerHTML = h; return;
     }
@@ -122,4 +143,5 @@
   }
   S.cargar("geo_dep.geojson").then(function (g) { D.geoDep = g; }).catch(function () {});
 })();
-</script></body></html>
+
+});</script></body></html>

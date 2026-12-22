@@ -28,11 +28,11 @@ class Montaje(unittest.TestCase):
     def test_index_carga_estilo_y_codigo_en_orden(self):
         h = _leer("index.html")
         css = re.search(r'<link rel="stylesheet" href="ecosistema\.css\?v=[0-9a-f]+">', h)
-        js = re.search(r'<script src="ecosistema\.js\?v=[0-9a-f]+"></script>', h)
+        js = re.search(r'<script (?:defer )?src="ecosistema\.js\?v=[0-9a-f]+"></script>', h)
         self.assertTrue(css and js, "index.html debe cargar ecosistema.css y ecosistema.js con ?v= (lo escribe marca.py)")
         self.assertGreater(css.start(), h.index("portada.css"), "las reglas del ecosistema van después de las de la portada")
         self.assertGreater(js.start(), h.index("portada.js"))
-        self.assertLess(js.start(), h.index('<script src="app.js'), "ECO debe existir cuando app.js llama a ECO.pintar")
+        self.assertLess(js.start(), h.index('src="app.js'), "ECO debe existir cuando app.js llama a ECO.pintar")
 
     def test_sitios_de_montaje(self):
         h = _leer("index.html")

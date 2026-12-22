@@ -94,7 +94,7 @@ class Coherencia(unittest.TestCase):
             h = _leer(pag)
             orden = [h.find(s) for s in ("territorio.js", "perfilr.js", "reporter.js")]
             self.assertTrue(all(i > 0 for i in orden) and orden == sorted(orden), "%s: reporter.js debe cargarse después de territorio.js y perfilr.js" % pag)
-            self.assertTrue(re.search(r'<script src="reporter\.js\?v=[0-9a-f]+', h), "%s: reporter.js sin versión (?v=) — ejecute marca.py" % pag)
+            self.assertTrue(re.search(r'<script (?:defer )?src="reporter\.js\?v=[0-9a-f]+', h), "%s: reporter.js sin versión (?v=) — ejecute marca.py" % pag)
         r = _leer("reporte.html")
         pos = {s: r.find(s) for s in ("territorio.js", "indgraf.js", "perfilr.js", "reporter.js")}
         self.assertTrue(all(i > 0 for i in pos.values()), pos)

@@ -97,7 +97,7 @@ class T(unittest.TestCase):
         self.assertFalse(r["a"]["hecho"])
 
     def _datos(self):
-        ev = [{"id": "n1", "origen": "prensa", "ts": AHORA - 3600000, "titulo": "El Mamoré crece y preocupa", "fuente": "El Deber", "filtro": "modelo", "categoria": "otra", "cifras": {}},
+        ev = [{"id": "n1", "origen": "prensa", "ts": AHORA - 3600000, "titulo": "El Mamoré crece y preocupa en Exaltación", "fuente": "El Deber", "filtro": "modelo", "categoria": "otra", "cifras": {}},
               {"id": "n2", "origen": "prensa", "ts": AHORA - 3600000, "titulo": "Choque deja heridos", "fuente": "Unitel", "categoria": "antropogénica", "cifras": {}},
               {"id": "n3", "origen": "prensa", "ts": AHORA - 40 * 86400000, "titulo": "vieja", "fuente": "x", "categoria": "otra", "cifras": {}}]
         pr = {"n1": {"tipo": "ninguno", "p_tipo": .4, "alt": "ninguno", "estado": "alerta", "p_estado": .5},
@@ -144,6 +144,14 @@ class T(unittest.TestCase):
         self.assertEqual(ev[0]["departamentos"], ["Beni"]); self.assertEqual(ev[0]["lugar"], "Exaltación"); self.assertEqual(ev[0]["cifras"]["heridos"], 2)
         self.assertEqual(pr["n2"]["tipo"], "antropogénica")           # el modelo estaba seguro (.95): se conserva
         self.assertEqual(pr["n2"]["ia_discrepa"], "tecnológica")      # y la discrepancia queda anotada
+
+    def test_aplicar_no_acepta_un_municipio_que_la_nota_no_nombra(self):
+        """«ALTO SEQÜENCOMA» es un barrio de la ciudad de La Paz: el agente lo leyó como «El Alto» y el hecho quedó en otro municipio."""
+        ev = [{"id": "a1", "origen": "prensa", "ts": AHORA - 3600000, "titulo": "INCENDIO EN ALMACÉN DE RECICLAJE ALERTA A VECINOS DE ALTO SEQÜENCOMA", "fuente": "El Alteño", "categoria": "otra", "cifras": {}}]
+        pr = {"a1": {"tipo": "ninguno", "p_tipo": .4, "alt": "ninguno", "estado": "alerta", "p_estado": .5}}
+        A.aplicar(ev, pr, {"a1": {"hecho": True, "tipo": "tecnológica", "estado": "ocurrido", "dep": "La Paz", "mun": "El Alto", "fa": None, "he": None, "motivo": ""}})
+        self.assertEqual(ev[0]["departamentos"], ["La Paz"])         # el departamento sí se completa
+        self.assertFalse(ev[0].get("lugar"))                          # el municipio inventado no
 
     def test_aplicar_no_pisa_lo_que_la_nota_ya_trae(self):
         ev, pr = self._datos(); ev[0]["departamentos"] = ["Pando"]; ev[0]["lugar"] = "Cobija"; ev[0]["cifras"] = {"heridos": 5}
