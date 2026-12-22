@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-22T03:00:00Z",
- "fuentes": {"sensor_community": {"estado": "sin_datos", "n": 0, "error": ""}, "openaq": {"estado": "sin_clave", "n": 0, "error": ""}},
+ "actualizado": "2026-12-22T06:16:14Z",
+ "fuentes": {"sensor_community": {"estado": "sin_datos", "n": 0, "error": "fallaron 9 de 14 ciudades (Oruro, Potosí, Tarija, Trinidad, Cobija, Riberalta, Yacuiba, Montero, Quillacollo); último error: tiempo agotado (600 s)"}, "openaq": {"estado": "sin_clave", "n": 0, "error": ""}},
  "estaciones": [],
  "aviso": "Son mediciones puntuales de sensores y estaciones, no un promedio de la ciudad; los sensores de bajo costo pueden sobrestimar con humedad alta."
 }
