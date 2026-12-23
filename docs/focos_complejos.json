@@ -1,119 +1,28 @@
 {
- "actualizado": "2026-12-23T05:32:54.994674Z",
- "dia": "2026-12-22",
+ "actualizado": "2026-12-23T08:39:08.044623Z",
+ "dia": "2026-12-23",
  "complejos": [
   {
-   "n": 32,
-   "frp_mw": 472.2,
-   "lat": -13.091,
-   "lon": -66.987,
+   "n": 35,
+   "frp_mw": 422.5,
+   "lat": -13.096,
+   "lon": -66.976,
    "departamento": "Beni",
    "municipio": "Reyes",
    "municipios": [
     "Reyes"
    ],
    "bbox": [
-    -67.016,
-    -13.108,
-    -66.968,
-    -13.075
+    -67.0,
+    -13.11,
+    -66.949,
+    -13.078
    ],
-   "id": "2026-12-22:1"
+   "id": "2026-12-23:1"
   },
   {
-   "n": 51,
-   "frp_mw": 379.4,
-   "lat": -21.759,
-   "lon": -63.303,
-   "departamento": "Tarija",
-   "municipio": "Yacuiba",
-   "municipios": [
-    "Yacuiba"
-   ],
-   "bbox": [
-    -63.579,
-    -21.89,
-    -63.218,
-    -21.559
-   ],
-   "id": "2026-12-22:2"
-  },
-  {
-   "n": 20,
-   "frp_mw": 284.4,
-   "lat": -16.547,
-   "lon": -61.488,
-   "departamento": "Santa Cruz",
-   "municipio": "San Miguel",
-   "municipios": [
-    "San Miguel"
-   ],
-   "bbox": [
-    -61.493,
-    -16.557,
-    -61.48,
-    -16.54
-   ],
-   "id": "2026-12-22:3"
-  },
-  {
-   "n": 9,
-   "frp_mw": 213.0,
-   "lat": -18.264,
-   "lon": -63.359,
-   "departamento": "Santa Cruz",
-   "municipio": "Cabezas",
-   "municipios": [
-    "Cabezas"
-   ],
-   "bbox": [
-    -63.392,
-    -18.385,
-    -63.338,
-    -18.248
-   ],
-   "id": "2026-12-22:4"
-  },
-  {
-   "n": 20,
-   "frp_mw": 198.4,
-   "lat": -12.68,
-   "lon": -65.057,
-   "departamento": "Beni",
-   "municipio": "Exaltación",
-   "municipios": [
-    "Exaltación",
-    "Puerto Siles"
-   ],
-   "bbox": [
-    -65.066,
-    -12.776,
-    -65.044,
-    -12.55
-   ],
-   "id": "2026-12-22:5"
-  },
-  {
-   "n": 24,
-   "frp_mw": 185.1,
-   "lat": -21.817,
-   "lon": -63.789,
-   "departamento": "Tarija",
-   "municipio": "Caraparí",
-   "municipios": [
-    "Caraparí"
-   ],
-   "bbox": [
-    -63.857,
-    -21.977,
-    -63.709,
-    -21.652
-   ],
-   "id": "2026-12-22:6"
-  },
-  {
-   "n": 8,
-   "frp_mw": 171.1,
+   "n": 10,
+   "frp_mw": 190.5,
    "lat": -18.611,
    "lon": -59.251,
    "departamento": "Santa Cruz",
@@ -127,31 +36,103 @@
     -59.247,
     -18.608
    ],
-   "id": "2026-12-22:7"
+   "id": "2026-12-23:2"
+  },
+  {
+   "n": 11,
+   "frp_mw": 156.8,
+   "lat": -17.731,
+   "lon": -60.903,
+   "departamento": "Santa Cruz",
+   "municipio": "San José",
+   "municipios": [
+    "San José"
+   ],
+   "bbox": [
+    -60.913,
+    -17.734,
+    -60.892,
+    -17.727
+   ],
+   "id": "2026-12-23:3"
+  },
+  {
+   "n": 14,
+   "frp_mw": 154.0,
+   "lat": -15.638,
+   "lon": -63.616,
+   "departamento": "Beni",
+   "municipio": "San Andrés",
+   "municipios": [
+    "San Andrés"
+   ],
+   "bbox": [
+    -63.623,
+    -15.642,
+    -63.603,
+    -15.636
+   ],
+   "id": "2026-12-23:4"
+  },
+  {
+   "n": 28,
+   "frp_mw": 152.6,
+   "lat": -21.824,
+   "lon": -63.345,
+   "departamento": "Tarija",
+   "municipio": "Yacuiba",
+   "municipios": [
+    "Yacuiba"
+   ],
+   "bbox": [
+    -63.579,
+    -21.889,
+    -63.272,
+    -21.736
+   ],
+   "id": "2026-12-23:5"
+  },
+  {
+   "n": 16,
+   "frp_mw": 122.9,
+   "lat": -21.854,
+   "lon": -63.769,
+   "departamento": "Tarija",
+   "municipio": "Caraparí",
+   "municipios": [
+    "Caraparí"
+   ],
+   "bbox": [
+    -63.819,
+    -21.894,
+    -63.709,
+    -21.716
+   ],
+   "id": "2026-12-23:6"
   },
   {
    "n": 13,
-   "frp_mw": 121.6,
-   "lat": -13.324,
-   "lon": -63.599,
-   "departamento": "Beni",
-   "municipio": "Magdalena",
+   "frp_mw": 100.4,
+   "lat": -16.362,
+   "lon": -61.602,
+   "departamento": "Santa Cruz",
+   "municipio": "San Miguel",
    "municipios": [
-    "Magdalena"
+    "San Miguel"
    ],
    "bbox": [
-    -63.626,
-    -13.362,
-    -63.56,
-    -13.303
+    -61.619,
+    -16.37,
+    -61.485,
+    -16.318
    ],
-   "id": "2026-12-22:8"
+   "id": "2026-12-23:7"
   },
   {
-   "n": 9,
-   "frp_mw": 87.6,
-   "lat": -16.041,
-   "lon": -62.103,
+   "n": 8,
+   "frp_mw": 55.6,
+   "lat": -16.037,
+   "lon": -62.097,
    "departamento": "Santa Cruz",
    "municipio": "Concepción",
    "municipios": [
@@ -159,101 +140,29 @@
    ],
    "bbox": [
     -62.115,
-    -16.047,
+    -16.044,
     -62.075,
     -16.022
    ],
-   "id": "2026-12-22:9"
+   "id": "2026-12-23:8"
   },
   {
-   "n": 14,
-   "frp_mw": 83.8,
-   "lat": -16.604,
-   "lon": -60.726,
+   "n": 11,
+   "frp_mw": 39.8,
+   "lat": -18.361,
+   "lon": -62.202,
    "departamento": "Santa Cruz",
-   "municipio": "San Ignacio",
+   "municipio": "Charagua",
    "municipios": [
-    "San Ignacio"
+    "Charagua"
    ],
    "bbox": [
-    -60.741,
-    -16.671,
-    -60.717,
-    -16.595
+    -62.208,
+    -18.365,
+    -62.198,
+    -18.355
    ],
-   "id": "2026-12-22:10"
-  },
-  {
-   "n": 8,
-   "frp_mw": 82.5,
-   "lat": -15.123,
-   "lon": -64.909,
-   "departamento": "Beni",
-   "municipio": "Loreto",
-   "municipios": [
-    "Loreto"
-   ],
-   "bbox": [
-    -64.914,
-    -15.127,
-    -64.901,
-    -15.114
-   ],
-   "id": "2026-12-22:11"
-  },
-  {
-   "n": 9,
-   "frp_mw": 49.8,
-   "lat": -21.851,
-   "lon": -63.093,
-   "departamento": "Tarija",
-   "municipio": "Yacuiba",
-   "municipios": [
-    "Yacuiba"
-   ],
-   "bbox": [
-    -63.096,
-    -21.859,
-    -63.088,
-    -21.846
-   ],
-   "id": "2026-12-22:12"
-  },
-  {
-   "n": 8,
-   "frp_mw": 42.1,
-   "lat": -17.052,
-   "lon": -60.695,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
-   "municipios": [
-    "San Rafael"
-   ],
-   "bbox": [
-    -60.698,
-    -17.055,
-    -60.689,
-    -17.049
-   ],
-   "id": "2026-12-22:13"
-  },
-  {
-   "n": 9,
-   "frp_mw": 41.9,
-   "lat": -13.741,
-   "lon": -63.543,
-   "departamento": "Beni",
-   "municipio": "Baures",
-   "municipios": [
-    "Baures"
-   ],
-   "bbox": [
-    -63.556,
-    -13.774,
-    -63.522,
-    -13.701
-   ],
-   "id": "2026-12-22:14"
+   "id": "2026-12-23:9"
   }
  ]
 }

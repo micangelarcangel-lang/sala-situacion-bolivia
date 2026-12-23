@@ -1,15 +1,5 @@
 {
  "dias": {
-  "2026-11-06": {
-   "Santa Cruz": 230,
-   "Beni": 452,
-   "Tarija": 16,
-   "Oruro": 2,
-   "Chuquisaca": 18,
-   "Cochabamba": 48,
-   "La Paz": 154,
-   "Pando": 34
-  },
   "2026-11-07": {
    "Santa Cruz": 871,
    "Cochabamba": 135,
@@ -396,26 +386,15 @@
    "Potosí": 3,
    "Cochabamba": 3,
    "La Paz": 6
+  },
+  "2026-12-23": {
+   "Tarija": 17,
+   "Santa Cruz": 66,
+   "Beni": 28,
+   "Pando": 3
   }
  },
  "municipios": {
-  "2026-11-06": {
-   "Ixiamas (La Paz)": 108,
-   "Exaltación (Beni)": 62,
-   "San Ignacio (Santa Cruz)": 50,
-   "San Joaquín (Beni)": 46,
-   "Concepción (Santa Cruz)": 46,
-   "Reyes (Beni)": 44,
-   "San Javier (Beni)": 43,
-   "Loreto (Beni)": 39,
-   "Santa Ana (Beni)": 36,
-   "Ascención de Guarayos (Santa Cruz)": 34,
-   "Villa Tunari (Cochabamba)": 29,
-   "San Ignacio (Beni)": 28,
-   "Palos Blancos (La Paz)": 26,
-   "San Borja (Beni)": 26,
-   "Magdalena (Beni)": 25
-  },
   "2026-11-07": {
    "San Ignacio (Santa Cruz)": 175,
    "San Joaquín (Beni)": 167,
@@ -1127,11 +1106,28 @@
    "San Matías (Santa Cruz)": 8,
    "Cabezas (Santa Cruz)": 8,
    "Magdalena (Beni)": 8
+  },
+  "2026-12-23": {
+   "San José (Santa Cruz)": 18,
+   "Charagua (Santa Cruz)": 11,
+   "Yacuiba (Tarija)": 11,
+   "San Miguel (Santa Cruz)": 11,
+   "Reyes (Beni)": 10,
+   "San Andrés (Beni)": 9,
+   "Pailón (Santa Cruz)": 5,
+   "San Joaquín (Beni)": 4,
+   "San Antonio de Lomerio (Santa Cruz)": 4,
+   "Villa Montes (Tarija)": 3,
+   "Roboré (Santa Cruz)": 3,
+   "Puerto Rico (Pando)": 3,
+   "Cabezas (Santa Cruz)": 3,
+   "Concepción (Santa Cruz)": 3,
+   "Ascención de Guarayos (Santa Cruz)": 3
   }
  },
- "actualizado": "2026-12-23T05:32:54.994674Z",
+ "actualizado": "2026-12-23T08:39:08.044623Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 636,
+ "detecciones_fuera_de_limites": 720,
  "slack_dia": "2026-12-23"
 }
