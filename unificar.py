@@ -180,6 +180,25 @@ def _precision(e):
     return 1 if ("departamento" in m or "gentilicio" in m) else 3
 
 
+def revalidar(evs, geo):
+    """Una nota de prensa se ubicó con las reglas del día en que entró. Si quedó en un municipio cuyo nombre es también una palabra común («Mineros, Santa Cruz» por «36 mineros
+    atrapados en Sorata»), se calcula de nuevo con las reglas de hoy. Solo toca ese caso: el resto de las ubicaciones no se modifica."""
+    import busqueda
+    n = 0
+    for e in evs:
+        if e.get("origen") != "prensa" or e.get("lat") is None or busqueda.norm((e.get("lugar") or "").rsplit(", ", 1)[0]) not in busqueda.COMUNES:
+            continue
+        lat, lon, lugar, met = busqueda.ubicar_por_nombre(geo, (e.get("titulo") or "") + " " + (e.get("detalle") or ""))
+        if lugar == (e.get("lugar") or ""):
+            continue
+        e["lat"], e["lon"], e["lugar"], e["metodo"] = lat, lon, lugar, met
+        dep = lugar.rsplit(", ", 1)[-1] if ", " in lugar else lugar.replace(" (departamento)", "")
+        if dep:
+            e["departamentos"] = [dep]
+        n += 1
+    return n
+
+
 def reubicar(evs, geo):
     """La ubicación se calculó cuando la nota entró, con las reglas de ese día; las reglas mejoran. Los hechos de prensa sin ubicar o solo con departamento se ubican de nuevo con TODAS
     las notas del hecho: la primera nota rara vez nombra el lugar y otra sí («ALTO SEQÜENCOMA», «la ciudad de La Paz»). Gana el lugar que más notas nombran; nunca se baja de precisión
@@ -685,6 +704,13 @@ def actualizar(docs, geo=None, retener_dias=400):
         print("Depuración de portadas falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     lim = int(time.time() * 1000) - retener_dias * 86400000
     todos = sorted([e for e in previo.values() if e["ts"] >= lim], key=lambda e: -e["ts"])
+    if geo:
+        try:
+            _v = revalidar(todos, geo)
+            if _v:
+                print(f"Ubicación: {_v} nota(s) de prensa cambiaron de municipio con las reglas vigentes (un nombre común como «mineros» ya no cuenta como lugar)")
+        except Exception as ex_:
+            print("Revalidación de ubicaciones falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     todos = sorted(fusion_semantica(todos), key=lambda e: -e["ts"])
     try:
         todos = sorted(fusion_embeddings(todos, docs), key=lambda e: -e["ts"])

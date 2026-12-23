@@ -85,8 +85,33 @@ def _indice(geo):
     return _IDX[k]
 
 
+# Hay municipios cuyo nombre es también una palabra común del titular: «Mineros» (Santa Cruz) es la palabra de «36 mineros atrapados». Esos nombres solo cuentan como lugar si el
+# titular los presenta como lugar («municipio de Mineros», «en Mineros» con mayúscula). Antes, «36 mineros atrapados en Sorata» se ubicaba en Mineros, Santa Cruz, a 450 km.
+COMUNES = {"mineros", "presto"}
+_CUE_FUERTE = {"municipio", "localidad", "poblacion", "provincia", "canton", "distrito"}
+
+
+def _presentado_como_lugar(nn, t, texto):
+    """¿El titular presenta `nn` como lugar? Lo introduce una palabra que solo se usa para lugares («municipio de Mineros») o va tras «en» escrito con mayúscula inicial dentro de la frase.
+    `t` es el texto normalizado con un espacio a cada lado."""
+    toks = [(m.start(), m.group(0)) for m in re.finditer(r"[^\W\d_]+", texto)]
+    rn = [norm(w) for _, w in toks]
+    nt = nn.split()
+    cap = any(rn[i:i + len(nt)] == nt and i > 0 and toks[i][1][0].isupper() and not toks[i][1].isupper() for i in range(len(rn) - len(nt) + 1))
+    pos = t.find(" " + nn + " ")
+    while pos >= 0:
+        ant = t[:pos].split()[-2:]
+        prev = ant[-1] if ant else ""
+        prev2 = ant[-2] if len(ant) > 1 else ""
+        if prev in _CUE_FUERTE or (prev in ("de", "del") and prev2 in _CUE_FUERTE) or (prev == "en" and cap):
+            return True
+        pos = t.find(" " + nn + " ", pos + 1)
+    return False
+
+
 def ubicar_por_nombre(geo, texto):
-    """Devuelve (lat, lon, lugar, metodo). Prefiere municipio; si no, departamento (aproximado)."""
+    """Devuelve (lat, lon, lugar, metodo). Prefiere municipio; si no, departamento (aproximado). Un nombre de municipio que también es palabra común («mineros») solo cuenta si el
+    titular lo presenta como lugar."""
     # el nombre del medio que Google Noticias pega al titular («… - El Potosí») no es un lugar del hecho
     texto = re.sub(r"\s[-–—|]\s(?:el potos[ií]|el alte[nñ]o|la patria|opini[oó]n|el diario|el d[ií]a|el deber|red uno|unitel|eju\.?\s?tv|br[uú]jula digital|la raz[oó]n|los tiempos|correo del sur|anf|fides|erbol|visi[oó]n 360|ox[ií]geno|atb|el mundo|p[aá]gina siete|urgente\.bo)\b", " ", str(texto or ""), flags=re.I)
     t = " " + norm(texto) + " "
@@ -94,6 +119,8 @@ def ubicar_por_nombre(geo, texto):
     mejor = None
     for nn, lat, lon, nombre, d in mun:
         k = t.find(" " + nn + " ")
+        if k >= 0 and nn in COMUNES and not _presentado_como_lugar(nn, t, texto):
+            continue                                    # «36 mineros atrapados»: es la palabra, no el municipio
         if k >= 0 and (mejor is None or len(nn) > mejor[0] or (len(nn) == mejor[0] and k < mejor[1])):
             mejor = (len(nn), k, lat, lon, nombre, d)
     if mejor:
