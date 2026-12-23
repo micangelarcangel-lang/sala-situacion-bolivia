@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T23:53:53.954977Z",
+ "actualizado": "2026-12-23T00:09:28.401770Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -170,7 +170,7 @@
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1560.pdf",
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "61/2026",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 3,
    "departamentos": [
     "Cochabamba"
@@ -211,7 +211,7 @@
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1559.pdf",
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "60/2026",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2,
    "departamentos": [
     "La Paz",
@@ -299,7 +299,7 @@
    "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1558.pdf",
    "error_pdf": "HTTPError: HTTP Error 404: Not Found",
    "numero": "59/2026",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 1,
    "departamentos": [
     "La Paz",
