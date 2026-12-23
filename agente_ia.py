@@ -59,7 +59,7 @@ def descubrir_modelos(clave, t=30):
     return [n for _, _, n in cand]
 
 
-def _llamar(clave, prompt, modelos=None, t=40, fin=None):
+def _llamar(clave, prompt, modelos=None, t=40, fin=None, sis=None, salida=4096):
     """Una llamada a Gemini. Devuelve (texto_json, modelo, error). Prueba los modelos en orden si uno no existe (404) o está agotado (429)."""
     errs = []
     if modelos is None:
@@ -72,8 +72,8 @@ def _llamar(clave, prompt, modelos=None, t=40, fin=None):
             errs.append(f"{m}: sin cuota (omitido)"); continue
         if fin and time.time() > fin:
             errs.append("presupuesto de tiempo del agente agotado"); break
-        cuerpo = {"systemInstruction": {"parts": [{"text": sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                  "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": 4096, "thinkingConfig": ({"thinkingLevel": "minimal"} if m.startswith("gemini-3") else {"thinkingBudget": 0})}}   # sin «razonamiento»: es clasificar, y así responde en segundos
+        cuerpo = {"systemInstruction": {"parts": [{"text": sis or sistema()}]}, "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+                  "generationConfig": {"temperature": 0, "responseMimeType": "application/json", "maxOutputTokens": salida, "thinkingConfig": ({"thinkingLevel": "minimal"} if m.startswith("gemini-3") else {"thinkingBudget": 0})}}   # sin «razonamiento»: es clasificar, y así responde en segundos
         def _req(c):
             return urllib.request.Request(URL % m, data=json.dumps(c).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": clave})
         req = _req(cuerpo)
@@ -114,7 +114,7 @@ def _token_github():
     return (os.environ.get("GH_MODELS_TOKEN") or os.environ.get("GITHUB_TOKEN") or "").strip()
 
 
-def _llamar_github(token, prompt, t=40, fin=None, modelos=None):
+def _llamar_github(token, prompt, t=40, fin=None, modelos=None, sis=None, salida=3000):
     """Segundo proveedor de IA, independiente de Google. Devuelve (texto, modelo, error)."""
     errs = []
     for m in modelos or GH_MODELOS:
@@ -123,7 +123,7 @@ def _llamar_github(token, prompt, t=40, fin=None, modelos=None):
         if _GH["n"] >= GH_TOPE_LLAMADAS:
             errs.append("tope de llamadas a GitHub Models por ejecución"); break
         _GH["n"] += 1
-        cuerpo = {"model": m, "messages": [{"role": "system", "content": sistema()}, {"role": "user", "content": prompt}], "temperature": 0, "max_tokens": 3000}
+        cuerpo = {"model": m, "messages": [{"role": "system", "content": sis or sistema()}, {"role": "user", "content": prompt}], "temperature": 0, "max_tokens": salida}
         req = urllib.request.Request(GH_URL, data=json.dumps(cuerpo).encode(), headers={"Content-Type": "application/json", "Authorization": "Bearer " + token,
                                                                                          "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"})
         try:
@@ -142,18 +142,18 @@ def _llamar_github(token, prompt, t=40, fin=None, modelos=None):
     return "", "", " · ".join(errs[-3:])
 
 
-def _llamar_cadena(clave, prompt, modelos=None, t=40, fin=None):
+def _llamar_cadena(clave, prompt, modelos=None, t=40, fin=None, sis=None, salida=4096):
     """Proveedores en cadena: Gemini y, si no responde, GitHub Models. Una caída o una cuota agotada de uno no detiene al agente."""
     txt, m, err = ("", "", "")
     if clave:
         # Gemini no puede gastar todo el presupuesto: si está lento, el respaldo (GitHub Models) todavía alcanza a responder
         tope_g = time.time() + 25
-        txt, m, err = _llamar(clave, prompt, modelos=modelos, t=min(t, 15), fin=min(fin, tope_g) if fin else tope_g)
+        txt, m, err = _llamar(clave, prompt, modelos=modelos, t=min(t, 15), fin=min(fin, tope_g) if fin else tope_g, sis=sis, salida=salida)
         if txt:
             return txt, m, ""
     tok = _token_github()
     if tok and not (fin and time.time() > fin):
-        t2, m2, e2 = _llamar_github(tok, prompt, t=t, fin=fin)
+        t2, m2, e2 = _llamar_github(tok, prompt, t=t, fin=fin, sis=sis, salida=salida)
         if t2:
             return t2, m2, ""
         err = " · ".join(x for x in (err, e2) if x)
