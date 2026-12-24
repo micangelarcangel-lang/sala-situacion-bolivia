@@ -1,0 +1,112 @@
+"""El expediente de un suceso: la IA decide qué notas son del suceso, el código comprueba cada cifra y triangula. Modelo y lector simulados."""
+import json, os, re, sys, tempfile, unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+import expediente as E
+
+AHORA = 1798120000000
+H = 3600000
+# url: (medio, hace_horas, titular, texto)
+NOTAS = {
+    "https://a.bo/1": ("ABI", 20, "Riada en Mapiri deja familias damnificadas", "La riada en Mapiri dejó seis fallecidos, informó la Alcaldía. Hay 910 familias damnificadas en la zona."),
+    "https://b.bo/2": ("Unitel", 15, "Derrumbe e inundación en Mapiri y Sorata", "Vecinos de Mapiri reportan 450 familias damnificadas por el desborde del río tras la riada."),
+    "https://c.bo/3": ("Red Uno", 10, "Tres cooperativistas asesinados en Sorata", "La Policía informó que tres cooperativistas fueron asesinados en Sorata."),
+    "https://d.bo/4": ("Erbol", 2, "Viceministro de Defensa Civil: ocho fallecidos por la riada en Mapiri", "El viceministro de Defensa Civil informó que son ocho fallecidos por la riada en Mapiri."),
+}
+
+
+def nota(url):
+    m, h, t, x = NOTAS[url]
+    return {"medio": m, "titulo": t, "url": url, "ts": AHORA - h * H, "origen": "sistema"}
+
+
+def hecho(i, urls, **k):
+    h = {"id": i, "ti": "Riada en Mapiri y Sorata", "t": "hidrológica", "s": "riada", "lu": "Mapiri, La Paz", "d": ["La Paz"], "ts": AHORA - 30 * H, "tu": AHORA - 2 * H,
+         "m": 6, "n": 8, "fal": 6, "her": 0, "en": [{"u": u, "m": NOTAS[u][0]} for u in urls], "ids": []}
+    h.update(k)
+    return h
+
+
+def buscar(h, notas, ev, ahora, rss=None, log=print):
+    return [nota(x["u"]) for x in h["en"]], []
+
+
+def leer(n, fin):
+    return dict(n, texto=NOTAS[n["url"]][3], imagen="", estado="texto completo", ts_pub=n["ts"])
+
+
+class Modelo:
+    def __init__(self):
+        self.decididas, self.redacciones = [], 0
+
+    def __call__(self, pg, pgh, sis):
+        if sis != E.SIS_GESTOR:
+            self.redacciones += 1
+            return json.dumps({"titulo": "Riada en Mapiri", "resumen": [{"t": "La riada en Mapiri dejó familias damnificadas.", "n": [1]}]}), "simulado", ""
+        out = []
+        for i, tit in re.findall(r"^\[(\d+)\] [^\n]*«([^»]*)»", pg, re.M):
+            self.decididas.append(tit)
+            if "asesinados" in tit:
+                out.append({"i": int(i), "d": "otro", "por": "es un delito"}); continue
+            datos = []
+            if "familias damnificadas" in tit and "Riada" in tit:
+                datos = [{"k": "fallecidos", "v": 6, "quien": "Alcaldía", "cita": "La riada en Mapiri dejó seis fallecidos"},
+                         {"k": "familias", "v": 910, "quien": "el medio", "cita": "Hay 910 familias damnificadas en la zona"},
+                         {"k": "heridos", "v": 40, "quien": "el medio", "cita": "Se cuentan 40 heridos"}]           # frase inventada
+            elif "Derrumbe" in tit:
+                datos = [{"k": "familias", "v": 450, "quien": "vecinos", "cita": "Vecinos de Mapiri reportan 450 familias damnificadas"}]
+            elif "Viceministro" in tit:
+                datos = [{"k": "fallecidos", "v": 8, "quien": "Viceministro de Defensa Civil", "cita": "son ocho fallecidos por la riada"}]
+            out.append({"i": int(i), "d": "mismo", "por": "misma riada", "datos": datos})
+        return json.dumps({"notas": out}), "simulado", ""
+
+
+class Expediente(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.pon("hechos.json", {"hechos": [hecho("h1", list(NOTAS))]})
+        self.m = Modelo()
+
+    def pon(self, f, o):
+        json.dump(o, open(os.path.join(self.d, f), "w", encoding="utf-8"))
+
+    def corre(self, ahora=AHORA):
+        E.actualizar(self.d, log=lambda *a: None, ahora=ahora, llamar=self.m, buscar_fn=buscar, leer_fn=leer)
+        return json.load(open(os.path.join(self.d, "expedientes.json"), encoding="utf-8"))
+
+    def test_decide_que_es_del_suceso(self):
+        e = self.corre()["expedientes"]["h1"]
+        d = {n["u"]: n["d"] for n in e["notas"]}
+        self.assertEqual(d["https://c.bo/3"], "otro")
+        self.assertEqual(sum(1 for x in d.values() if x == "mismo"), 3)
+
+    def test_solo_entran_las_cifras_cuya_frase_esta_en_la_nota(self):
+        e = self.corre()["expedientes"]["h1"]
+        self.assertNotIn("heridos", e["cifras"])
+        self.assertTrue(any("heridos" in x for x in e["descartes"]))
+
+    def test_triangula_vigente_oficial_y_muestra_las_otras(self):
+        c = self.corre()["expedientes"]["h1"]["cifras"]
+        self.assertEqual((c["fallecidos"]["v"], c["fallecidos"]["m"]), (8, "Erbol"))
+        self.assertEqual([o["v"] for o in c["fallecidos"]["otras"]], [6])
+        self.assertEqual([x["v"] for x in c["fallecidos"]["cambios"]], [6, 8])
+        self.assertEqual({c["familias"]["v"]} | {o["v"] for o in c["familias"]["otras"]}, {910, 450})
+
+    def test_un_solo_informe_y_no_relee_lo_ya_visto(self):
+        self.corre()
+        vistas = len(self.m.decididas)
+        e = self.corre(AHORA + H)["expedientes"]["h1"]
+        self.assertEqual(len(self.m.decididas), vistas)
+        self.assertEqual(self.m.redacciones, 1)
+        self.assertTrue(e["informe"]["resumen"])
+
+    def test_otro_hecho_con_las_mismas_notas_no_abre_otro_expediente(self):
+        self.corre()
+        self.pon("hechos.json", {"hechos": [hecho("h1", ["https://a.bo/1"]), hecho("h2", ["https://d.bo/4", "https://b.bo/2"], ti="Muertos en Mapiri")]})
+        x = self.corre(AHORA + H)["expedientes"]
+        self.assertEqual(list(x), ["h1"])
+        self.assertIn("h2", x["h1"]["hechos"])
+
+
+if __name__ == "__main__":
+    unittest.main()
