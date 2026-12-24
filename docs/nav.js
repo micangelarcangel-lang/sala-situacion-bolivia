@@ -28,6 +28,7 @@
       ]},
       {"id": "informes", "t": "Informes", "ic": "doc", "h": "informes.html", "para": "Producir y descargar documentos para informar o decidir.", "it": [
         {"id": "generar", "t": "Generar informe", "h": "informes.html", "ic": "doc", "para": "A pedido: de un hecho, un tema o un período, con PDF.", "k": "informe reporte pdf hecho tema periodo generar imprimir"},
+        {"id": "expedientes", "t": "Sucesos en seguimiento", "h": "expediente.html", "ic": "files", "para": "Un solo informe por suceso, redactado por IA, con la fuente de cada cifra.", "k": "expediente suceso informe ia triangulacion seguimiento cifras fuentes"},
         {"id": "boletines", "t": "Boletines", "h": "index.html#rep", "ic": "files", "para": "Archivo de los boletines automáticos: alertas, diarios, semanales y mensuales.", "k": "boletin boletines diario semanal mensual pdf archivo"}
       ]},
       {"id": "datos", "t": "Datos y fuentes", "ic": "db", "h": "fuentes.html", "para": "Comprobar de dónde viene cada dato y reutilizarlo.", "it": [
@@ -50,6 +51,7 @@
       "departamento.html": {"area": "territorio", "t": "Ficha de departamento"},
       "municipio.html": {"area": "territorio", "t": "Ficha de municipio"},
       "informe.html": {"area": "informes", "t": "Informe técnico de un hecho"},
+      "expediente.html": {"area": "informes", "item": "expedientes"},
       "tema.html": {"area": "informes", "t": "Informe por tema"},
       "evento.html": {"area": "*", "t": "Informe de un evento"},
       "reporte.html": {"area": "*", "t": "Reporte para imprimir"},

@@ -13,7 +13,7 @@ table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid 
 .v{font-size:22px;font-weight:800;color:#0f1b2d;white-space:nowrap}.k{font-weight:700}
 .cita{display:block;color:#475569;font-size:12px;border-left:3px solid #c9d6e6;padding-left:8px;margin-top:4px}
 .choca{background:#fff4ea}.choca .v{color:#a3470a}
-.of{display:inline-block;background:#e2f0e8;color:#14603a;border-radius:20px;font-size:10.5px;font-weight:700;padding:0 7px;margin-left:4px}
+.of{display:inline-block;background:#e2f0e8;color:#14603a;border-radius:20px;font-size:11px;font-weight:700;padding:0 7px;margin-left:4px}
 ul,ol{margin:6px 0;padding-left:20px}li{margin:3px 0}.ref{font-size:11px;vertical-align:super;text-decoration:none}
 .fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.fotos figure{margin:0}.fotos img{width:100%;height:150px;object-fit:cover;border-radius:6px;background:#e9edf3}.fotos figcaption{font-size:11px;color:#5c6675}
 details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:#0f3d6e}
@@ -23,7 +23,7 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:#0f3d6e}
 .ac{float:right;background:#0f3d6e;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:12.5px}
 @media(max-width:700px){.hoja{padding:16px;margin:0}table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}tr{margin-bottom:10px}td{border-bottom:0}tr td:last-child{border-bottom:1px solid #d3d8df}.ac{float:none;margin-bottom:8px}}
 @media print{body{background:#fff}.ac,nav,header{display:none!important}.hoja{box-shadow:none;margin:0;max-width:none;padding:0}h2{break-after:avoid}@page{size:A4;margin:14mm}}
-</style><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script defer src="nav.js?v=ce61fa48"></script><!--nav:fin--></head>
+</style><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script defer src="nav.js?v=e946d643"></script><!--nav:fin--></head>
 <body>
 <main class="hoja" id="app">Cargando expediente…</main>
 <script>document.addEventListener("DOMContentLoaded",function(){
@@ -39,7 +39,7 @@ function cifras(e){var as=Object.keys(e.cifras||{});if(!as.length)return"<h2>Cif
  return"<h2>Cifras, con su fuente</h2>"+as.map(function(al){var C=e.cifras[al];
   return"<h3>"+S.esc(al)+"</h3><table><thead><tr><th>Dato</th><th>Vigente</th><th>Quién lo dice</th><th>Otras cifras en 24 h</th></tr></thead><tbody>"+Object.keys(NOM).filter(function(k){return C[k]}).map(function(k){var c=C[k];
    var cambio=(c.cambios||[]).length>1?'<div class="meta">Cambió: '+c.cambios.map(function(x){return n(x.v)}).join(" → ")+"</div>":"";
-   var solo=!c.oficial&&c.respaldo===1?'<div class="solo">Un solo medio: sin confirmar</div>':"";
+   var solo=!c.oficial&&c.respaldo===1?'<div class="solo">Solo lo dice un medio</div>':"";
    return'<tr'+(c.otras.length?' class="choca"':'')+'><td class="k">'+NOM[k]+cambio+'</td><td><span class="v">'+n(c.v)+"</span>"+solo+"</td><td>"+S.esc(c.quien)+(c.oficial?'<span class="of">autoridad</span>':"")+"<br>"+a(c.u,c.m)+' · <span class="meta">'+f(c.ts)+" · "+c.respaldo+(c.respaldo===1?" medio":" medios")+"</span><span class='cita'>"+S.esc(c.cita)+"</span></td><td>"+
    (c.otras.length?c.otras.map(function(o){return"<div><b>"+n(o.v)+"</b> "+a(o.u,o.m)+' <span class="meta">'+f(o.ts)+"</span></div>"}).join(""):'<span class="meta">Sin contradicción</span>')+"</td></tr>"}).join("")+"</tbody></table>"}).join("")}
 function informe(e){var I=e.informe;if(!I)return"<h2>Informe</h2><p class='meta'>Todavía no hay informe: hacen falta al menos dos notas del suceso con texto legible.</p>";
