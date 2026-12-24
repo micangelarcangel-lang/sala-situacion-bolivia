@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-24T19:11:24.446796Z",
+ "actualizado": "2026-12-24T23:25:51.097316Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
-  "candidatos": 38,
-  "consultados": 0,
+  "candidatos": 40,
+  "consultados": 2,
   "ajustados": 24,
-  "sin_via": 26,
+  "sin_via": 28,
   "errores": 0,
   "ultimo_error": ""
  },
@@ -13098,6 +13098,20 @@
    "lat0": -19.5515,
    "lon0": -65.71476,
    "resuelto": "2026-12-23",
+   "precision": "sin_via",
+   "motivo": "la nota no habla de una carretera o camino"
+  },
+  "noticia:rss:63220cc7683f": {
+   "lat0": -14.948,
+   "lon0": -68.38583,
+   "resuelto": "2026-12-24",
+   "precision": "sin_via",
+   "motivo": "el texto solo nombra el departamento"
+  },
+  "noticia:1rbc08p": {
+   "lat0": -16.169,
+   "lon0": -68.09,
+   "resuelto": "2026-12-24",
    "precision": "sin_via",
    "motivo": "la nota no habla de una carretera o camino"
   }
