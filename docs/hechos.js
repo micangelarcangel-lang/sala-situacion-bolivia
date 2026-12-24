@@ -18,10 +18,13 @@ var HECHOS = (function () {
   function chip(t, c, tit) { return '<span class="hx-chip" style="--c:' + c + '"' + (tit ? ' title="' + esc(tit) + '"' : "") + ">" + t + "</span>"; }
   function css() {
     if (document.getElementById("hx-css")) return;
-    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261202a"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261223a"; document.head.appendChild(l);
   }
   function ico(k, px) { try { return window.MAPAZ && MAPAZ.ICO && MAPAZ.ICO[k] ? MAPAZ.ico(k, px) : ""; } catch (e) { return ""; } }
-  function lugar(h) { var p = []; if (h.lu) p.push(h.lu); else if (h.d && h.d.length) p.push(h.d.join(", ") + " (departamento)"); return p.join(" · ") || "Bolivia"; }
+  function corto(l) { return String(l || "").split(",")[0]; }
+  function lugar(h) {
+    if (h.lus && h.lus.length > 1) { var m = h.lus.map(corto); return m.slice(0, -1).join(", ") + " y " + m[m.length - 1] + " (" + String(h.lus[0]).split(",").pop().trim() + ")"; }
+    var p = []; if (h.lu) p.push(h.lu); else if (h.d && h.d.length) p.push(h.d.join(", ") + " (departamento)"); return p.join(" · ") || "Bolivia"; }
 
   function filtra() {
     var lim = Date.now() - ST.per * DIA;
@@ -39,8 +42,10 @@ var HECHOS = (function () {
   }
   function impacto(h) {
     var p = [];
-    if (h.fal) p.push(h.fal + " fallecido" + (h.fal > 1 ? "s" : "")); if (h.her) p.push(h.her + " herido" + (h.her > 1 ? "s" : ""));
-    if (h.fam) p.push(fmt(h.fam) + " familias"); if (h.dec) p.push("declaratoria de desastre");
+    var cx = h.cx || {};
+    if (h.fal) p.push((cx.fal ? "hasta " : "") + h.fal + " fallecido" + (h.fal > 1 ? "s" : "")); if (h.her) p.push((cx.her ? "hasta " : "") + h.her + " herido" + (h.her > 1 ? "s" : ""));
+    if (h.atr) p.push(h.atr + " atrapados");
+    if (h.fam) p.push((cx.fam ? "hasta " : "") + fmt(h.fam) + " familias"); if (h.dec) p.push("declaratoria de desastre");
     return p;
   }
   function chips(h) {
@@ -51,10 +56,18 @@ var HECHOS = (function () {
     (h.co || []).forEach(function (c) { o.push(chip("✓ " + esc(c.r), "#0f766e", "Fuente independiente en la misma zona y fechas: " + (c.t || ""))); });
     return o.join("");
   }
+  var NOMCF = {fal: "Fallecidos", her: "Heridos", fam: "Familias afectadas", atr: "Atrapados"};
+  function hora(ms) { try { return new Date(ms).toLocaleString("es-BO", {day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/La_Paz"}).replace(",", ""); } catch (e) { return ""; } }
+  function difieren(h) {
+    if (!h.cx) return "";
+    return '<div class="hx-dif"><b>Las fuentes no coinciden</b>' + Object.keys(NOMCF).filter(function (k) { return h.cx[k]; }).map(function (k) {
+      return "<div><span>" + NOMCF[k] + ":</span> " + h.cx[k].map(function (x) { return "<em><b>" + fmt(x[0]) + "</b> " + esc(x[1]) + " · " + hora(x[2]) + "</em>"; }).join(" ") + "</div>";
+    }).join("") + "</div>";
+  }
   function fila(h, i) {
     var u = h.u && /^https?:\/\//.test(h.u) ? ' <a class="hx-u" target="_blank" rel="noopener" href="' + esc(h.u) + '" title="Abrir la nota">nota ↗</a>' : "";
     return '<li class="hx-r" data-k="' + esc(h.k) + '"><span class="hx-ic">' + ico(h.ic, 26) + '</span><div class="hx-b"><div class="hx-t">' + esc(dec(h.ti)) + u + '</div>' +
-      '<div class="hx-m">' + esc(lugar(h)) + ' · ' + hace(h.tu) + (h.tu - h.ts > 36e5 * 20 ? " · activo desde " + fch(h.ts) : "") + '</div><div class="hx-c">' + chips(h) + '</div></div>' +
+      '<div class="hx-m">' + esc(lugar(h)) + ' · ' + hace(h.tu) + (h.tu - h.ts > 36e5 * 20 ? " · activo desde " + fch(h.ts) : "") + '</div><div class="hx-c">' + chips(h) + '</div>' + difieren(h) + '</div>' +
       '<div class="hx-a">' + (h.la != null && h.lu ? '<button type="button" class="hx-ver" data-k="' + esc(h.k) + '">Ver en el mapa</button>' : "") + '<a class="hx-mal" target="_blank" rel="noopener" href="' + esc(urlCorr(h)) + '" title="Si el tipo o el estado están mal, corríjalo: el modelo aprende">¿Mal clasificado?</a></div></li>';
   }
   function revisar() {
@@ -71,7 +84,7 @@ var HECHOS = (function () {
   }
   function pastilla(h) {
     var c = TRI.texto[h.nc] || TRI.texto.Baja, im = impacto(h);
-    return '<button type="button" class="hx-p" data-k="' + esc(h.k) + '" style="--c:' + c + '" title="' + esc(dec(h.ti) + " — confianza " + (h.nc || "Baja").toLowerCase()) + '"><span class="hx-ic">' + ico(h.ic, 24) + '</span><span class="hx-pt"><b>' + esc(h.lu || (h.d && h.d[0]) || "Bolivia") + '</b><small>' +
+    return '<button type="button" class="hx-p" data-k="' + esc(h.k) + '" style="--c:' + c + '" title="' + esc(dec(h.ti) + " — confianza " + (h.nc || "Baja").toLowerCase()) + '"><span class="hx-ic">' + ico(h.ic, 24) + '</span><span class="hx-pt"><b>' + esc(h.lus && h.lus.length > 1 ? corto(h.lus[0]) + " y " + (h.lus.length - 1) + " más" : (h.lu || (h.d && h.d[0]) || "Bolivia")) + '</b><small>' +
       hace(h.tu).replace("hace ", "") + (im.length ? " · " + esc(im[0]) : "") + "</small></span></button>";
   }
   function render() {
@@ -115,7 +128,7 @@ var HECHOS = (function () {
     arma(); m.on("styledata", function () { if (!m.getLayer("hx-c")) arma(); });
     m.on("mousemove", "hx-c", function (e) {
       var h = porK(e.features[0].properties.k); if (!h) return; m.getCanvas().style.cursor = "pointer";
-      pop.setLngLat(e.features[0].geometry.coordinates).setHTML('<div class="hx-pop"><b>' + esc(dec(h.ti)) + "</b><div>" + esc(lugar(h)) + " · " + hace(h.tu) + '</div><div class="hx-c">' + chips(h) + "</div></div>").addTo(m);
+      pop.setLngLat(e.features[0].geometry.coordinates).setHTML('<div class="hx-pop"><b>' + esc(dec(h.ti)) + "</b><div>" + esc(lugar(h)) + " · " + hace(h.tu) + '</div><div class="hx-c">' + chips(h) + "</div>" + (h.cx ? "<div>Las cifras no coinciden entre fuentes: vea el detalle.</div>" : "") + "</div>").addTo(m);
     });
     m.on("mouseleave", "hx-c", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
     m.on("click", "hx-c", function (e) { resalta(e.features[0].properties.k); });

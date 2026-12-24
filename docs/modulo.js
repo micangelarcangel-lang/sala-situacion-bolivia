@@ -36,7 +36,7 @@
   function adaptarHechos(HD) {
     if (!HD || !HD.hechos) return null;
     return HD.hechos.map(function (h) {
-      return {id: h.id, titulo: h.ti, ts: h.ts, ts_ult: h.tu, ultima_nota: h.tu, categoria: h.t, tipo: SUBM[h.s] || undefined, departamentos: h.d || [], lugar: h.lu, lat: h.la, lon: h.lo, url: h.u,
+      return {id: h.id, titulo: h.ti, ts: h.ts, ts_ult: h.tu, ultima_nota: h.tu, categoria: h.t, tipo: SUBM[h.s] || undefined, departamentos: h.d || [], lugar: h.lu, lus: h.lus, lat: h.la, lon: h.lo, url: h.u,
         cifras: {fallecidos: h.fal || 0, heridos: h.her || 0, familias: h.fam || 0, notas: h.n || 1}, medios: h.md || [], fuente: (h.md || [])[0] || "", origen: "prensa", oficial: !!h.of, nivel: h.nv, nivel_txt: h.nt,
         confianza: {nivel: h.nc || "Baja", fuentes_independientes: h.fi || 1, puntaje: h.pu}, nc: h.nc, co: h.co || [], pr: h.pr, imagen: h.im || "", imagen_medio: h.imc || "", enlaces: h.en || []};
     });
@@ -733,7 +733,7 @@
   /* ---------- explorador municipal: elegir departamento → municipio y ver solo lo de ese municipio ---------- */
   var XM = {map: null};
   function munPorDep() { var o = {}; ((D.geoMun || {}).features || []).forEach(function (f) { (o[f.properties.d] = o[f.properties.d] || []).push(f); }); Object.keys(o).forEach(function (d) { o[d].sort(function (a, b) { return a.properties.n.localeCompare(b.properties.n, "es"); }); }); return o; }
-  function enMun(e, key, nom, dep) { if (e.lat != null && e.lon != null) return munDe(e.lon, e.lat) === key; if (norm(dep) === nom) return false; var t = " " + norm((e.lugar || "") + " " + (e.titulo || "")) + " "; return t.indexOf(" " + nom + " ") >= 0; }
+  function enMun(e, key, nom, dep) { if ((e.lus || []).some(function (l) { var p = l.split(","); return norm(p[0]) === nom && norm(p[1] || "") === norm(dep); })) return true; if (e.lat != null && e.lon != null) return munDe(e.lon, e.lat) === key; if (norm(dep) === nom) return false; var t = " " + norm((e.lugar || "") + " " + (e.titulo || "")) + " "; return t.indexOf(" " + nom + " ") >= 0; }
   function exploradorHtml() {
     return '<div class="secb" id="s-mun" style="--c:' + COL + '">Ir a un departamento o municipio</div><div class="card"><div class="cl-bar"><label>Departamento<select id="xmDep"><option value="">Elija un departamento…</option>' + S.DEPS.map(function (d) { return '<option>' + d + '</option>'; }).join("") + '</select></label></div><p class="nota">Se abre la página del departamento, con su mapa por capas y reportes propios; desde allí se elige el municipio.</p></div>';
   }

@@ -27,7 +27,7 @@ var TERR = (function () {
         if (HX && HX.length && D.ev) {
           var NOM = {}; HX.forEach(function (h) { (h.ids || []).forEach(function (i) { NOM[i] = 1; }); NOM[h.id] = 1; });
           var AD = HX.map(function (h) {
-            return {id: h.id, titulo: h.ti, ts: h.ts, ts_ult: h.tu, ultima_nota: h.tu, categoria: h.t, tipo: h.s || undefined, departamentos: h.d || [], lugar: h.lu, lat: h.la, lon: h.lo, url: h.u,
+            return {id: h.id, titulo: h.ti, ts: h.ts, ts_ult: h.tu, ultima_nota: h.tu, categoria: h.t, tipo: h.s || undefined, departamentos: h.d || [], lugar: h.lu, lus: h.lus, lat: h.la, lon: h.lo, url: h.u,
               cifras: {fallecidos: h.fal || 0, heridos: h.her || 0, familias: h.fam || 0, notas: h.n || 1}, medios: h.md || [], fuente: (h.md || [])[0] || "", origen: /^reporte:/.test(h.id) ? "reporte" : "prensa",
               oficial: !!h.of, nivel: h.nv, nivel_txt: h.nt, confianza: {nivel: h.nc || "Baja", fuentes_independientes: h.fi || 1, puntaje: h.pu}, nc: h.nc, co: h.co || [], pr: h.pr, _hx: 1};
           });
@@ -59,7 +59,7 @@ var TERR = (function () {
   function antD(T, d) { var E = (T.dh && T.dh.departamentos[d]) || {}, o = {n: 0, m: 0, a: 0, tipos: {}}; Object.keys(E).forEach(function (t) { o.n += E[t][0]; o.m += E[t][1]; o.a += E[t][2]; o.tipos[t] = E[t][0]; }); return o; }
   function antP(T) { var o = {n: 0, m: 0, a: 0, tipos: {}}; Object.keys((T.dh && T.dh.departamentos) || {}).forEach(function (d) { var x = antD(T, d); o.n += x.n; o.m += x.m; o.a += x.a; }); return o; }
   function topTipos(o, n) { return Object.keys(o.tipos).sort(function (a, b) { return o.tipos[b] - o.tipos[a]; }).slice(0, n || 5); }
-  function pertenece(D, e, d, n) { var f = ((D.geoMun || {}).features || []).filter(function (z) { return z.properties.d === d && z.properties.n === n; })[0]; if (e.departamentos && e.departamentos.length && e.departamentos.indexOf(d) < 0) return false; if (e.lat != null && e.lon != null && f) return dentro(f.geometry, +e.lat, +e.lon); return String(e.lugar || "").toLowerCase().indexOf(n.toLowerCase()) >= 0; }
+  function pertenece(D, e, d, n) { if (e.lus && e.lus.indexOf(n + ", " + d) >= 0) return true; var f = ((D.geoMun || {}).features || []).filter(function (z) { return z.properties.d === d && z.properties.n === n; })[0]; if (e.departamentos && e.departamentos.length && e.departamentos.indexOf(d) < 0) return false; if (e.lat != null && e.lon != null && f) return dentro(f.geometry, +e.lat, +e.lon); return String(e.lugar || "").toLowerCase().indexOf(n.toLowerCase()) >= 0; }
   function eventosT(T, d, m) { return T.D.ev.filter(function (e) { if (e.origen === "modelo") return false; return m ? pertenece(T.D, e, d, m.n) : (e.departamentos || []).indexOf(d) >= 0; }).sort(function (a, b) { return b.ts - a.ts; }); }
   function avisosT(T, d, m) { return T.avisos.filter(function (a) { return m ? (a.municipios || []).indexOf(m.n + " (" + d + ")") >= 0 : (a.departamentos || []).indexOf(d) >= 0; }); }
   function paM(T, k) { var v = T.pa && T.pa.municipios[k]; return v ? v[v.length - 1] : null; }

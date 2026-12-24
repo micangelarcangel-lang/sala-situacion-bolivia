@@ -43,13 +43,14 @@ def _impacto(h):
     p = []
     if h.get("fal"): p.append(f'{h["fal"]} fallecido(s)')
     if h.get("her"): p.append(f'{h["her"]} herido(s)')
+    if h.get("atr"): p.append(f'{h["atr"]} atrapados')
     if h.get("fam"): p.append(f'{h["fam"]:,} familias'.replace(",", "."))
     if h.get("dec"): p.append("declaratoria de desastre/emergencia")
     return ", ".join(p)
 
 
 def _linea(h, motivo, base):
-    lug = ", ".join(x for x in [h.get("lu"), ", ".join(h.get("d") or [])] if x)
+    lug = ", ".join(x for x in [", ".join(l.split(",")[0] for l in h["lus"]) if h.get("lus") else h.get("lu"), ", ".join(h.get("d") or [])] if x)
     s = f'*{NOM.get(h["t"], h["t"])}* · {h.get("nt") or "sin nivel"} · confianza {h.get("nc") or "Baja"} ({motivo})\n{h["ti"]}\n{lug}'
     im = _impacto(h)
     if im: s += f"\nImpacto informado: {im}"
