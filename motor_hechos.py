@@ -185,6 +185,7 @@ def _agrupa(cand):
 AGUA = {"hidrológica": None, "meteorológica": ("", "lluvia", "granizo"), "geológica": ("", "derrumbe")}
 HUECO_MS, RADIO_KM = 48 * 3600000, 150
 ATRAPADOS = re.compile(r"\b(?:atrapad|sepultad)[oa]s?\b")
+MINA = re.compile(r"\b(?:minas?|miner[oa]s?|socav[oó]n(?:es)?)\b")
 NOMBRE_AMENAZA = (("lluvia", "lluvias"), ("granizo", "granizo"), ("riada", "riadas"), ("inundación", "inundaciones"), ("derrumbe", "derrumbes"))
 _MUN = {}
 
@@ -299,12 +300,15 @@ def _une_desastres(grupos):
         if cand:
             padre[raiz(n)] = raiz(max(cand, key=lambda m: _notas_de_grupo(grupos[m])))
     # consecuencia dentro de la zona del desastre: personas atrapadas que el modelo archivó como hecho tecnológico (p. ej. una mina anegada)
-    atrapa = [any(ATRAPADOS.search(C.norm(t)) for t in _titulares([c["e"] for c in g])) for g in grupos]
+    tit = [[C.norm(t) for t in _titulares([c["e"] for c in g])] for g in grupos]
+    atrapa = [any(ATRAPADOS.search(t) for t in ts) for ts in tit]
+    mina = [any(MINA.search(t) for t in ts) for ts in tit]
     for n, i in enumerate(info):
-        if i["tipo"] != "tecnológica" or not atrapa[n]:
+        if i["tipo"] != "tecnológica" or not (atrapa[n] or mina[n]):
             continue
         for m in agua:
-            if atrapa[m] and (i["lugares"] & info[m]["lugares"]) and cerca_en_tiempo(i, info[m]):
+            # un muerto «en mina» del mismo municipio es del desastre si este tiene mineros atrapados
+            if atrapa[m] and (atrapa[n] or mina[m]) and (i["lugares"] & info[m]["lugares"]) and cerca_en_tiempo(i, info[m]):
                 padre[raiz(n)] = raiz(m)
                 break
 

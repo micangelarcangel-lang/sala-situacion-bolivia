@@ -59,6 +59,11 @@ class DesastreUnico(unittest.TestCase):
         self.assertEqual(len(hs), 1, [h["ti"] for h in hs])
         self.assertNotIn("La Paz, La Paz", hs[0]["lus"])
 
+    def test_muerto_en_la_mina_del_mismo_municipio_se_suma(self):
+        muerte = ev("m", "tecnológica", "Ministro confirma una persona fallecida en mina en Sorata", "Sorata", 25, fal=1)
+        hs = hechos(desastre() + [muerte])
+        self.assertEqual(len(hs), 1, [h["ti"] for h in hs])
+
     def test_no_se_mezclan_hechos_distintos(self):
         otros = [
             ev("h", "antropogénica", "Tres cooperativistas mineros son asesinados en Sorata", "Sorata", 25),
