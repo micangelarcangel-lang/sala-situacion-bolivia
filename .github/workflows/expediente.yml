@@ -1,0 +1,56 @@
+name: Expediente de un suceso (agente de IA)
+
+on:
+  workflow_dispatch:
+    inputs:
+      hecho:
+        description: "Id del hecho (vacío = el más importante)"
+        default: ""
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: expediente
+  cancel-in-progress: false
+
+jobs:
+  expediente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Decidir qué notas son del suceso, triangular y redactar
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
+          EXPEDIENTE_TOPE_S: "700"
+          HECHO: ${{ github.event.inputs.hecho }}
+        run: |
+          args=()
+          if [ -n "$HECHO" ]; then
+            [[ "$HECHO" =~ ^[A-Za-z0-9_.:-]+$ ]] || { echo "::error::Id de hecho no válido"; exit 1; }
+            args+=(--hecho "$HECHO")
+          fi
+          python expediente.py "${args[@]}"
+      - name: Guardar
+        run: |
+          git config user.name "sala-bot"
+          git config user.email "sala-bot@users.noreply.github.com"
+          git add docs/expedientes.json
+          if git diff --staged --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Expedientes actualizados"
+          for intento in 1 2 3 4 5; do
+            git pull --rebase -X theirs origin "${GITHUB_REF_NAME}" && git push && exit 0
+            echo "Intento $intento fallido; se reintenta en $((intento * 5)) s"
+            git rebase --abort 2>/dev/null || true
+            sleep $((intento * 5))
+          done
+          echo "::error::No se pudo guardar tras 5 intentos"
+          exit 1

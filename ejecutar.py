@@ -456,6 +456,11 @@ def main():
         log("Lectura de notas: " + leer_textos.actualizar(DOCS, log, geo=cargar_geo("geo.json")))
     except Exception as ex:
         log("No se pudo leer el texto de las notas: " + type(ex).__name__ + " " + str(ex)[:100])
+    try:  # expediente por suceso llevado por IA: decide qué notas son del suceso, traza cada cifra a su nota, triangula y redacta un solo informe (docs/expedientes.json)
+        import expediente
+        log("Expedientes: " + expediente.actualizar_seguro(DOCS, log))
+    except Exception as ex:
+        log("No se pudieron actualizar los expedientes (se conservan los anteriores): " + type(ex).__name__ + " " + str(ex)[:100])
     if EXCLUIDOS:
         log(f"Excluidos por ser de otro país ({len(EXCLUIDOS)}):")
         for t in EXCLUIDOS[:30]:
