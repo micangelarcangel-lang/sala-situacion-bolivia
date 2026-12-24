@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Expediente del suceso — Sala de Situación Bolivia</title><!--marca:inicio--><link rel="icon" href="marca/favicon.svg" type="image/svg+xml"><link rel="icon" href="marca/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="marca/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#0a2a4d"><meta name="application-name" content="Sala de Situación Bolivia"><meta name="description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:type" content="website"><meta property="og:site_name" content="Sala de Situación Bolivia"><meta property="og:locale" content="es_BO"><meta property="og:title" content="Expediente del suceso — Sala de Situación Bolivia"><meta property="og:description" content="Vigilancia de eventos y amenazas en Bolivia con datos abiertos: alertas, mapas, fichas por departamento y municipio, e informes. Actualización automática."><meta property="og:url" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/expediente.html"><meta property="og:image" content="https://micangelarcangel-lang.github.io/sala-situacion-bolivia/marca/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sala de Situación Bolivia: silueta de Bolivia con un pulso de alerta"><meta name="twitter:card" content="summary_large_image"><!--marca:fin-->
+<script defer src="lib.js?v=d576b4c2"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9edf3;color:#1c2430;font:14.5px/1.55 Inter,system-ui,Segoe UI,Arial,sans-serif}
+.hoja{max-width:900px;margin:18px auto;background:#fff;padding:26px 34px 30px;box-shadow:0 2px 14px rgba(15,61,110,.18)}
+h1{font-size:23px;line-height:1.25;margin:4px 0 6px;color:#0f1b2d}
+h3{font-size:14px;margin:14px 0 4px;color:#0f1b2d}.solo{font-size:11px;font-weight:700;color:#a3470a}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#0f3d6e;border-bottom:1px solid #c9cfd8;padding-bottom:4px;margin:22px 0 8px}
+a{color:#135a9e}.meta{color:#5c6675;font-size:12.5px}.pre{background:#fff7e0;border:1px solid #efd58a;border-radius:8px;padding:8px 12px;font-size:12.5px;margin:10px 0 0}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid #d3d8df;padding:7px 9px;text-align:left;vertical-align:top}th{background:#eef2f7;font-size:11.5px;text-transform:uppercase;letter-spacing:.03em;color:#475569}
+.v{font-size:22px;font-weight:800;color:#0f1b2d;white-space:nowrap}.k{font-weight:700}
+.cita{display:block;color:#475569;font-size:12px;border-left:3px solid #c9d6e6;padding-left:8px;margin-top:4px}
+.choca{background:#fff4ea}.choca .v{color:#a3470a}
+.of{display:inline-block;background:#e2f0e8;color:#14603a;border-radius:20px;font-size:10.5px;font-weight:700;padding:0 7px;margin-left:4px}
+ul,ol{margin:6px 0;padding-left:20px}li{margin:3px 0}.ref{font-size:11px;vertical-align:super;text-decoration:none}
+.fotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}.fotos figure{margin:0}.fotos img{width:100%;height:150px;object-fit:cover;border-radius:6px;background:#e9edf3}.fotos figcaption{font-size:11px;color:#5c6675}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:#0f3d6e}
+.nt{font-size:13px}.nt span{color:#5c6675;font-size:12px}
+.lista a.it{display:block;text-decoration:none;color:inherit;border:1px solid #d3d8df;border-radius:10px;padding:12px 14px;margin:10px 0}.lista a.it:hover{border-color:#135a9e;background:#f4f8fd}
+.pie{margin-top:22px;border-top:1px solid #c9cfd8;padding-top:8px;font-size:11.5px;color:#5c6675}
+.ac{float:right;background:#0f3d6e;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:12.5px}
+@media(max-width:700px){.hoja{padding:16px;margin:0}table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}tr{margin-bottom:10px}td{border-bottom:0}tr td:last-child{border-bottom:1px solid #d3d8df}.ac{float:none;margin-bottom:8px}}
+@media print{body{background:#fff}.ac,nav,header{display:none!important}.hoja{box-shadow:none;margin:0;max-width:none;padding:0}h2{break-after:avoid}@page{size:A4;margin:14mm}}
+</style><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script defer src="nav.js?v=ce61fa48"></script><!--nav:fin--></head>
+<body>
+<main class="hoja" id="app">Cargando expediente…</main>
+<script>document.addEventListener("DOMContentLoaded",function(){
+var S=SALA,$=document.getElementById("app");
+var id=decodeURIComponent((location.search.match(/[?&]id=([^&]*)/)||[])[1]||"");
+var NOM={fallecidos:"Fallecidos",heridos:"Heridos",desaparecidos:"Desaparecidos",atrapados:"Atrapados",siguen_atrapados:"Siguen atrapados",rescatados:"Rescatados",evacuados:"Evacuados",familias:"Familias afectadas",viviendas:"Viviendas afectadas"};
+function f(ms){return ms?new Date(ms).toLocaleString("es-BO",{timeZone:"America/La_Paz",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}):"s/f"}
+function n(v){return Number(v).toLocaleString("es-BO")}
+function a(u,t){return /^https?:/i.test(u||"")?'<a href="'+S.esc(u)+'" target="_blank" rel="noopener">'+S.esc(t)+"</a>":S.esc(t)}
+function refs(ns,I){return (ns||[]).map(function(i){var x=(I.notas||[])[i-1];return x?'<a class="ref" href="'+S.esc(x.url)+'" target="_blank" rel="noopener" title="'+S.esc(x.medio+": "+x.titulo)+'">['+i+"]</a>":""}).join("")}
+function lista(t,xs,I,pref){if(!xs||!xs.length)return"";return"<h2>"+t+"</h2><ul>"+xs.map(function(x){return"<li>"+(pref?pref(x):"")+S.esc(x.t)+refs(x.n,I)+"</li>"}).join("")+"</ul>"}
+function cifras(e){var as=Object.keys(e.cifras||{});if(!as.length)return"<h2>Cifras</h2><p class='meta'>Ninguna nota del suceso da cifras comprobables todavía.</p>";
+ return"<h2>Cifras, con su fuente</h2>"+as.map(function(al){var C=e.cifras[al];
+  return"<h3>"+S.esc(al)+"</h3><table><thead><tr><th>Dato</th><th>Vigente</th><th>Quién lo dice</th><th>Otras cifras en 24 h</th></tr></thead><tbody>"+Object.keys(NOM).filter(function(k){return C[k]}).map(function(k){var c=C[k];
+   var cambio=(c.cambios||[]).length>1?'<div class="meta">Cambió: '+c.cambios.map(function(x){return n(x.v)}).join(" → ")+"</div>":"";
+   var solo=!c.oficial&&c.respaldo===1?'<div class="solo">Un solo medio: sin confirmar</div>':"";
+   return'<tr'+(c.otras.length?' class="choca"':'')+'><td class="k">'+NOM[k]+cambio+'</td><td><span class="v">'+n(c.v)+"</span>"+solo+"</td><td>"+S.esc(c.quien)+(c.oficial?'<span class="of">autoridad</span>':"")+"<br>"+a(c.u,c.m)+' · <span class="meta">'+f(c.ts)+" · "+c.respaldo+(c.respaldo===1?" medio":" medios")+"</span><span class='cita'>"+S.esc(c.cita)+"</span></td><td>"+
+   (c.otras.length?c.otras.map(function(o){return"<div><b>"+n(o.v)+"</b> "+a(o.u,o.m)+' <span class="meta">'+f(o.ts)+"</span></div>"}).join(""):'<span class="meta">Sin contradicción</span>')+"</td></tr>"}).join("")+"</tbody></table>"}).join("")}
+function informe(e){var I=e.informe;if(!I)return"<h2>Informe</h2><p class='meta'>Todavía no hay informe: hacen falta al menos dos notas del suceso con texto legible.</p>";
+ var h=lista("Qué pasó",I.resumen,I);
+ h+=lista("Cronología",I.cronologia,I,function(x){return x.h?"<b>"+S.esc(x.h)+":</b> ":""});
+ h+=lista("Atención médica",I.atencion_medica,I)+lista("Respuesta de las instituciones",I.respuesta,I);
+ if((I.declaraciones||[]).length)h+="<h2>Declaraciones</h2>"+I.declaraciones.map(function(d){return"<p class='cita'>«"+S.esc(d.cita)+"» — <b>"+S.esc(d.quien)+"</b>"+refs(d.n,I)+"</p>"}).join("");
+ if(I.causa&&I.causa.t)h+="<h2>Causa ("+S.esc(I.causa.estado)+")</h2><p>"+S.esc(I.causa.t)+refs(I.causa.n,I)+"</p>";
+ if(I.situacion_actual&&I.situacion_actual.t)h+="<h2>Situación en la última nota</h2><p>"+S.esc(I.situacion_actual.t)+refs(I.situacion_actual.n,I)+"</p>";
+ h+=lista("En qué difieren las notas",I.discrepancias,I);
+ if((I.imagenes||[]).length)h+="<h2>Imágenes de la prensa</h2><div class='fotos'>"+I.imagenes.map(function(m){var x=I.notas[m.n-1]||{};return'<figure><a href="'+S.esc(x.url)+'" target="_blank" rel="noopener"><img loading="lazy" referrerpolicy="no-referrer" src="'+S.esc(m.u)+'" alt="Fotografía publicada por '+S.esc(m.medio)+'" onerror="this.closest(\'figure\').remove()"></a><figcaption>Foto: '+S.esc(m.medio)+"</figcaption></figure>"}).join("")+"</div>";
+ h+="<h2>Notas citadas</h2><ol class='nt'>"+(I.notas||[]).map(function(x){return"<li>"+a(x.url,x.titulo||x.url)+" <span>"+S.esc(x.medio)+" · "+f(x.ts)+"</span></li>"}).join("")+"</ol>";
+ return h}
+function revisadas(e){function g(t,d,abre){var xs=e.notas.filter(function(x){return x.d===d}).sort(function(p,q){return q.ts-p.ts});if(!xs.length)return"";
+  return"<details"+(abre?" open":"")+"><summary>"+t+" ("+xs.length+")</summary><ul class='nt'>"+xs.map(function(x){return"<li>"+a(x.u,x.t||x.u)+" <span>"+S.esc(x.m)+" · "+f(x.ts)+(d!=="mismo"&&x.por?" · "+S.esc(x.por):"")+"</span></li>"}).join("")+"</ul></details>"}
+ var d=(e.descartes||[]).length?"<details><summary>Cifras descartadas por no estar respaldadas ("+e.descartes.length+")</summary><ul class='nt'>"+e.descartes.map(function(x){return"<li>"+S.esc(x)+"</li>"}).join("")+"</ul></details>":"";
+ return"<h2>Qué leyó la IA y cómo lo clasificó</h2>"+g("De este suceso","mismo",false)+g("Antecedentes","antecedente",false)+g("Otro suceso: quedan fuera","otro",false)+d}
+function ver(e){var m=e.notas.filter(function(x){return x.d==="mismo"}),med={};m.forEach(function(x){med[x.m]=1});var I=e.informe||{};
+ document.title="Expediente: "+(e.titulo_informe||e.titulo)+" — Sala de Situación Bolivia";
+ $.innerHTML='<button class="ac" onclick="window.print()">Imprimir o guardar PDF</button><div class="meta"><a href="expediente.html">Expedientes</a> › '+S.esc((e.deps||[]).join(", "))+"</div><h1>"+S.esc(e.titulo_informe||e.titulo)+"</h1>"+
+  '<div class="meta">'+S.esc((e.lugares||[]).join(" · "))+" · primera nota "+f(e.inicio)+" · última "+f(e.ultima)+"<br>"+m.length+" notas del suceso, "+Object.keys(med).length+" medios, de "+e.notas.length+" revisadas</div>"+
+  '<div class="pre"><b>Información preliminar de prensa, no oficial.</b> La redacta una IA y cada cifra o afirmación se comprueba contra la nota que la cita.</div>'+
+  cifras(e)+informe(e)+revisadas(e)+'<div class="pie">Cifra vigente: la más reciente atribuida a una autoridad; si no la hay, la más reciente. Actualizado '+f(e.actualizado)+(I.modelo?" · modelo "+S.esc(I.modelo):"")+".</div>"}
+function indice(E){var xs=Object.keys(E).map(function(k){return E[k]}).sort(function(p,q){return q.ultima-p.ultima});
+ $.innerHTML="<h1>Expedientes de sucesos</h1><p class='meta'>Uno por suceso: la IA decide qué notas son de él, anota quién dice cada cifra y redacta un solo informe.</p><div class='lista'>"+
+ (xs.length?xs.map(function(e){var C=e.cifras||{},c=C["Toda la emergencia"]||C[Object.keys(C)[0]]||{};return'<a class="it" href="expediente.html?id='+encodeURIComponent(e.id)+'"><b>'+S.esc(e.titulo_informe||e.titulo)+'</b><div class="meta">'+S.esc((e.deps||[]).join(", "))+" · última nota "+f(e.ultima)+(c.fallecidos?" · "+n(c.fallecidos.v)+" fallecidos":"")+(c.atrapados?" · "+n(c.atrapados.v)+" atrapados":"")+(c.familias?" · "+n(c.familias.v)+" familias":"")+"</div></a>"}).join(""):"<p class='meta'>Aún no hay expedientes.</p>")+"</div>"}
+S.cargar("expedientes.json").then(function(D){var E=D.expedientes||{};if(!id)return indice(E);
+ var e=E[id]||Object.keys(E).map(function(k){return E[k]}).filter(function(x){return(x.hechos||[]).indexOf(id)>=0})[0];
+ if(!e){$.innerHTML="<p><b>Este hecho todavía no tiene expediente.</b></p><p><a href='expediente.html'>Ver los expedientes abiertos</a></p>";return}ver(e)
+}).catch(function(){$.innerHTML="<p>No se pudo cargar el expediente. Vuelva a intentarlo en unos minutos.</p>"})
+});</script>
+</body></html>

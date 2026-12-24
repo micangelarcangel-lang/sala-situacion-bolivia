@@ -18,7 +18,7 @@ var HECHOS = (function () {
   function chip(t, c, tit) { return '<span class="hx-chip" style="--c:' + c + '"' + (tit ? ' title="' + esc(tit) + '"' : "") + ">" + t + "</span>"; }
   function css() {
     if (document.getElementById("hx-css")) return;
-    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261223a"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261224a"; document.head.appendChild(l);
   }
   function ico(k, px) { try { return window.MAPAZ && MAPAZ.ICO && MAPAZ.ICO[k] ? MAPAZ.ico(k, px) : ""; } catch (e) { return ""; } }
   function corto(l) { return String(l || "").split(",")[0]; }
@@ -64,11 +64,12 @@ var HECHOS = (function () {
       return "<div><span>" + NOMCF[k] + ":</span> " + h.cx[k].map(function (x) { return "<em><b>" + fmt(x[0]) + "</b> " + esc(x[1]) + " · " + hora(x[2]) + "</em>"; }).join(" ") + "</div>";
     }).join("") + "</div>";
   }
+  var EXP = {};
   function fila(h, i) {
     var u = h.u && /^https?:\/\//.test(h.u) ? ' <a class="hx-u" target="_blank" rel="noopener" href="' + esc(h.u) + '" title="Abrir la nota">nota ↗</a>' : "";
     return '<li class="hx-r" data-k="' + esc(h.k) + '"><span class="hx-ic">' + ico(h.ic, 26) + '</span><div class="hx-b"><div class="hx-t">' + esc(dec(h.ti)) + u + '</div>' +
       '<div class="hx-m">' + esc(lugar(h)) + ' · ' + hace(h.tu) + (h.tu - h.ts > 36e5 * 20 ? " · activo desde " + fch(h.ts) : "") + '</div><div class="hx-c">' + chips(h) + '</div>' + difieren(h) + '</div>' +
-      '<div class="hx-a">' + (h.la != null && h.lu ? '<button type="button" class="hx-ver" data-k="' + esc(h.k) + '">Ver en el mapa</button>' : "") + '<a class="hx-mal" target="_blank" rel="noopener" href="' + esc(urlCorr(h)) + '" title="Si el tipo o el estado están mal, corríjalo: el modelo aprende">¿Mal clasificado?</a></div></li>';
+      '<div class="hx-a">' + (EXP[h.id] ? '<a class="hx-exp" href="expediente.html?id=' + encodeURIComponent(EXP[h.id]) + '" title="Informe único del suceso, con la fuente de cada cifra">Ver informe</a>' : "") + (h.la != null && h.lu ? '<button type="button" class="hx-ver" data-k="' + esc(h.k) + '">Ver en el mapa</button>' : "") + '<a class="hx-mal" target="_blank" rel="noopener" href="' + esc(urlCorr(h)) + '" title="Si el tipo o el estado están mal, corríjalo: el modelo aprende">¿Mal clasificado?</a></div></li>';
   }
   function revisar() {
     var r = (DATA.revisar || []).filter(function (x) { return !TIPO || x.t === TIPO || x.alt === TIPO; }).slice(0, 6);
@@ -157,8 +158,14 @@ var HECHOS = (function () {
     var cp = app.querySelector(".cpul") || app.querySelector(".kpis"), mp = app.querySelector('[id$="Map"],[id$="map"]'), top = cp || mp;
     while (top && top.parentNode !== app) top = top.parentNode;       // bloque de primer nivel que contiene los indicadores (o el mapa)
     app.insertBefore(box, top ? (cp ? top.nextSibling : top) : app.firstChild);
+    var exp = fetch("expedientes.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     fetch("hechos.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       DATA = d; render(); buscaMapa(0); setTimeout(capa, 600);
+      exp.then(function (x) {   /* los hechos que ya tienen expediente muestran el enlace a su informe */
+        var E = x.expedientes || {};
+        Object.keys(E).forEach(function (k) { if (E[k].informe) (E[k].hechos || []).forEach(function (i) { EXP[i] = k; }); });
+        if (Object.keys(EXP).length) render();
+      });
     }).catch(function () { box.innerHTML = '<div class="hx-v">La lista de hechos aún no está disponible: se genera en la próxima actualización automática.</div>'; });
   }
   /* se engancha a EVI.panel, que cada módulo ya llama al dibujar su página */

@@ -30,7 +30,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
-          EXPEDIENTE_TOPE_S: "700"
+          EXPEDIENTE_TOPE_S: "800"
+          EXPEDIENTE_NOTAS: "150"
           HECHO: ${{ github.event.inputs.hecho }}
         run: |
           args=()

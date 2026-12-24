@@ -18,3 +18,5 @@
 
 /* cifras que no coinciden entre fuentes */
 .hx-dif{margin-top:6px;padding:6px 9px;border-left:3px solid #d9822b;background:rgba(217,130,43,.10);border-radius:6px;font-size:12px;line-height:1.55}.hx-dif>b{display:block}.hx-dif span{color:var(--mut)}.hx-dif em{font-style:normal;display:inline-block;margin-right:10px}
+
+.hx-exp{display:inline-block;background:#1d6fb8;color:#fff;border:1px solid #6fb0ee;border-radius:8px;padding:5px 12px;font-weight:700;font-size:12.5px;text-decoration:none;white-space:nowrap}

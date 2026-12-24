@@ -12,6 +12,7 @@ NOTAS = {
     "https://b.bo/2": ("Unitel", 15, "Derrumbe e inundación en Mapiri y Sorata", "Vecinos de Mapiri reportan 450 familias damnificadas por el desborde del río tras la riada."),
     "https://c.bo/3": ("Red Uno", 10, "Tres cooperativistas asesinados en Sorata", "La Policía informó que tres cooperativistas fueron asesinados en Sorata."),
     "https://d.bo/4": ("Erbol", 2, "Viceministro de Defensa Civil: ocho fallecidos por la riada en Mapiri", "El viceministro de Defensa Civil informó que son ocho fallecidos por la riada en Mapiri."),
+    "https://e.bo/5": ("Fides", 1, "Muere un minero en la mina San Lorenzo de Sorata tras la riada", "El ministro de Defensa confirmó una persona fallecida en la mina San Lorenzo."),
 }
 
 
@@ -40,6 +41,8 @@ class Modelo:
         self.decididas, self.redacciones = [], 0
 
     def __call__(self, pg, pgh, sis):
+        if sis == E.SIS_ORDEN:
+            return json.dumps({"alcances": [{"i": int(i), "a": "Mina San Lorenzo" if "mina" in d else E.TOTAL} for i, d in re.findall(r"^(\d+)\. [^\n]*?dicho: «([^»]*)»", pg, re.M)]}), "simulado", ""
         if sis != E.SIS_GESTOR:
             self.redacciones += 1
             return json.dumps({"titulo": "Riada en Mapiri", "resumen": [{"t": "La riada en Mapiri dejó familias damnificadas.", "n": [1]}]}), "simulado", ""
@@ -56,7 +59,9 @@ class Modelo:
             elif "Derrumbe" in tit:
                 datos = [{"k": "familias", "v": 450, "quien": "vecinos", "cita": "Vecinos de Mapiri reportan 450 familias damnificadas"}]
             elif "Viceministro" in tit:
-                datos = [{"k": "fallecidos", "v": 8, "quien": "Viceministro de Defensa Civil", "cita": "son ocho fallecidos por la riada"}]
+                datos = [{"k": "fallecidos", "v": 8, "alcance": "toda la emergencia", "quien": "Viceministro de Defensa Civil", "cita": "son ocho fallecidos por la riada"}]
+            elif "minero" in tit:
+                datos = [{"k": "fallecidos", "v": 1, "alcance": "mina San Lorenzo", "quien": "ministro de Defensa", "cita": "confirmó una persona fallecida en la mina San Lorenzo"}]
             out.append({"i": int(i), "d": "mismo", "por": "misma riada", "datos": datos})
         return json.dumps({"notas": out}), "simulado", ""
 
@@ -78,19 +83,25 @@ class Expediente(unittest.TestCase):
         e = self.corre()["expedientes"]["h1"]
         d = {n["u"]: n["d"] for n in e["notas"]}
         self.assertEqual(d["https://c.bo/3"], "otro")
-        self.assertEqual(sum(1 for x in d.values() if x == "mismo"), 3)
+        self.assertEqual(sum(1 for x in d.values() if x == "mismo"), 4)
 
     def test_solo_entran_las_cifras_cuya_frase_esta_en_la_nota(self):
         e = self.corre()["expedientes"]["h1"]
-        self.assertNotIn("heridos", e["cifras"])
+        self.assertNotIn("heridos", e["cifras"][E.TOTAL])
         self.assertTrue(any("heridos" in x for x in e["descartes"]))
 
     def test_triangula_vigente_oficial_y_muestra_las_otras(self):
-        c = self.corre()["expedientes"]["h1"]["cifras"]
+        c = self.corre()["expedientes"]["h1"]["cifras"][E.TOTAL]
         self.assertEqual((c["fallecidos"]["v"], c["fallecidos"]["m"]), (8, "Erbol"))
         self.assertEqual([o["v"] for o in c["fallecidos"]["otras"]], [6])
         self.assertEqual([x["v"] for x in c["fallecidos"]["cambios"]], [6, 8])
         self.assertEqual({c["familias"]["v"]} | {o["v"] for o in c["familias"]["otras"]}, {910, 450})
+
+    def test_el_muerto_de_la_mina_no_se_compara_con_los_de_toda_la_riada(self):
+        c = self.corre()["expedientes"]["h1"]["cifras"]
+        self.assertEqual(c["Mina San Lorenzo"]["fallecidos"]["v"], 1)
+        self.assertEqual(c[E.TOTAL]["fallecidos"]["v"], 8)
+        self.assertNotIn(1, [o["v"] for o in c[E.TOTAL]["fallecidos"]["otras"]])
 
     def test_un_solo_informe_y_no_relee_lo_ya_visto(self):
         self.corre()
