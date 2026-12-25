@@ -32,13 +32,14 @@ var id=decodeURIComponent((location.search.match(/[?&]id=([^&]*)/)||[])[1]||"");
 var NOM={fallecidos:"Fallecidos",heridos:"Heridos",desaparecidos:"Desaparecidos",atrapados:"Atrapados",siguen_atrapados:"Siguen atrapados",rescatados:"Rescatados",evacuados:"Evacuados",familias:"Familias afectadas",viviendas:"Viviendas afectadas"};
 function f(ms){return ms?new Date(ms).toLocaleString("es-BO",{timeZone:"America/La_Paz",day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}):"s/f"}
 function n(v){return Number(v).toLocaleString("es-BO")}
+function dm(ms){return new Date(ms).toLocaleDateString("es-BO",{timeZone:"America/La_Paz",day:"2-digit",month:"2-digit"})}
 function a(u,t){return /^https?:/i.test(u||"")?'<a href="'+S.esc(u)+'" target="_blank" rel="noopener">'+S.esc(t)+"</a>":S.esc(t)}
 function refs(ns,I){return (ns||[]).map(function(i){var x=(I.notas||[])[i-1];return x?'<a class="ref" href="'+S.esc(x.url)+'" target="_blank" rel="noopener" title="'+S.esc(x.medio+": "+x.titulo)+'">['+i+"]</a>":""}).join("")}
 function lista(t,xs,I,pref){if(!xs||!xs.length)return"";return"<h2>"+t+"</h2><ul>"+xs.map(function(x){return"<li>"+(pref?pref(x):"")+S.esc(x.t)+refs(x.n,I)+"</li>"}).join("")+"</ul>"}
 function cifras(e){var as=Object.keys(e.cifras||{});if(!as.length)return"<h2>Cifras</h2><p class='meta'>Ninguna nota del suceso da cifras comprobables todavía.</p>";
  return"<h2>Cifras, con su fuente</h2>"+as.map(function(al){var C=e.cifras[al];
   return"<h3>"+S.esc(al)+"</h3><table><thead><tr><th>Dato</th><th>Vigente</th><th>Quién lo dice</th><th>Otras cifras en 24 h</th></tr></thead><tbody>"+Object.keys(NOM).filter(function(k){return C[k]}).map(function(k){var c=C[k];
-   var cambio=(c.cambios||[]).length>1?'<div class="meta">Cambió: '+c.cambios.map(function(x){return n(x.v)}).join(" → ")+"</div>":"";
+   var cambio=(c.cambios||[]).length>1?'<div class="meta">Por día: '+c.cambios.map(function(x){return n(x.v)+" ("+dm(x.ts)+")"}).join(" → ")+"</div>":"";
    var solo=c.antiguo?'<div class="solo">Anterior al último parte de rescate</div>':!c.oficial&&c.respaldo===1?'<div class="solo">Solo lo dice un medio</div>':"";
    return'<tr'+(c.otras.length?' class="choca"':'')+'><td class="k">'+NOM[k]+cambio+'</td><td><span class="v">'+n(c.v)+"</span>"+solo+"</td><td>"+S.esc(c.quien)+(c.oficial?'<span class="of">autoridad</span>':"")+"<br>"+a(c.u,c.m)+' · <span class="meta">'+f(c.ts)+" · "+c.respaldo+(c.respaldo===1?" medio":" medios")+"</span><span class='cita'>"+S.esc(c.cita)+"</span></td><td>"+
    (c.otras.length?c.otras.map(function(o){return"<div><b>"+n(o.v)+"</b> "+a(o.u,o.m)+(o.respaldo>1?" y "+(o.respaldo-1)+" más":"")+' <span class="meta">'+f(o.ts)+"</span></div>"}).join(""):'<span class="meta">Sin contradicción</span>')+"</td></tr>"}).join("")+"</tbody></table>"}).join("")}

@@ -274,7 +274,7 @@ def canonizar(datos, lugares):
         habla = bool(DE_MINA.search(cita))
         if i is not None:
             d["grupo"] = rotulo(i)
-        elif unica and (a in de_minas or d["k"] in ENCERRADOS or (habla and (d["k"] == "evacuados" or na in con_mina or not CLIMA.search(cita)))):
+        elif unica and (a in de_minas or d["k"] in ENCERRADOS or (d["k"] == "evacuados" and not re.search(r"\b(familia|persona|vecino|habitante|poblador|comunidad)", cita)) or (habla and (d["k"] == "evacuados" or na in con_mina or not CLIMA.search(cita)))):
             d["grupo"] = unica
         elif VARIOS.search(na) or sum(1 for m in muni if f" {m} " in f" {na} ") >= 2 or na in ("la paz", ""):
             d["grupo"] = TOTAL
@@ -291,6 +291,19 @@ def canonizar(datos, lugares):
 
 
 # ------------------------------------------------------------------ TRIANGULAR
+def _evolucion(ds):
+    """La cifra vigente de cada día (la oficial más reciente; si no hay, la más reciente), solo cuando cambia."""
+    dias = {}
+    for d in ds:
+        dias.setdefault((d["ts"] - 4 * 3600000) // DIA, []).append(d)
+    out = []
+    for k in sorted(dias):
+        d = ([x for x in dias[k] if x["oficial"]] or dias[k])[-1]
+        if not out or out[-1]["v"] != d["v"]:
+            out.append({"v": d["v"], "ts": d["ts"], "m": d["m"]})
+    return out[-6:]
+
+
 def _triangula(ds):
     ultimo = {}
     for d in ds:
@@ -298,11 +311,6 @@ def _triangula(ds):
             ultimo[IA.clave_medio(d["m"])] = d
     vals = sorted(ultimo.values(), key=lambda d: d["ts"])
     vig = ([d for d in vals if d["oficial"]] or vals)[-1]
-    serie = [d for d in ds if d["oficial"]] or ds
-    cambios = []
-    for d in serie:
-        if not cambios or cambios[-1]["v"] != d["v"]:
-            cambios.append({"v": d["v"], "ts": d["ts"], "m": d["m"]})
     campos = ("v", "m", "ts", "u", "quien", "cita", "oficial")
     otras = {}
     for d in reversed(vals):                       # una línea por cifra distinta, con cuántos medios la dicen
@@ -310,7 +318,7 @@ def _triangula(ds):
             o = otras.setdefault(d["v"], dict({c: d[c] for c in campos}, respaldo=0))
             o["respaldo"] += 1
     return dict({c: vig[c] for c in campos}, respaldo=len({IA.clave_medio(d["m"]) for d in ds if d["v"] == vig["v"]}),
-                otras=list(otras.values())[:6], cambios=cambios[-8:])
+                otras=list(otras.values())[:6], cambios=_evolucion(ds))
 
 
 def triangular(datos, lugares=()):
@@ -323,8 +331,9 @@ def triangular(datos, lugares=()):
             if ds:
                 out.setdefault(a, {})[k] = _triangula(ds)
         c = out.get(a) or {}
-        if "siguen_atrapados" in c and "rescatados" in c and c["siguen_atrapados"]["ts"] < c["rescatados"]["ts"]:
-            c["siguen_atrapados"]["antiguo"] = True            # se dijo antes del último parte de rescate: ya no vale como situación actual
+        for k in ("siguen_atrapados", "desaparecidos") if a != TOTAL and "rescatados" in c else ():
+            if k in c and c[k]["ts"] < c["rescatados"]["ts"]:
+                c[k]["antiguo"] = True            # se dijo antes del último parte de rescate: ya no vale como situación actual
     return out
 
 
@@ -464,7 +473,8 @@ def _absorber(a, b):
     ya = {(d["k"], d["v"], d["u"]) for d in a["datos"]}
     a["datos"] += [d for d in b["datos"] if (d["k"], d["v"], d["u"]) not in ya]
     a["hechos"] = list(dict.fromkeys((a.get("hechos") or []) + (b.get("hechos") or [])))
-    a["lugares"] = list(dict.fromkeys((a.get("lugares") or []) + (b.get("lugares") or [])))[:8]
+    if set(a.get("deps") or []) & set(b.get("deps") or []):        # un lugar mal puesto (p. ej. el del diario) no se hereda
+        a["lugares"] = list(dict.fromkeys((a.get("lugares") or []) + (b.get("lugares") or [])))[:8]
     a["inicio"] = min(x for x in (a.get("inicio"), b.get("inicio")) if x)
     a["ultima"] = max(a.get("ultima") or 0, b.get("ultima") or 0)
     a["pendiente_informe"] = True
@@ -475,7 +485,7 @@ def _mismas(e):
 
 
 SIS_FUSION = ("Eres el analista que evita expedientes repetidos en una Sala de Situación. Dos expedientes son el mismo suceso si hablan de la misma emergencia real "
-              "(mismas lluvias o mismo incidente, mismos días y zona), aunque uno se centre en una parte. Responde SOLO con el objeto JSON pedido.")
+              "(mismas lluvias o mismo incidente, mismos días y zona), aunque uno se centre en una parte. El lugar anotado puede estar mal: manda lo que dicen los titulares. Responde SOLO con el objeto JSON pedido.")
 
 
 def fundir(exps, fin=0, llamar=None, clave=None, log=print):
@@ -489,7 +499,8 @@ def fundir(exps, fin=0, llamar=None, clave=None, log=print):
                 if mb and len(ma & mb) >= 3 and len(ma & mb) * 2 >= len(mb):
                     _absorber(exps[a], exps.pop(b)); unidos += 1
     cand = [e for e in exps.values() if any(n["d"] == "mismo" for n in e["notas"])]
-    cerca = lambda p, q: set(p.get("deps") or []) & set(q.get("deps") or []) and abs((p.get("inicio") or 0) - (q.get("inicio") or 0)) <= 4 * DIA
+    def cerca(p, q):       # el lugar asignado puede estar mal: las notas compartidas también acercan
+        return abs((p.get("inicio") or 0) - (q.get("inicio") or 0)) <= 4 * DIA and bool(set(p.get("deps") or []) & set(q.get("deps") or []) or len(_mismas(p) & _mismas(q)) >= 3)
     dudosos = [e for e in cand if any(o is not e and cerca(e, o) and o["id"] not in (e.get("distinto_de") or []) for o in cand)]
     if len(dudosos) < 2 or (fin and fin - time.time() < 90):
         return unidos
