@@ -2,6 +2,32 @@
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
   <alert>
+    <identifier>senamhi-110-26</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-25T16:55:13-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Lluvia con tormenta eléctrica </event>
+      <urgency>Expected</urgency>
+      <severity>Severe</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-26T00:00:00-04:00</effective>
+      <expires>2026-12-26T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO METEOROLÓGICO N° 110/26 — Lluvia con tormenta eléctrica </headline>
+      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA NOCHE DEL DÍA SÁBADO 26 DE DICIEMBRE DE 2026, AFECTANDO A:</description>
+      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/670</web>
+      <area>
+        <areaDesc>Charagua (Santa Cruz), Villa Montes (Tarija), Macharetí (Chuquisaca), Entre Ríos (Tarija), Padcaya (Tarija), Yacuiba (Tarija), Villa Vaca Guzmán (Chuquisaca), Monteagudo (Chuquisaca), Culpina (Chuquisaca), Huacareta (Chuquisaca), Caraparí (Tarija), Gutiérrez (Santa Cruz), Vallegrande (Santa Cruz), Tarija (Tarija), San Lorenzo (Tarija), Azurduy (Chuquisaca), Villa Serrano (Chuquisaca), Padilla (Chuquisaca), Boyuibe (Santa Cruz), Huacaya (Chuquisaca), Lagunillas (Santa Cruz), San Lucas (Chuquisaca), Camiri (Santa Cruz), Incahuasi (Chuquisaca), Cuevo (Santa Cruz), El Villar (Chuquisaca), Uriondo (Tarija), Tomina (Chuquisaca), Mojocoya (Chuquisaca), Tarvita (Chuquisaca), Pucará (Santa Cruz), Sopachui (Chuquisaca), Villa Charcas (Chuquisaca), Bermejo (Tarija), Alcalá (Chuquisaca), Postrervalle (Santa Cruz)</areaDesc>
+      </area>
+    </info>
+  </alert>
+  <alert>
     <identifier>senamhi-63-2026</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-12-24T21:08:35-04:00</sent>
