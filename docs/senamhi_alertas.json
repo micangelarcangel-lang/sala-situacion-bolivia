@@ -1,7 +1,19 @@
 {
- "actualizado": "2026-12-25T01:07:39.907760Z",
+ "actualizado": "2026-12-25T01:25:32.409450Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
+  {
+   "publicada": "2026-12-24 21:08:35",
+   "inicio": "2026-12-24",
+   "fin": "2027-01-04",
+   "titulo": "AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 63/2026",
+   "nivel": "NARANJA",
+   "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1562.pdf",
+   "error_pdf": "HTTPError: HTTP Error 404: Not Found",
+   "numero": "63/2026",
+   "vigente": true,
+   "nivel_num": 2
+  },
   {
    "publicada": "2026-12-24 21:01:39",
    "inicio": "2026-12-24",
