@@ -103,6 +103,33 @@ class Expediente(unittest.TestCase):
         self.assertEqual(c[E.TOTAL]["fallecidos"]["v"], 8)
         self.assertNotIn(1, [o["v"] for o in c[E.TOTAL]["fallecidos"]["otras"]])
 
+    def test_la_misma_mina_dicha_de_cinco_maneras_es_un_solo_alcance(self):
+        def d(k, v, a, cita="x", ts=AHORA, m="A"):
+            return {"k": k, "v": v, "alcance": a, "cita": cita, "ts": ts, "m": m, "u": "u" + a, "quien": "el medio", "oficial": False}
+        c = E.triangular([d("atrapados", 28, "mina San Lorenzo de Luriacani"), d("atrapados", 27, "mina San Lorenzo"), d("rescatados", 25, "centro minero de Sorata"),
+                          d("atrapados", 30, "mina de Sorata"), d("rescatados", 26, "municipio paceño de Sorata"), d("atrapados", 35, "norte de La Paz"),
+                          d("fallecidos", 9, "norte del departamento de La Paz", "las riadas dejaron nueve fallecidos"), d("fallecidos", 7, "Toda la emergencia", "las lluvias dejaron siete muertos"),
+                          d("fallecidos", 1, "Sorata", "confirman la muerte de un minero")], ["Sorata, La Paz", "Mapiri, La Paz"])
+        self.assertEqual(sorted(c), sorted([E.TOTAL, "Mina San Lorenzo de Luriacani"]), list(c))
+        self.assertNotIn(1, [c[E.TOTAL]["fallecidos"]["v"]] + [o["v"] for o in c[E.TOTAL]["fallecidos"]["otras"]])
+
+    def test_dos_expedientes_del_mismo_suceso_se_funden_si_el_modelo_lo_confirma(self):
+        def exp(i, urls, tit):
+            return {"id": i, "titulo": tit, "deps": ["La Paz"], "lugares": ["Sorata, La Paz"], "inicio": AHORA, "ultima": AHORA, "hechos": [i], "datos": [],
+                    "notas": [{"u": u, "u0": u, "d": "mismo", "t": tit, "ts": AHORA} for u in urls]}
+        llamadas = []
+
+        def modelo(pg, pgh, sis):
+            llamadas.append(sis)
+            return ('{"grupos": [[1, 2]]}' if "mina" in pg else '{"grupos": []}'), "simulado", ""
+        a = {"x": exp("x", ["u1", "u2", "u3"], "Riada en Sorata"), "y": exp("y", ["u4"], "Rescate en la mina de Sorata")}
+        self.assertEqual(E.fundir(a, llamar=modelo, log=lambda *q: None), 1)
+        self.assertEqual((list(a), len(a["x"]["notas"]), sorted(a["x"]["hechos"])), (["x"], 4, ["x", "y"]))
+        b = {"x": exp("x", ["u1"], "Riada en Sorata"), "z": exp("z", ["u9"], "Choque en Sorata")}
+        self.assertEqual(E.fundir(b, llamar=modelo, log=lambda *q: None), 0)
+        E.fundir(b, llamar=modelo, log=lambda *q: None)
+        self.assertEqual(len(llamadas), 2, "lo ya juzgado distinto no se vuelve a preguntar")
+
     def test_un_solo_informe_y_no_relee_lo_ya_visto(self):
         self.corre()
         vistas = len(self.m.decididas)

@@ -10,7 +10,7 @@ En cada ciclo trabaja solo con las notas que el expediente todavía no vio:
   5. REDACTAR    un informe con las notas del suceso, verificado afirmación por afirmación (informe_ia.verificar).
 
 Salida: docs/expedientes.json. Sin clave de IA no hace nada. Uso manual: python expediente.py [--hecho ID]"""
-import os, re, json, time, hashlib
+import os, re, json, time, collections
 import concurrent.futures as cf
 import informe_ia as IA
 
@@ -103,10 +103,13 @@ def _modelo(prompt_g, prompt_gh, sis, fin, llamar=None, clave=None, salida=6000,
     import agente_ia as A
     err = ""
     if clave:
-        t, m, e = A._llamar(clave, prompt_g, modelos=modelos, t=75, fin=fin, sis=sis, salida=salida)
-        if t:
-            return t, m, ""
-        err = e
+        for lista in ([modelos, None] if modelos else [None]):     # si los rápidos están saturados (503), se prueban los demás
+            if time.time() > fin - 20:
+                break
+            t, m, e = A._llamar(clave, prompt_g, modelos=lista, t=60, fin=fin, sis=sis, salida=salida)
+            if t:
+                return t, m, ""
+            err = e
     tok = A._token_github()
     if tok and time.time() < fin:
         t, m, e = A._llamar_github(tok, prompt_gh, t=75, fin=fin, sis=sis, salida=3500)
@@ -186,25 +189,105 @@ def _plan_b(d):
 
 def ordenar(exp, fin, llamar=None, clave=None):
     """Asigna a cada cifra su alcance con nombres estables, para no comparar (por ejemplo) el muerto de una mina con los muertos de toda la riada."""
+    for _ in range(3):                         # en tandas: una sola respuesta no alcanza para cientos de cifras
+        if fin and fin - time.time() < 60 or not _ordenar_tanda(exp, fin, llamar, clave):
+            return
+
+
+def _ordenar_tanda(exp, fin, llamar, clave):
     datos = exp["datos"]
-    if not datos:
-        return
-    sabidos = sorted({d["alcance"] for d in datos if d.get("alcance")})
-    filas = "\n".join(f"{i}. {d['k']} = {d['v']} · dicho: «{d.get('dicho') or ''}» · {d['cita'][:170]}" for i, d in enumerate(datos, 1) if not d.get("alcance"))
-    if not filas:
-        return
+    pend = [(i, d) for i, d in enumerate(datos, 1) if not d.get("alcance")][:40]
+    if not pend:
+        return False
+    sabidos = [a for a, _ in collections.Counter(d["alcance"] for d in datos if d.get("alcance")).most_common(12)]
+    filas = "\n".join(f"{i}. {d['k']} = {d['v']} · dicho: «{d.get('dicho') or ''}» · {d['cita'][:170]}" for i, d in pend)
     prompt = (f"EMERGENCIA: {exp['titulo']}\nAlcances ya usados: {', '.join(sabidos) or 'ninguno'}\n\nPara cada cifra numerada indica su alcance: «{TOTAL}» si es el balance de toda la zona afectada, "
               "o el nombre corto de la parte concreta a la que se refiere (una mina, un municipio). Usa el mismo nombre, letra por letra, para la misma parte y los menos alcances posibles. "
-              "Un balance que habla de «las lluvias», «las riadas» o «el norte de La Paz» es de toda la emergencia; una cifra sobre los mineros de una mina es de esa mina.\n"
+              "Un balance que habla de «las lluvias», «las riadas» o «el norte de La Paz» es de toda la emergencia. Una cifra sobre mineros o trabajadores de una mina es de esa mina, "
+              "aunque la nota solo diga el municipio.\n"
               'Formato: {"alcances": [{"i": 1, "a": "..."}]}\n\nCIFRAS:\n' + filas)
     txt = _modelo(prompt, prompt[:12000], SIS_ORDEN, fin, llamar=llamar, clave=clave, salida=4000, modelos=RAPIDOS)[0]
     for r in (IA.parsear(txt) or {}).get("alcances") or []:
         try:
-            d, a = datos[int(r["i"]) - 1], re.sub(r"\s+", " ", str(r["a"])).strip()[:50]
+            d, a = datos[int(r["i"]) - 1], re.sub(r"\s+", " ", str(r["a"])).strip()[:80]
         except (KeyError, ValueError, TypeError, IndexError):
             continue
         if a and not d.get("alcance"):
             d["alcance"] = TOTAL if IA.norm(a) == IA.norm(TOTAL) else a
+    return any(d.get("alcance") for _, d in pend)
+
+
+# Red de seguridad: el mismo sitio dicho de cinco maneras es un solo alcance, responda o no el modelo.
+MINERA = re.compile(r"\b(mina|minas|minero|mineros|minera|yacimiento|socavon)\b")
+DE_MINA = re.compile(r"\b(mina|minas|minero|mineros|socavon|trabajador|trabajadores|cooperativista|cooperativistas)\b")
+CLIMA = re.compile(r"\b(lluvia|lluvias|riada|riadas|inundacion|inundaciones|norte)\b")
+VARIOS = re.compile(r"\b(toda|total|general|region|departamento|norte|emergencia|bolivia|diferentes|varias|varios|zonas|municipios)\b")
+ENCERRADOS = ("atrapados", "siguen_atrapados", "rescatados")
+GENERICAS = frozenset("mina minas minero mineros minera centro yacimiento socavon cooperativa comunidad localidad municipio paceno pacena zona sector interior cerca donde "
+                      "inundada anegada colapsada afectada trabajadores una un de del en la el los las norte sur paz".split())
+
+
+def _palabras(a, lugares):
+    """Palabras propias de una etiqueta («san lorenzo luriacani»), sin las genéricas ni los municipios del suceso."""
+    fuera = set(GENERICAS)
+    for x in lugares:
+        fuera |= set(IA.norm(x.split(",")[0]).split())
+    return frozenset(w for w in IA.norm(a).split() if w not in fuera and len(w) >= 4)
+
+
+def canonizar(datos, lugares):
+    """Grupo de cada cifra. No cambia lo que dijo el modelo y se recalcula siempre."""
+    muni = {IA.norm(x.split(",")[0]) for x in lugares if x}
+    crudos = [d.get("alcance") or _plan_b(d) for d in datos]
+    uso = collections.Counter(crudos)
+    de_minas = [a for a in uso if MINERA.search(IA.norm(a))]
+    racimos = []                                   # una mina con nombre = un racimo de palabras propias
+    for a in sorted(de_minas, key=lambda a: -uso[a]):
+        n = set(_palabras(a, lugares))
+        if not n:
+            continue
+        for c in racimos:
+            if n & c:
+                c |= n
+                break
+        else:
+            racimos.append(n)
+
+    def cual(a):
+        n = _palabras(a, lugares)
+        return next((i for i, c in enumerate(racimos) if any(len(w) >= 5 for w in n & c)), None)
+
+    def rotulo(i):
+        a = max((a for a in de_minas if cual(a) == i), key=lambda a: (uso[a], len(a)), default=None)
+        if not a:
+            return "Mina"
+        m = re.search(r"(?i)\b(?:mina|yacimiento|socav[oó]n|cooperativa)\s+(?:de\s+)?(.+)", a)
+        return "Mina " + re.split(r"(?i),|\(|\s+(?:del|en)\s+", m.group(1) if m else a)[0].strip()
+    peso = {i: sum(uso[a] for a in uso if cual(a) == i) for i in range(len(racimos))}
+    principal = max(peso, key=peso.get, default=None)
+    unica = rotulo(principal) if principal is not None and peso[principal] >= 0.8 * sum(peso.values()) else ("La mina" if de_minas and not racimos else None)
+    con_mina = {m for m in muni if any(f" {m} " in f" {IA.norm(a)} " for a in de_minas)}
+    otros = {}
+    for d, a in zip(datos, crudos):
+        na, cita = IA.norm(a), IA.norm(d.get("cita") or "")
+        i = cual(a) if racimos else None
+        habla = bool(DE_MINA.search(cita))
+        if i is not None:
+            d["grupo"] = rotulo(i)
+        elif unica and (a in de_minas or d["k"] in ENCERRADOS or (habla and (d["k"] == "evacuados" or na in con_mina or not CLIMA.search(cita)))):
+            d["grupo"] = unica
+        elif VARIOS.search(na) or sum(1 for m in muni if f" {m} " in f" {na} ") >= 2 or na in ("la paz", ""):
+            d["grupo"] = TOTAL
+        else:
+            limpio = re.sub(r"(?i)^(?:municipio|localidad|comunidad)(?:\s+pace[ñn][oa])?(?:\s+de)?\s+|,\s*(?:La Paz|Bolivia)$", "", a).strip() or a
+            clave = frozenset(w for w in IA.norm(limpio).split() if w not in ("la", "el", "de")) or frozenset([na])
+            nombre = limpio[0].upper() + limpio[1:]
+            if len(nombre) > len(otros.get(clave, "")):
+                otros[clave] = nombre                    # la forma más completa del nombre («La Joya», no «Joya»)
+            d["grupo"], d["_c"] = "", clave
+    for d in datos:
+        if "_c" in d:
+            d["grupo"] = otros[d.pop("_c")]
 
 
 # ------------------------------------------------------------------ TRIANGULAR
@@ -221,19 +304,27 @@ def _triangula(ds):
         if not cambios or cambios[-1]["v"] != d["v"]:
             cambios.append({"v": d["v"], "ts": d["ts"], "m": d["m"]})
     campos = ("v", "m", "ts", "u", "quien", "cita", "oficial")
+    otras = {}
+    for d in reversed(vals):                       # una línea por cifra distinta, con cuántos medios la dicen
+        if d["v"] != vig["v"]:
+            o = otras.setdefault(d["v"], dict({c: d[c] for c in campos}, respaldo=0))
+            o["respaldo"] += 1
     return dict({c: vig[c] for c in campos}, respaldo=len({IA.clave_medio(d["m"]) for d in ds if d["v"] == vig["v"]}),
-                otras=[{c: d[c] for c in campos} for d in reversed(vals) if d["v"] != vig["v"]][:6], cambios=cambios[-8:])
+                otras=list(otras.values())[:6], cambios=cambios[-8:])
 
 
-def triangular(datos):
+def triangular(datos, lugares=()):
     """Por alcance y dato: cifra vigente (la oficial más reciente; si no hay oficial, la más reciente), cuántos medios la respaldan, qué otras se dicen y cómo cambió."""
+    canonizar(datos, lugares)
     out = {}
-    nombres = {d.get("alcance") or _plan_b(d) for d in datos}
-    for a in sorted(nombres, key=lambda a: (a != TOTAL, -sum(1 for d in datos if (d.get("alcance") or _plan_b(d)) == a), a)):
+    for a in sorted({d["grupo"] for d in datos}, key=lambda a: (a != TOTAL, -sum(1 for d in datos if d["grupo"] == a), a)):
         for k in DATOS:
-            ds = sorted((d for d in datos if d["k"] == k and (d.get("alcance") or _plan_b(d)) == a), key=lambda d: (d["ts"], d["v"]))
+            ds = sorted((d for d in datos if d["k"] == k and d["grupo"] == a), key=lambda d: (d["ts"], d["v"]))
             if ds:
                 out.setdefault(a, {})[k] = _triangula(ds)
+        c = out.get(a) or {}
+        if "siguen_atrapados" in c and "rescatados" in c and c["siguen_atrapados"]["ts"] < c["rescatados"]["ts"]:
+            c["siguen_atrapados"]["antiguo"] = True            # se dijo antes del último parte de rescate: ya no vale como situación actual
     return out
 
 
@@ -241,7 +332,8 @@ def triangular(datos):
 def elegir(exp):
     """Las notas del suceso que lee el redactor: una por medio, primero las que aportan cifras y las más recientes."""
     con_dato = {d["u"] for d in exp["datos"]}
-    mismas = sorted((n for n in exp["notas"] if n["d"] == "mismo" and n["texto"]), key=lambda n: (n["u"] not in con_dato, -n["ts"]))
+    vigentes = {u: i for i, u in enumerate(c["u"] for cs in (exp.get("cifras") or {}).values() for c in cs.values())}
+    mismas = sorted((n for n in exp["notas"] if n["d"] == "mismo" and n["texto"]), key=lambda n: (vigentes.get(n["u"], 999), n["u"] not in con_dato, -n["ts"]))
     out, medios = [], set()
     for n in mismas:
         k = IA.clave_medio(n["m"])
@@ -298,17 +390,25 @@ def procesar(h, exp, idx, ahora, fin, buscar_fn=IA.buscar, leer_fn=IA.leer, llam
     # primero las del propio hecho: fijan de qué suceso se trata antes de juzgar las demás
     orden = {n["url"]: i for i, n in enumerate(cand)}
     leidas.sort(key=lambda n: orden.get(n.get("u0"), 999))
+    fallos = 0
     for i in range(0, len(leidas), LOTE):
-        if fin - time.time() < 45:
+        if fin - time.time() < 100:
             diag["cortado"] = "tiempo agotado: el resto se decide en el siguiente ciclo"; break
         lote = leidas[i:i + LOTE]
         txt, modelo, err = _modelo(prompt_gestor(exp, lote, 1400), prompt_gestor(exp, lote, 500), SIS_GESTOR, fin, llamar=llamar, clave=clave, modelos=RAPIDOS)
         if not txt:
-            diag["error"] = "el modelo no respondió al decidir: " + (err or "")[:160]; break
+            diag["error"] = "el modelo no respondió al decidir: " + (err or "")[:400]
+            fallos += 1
+            if fallos >= 3:
+                break
+            if not llamar:
+                time.sleep(20)
+            continue
+        fallos = 0
         diag["modelo"] = modelo
         decididas += anotar(exp, lote, IA.parsear(txt), adv)
     ordenar(exp, fin, llamar=llamar, clave=clave)
-    exp["cifras"] = triangular(exp["datos"])
+    exp["cifras"] = triangular(exp["datos"], exp.get("lugares") or [])
     mismas = [n for n in exp["notas"] if n["d"] == "mismo"]
     exp["ultima"] = max([exp.get("ultima") or 0] + [n["ts"] for n in mismas])
     diag.update({"decididas": decididas, "del_suceso": len(mismas), "antecedentes": sum(1 for n in exp["notas"] if n["d"] == "antecedente"),
@@ -316,7 +416,7 @@ def procesar(h, exp, idx, ahora, fin, buscar_fn=IA.buscar, leer_fn=IA.leer, llam
     exp["descartes"] = (adv + (exp.get("descartes") or []))[:20]
     if decididas:
         exp["actualizado"] = ahora
-    if len(mismas) > antes or (not exp.get("informe") and mismas):
+    if exp.get("pendiente_informe") or len(mismas) > antes or (not exp.get("informe") and mismas):
         elegidas = elegir(exp)
         ya = {n.get("url"): n for n in leidas}
         faltan = [{"url": n["u"], "medio": n["m"], "titulo": n["t"], "ts": n["ts"]} for n in elegidas if n["u"] not in ya]
@@ -326,6 +426,7 @@ def procesar(h, exp, idx, ahora, fin, buscar_fn=IA.buscar, leer_fn=IA.leer, llam
         if len(para) >= 2 and fin - time.time() > 30:
             inf, err = redactar(exp, para, ahora, fin, llamar=llamar, clave=clave)
             if inf:
+                exp.pop("pendiente_informe", None)
                 exp["informe"] = inf
                 if inf.get("titulo"):
                     exp["titulo_informe"] = inf["titulo"]
@@ -346,8 +447,80 @@ def enlazar(exps, hechos, idx):
     for h in hechos:
         u = urls[h["id"]]
         mejor = max(exps, key=lambda i: len(u & mismas[i]), default=None)
-        if mejor and u and len(u & mismas[mejor]) * 2 >= len(u) and h["id"] not in exps[mejor]["hechos"]:
+        comun = len(u & mismas[mejor]) if mejor else 0
+        if mejor and u and (comun * 2 >= len(u) or (comun >= 3 and comun * 2 >= len(mismas[mejor]))) and h["id"] not in exps[mejor]["hechos"]:
             exps[mejor]["hechos"].append(h["id"])
+
+
+def _absorber(a, b):
+    """El expediente b es el mismo suceso que a: sus notas y cifras pasan a a."""
+    mias = {x: n for n in a["notas"] for x in (n.get("u"), n.get("u0")) if x}
+    for n in b["notas"]:
+        m = mias.get(n.get("u")) or mias.get(n.get("u0"))
+        if m is None:
+            a["notas"].append(n)
+        elif n["d"] == "mismo":
+            m["d"] = "mismo"
+    ya = {(d["k"], d["v"], d["u"]) for d in a["datos"]}
+    a["datos"] += [d for d in b["datos"] if (d["k"], d["v"], d["u"]) not in ya]
+    a["hechos"] = list(dict.fromkeys((a.get("hechos") or []) + (b.get("hechos") or [])))
+    a["lugares"] = list(dict.fromkeys((a.get("lugares") or []) + (b.get("lugares") or [])))[:8]
+    a["inicio"] = min(x for x in (a.get("inicio"), b.get("inicio")) if x)
+    a["ultima"] = max(a.get("ultima") or 0, b.get("ultima") or 0)
+    a["pendiente_informe"] = True
+
+
+def _mismas(e):
+    return _vistas([n for n in e["notas"] if n["d"] == "mismo"])
+
+
+SIS_FUSION = ("Eres el analista que evita expedientes repetidos en una Sala de Situación. Dos expedientes son el mismo suceso si hablan de la misma emergencia real "
+              "(mismas lluvias o mismo incidente, mismos días y zona), aunque uno se centre en una parte. Responde SOLO con el objeto JSON pedido.")
+
+
+def fundir(exps, fin=0, llamar=None, clave=None, log=print):
+    """Un solo expediente por suceso: primero por las notas que comparten; lo dudoso lo decide el modelo. Devuelve cuántos se unieron."""
+    unidos = 0
+    orden = sorted(exps, key=lambda i: -len(_mismas(exps[i])))
+    for x, a in enumerate(orden):
+        for b in orden[x + 1:]:
+            if a in exps and b in exps:
+                ma, mb = _mismas(exps[a]), _mismas(exps[b])
+                if mb and len(ma & mb) >= 3 and len(ma & mb) * 2 >= len(mb):
+                    _absorber(exps[a], exps.pop(b)); unidos += 1
+    cand = [e for e in exps.values() if any(n["d"] == "mismo" for n in e["notas"])]
+    cerca = lambda p, q: set(p.get("deps") or []) & set(q.get("deps") or []) and abs((p.get("inicio") or 0) - (q.get("inicio") or 0)) <= 4 * DIA
+    dudosos = [e for e in cand if any(o is not e and cerca(e, o) and o["id"] not in (e.get("distinto_de") or []) for o in cand)]
+    if len(dudosos) < 2 or (fin and fin - time.time() < 90):
+        return unidos
+    dudosos = sorted(dudosos, key=lambda e: -len(e["notas"]))[:12]
+    filas = []
+    for i, e in enumerate(dudosos, 1):
+        tit = [n["t"] for n in e["notas"] if n["d"] == "mismo"][:5]
+        filas.append(f"{i}. {e.get('titulo_informe') or e['titulo']} · {', '.join(e.get('lugares') or [])} · {', '.join(e.get('deps') or [])} · desde {IA._local(e.get('inicio'))}\n   titulares: " + " | ".join(t[:90] for t in tit))
+    prompt = ('Expedientes abiertos:\n' + "\n".join(filas) + '\n\n¿Cuáles son el mismo suceso? Formato: {"grupos": [[1, 3]]} (solo los grupos de dos o más; si todos son distintos, {"grupos": []}).')
+    txt = _modelo(prompt, prompt[:12000], SIS_FUSION, fin, llamar=llamar, clave=clave, salida=1000, modelos=RAPIDOS)[0]
+    j = IA.parsear(txt) if txt else None
+    if not isinstance(j, dict) or "grupos" not in j:
+        return unidos
+    juntos = set()
+    for g in j.get("grupos") or []:
+        try:
+            es = [dudosos[int(i) - 1] for i in g]
+        except (ValueError, TypeError, IndexError):
+            continue
+        es = [e for e in es if e["id"] in exps]
+        if len(es) < 2:
+            continue
+        a = max(es, key=lambda e: len(_mismas(e)))
+        for b in es:
+            if b is not a and b["id"] in exps and cerca(a, b):
+                log(f"  mismo suceso: «{b['titulo'][:50]}» pasa a «{a['titulo'][:50]}»")
+                _absorber(a, exps.pop(b["id"])); unidos += 1; juntos.add(b["id"])
+    for e in dudosos:
+        if e["id"] in exps:
+            e["distinto_de"] = sorted(set(e.get("distinto_de") or []) | {o["id"] for o in dudosos if o is not e and o["id"] in exps})[-40:]
+    return unidos
 
 
 def _puntos(h, ahora):
@@ -395,9 +568,10 @@ def actualizar(docs, log=print, ahora=None, solo=None, clave=None, llamar=None, 
     if not hechos:
         return "sin hechos"
     idx = IA._indices(docs)
-    enlazar(exps, hechos, idx)
     fin = t0 + TOPE_S
     est = {"clave": bool(clave), "github_models": bool(A._token_github()), "diagnostico": []}
+    est["unidos"] = fundir(exps, fin=fin, llamar=llamar, clave=clave, log=log)
+    enlazar(exps, hechos, idx)
     n = 0
     for h, exp in trabajo(hechos, exps, ahora, solo=solo)[:1 if solo else MAX_POR_CICLO]:
         if fin - time.time() < 100:
@@ -412,10 +586,14 @@ def actualizar(docs, log=print, ahora=None, solo=None, clave=None, llamar=None, 
             n += 1
         est["diagnostico"].append(diag)
         log("  expediente «%s»: %s" % (exp["titulo"][:60], ", ".join(f"{k}={v}" for k, v in diag.items() if k not in ("id", "titulo"))))
+    fundir(exps, fin=0, llamar=lambda *a: ("", "", ""), log=log)     # lo recién creado que comparte notas con otro (sin consultar al modelo)
     enlazar(exps, hechos, idx)
+    for e in exps.values():
+        e["cifras"] = triangular(e["datos"], e.get("lugares") or [])     # las mejoras del cálculo llegan a todos sin volver a leer
     vivos = sorted((e for e in exps.values() if e["ultima"] >= ahora - GUARDA_DIAS * DIA), key=lambda e: -e["ultima"])[:MAX_EXPEDIENTES]
     est["segundos"] = round(time.time() - t0)
     IA._escribir(ruta, {"generado": ahora, "estado": est, "expedientes": {e["id"]: e for e in vivos}})
+    IA._escribir(os.path.join(docs, "expedientes_indice.json"), {i: e["id"] for e in vivos if e.get("informe") for i in e.get("hechos") or []})     # lo ligero que lee la lista de hechos
     return f"{n} expediente(s) gestionado(s), {len(vivos)} abierto(s)"
 
 

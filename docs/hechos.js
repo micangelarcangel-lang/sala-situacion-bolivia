@@ -158,12 +158,11 @@ var HECHOS = (function () {
     var cp = app.querySelector(".cpul") || app.querySelector(".kpis"), mp = app.querySelector('[id$="Map"],[id$="map"]'), top = cp || mp;
     while (top && top.parentNode !== app) top = top.parentNode;       // bloque de primer nivel que contiene los indicadores (o el mapa)
     app.insertBefore(box, top ? (cp ? top.nextSibling : top) : app.firstChild);
-    var exp = fetch("expedientes.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
+    var exp = fetch("expedientes_indice.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; });
     fetch("hechos.json?t=" + Date.now(), {cache: "no-store"}).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
       DATA = d; render(); buscaMapa(0); setTimeout(capa, 600);
       exp.then(function (x) {   /* los hechos que ya tienen expediente muestran el enlace a su informe */
-        var E = x.expedientes || {};
-        Object.keys(E).forEach(function (k) { if (E[k].informe) (E[k].hechos || []).forEach(function (i) { EXP[i] = k; }); });
+        EXP = x || {};
         if (Object.keys(EXP).length) render();
       });
     }).catch(function () { box.innerHTML = '<div class="hx-v">La lista de hechos aún no está disponible: se genera en la próxima actualización automática.</div>'; });

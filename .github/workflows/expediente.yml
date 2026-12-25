@@ -44,7 +44,7 @@ jobs:
         run: |
           git config user.name "sala-bot"
           git config user.email "sala-bot@users.noreply.github.com"
-          git add docs/expedientes.json
+          git add docs/expedientes.json docs/expedientes_indice.json
           if git diff --staged --quiet; then echo "Sin cambios"; exit 0; fi
           git commit -m "Expedientes actualizados"
           for intento in 1 2 3 4 5; do

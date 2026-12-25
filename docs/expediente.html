@@ -39,9 +39,9 @@ function cifras(e){var as=Object.keys(e.cifras||{});if(!as.length)return"<h2>Cif
  return"<h2>Cifras, con su fuente</h2>"+as.map(function(al){var C=e.cifras[al];
   return"<h3>"+S.esc(al)+"</h3><table><thead><tr><th>Dato</th><th>Vigente</th><th>Quién lo dice</th><th>Otras cifras en 24 h</th></tr></thead><tbody>"+Object.keys(NOM).filter(function(k){return C[k]}).map(function(k){var c=C[k];
    var cambio=(c.cambios||[]).length>1?'<div class="meta">Cambió: '+c.cambios.map(function(x){return n(x.v)}).join(" → ")+"</div>":"";
-   var solo=!c.oficial&&c.respaldo===1?'<div class="solo">Solo lo dice un medio</div>':"";
+   var solo=c.antiguo?'<div class="solo">Anterior al último parte de rescate</div>':!c.oficial&&c.respaldo===1?'<div class="solo">Solo lo dice un medio</div>':"";
    return'<tr'+(c.otras.length?' class="choca"':'')+'><td class="k">'+NOM[k]+cambio+'</td><td><span class="v">'+n(c.v)+"</span>"+solo+"</td><td>"+S.esc(c.quien)+(c.oficial?'<span class="of">autoridad</span>':"")+"<br>"+a(c.u,c.m)+' · <span class="meta">'+f(c.ts)+" · "+c.respaldo+(c.respaldo===1?" medio":" medios")+"</span><span class='cita'>"+S.esc(c.cita)+"</span></td><td>"+
-   (c.otras.length?c.otras.map(function(o){return"<div><b>"+n(o.v)+"</b> "+a(o.u,o.m)+' <span class="meta">'+f(o.ts)+"</span></div>"}).join(""):'<span class="meta">Sin contradicción</span>')+"</td></tr>"}).join("")+"</tbody></table>"}).join("")}
+   (c.otras.length?c.otras.map(function(o){return"<div><b>"+n(o.v)+"</b> "+a(o.u,o.m)+(o.respaldo>1?" y "+(o.respaldo-1)+" más":"")+' <span class="meta">'+f(o.ts)+"</span></div>"}).join(""):'<span class="meta">Sin contradicción</span>')+"</td></tr>"}).join("")+"</tbody></table>"}).join("")}
 function informe(e){var I=e.informe;if(!I)return"<h2>Informe</h2><p class='meta'>Todavía no hay informe: hacen falta al menos dos notas del suceso con texto legible.</p>";
  var h=lista("Qué pasó",I.resumen,I);
  h+=lista("Cronología",I.cronologia,I,function(x){return x.h?"<b>"+S.esc(x.h)+":</b> ":""});
@@ -63,7 +63,7 @@ function ver(e){var m=e.notas.filter(function(x){return x.d==="mismo"}),med={};m
   '<div class="meta">'+S.esc((e.lugares||[]).join(" · "))+" · primera nota "+f(e.inicio)+" · última "+f(e.ultima)+"<br>"+m.length+" notas del suceso, "+Object.keys(med).length+" medios, de "+e.notas.length+" revisadas</div>"+
   '<div class="pre"><b>Información preliminar de prensa, no oficial.</b> La redacta una IA y cada cifra o afirmación se comprueba contra la nota que la cita.</div>'+
   cifras(e)+informe(e)+revisadas(e)+'<div class="pie">Cifra vigente: la más reciente atribuida a una autoridad; si no la hay, la más reciente. Actualizado '+f(e.actualizado)+(I.modelo?" · modelo "+S.esc(I.modelo):"")+".</div>"}
-function indice(E){var xs=Object.keys(E).map(function(k){return E[k]}).sort(function(p,q){return q.ultima-p.ultima});
+function indice(E){var xs=Object.keys(E).map(function(k){return E[k]}).filter(function(e){return e.informe}).sort(function(p,q){return q.ultima-p.ultima});
  $.innerHTML="<h1>Expedientes de sucesos</h1><p class='meta'>Uno por suceso: la IA decide qué notas son de él, anota quién dice cada cifra y redacta un solo informe.</p><div class='lista'>"+
  (xs.length?xs.map(function(e){var C=e.cifras||{},c=C["Toda la emergencia"]||C[Object.keys(C)[0]]||{};return'<a class="it" href="expediente.html?id='+encodeURIComponent(e.id)+'"><b>'+S.esc(e.titulo_informe||e.titulo)+'</b><div class="meta">'+S.esc((e.deps||[]).join(", "))+" · última nota "+f(e.ultima)+(c.fallecidos?" · "+n(c.fallecidos.v)+" fallecidos":"")+(c.atrapados?" · "+n(c.atrapados.v)+" atrapados":"")+(c.familias?" · "+n(c.familias.v)+" familias":"")+"</div></a>"}).join(""):"<p class='meta'>Aún no hay expedientes.</p>")+"</div>"}
 S.cargar("expedientes.json").then(function(D){var E=D.expedientes||{};if(!id)return indice(E);
