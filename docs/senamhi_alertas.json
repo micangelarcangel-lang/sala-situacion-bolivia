@@ -1,7 +1,19 @@
 {
- "actualizado": "2026-12-25T00:52:15.784146Z",
+ "actualizado": "2026-12-25T01:07:39.907760Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
+  {
+   "publicada": "2026-12-24 21:01:39",
+   "inicio": "2026-12-24",
+   "fin": "2027-01-04",
+   "titulo": "AVISO DE AMENAZA HIDROLÓGICA PARA EMISIÓN DE ALERTA N° 62/2026",
+   "nivel": "AMARILLO",
+   "pdf": "https://www.senamhi.gob.bo/pdf_alertas/alerta_1561.pdf",
+   "error_pdf": "HTTPError: HTTP Error 404: Not Found",
+   "numero": "62/2026",
+   "vigente": true,
+   "nivel_num": 1
+  },
   {
    "tipo": "meteorológica",
    "publicada": "2026-12-20 21:54:33",

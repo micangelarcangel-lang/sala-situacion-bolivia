@@ -73,8 +73,8 @@
    "motivo": "sin sitio verificado"
   },
   "gobiernoautonomomunicipaldeelalto": {
-   "t": 1797547345514,
-   "n": 1,
+   "t": 1798161414946,
+   "n": 2,
    "motivo": "sin sitio verificado"
   },
   "defensoriadelpuebloestadoplurinacionalde": {
@@ -139,6 +139,11 @@
   },
   "agencianoticiasargentinas": {
    "t": 1798127774173,
+   "n": 1,
+   "motivo": "sin sitio verificado"
+  },
+  "ministeriodelapresidencia": {
+   "t": 1798161414946,
    "n": 1,
    "motivo": "sin sitio verificado"
   }
