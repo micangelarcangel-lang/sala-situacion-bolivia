@@ -395,12 +395,13 @@
    "Potosí": 1
   },
   "2026-12-25": {
-   "Beni": 45,
-   "Santa Cruz": 150,
-   "Chuquisaca": 3,
-   "Cochabamba": 1,
-   "La Paz": 2,
-   "Tarija": 45
+   "Beni": 228,
+   "Santa Cruz": 284,
+   "Chuquisaca": 38,
+   "Cochabamba": 12,
+   "La Paz": 15,
+   "Tarija": 104,
+   "Potosí": 1
   }
  },
  "municipios": {
@@ -1127,26 +1128,26 @@
    "Villa Vaca Guzmán (Chuquisaca)": 13
   },
   "2026-12-25": {
-   "Yacuiba (Tarija)": 37,
-   "San José (Santa Cruz)": 26,
-   "San Ignacio (Santa Cruz)": 24,
-   "San Miguel (Santa Cruz)": 19,
-   "El Puente (Santa Cruz)": 15,
-   "Ascención de Guarayos (Santa Cruz)": 15,
-   "Reyes (Beni)": 10,
-   "Puerto Menor de Rurrenabaque (Beni)": 9,
-   "San Rafael (Santa Cruz)": 8,
-   "San Andrés (Beni)": 8,
-   "Concepción (Santa Cruz)": 7,
-   "Villa Montes (Tarija)": 7,
-   "Exaltación (Beni)": 6,
-   "Guayaramerín (Beni)": 4,
-   "Cabezas (Santa Cruz)": 4
+   "Yacuiba (Tarija)": 60,
+   "Reyes (Beni)": 43,
+   "San Ignacio (Santa Cruz)": 40,
+   "Ascención de Guarayos (Santa Cruz)": 30,
+   "San José (Santa Cruz)": 29,
+   "Cabezas (Santa Cruz)": 26,
+   "Exaltación (Beni)": 26,
+   "Magdalena (Beni)": 26,
+   "Caraparí (Tarija)": 22,
+   "San Miguel (Santa Cruz)": 21,
+   "El Puente (Santa Cruz)": 21,
+   "Santa Rosa (Beni)": 19,
+   "Puerto Menor de Rurrenabaque (Beni)": 17,
+   "San Andrés (Beni)": 15,
+   "Villa Vaca Guzmán (Chuquisaca)": 14
   }
  },
- "actualizado": "2026-12-25T16:45:38.033463Z",
+ "actualizado": "2026-12-25T19:53:29.263552Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 863,
+ "detecciones_fuera_de_limites": 943,
  "slack_dia": "2026-12-25"
 }

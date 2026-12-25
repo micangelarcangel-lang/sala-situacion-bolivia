@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-25T16:45:38.033463Z",
+ "actualizado": "2026-12-25T19:53:29.263552Z",
  "dia": "2026-12-25",
  "complejos": [
   {
-   "n": 58,
-   "frp_mw": 896.8,
+   "n": 71,
+   "frp_mw": 1276.2,
    "lat": -21.833,
-   "lon": -63.285,
+   "lon": -63.286,
    "departamento": "Tarija",
    "municipio": "Yacuiba",
    "municipios": [
@@ -21,48 +21,86 @@
    "id": "2026-12-25:1"
   },
   {
-   "n": 73,
-   "frp_mw": 589.6,
-   "lat": -21.583,
-   "lon": -63.422,
-   "departamento": "Tarija",
-   "municipio": "Villa Montes",
+   "n": 8,
+   "frp_mw": 1077.9,
+   "lat": -15.053,
+   "lon": -61.306,
+   "departamento": "Santa Cruz",
+   "municipio": "San Ignacio",
    "municipios": [
-    "Villa Montes",
-    "Yacuiba"
+    "San Ignacio"
    ],
    "bbox": [
-    -63.588,
-    -21.995,
-    -63.213,
-    -21.436
+    -61.314,
+    -15.055,
+    -61.303,
+    -15.043
    ],
    "id": "2026-12-25:2"
   },
   {
-   "n": 41,
-   "frp_mw": 480.2,
-   "lat": -14.309,
-   "lon": -67.339,
-   "departamento": "Beni",
-   "municipio": "Reyes",
+   "n": 121,
+   "frp_mw": 909.2,
+   "lat": -21.662,
+   "lon": -63.523,
+   "departamento": "Tarija",
+   "municipio": "Yacuiba",
    "municipios": [
-    "Reyes",
-    "Puerto Menor de Rurrenabaque"
+    "Yacuiba",
+    "Villa Montes",
+    "Caraparí"
    ],
    "bbox": [
-    -67.434,
-    -14.442,
-    -67.222,
-    -14.116
+    -63.845,
+    -21.995,
+    -63.213,
+    -21.412
    ],
    "id": "2026-12-25:3"
   },
   {
-   "n": 14,
-   "frp_mw": 387.2,
+   "n": 80,
+   "frp_mw": 790.7,
+   "lat": -14.432,
+   "lon": -67.276,
+   "departamento": "Beni",
+   "municipio": "Reyes",
+   "municipios": [
+    "Reyes",
+    "Puerto Menor de Rurrenabaque",
+    "San Borja"
+   ],
+   "bbox": [
+    -67.434,
+    -14.895,
+    -67.047,
+    -14.116
+   ],
+   "id": "2026-12-25:4"
+  },
+  {
+   "n": 10,
+   "frp_mw": 493.9,
+   "lat": -12.88,
+   "lon": -66.466,
+   "departamento": "Beni",
+   "municipio": "Exaltación",
+   "municipios": [
+    "Exaltación"
+   ],
+   "bbox": [
+    -66.476,
+    -12.884,
+    -66.401,
+    -12.844
+   ],
+   "id": "2026-12-25:5"
+  },
+  {
+   "n": 22,
+   "frp_mw": 440.2,
    "lat": -12.79,
-   "lon": -65.05,
+   "lon": -65.047,
    "departamento": "Beni",
    "municipio": "Exaltación",
    "municipios": [
@@ -71,50 +109,53 @@
    "bbox": [
     -65.063,
     -12.797,
-    -65.036,
+    -65.028,
     -12.776
-   ],
-   "id": "2026-12-25:4"
-  },
-  {
-   "n": 31,
-   "frp_mw": 242.8,
-   "lat": -13.2,
-   "lon": -66.941,
-   "departamento": "Beni",
-   "municipio": "Reyes",
-   "municipios": [
-    "Reyes"
-   ],
-   "bbox": [
-    -66.96,
-    -13.221,
-    -66.926,
-    -13.156
-   ],
-   "id": "2026-12-25:5"
-  },
-  {
-   "n": 31,
-   "frp_mw": 236.3,
-   "lat": -17.377,
-   "lon": -60.131,
-   "departamento": "Santa Cruz",
-   "municipio": "San José",
-   "municipios": [
-    "San José"
-   ],
-   "bbox": [
-    -60.142,
-    -17.387,
-    -60.121,
-    -17.369
    ],
    "id": "2026-12-25:6"
   },
   {
-   "n": 21,
-   "frp_mw": 235.7,
+   "n": 19,
+   "frp_mw": 431.1,
+   "lat": -13.331,
+   "lon": -63.413,
+   "departamento": "Beni",
+   "municipio": "Magdalena",
+   "municipios": [
+    "Magdalena",
+    "Baures"
+   ],
+   "bbox": [
+    -63.5,
+    -13.5,
+    -63.352,
+    -13.31
+   ],
+   "id": "2026-12-25:7"
+  },
+  {
+   "n": 34,
+   "frp_mw": 354.3,
+   "lat": -18.294,
+   "lon": -63.382,
+   "departamento": "Santa Cruz",
+   "municipio": "Cabezas",
+   "municipios": [
+    "Cabezas",
+    "La Guardia",
+    "El Torno"
+   ],
+   "bbox": [
+    -63.478,
+    -18.488,
+    -63.223,
+    -18.157
+   ],
+   "id": "2026-12-25:8"
+  },
+  {
+   "n": 27,
+   "frp_mw": 263.9,
    "lat": -15.639,
    "lon": -63.614,
    "departamento": "Beni",
@@ -128,12 +169,48 @@
     -63.605,
     -15.634
    ],
-   "id": "2026-12-25:7"
+   "id": "2026-12-25:9"
   },
   {
-   "n": 19,
-   "frp_mw": 184.4,
-   "lat": -14.305,
+   "n": 33,
+   "frp_mw": 255.2,
+   "lat": -13.199,
+   "lon": -66.941,
+   "departamento": "Beni",
+   "municipio": "Reyes",
+   "municipios": [
+    "Reyes"
+   ],
+   "bbox": [
+    -66.96,
+    -13.221,
+    -66.926,
+    -13.156
+   ],
+   "id": "2026-12-25:10"
+  },
+  {
+   "n": 35,
+   "frp_mw": 253.0,
+   "lat": -17.382,
+   "lon": -60.131,
+   "departamento": "Santa Cruz",
+   "municipio": "San José",
+   "municipios": [
+    "San José"
+   ],
+   "bbox": [
+    -60.167,
+    -17.5,
+    -60.116,
+    -17.369
+   ],
+   "id": "2026-12-25:11"
+  },
+  {
+   "n": 22,
+   "frp_mw": 204.2,
+   "lat": -14.308,
    "lon": -67.046,
    "departamento": "Beni",
    "municipio": "Reyes",
@@ -142,55 +219,35 @@
    ],
    "bbox": [
     -67.061,
-    -14.364,
+    -14.365,
     -67.04,
     -14.276
    ],
-   "id": "2026-12-25:8"
+   "id": "2026-12-25:12"
   },
   {
-   "n": 15,
-   "frp_mw": 155.2,
-   "lat": -18.26,
-   "lon": -63.356,
-   "departamento": "Santa Cruz",
-   "municipio": "Cabezas",
+   "n": 21,
+   "frp_mw": 187.6,
+   "lat": -14.522,
+   "lon": -67.064,
+   "departamento": "Beni",
+   "municipio": "Reyes",
    "municipios": [
-    "Cabezas",
-    "La Guardia",
-    "El Torno"
+    "Reyes"
    ],
    "bbox": [
-    -63.474,
-    -18.357,
-    -63.223,
-    -18.157
+    -67.072,
+    -14.55,
+    -67.058,
+    -14.504
    ],
-   "id": "2026-12-25:9"
+   "id": "2026-12-25:13"
   },
   {
-   "n": 17,
-   "frp_mw": 137.4,
-   "lat": -21.819,
-   "lon": -63.769,
-   "departamento": "Tarija",
-   "municipio": "Caraparí",
-   "municipios": [
-    "Caraparí"
-   ],
-   "bbox": [
-    -63.845,
-    -21.92,
-    -63.708,
-    -21.715
-   ],
-   "id": "2026-12-25:10"
-  },
-  {
-   "n": 22,
-   "frp_mw": 109.5,
-   "lat": -11.48,
-   "lon": -65.531,
+   "n": 24,
+   "frp_mw": 124.2,
+   "lat": -11.473,
+   "lon": -65.53,
    "departamento": "Beni",
    "municipio": "Guayaramerín",
    "municipios": [
@@ -200,15 +257,33 @@
     -65.541,
     -11.595,
     -65.518,
-    -11.422
+    -11.421
    ],
-   "id": "2026-12-25:11"
+   "id": "2026-12-25:14"
   },
   {
-   "n": 18,
-   "frp_mw": 108.0,
-   "lat": -16.33,
-   "lon": -61.471,
+   "n": 9,
+   "frp_mw": 123.0,
+   "lat": -19.12,
+   "lon": -63.902,
+   "departamento": "Chuquisaca",
+   "municipio": "Villa Vaca Guzmán",
+   "municipios": [
+    "Villa Vaca Guzmán"
+   ],
+   "bbox": [
+    -63.905,
+    -19.156,
+    -63.891,
+    -19.113
+   ],
+   "id": "2026-12-25:15"
+  },
+  {
+   "n": 19,
+   "frp_mw": 120.6,
+   "lat": -16.329,
+   "lon": -61.473,
    "departamento": "Santa Cruz",
    "municipio": "San Miguel",
    "municipios": [
@@ -220,12 +295,31 @@
     -61.455,
     -16.303
    ],
-   "id": "2026-12-25:12"
+   "id": "2026-12-25:16"
   },
   {
-   "n": 14,
-   "frp_mw": 89.4,
-   "lat": -16.072,
+   "n": 12,
+   "frp_mw": 101.3,
+   "lat": -19.755,
+   "lon": -63.809,
+   "departamento": "Chuquisaca",
+   "municipio": "Villa Vaca Guzmán",
+   "municipios": [
+    "Villa Vaca Guzmán",
+    "Monteagudo"
+   ],
+   "bbox": [
+    -63.898,
+    -19.894,
+    -63.735,
+    -19.605
+   ],
+   "id": "2026-12-25:17"
+  },
+  {
+   "n": 15,
+   "frp_mw": 97.8,
+   "lat": -16.069,
    "lon": -63.079,
    "departamento": "Santa Cruz",
    "municipio": "Ascención de Guarayos",
@@ -239,67 +333,86 @@
     -63.061,
     -16.037
    ],
-   "id": "2026-12-25:13"
+   "id": "2026-12-25:18"
   },
   {
-   "n": 9,
-   "frp_mw": 74.5,
-   "lat": -14.51,
-   "lon": -67.066,
-   "departamento": "Beni",
-   "municipio": "Reyes",
-   "municipios": [
-    "Reyes"
-   ],
-   "bbox": [
-    -67.072,
-    -14.547,
-    -67.059,
-    -14.504
-   ],
-   "id": "2026-12-25:14"
-  },
-  {
-   "n": 11,
-   "frp_mw": 64.9,
-   "lat": -15.683,
-   "lon": -63.258,
+   "n": 18,
+   "frp_mw": 95.1,
+   "lat": -15.698,
+   "lon": -63.255,
    "departamento": "Santa Cruz",
    "municipio": "Urubicha",
    "municipios": [
-    "Urubicha"
+    "Urubicha",
+    "Ascención de Guarayos"
    ],
    "bbox": [
     -63.276,
-    -15.713,
-    -63.238,
-    -15.65
+    -15.862,
+    -63.213,
+    -15.639
    ],
-   "id": "2026-12-25:15"
+   "id": "2026-12-25:19"
+  },
+  {
+   "n": 12,
+   "frp_mw": 89.7,
+   "lat": -15.309,
+   "lon": -65.052,
+   "departamento": "Beni",
+   "municipio": "Loreto",
+   "municipios": [
+    "Loreto"
+   ],
+   "bbox": [
+    -65.1,
+    -15.4,
+    -64.901,
+    -15.114
+   ],
+   "id": "2026-12-25:20"
   },
   {
    "n": 13,
-   "frp_mw": 63.3,
-   "lat": -17.029,
-   "lon": -60.704,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
+   "frp_mw": 87.8,
+   "lat": -14.799,
+   "lon": -66.514,
+   "departamento": "Beni",
+   "municipio": "Santa Ana",
    "municipios": [
-    "San Rafael",
-    "San Miguel"
+    "Santa Ana",
+    "San Borja"
    ],
    "bbox": [
-    -60.739,
-    -17.109,
-    -60.662,
-    -16.96
+    -66.528,
+    -14.804,
+    -66.505,
+    -14.794
    ],
-   "id": "2026-12-25:16"
+   "id": "2026-12-25:21"
   },
   {
-   "n": 19,
-   "frp_mw": 54.1,
-   "lat": -15.296,
+   "n": 9,
+   "frp_mw": 78.0,
+   "lat": -13.196,
+   "lon": -66.671,
+   "departamento": "Beni",
+   "municipio": "Santa Rosa",
+   "municipios": [
+    "Santa Rosa"
+   ],
+   "bbox": [
+    -66.68,
+    -13.2,
+    -66.661,
+    -13.194
+   ],
+   "id": "2026-12-25:22"
+  },
+  {
+   "n": 23,
+   "frp_mw": 76.8,
+   "lat": -15.293,
    "lon": -63.755,
    "departamento": "Santa Cruz",
    "municipio": "Ascención de Guarayos",
@@ -312,80 +425,44 @@
     -63.751,
     -15.279
    ],
-   "id": "2026-12-25:17"
+   "id": "2026-12-25:23"
   },
   {
    "n": 8,
-   "frp_mw": 40.8,
-   "lat": -17.668,
-   "lon": -59.988,
-   "departamento": "Santa Cruz",
-   "municipio": "San José",
+   "frp_mw": 76.1,
+   "lat": -15.059,
+   "lon": -66.952,
+   "departamento": "Beni",
+   "municipio": "San Borja",
    "municipios": [
-    "San José"
+    "San Borja"
    ],
    "bbox": [
-    -59.99,
-    -17.67,
-    -59.984,
-    -17.665
+    -66.991,
+    -15.096,
+    -66.902,
+    -15.011
    ],
-   "id": "2026-12-25:18"
+   "id": "2026-12-25:24"
   },
   {
-   "n": 8,
-   "frp_mw": 36.6,
-   "lat": -16.318,
-   "lon": -60.805,
-   "departamento": "Santa Cruz",
-   "municipio": "San Ignacio",
+   "n": 10,
+   "frp_mw": 73.7,
+   "lat": -12.571,
+   "lon": -65.04,
+   "departamento": "Beni",
+   "municipio": "Puerto Siles",
    "municipios": [
-    "San Ignacio"
+    "Puerto Siles",
+    "Exaltación"
    ],
    "bbox": [
-    -60.861,
-    -16.343,
-    -60.79,
-    -16.225
+    -65.059,
+    -12.599,
+    -65.007,
+    -12.545
    ],
-   "id": "2026-12-25:19"
-  },
-  {
-   "n": 8,
-   "frp_mw": 36.1,
-   "lat": -18.738,
-   "lon": -62.796,
-   "departamento": "Santa Cruz",
-   "municipio": "Charagua",
-   "municipios": [
-    "Charagua"
-   ],
-   "bbox": [
-    -62.799,
-    -18.739,
-    -62.79,
-    -18.735
-   ],
-   "id": "2026-12-25:20"
-  },
-  {
-   "n": 9,
-   "frp_mw": 34.5,
-   "lat": -16.446,
-   "lon": -61.208,
-   "departamento": "Santa Cruz",
-   "municipio": "San Miguel",
-   "municipios": [
-    "San Miguel",
-    "San Ignacio"
-   ],
-   "bbox": [
-    -61.296,
-    -16.453,
-    -61.101,
-    -16.441
-   ],
-   "id": "2026-12-25:21"
+   "id": "2026-12-25:25"
   }
  ]
 }
