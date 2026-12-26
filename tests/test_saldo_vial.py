@@ -30,5 +30,34 @@ class SaldoVial(unittest.TestCase):
             self.assertFalse(M.SALDO_VIAL.search(C.norm(t)), t)
 
 
+class OlaDeCalor(unittest.TestCase):
+    """26/12: 13 fallecidos en Tarija figuraban como incendio forestal («Villa Montes») y el titular venía disfrazado («f^llec¡das»)."""
+    def notas(self):
+        return [ev("a", "climatológica", "Tarija: Ola de calor deja 13 personas f^llec¡das en Bermejo y Villa Montes", "", 2, fal=13, dep="Tarija", lugar="Villa Montes, Tarija"),
+                ev("b", "climatológica", "Sedes reporta fallecidos por ola de calor en Tarija", "", 3, dep="Tarija", lugar="Tarija, Tarija"),
+                ev("c", "meteorológica", "Calor extremo deja cinco fallecidos en Villa Montes", "", 18, fal=5, dep="Tarija", lugar="Villa Montes, Tarija")]
+
+    def test_un_solo_hecho_de_calor_con_la_cifra_mayor(self):
+        hs = hechos(self.notas())
+        self.assertEqual(len(hs), 1, [(h["t"], h["s"], h["ti"]) for h in hs])
+        self.assertEqual((hs[0]["t"], hs[0]["s"], hs[0]["fal"]), ("meteorológica", "calor", 13))
+        self.assertNotIn("^", hs[0]["ti"])
+
+    def test_villa_montes_no_es_monte(self):
+        self.assertEqual(M.subtipo("climatológica", "Ola de calor en Villa Montes"), "")
+        self.assertEqual(M.subtipo("climatológica", "Arde el monte en Roboré"), "incendio forestal")
+
+
+class CalorDeVariosDias(unittest.TestCase):
+    def test_los_fallecidos_de_hoy_no_se_van_con_la_nota_de_hace_cuatro_dias(self):
+        notas = [ev("v", "meteorológica", "Una ola de calor extremo se extiende sobre el sur de Bolivia", "", 92, dep="Tarija", lugar="Tarija, Tarija"),
+                 ev("a", "meteorológica", "Tarija: Ola de calor deja 13 personas fallecidas en Bermejo y Villa Montes", "", 12, fal=13, dep="Tarija", lugar="Villa Montes, Tarija"),
+                 ev("p", "meteorológica", "Frente frío pondrá fin a la ola de calor y traerá lluvias a Tarija", "", 5, dep="Tarija", lugar="Tarija, Tarija"),
+                 ev("b", "meteorológica", "Sedes reporta fallecidos por ola de calor en Tarija", "", 1, dep="Tarija", lugar="Tarija, Tarija")]
+        hs = sorted(hechos(notas), key=lambda h: -h["fal"])
+        self.assertEqual([(h["s"], h["fal"], len(h["ids"])) for h in hs], [("calor", 13, 3), ("calor", 0, 1)], [h["ti"] for h in hs])
+        self.assertIn("13 personas", hs[0]["ti"])
+
+
 if __name__ == "__main__":
     unittest.main()

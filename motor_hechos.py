@@ -118,6 +118,10 @@ def _tiene_lugar(e):
     return bool(e.get("departamentos")) and bool(INST.search(C.norm(tit)))
 
 
+CALOR = re.compile(r"\b(?:ola de calor|golpes? de calor|calor extremo)\b")
+MUERTE = re.compile(r"\b(?:muert|fallec|mueren?\b|decesos?\b)")
+
+
 def clasifica_eventos(eventos, preds):
     """Para cada nota de prensa o reporte: (tipo, estado, p_tipo, p_estado). Los reportes oficiales se toman tal cual."""
     out = {}
@@ -137,6 +141,11 @@ def clasifica_eventos(eventos, preds):
             cf = e.get("cifras") or {}
             if est != "ocurrido" and ((cf.get("fallecidos") or 0) > 0 or (cf.get("heridos") or 0) > 0) and p["estado"] != "prevencion" and pe < .8:
                 est = "ocurrido"                # con víctimas informadas no es solo una alerta
+            n = C.norm(e.get("titulo"))
+            if CALOR.search(n) and "incendio" not in n and (tipo != "ninguno" or MUERTE.search(n)):
+                tipo, pt = "meteorológica", max(pt, .9)          # el modelo solía tomarla por sequía o incendio
+                if MUERTE.search(n):
+                    est = "ocurrido"
             out[e["id"]] = (tipo, est, pt, pe)
     return out
 
@@ -163,21 +172,26 @@ def _agrupa(cand):
         c = cand[i]; e = c["e"]
         lug = e.get("lugar") or (e.get("departamentos") or [""])[0]
         mejor = None
-        saldo = bool(SALDO_VIAL.search(C.norm(e.get("titulo") or "")))
+        tn = C.norm(e.get("titulo") or "")
+        clase = "saldo" if SALDO_VIAL.search(tn) else "calor" if c["tipo"] == "meteorológica" and CALOR.search(tn) else ""
         for g in grupos:
-            if g["tipo"] != c["tipo"] or g["saldo"] != saldo:
+            if g["tipo"] != c["tipo"] or g["clase"] != clase:
                 continue
             ult = max(cand[j]["e"].get("ts_ult", cand[j]["e"]["ts"]) for j in g["idx"]); ini = min(cand[j]["e"]["ts"] for j in g["idx"])
             if max(0, max(e["ts"], ini) - min(e.get("ts_ult", e["ts"]), ult)) > 4 * DIA:
                 continue
             mismo_lugar = bool(lug) and lug == g["lug"]
             dep_ig = bool(set(e.get("departamentos") or []) & g["deps"])
+            if clase:           # calor y balances viales: un solo hecho por departamento, el que tuvo actividad más reciente
+                if dep_ig and e["ts"] - ult <= 2 * DIA and (mejor is None or ult > reciente):
+                    mejor, reciente = g, ult
+                continue
             sim = max((M[i][j] for j in g["idx"]), default=0) if M is not None else 0
             oficial = e.get("origen") == "reporte" or g["oficial"]
-            if (mismo_lugar and (sim >= .18 or oficial)) or (dep_ig and sim >= .45) or (saldo and dep_ig and e["ts"] - ini <= 2 * DIA):
+            if (mismo_lugar and (sim >= .18 or oficial)) or (dep_ig and sim >= .45):
                 mejor = g; break
         if mejor is None:
-            mejor = {"idx": [], "tipo": c["tipo"], "lug": lug, "deps": set(), "oficial": False, "saldo": saldo}; grupos.append(mejor)
+            mejor = {"idx": [], "tipo": c["tipo"], "lug": lug, "deps": set(), "oficial": False, "clase": clase}; grupos.append(mejor)
         mejor["idx"].append(i); mejor["deps"] |= set(e.get("departamentos") or []); mejor["oficial"] = mejor["oficial"] or e.get("origen") == "reporte"
         if lug and not mejor["lug"]:
             mejor["lug"] = lug
@@ -526,6 +540,7 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
     for d_ in _une_por_expediente(_une_desastres(_agrupa(cand)), expedientes):
         g = d_["g"]; es = [c["e"] for c in g]; tipo = d_["base"][0]["tipo"]
         principal = [c["e"] for c in d_["base"]]                 # el grupo con más notas da identidad, ubicación y tipo (así el hecho no cambia de clave al sumar otros)
+        calor = tipo == "meteorológica" and any(CALOR.search(C.norm(e.get("titulo"))) for e in principal)
         varios = d_["unido"] and len(d_["lugares"]) > 1
         rep = [e for e in es if e.get("origen") == "reporte"]
         base = (rep or sorted(principal, key=lambda e: -((e.get("cifras") or {}).get("notas") or 1)))[0]
@@ -545,7 +560,9 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
         loc = (rep or con_lat or principal)[0]
         nivel = max((e.get("nivel") or 0) for e in es)
         notas = sum(((e.get("cifras") or {}).get("notas") or 1) for e in es if e.get("origen") != "reporte")
-        h = {"id": base["id"], "t": tipo, "s": subtipo(tipo, " ".join(e.get("titulo", "") for e in principal)),
+        if calor:                                    # el titular más grave encabeza; «lluvia» de un pronóstico no le cambia el subtipo
+            base = max(principal, key=lambda e: ((e.get("cifras") or {}).get("fallecidos") or 0, (e.get("cifras") or {}).get("notas") or 1))
+        h = {"id": base["id"], "t": tipo, "s": "calor" if calor else subtipo(tipo, " ".join(e.get("titulo", "") for e in principal)),
              "ti": _titulo_desastre(d_["amenazas"], d_["lugares"]) if varios and d_["amenazas"] else _titulo(base.get("titulo")),
              "lu": loc.get("lugar") or "", "d": sorted(deps), "la": loc.get("lat"), "lo": loc.get("lon"), "ts": t0, "tu": t1, "n": notas, "m": len(medios), "md": medios[:8],
              "of": bool(rep), "nv": nivel, "nt": base.get("nivel_txt") or "", "fam": cf("familias"), "fal": cf("fallecidos"), "her": cf("heridos"), "dec": any((e.get("cifras") or {}).get("declaratoria") for e in es),

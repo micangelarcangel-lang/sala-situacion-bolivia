@@ -51,7 +51,7 @@
     "viento": "viento|vendaval|ventarron|tornado|surazo",
     "lluvia": "lluvia|tormenta|temporal|aguacero|tempestad",
     "frío": "helada|frio|nevada|nieve|friaje",
-    "calor": "ola de calor|calor extremo|temperatura",
+    "calor": "ola de calor|golpes? de calor|calor extremo|sensacion termica|temperatura",
     "granizo": "granizo|granizada|rayo|electric"
    }
   },
@@ -99,7 +99,7 @@
     "bomberos forestales combaten el fuego en el monte"
    ],
    "subtipos": {
-    "incendio forestal": "incendio forestal|quema|pastizal|humo|focos de calor|bosque|monte",
+    "incendio forestal": "incendio forestal|quema|pastizal|humo|focos de calor|bosque|(?<!villa )\\bmontes?\\b",
     "sequía": "sequia|deficit|falta de agua|crisis hidrica|seca"
    }
   },

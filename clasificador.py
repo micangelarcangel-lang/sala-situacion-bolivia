@@ -27,8 +27,13 @@ VERSION = "1"
 W = {"gold": 20., "gold_ninguno": 25., "corr": 40., "debil": .5, "debil_corro": 1., "debil_ninguno": .25, "frase": 3.}
 
 
+def destapa(t):
+    """Algunos medios disfrazan palabras para esquivar la moderación de las redes («f^llec¡das»): se restituyen las letras."""
+    return re.sub(r"(?<=[a-záéíóúñ])¡(?=[a-záéíóúñ])", "i", re.sub(r"(?<=[a-záéíóúñ])\^(?=[a-záéíóúñ])", "a", str(t or ""), flags=re.I), flags=re.I)
+
+
 def norm(t):
-    t = html.unescape(str(t or ""))
+    t = destapa(html.unescape(str(t or "")))
     t = re.sub(r"https?://\S+", " ", t)
     t = re.sub(r"\s[-–—|]\s[^-–—|]{2,40}$", "", t)          # «… - Nombre del medio»
     t = unicodedata.normalize("NFD", t.lower())
@@ -180,7 +185,7 @@ class Clasificador:
 
 
 def limpia_titulo(t):
-    return re.sub(r"\s[-–—|]\s[^-–—|]{2,40}$", "", re.sub(r"\s*https?://\S+", "", t or "")).strip()
+    return re.sub(r"\s[-–—|]\s[^-–—|]{2,40}$", "", re.sub(r"\s*https?://\S+", "", destapa(t))).strip()
 
 
 def aplicar(eventos, modelo=None):
