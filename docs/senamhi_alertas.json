@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T23:45:25.730074Z",
+ "actualizado": "2026-12-26T00:00:57.469613Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -144,7 +144,7 @@
    "n_municipios": 37,
    "texto": "SE PRONOSTICA UN ASCENSO DE LAS TEMPERATURAS MÁXIMAS POR ENCIMA DE SUS PROMEDIOS HABITUALES, ALCANZANDO VALORES DE ENTRE 36 °C Y 42 °C. DESDE EL DÍA LUNES 21 HASTA EL DÍA VIERNES 25 DE DICIEMBRE DE 2026, EN:",
    "numero": "109/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
