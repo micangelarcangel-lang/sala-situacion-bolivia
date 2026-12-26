@@ -10,7 +10,7 @@ En cada ciclo trabaja solo con las notas que el expediente todavía no vio:
   5. REDACTAR    un informe con las notas del suceso, verificado afirmación por afirmación (informe_ia.verificar).
 
 Salida: docs/expedientes.json. Sin clave de IA no hace nada. Uso manual: python expediente.py [--hecho ID]"""
-import os, re, json, time, collections
+import os, re, json, time, collections, datetime as dt
 import concurrent.futures as cf
 import informe_ia as IA
 
@@ -27,7 +27,7 @@ ACTIVO_H = 72             # un expediente se sigue mientras haya notas del suces
 GUARDA_DIAS = 30
 MAX_EXPEDIENTES = 30
 DATOS = ["fallecidos", "heridos", "desaparecidos", "atrapados", "siguen_atrapados", "rescatados", "evacuados", "familias", "viviendas"]
-OFICIAL = re.compile(r"\b(ministr|viceministr|gobernador|gobernacion|alcald|defensa civil|vidreci|polic|bombero|felcc|senamhi|director|secretari|comandante|sedes|coed|gobierno|presidente|vocero|fiscal)")
+OFICIAL = re.compile(r"\b(ministr|viceministr|gobernador|gobernacion|alcald|defensa civil|vidreci|polic|bombero|felcc|senamhi|director|secretari|comandante|sedes|coed|gobierno|presidente|vocero|fiscal|concejo|alcaldia|asamblea)|^(el )?(gobierno autonomo )?municipio")
 AGUA = ("hidrológica", "meteorológica", "geológica", "tecnológica")
 
 SIS_GESTOR = ("Eres el analista que lleva el expediente de UN suceso en la Sala de Situación de Bolivia. Decides qué notas de prensa informan de ese suceso y anotas sus datos "
@@ -219,7 +219,11 @@ def _ordenar_tanda(exp, fin, llamar, clave):
 
 # Red de seguridad: el mismo sitio dicho de cinco maneras es un solo alcance, responda o no el modelo.
 MINERA = re.compile(r"\b(mina|minas|minero|mineros|minera|yacimiento|socavon)\b")
-DE_MINA = re.compile(r"\b(mina|minas|minero|mineros|socavon|trabajador|trabajadores|cooperativista|cooperativistas)\b")
+DE_MINA = re.compile(r"\b(mina|minas|minero|mineros|socavon|trabajador|trabajadores|cooperativista|cooperativistas|companero|companeros)\b")
+VARIAS_ZONAS = re.compile(r"\b(diferentes (zonas|poblados)|distintos (puntos|poblados)|distintas poblaciones|no solamente|no solo en|varios municipios)\b")
+BALANCE = ("fallecidos", "desaparecidos", "familias")          # «seis muertos y 35 atrapados» es un balance general, no de un lugar
+ACUMULADOS = ("fallecidos", "heridos", "rescatados", "familias", "viviendas")     # los únicos con historial «por día»
+SOLO_SUBE = ("fallecidos", "heridos", "rescatados")
 CLIMA = re.compile(r"\b(lluvia|lluvias|riada|riadas|inundacion|inundaciones|norte)\b")
 VARIOS = re.compile(r"\b(toda|total|general|region|departamento|norte|emergencia|bolivia|diferentes|varias|varios|zonas|municipios)\b")
 ENCERRADOS = ("atrapados", "siguen_atrapados", "rescatados")
@@ -235,7 +239,20 @@ def _palabras(a, lugares):
     return frozenset(w for w in IA.norm(a).split() if w not in fuera and len(w) >= 4)
 
 
-def canonizar(datos, lugares):
+def _es_de_mina(d, a, lugar, cita, titulo, de_minas, con_mina):
+    """Una cifra sin nombre de mina ¿es de la mina? Un balance general que menciona mineros NO lo es."""
+    if a in de_minas or d["k"] in ENCERRADOS:
+        return True
+    if d["k"] == "evacuados":
+        return not re.search(r"\b(familia|persona|vecino|habitante|poblador|comunidad)", cita)
+    if d["k"] not in ("fallecidos", "heridos", "desaparecidos") or d["v"] > 2:
+        return False
+    if not (lugar in con_mina or lugar in ("", "la paz") or VARIOS.search(lugar)):
+        return False                                   # otra localidad: es de esa localidad
+    return bool(DE_MINA.search(cita) or (d["k"] == "fallecidos" and DE_MINA.search(titulo)))
+
+
+def canonizar(datos, lugares, titulos=None):
     """Grupo de cada cifra. No cambia lo que dijo el modelo y se recalcula siempre."""
     muni = {IA.norm(x.split(",")[0]) for x in lugares if x}
     crudos = [d.get("alcance") or _plan_b(d) for d in datos]
@@ -266,17 +283,21 @@ def canonizar(datos, lugares):
     peso = {i: sum(uso[a] for a in uso if cual(a) == i) for i in range(len(racimos))}
     principal = max(peso, key=peso.get, default=None)
     unica = rotulo(principal) if principal is not None and peso[principal] >= 0.8 * sum(peso.values()) else ("La mina" if de_minas and not racimos else None)
-    con_mina = {m for m in muni if any(f" {m} " in f" {IA.norm(a)} " for a in de_minas)}
+    de_minas_txt = [IA.norm(a) for a in de_minas] + [IA.norm(d.get("cita") or "") for d, a in zip(datos, crudos) if a in de_minas]
+    con_mina = {m for m in muni if any(f" {m} " in f" {x} " for x in de_minas_txt)}
+    titulos = titulos or {}
     otros = {}
     for d, a in zip(datos, crudos):
         na, cita = IA.norm(a), IA.norm(d.get("cita") or "")
         i = cual(a) if racimos else None
-        habla = bool(DE_MINA.search(cita))
-        if i is not None:
+        lugar = re.sub(r"^(municipio|localidad|comunidad)( pace[nñ]o)?( de)? ", "", na)
+        if d["k"] in BALANCE and d["v"] > 2 and re.search(r"\batrapad", cita) and (i is not None or lugar in muni or lugar in ("", "la paz") or MINERA.search(na)):
+            d["grupo"] = TOTAL
+        elif i is not None:
             d["grupo"] = rotulo(i)
-        elif unica and (a in de_minas or d["k"] in ENCERRADOS or (d["k"] == "evacuados" and not re.search(r"\b(familia|persona|vecino|habitante|poblador|comunidad)", cita)) or (habla and (d["k"] == "evacuados" or na in con_mina or not CLIMA.search(cita)))):
+        elif unica and _es_de_mina(d, a, lugar, cita, IA.norm(titulos.get(d["u"]) or ""), de_minas, con_mina):
             d["grupo"] = unica
-        elif VARIOS.search(na) or sum(1 for m in muni if f" {m} " in f" {na} ") >= 2 or na in ("la paz", ""):
+        elif VARIAS_ZONAS.search(cita) or VARIOS.search(na) or sum(1 for m in muni if f" {m} " in f" {na} ") >= 2 or na in ("la paz", "", "zona", "la zona"):
             d["grupo"] = TOTAL
         else:
             limpio = re.sub(r"(?i)^(?:municipio|localidad|comunidad)(?:\s+pace[ñn][oa])?(?:\s+de)?\s+|,\s*(?:La Paz|Bolivia)$", "", a).strip() or a
@@ -291,26 +312,37 @@ def canonizar(datos, lugares):
 
 
 # ------------------------------------------------------------------ TRIANGULAR
-def _evolucion(ds):
-    """La cifra vigente de cada día (la oficial más reciente; si no hay, la más reciente), solo cuando cambia."""
+def _evolucion(k, ds):
+    """Cómo creció un acumulado: cada día, la cifra que más medios atribuyen (de autoridades si las hay); solo cuando cambia."""
+    if k not in ACUMULADOS:
+        return []
     dias = {}
-    for d in ds:
+    for d in ([x for x in ds if x["oficial"]] or ds):
         dias.setdefault((d["ts"] - 4 * 3600000) // DIA, []).append(d)
     out = []
-    for k in sorted(dias):
-        d = ([x for x in dias[k] if x["oficial"]] or dias[k])[-1]
-        if not out or out[-1]["v"] != d["v"]:
-            out.append({"v": d["v"], "ts": d["ts"], "m": d["m"]})
+    for dia in sorted(dias):
+        medios = {}
+        for d in dias[dia]:
+            medios.setdefault(d["v"], set()).add(IA.clave_medio(d["m"]))
+        v = max(medios, key=lambda x: (len(medios[x]), x))
+        d = [x for x in dias[dia] if x["v"] == v][-1]
+        if not out or (v > out[-1]["v"] if k in SOLO_SUBE else v != out[-1]["v"]):
+            out.append({"v": v, "ts": d["ts"], "m": d["m"]})
     return out[-6:]
 
 
 def _triangula(ds):
-    ultimo = {}
+    sube, ultimo = ds[0]["k"] in SOLO_SUBE, {}
     for d in ds:
-        if d["ts"] >= ds[-1]["ts"] - DIA:
-            ultimo[IA.clave_medio(d["m"])] = d
+        m = IA.clave_medio(d["m"])
+        if d["ts"] >= ds[-1]["ts"] - DIA and (not sube or m not in ultimo or d["v"] >= ultimo[m]["v"]):
+            ultimo[m] = d                                  # un acumulado no baja porque el mismo medio cuente después otro caso
     vals = sorted(ultimo.values(), key=lambda d: d["ts"])
     vig = ([d for d in vals if d["oficial"]] or vals)[-1]
+    of = [d for d in ds if d["oficial"]]
+    if sube and of and not vig["oficial"]:                 # sin autoridad en 24 h vale la última oficial, salvo que dos medios den una cifra mayor
+        altas = [d for d in vals if d["v"] > of[-1]["v"] and d["ts"] > of[-1]["ts"]]
+        vig = altas[-1] if len({IA.clave_medio(d["m"]) for d in altas}) >= 2 else of[-1]
     campos = ("v", "m", "ts", "u", "quien", "cita", "oficial")
     otras = {}
     for d in reversed(vals):                       # una línea por cifra distinta, con cuántos medios la dicen
@@ -318,12 +350,38 @@ def _triangula(ds):
             o = otras.setdefault(d["v"], dict({c: d[c] for c in campos}, respaldo=0))
             o["respaldo"] += 1
     return dict({c: vig[c] for c in campos}, respaldo=len({IA.clave_medio(d["m"]) for d in ds if d["v"] == vig["v"]}),
-                otras=list(otras.values())[:6], cambios=_evolucion(ds))
+                otras=list(otras.values())[:6], cambios=_evolucion(ds[0]["k"], ds))
 
 
-def triangular(datos, lugares=()):
+def fecha_creible(url, ts, inicio, ahora):
+    """Algunas páginas publican mal su fecha (3 de mayo, o una hora futura): vale la del enlace, o el inicio del suceso."""
+    m = re.search(r"/(20\d\d)[-/](\d\d)[-/](\d\d)(?=[/_-]|$)", url or "")
+    if m:
+        try:
+            u = int(dt.datetime(int(m[1]), int(m[2]), int(m[3]), 12, tzinfo=IA.TZ).timestamp() * 1000)
+        except ValueError:
+            u = 0
+        if u and abs(ts - u) > 2 * DIA:
+            ts = u
+    if inicio and ts < inicio - 2 * DIA:
+        ts = inicio
+    return min(ts, ahora)
+
+
+def fechar(exp, ahora):
+    """Corrige las fechas imposibles de las notas del suceso y de sus cifras (también las ya guardadas)."""
+    ts = {}
+    for n in exp["notas"]:
+        if n["d"] == "mismo":
+            n["ts"] = ts[n["u"]] = fecha_creible(n["u"], n["ts"], exp.get("inicio"), ahora)
+    for d in exp["datos"]:
+        d["ts"] = ts.get(d["u"], d["ts"])
+
+
+def triangular(datos, lugares=(), titulos=None):
     """Por alcance y dato: cifra vigente (la oficial más reciente; si no hay oficial, la más reciente), cuántos medios la respaldan, qué otras se dicen y cómo cambió."""
-    canonizar(datos, lugares)
+    canonizar(datos, lugares, titulos)
+    datos = [d for d in datos if not (d["k"] == "evacuados" and re.search(r"\bfamilias?\b", IA.norm(d.get("cita") or "")))]     # familias no son personas
     out = {}
     for a in sorted({d["grupo"] for d in datos}, key=lambda a: (a != TOTAL, -sum(1 for d in datos if d["grupo"] == a), a)):
         for k in DATOS:
@@ -335,6 +393,15 @@ def triangular(datos, lugares=()):
             if k in c and c[k]["ts"] < c["rescatados"]["ts"]:
                 c[k]["antiguo"] = True            # se dijo antes del último parte de rescate: ya no vale como situación actual
     return out
+
+
+def calcular(exp, ahora):
+    fechar(exp, ahora)
+    if exp.get("ultima"):
+        exp["ultima"] = min(exp["ultima"], ahora)
+    for d in exp["datos"]:
+        d["oficial"] = bool(OFICIAL.search(IA.norm(d.get("quien") or "")))
+    exp["cifras"] = triangular(exp["datos"], exp.get("lugares") or [], {n["u"]: n["t"] for n in exp["notas"]})
 
 
 # ------------------------------------------------------------------ REDACTAR
@@ -417,9 +484,9 @@ def procesar(h, exp, idx, ahora, fin, buscar_fn=IA.buscar, leer_fn=IA.leer, llam
         diag["modelo"] = modelo
         decididas += anotar(exp, lote, IA.parsear(txt), adv)
     ordenar(exp, fin, llamar=llamar, clave=clave)
-    exp["cifras"] = triangular(exp["datos"], exp.get("lugares") or [])
+    calcular(exp, ahora)
     mismas = [n for n in exp["notas"] if n["d"] == "mismo"]
-    exp["ultima"] = max([exp.get("ultima") or 0] + [n["ts"] for n in mismas])
+    exp["ultima"] = min(ahora, max([exp.get("ultima") or 0] + [n["ts"] for n in mismas]))
     diag.update({"decididas": decididas, "del_suceso": len(mismas), "antecedentes": sum(1 for n in exp["notas"] if n["d"] == "antecedente"),
                  "otros": sum(1 for n in exp["notas"] if n["d"] == "otro"), "descartados": len(adv)})
     exp["descartes"] = (adv + (exp.get("descartes") or []))[:20]
@@ -600,7 +667,7 @@ def actualizar(docs, log=print, ahora=None, solo=None, clave=None, llamar=None, 
     fundir(exps, fin=0, llamar=lambda *a: ("", "", ""), log=log)     # lo recién creado que comparte notas con otro (sin consultar al modelo)
     enlazar(exps, hechos, idx)
     for e in exps.values():
-        e["cifras"] = triangular(e["datos"], e.get("lugares") or [])     # las mejoras del cálculo llegan a todos sin volver a leer
+        calcular(e, ahora)                                              # las mejoras del cálculo llegan a todos sin volver a leer
     vivos = sorted((e for e in exps.values() if e["ultima"] >= ahora - GUARDA_DIAS * DIA), key=lambda e: -e["ultima"])[:MAX_EXPEDIENTES]
     est["segundos"] = round(time.time() - t0)
     IA._escribir(ruta, {"generado": ahora, "estado": est, "expedientes": {e["id"]: e for e in vivos}})

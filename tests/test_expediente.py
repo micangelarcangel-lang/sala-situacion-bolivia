@@ -113,6 +113,27 @@ class Expediente(unittest.TestCase):
         self.assertEqual(sorted(c), sorted([E.TOTAL, "Mina San Lorenzo de Luriacani"]), list(c))
         self.assertNotIn(1, [c[E.TOTAL]["fallecidos"]["v"]] + [o["v"] for o in c[E.TOTAL]["fallecidos"]["otras"]])
 
+    def test_balance_general_autoridad_local_y_acumulados(self):
+        def d(k, v, a, cita, ts=AHORA, m="A", quien="el medio"):
+            return {"k": k, "v": v, "alcance": a, "cita": cita, "ts": ts, "m": m, "u": cita, "quien": quien, "oficial": bool(E.OFICIAL.search(E.IA.norm(quien)))}
+        lus = ["Sorata, La Paz", "Mapiri, La Paz", "Tipuani, La Paz"]
+        c = E.triangular([d("atrapados", 26, "mina San Lorenzo", "26 atrapados"),
+                          d("fallecidos", 6, "Mapiri", "al menos seis muertos y 35 atrapados en una mina en Mapiri"),
+                          d("fallecidos", 7, "Sorata", "siete fallecidos en Sorata", AHORA - 5 * H, "B", "viceministro de Defensa Civil"),
+                          d("fallecidos", 4, "Sorata", "cuatro personas", AHORA - H, "C", "Concejo Municipal de Sorata"),
+                          d("fallecidos", 5, "Tipuani", "cinco fallecidos", AHORA - 60 * H, "D", "alcalde de Tipuani"),
+                          d("fallecidos", 1, "Tipuani", "una persona fallece al volcar una barcaza", AHORA, "E")], lus)
+        self.assertNotIn("Mapiri", c)
+        self.assertEqual(c["Sorata"]["fallecidos"]["v"], 4, "el Concejo Municipal es autoridad y es lo más reciente")
+        self.assertEqual(c["Tipuani"]["fallecidos"]["v"], 5, "un caso aparte no rebaja el acumulado oficial")
+
+    def test_fecha_imposible_de_la_pagina(self):
+        ini = AHORA - 48 * H
+        self.assertEqual(E.fecha_creible("https://a.bo/x", AHORA + 2 * H, ini, AHORA), AHORA)
+        self.assertEqual(E.fecha_creible("https://a.bo/x", ini - 200 * 24 * H, ini, AHORA), ini)
+        url = "https://a.bo/%s/pais/nota" % E.dt.datetime.fromtimestamp(AHORA / 1000, E.IA.TZ).strftime("%Y-%m-%d")
+        self.assertLess(abs(E.fecha_creible(url, ini - 200 * 24 * H, ini, AHORA) - AHORA), 25 * H)
+
     def test_dos_expedientes_del_mismo_suceso_se_funden_si_el_modelo_lo_confirma(self):
         def exp(i, urls, tit):
             return {"id": i, "titulo": tit, "deps": ["La Paz"], "lugares": ["Sorata, La Paz"], "inicio": AHORA, "ultima": AHORA, "hechos": [i], "datos": [],

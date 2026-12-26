@@ -21,7 +21,7 @@ details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:#0f3d6e}
 .lista a.it{display:block;text-decoration:none;color:inherit;border:1px solid #d3d8df;border-radius:10px;padding:12px 14px;margin:10px 0}.lista a.it:hover{border-color:#135a9e;background:#f4f8fd}
 .pie{margin-top:22px;border-top:1px solid #c9cfd8;padding-top:8px;font-size:11.5px;color:#5c6675}
 .ac{float:right;background:#0f3d6e;color:#fff;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:12.5px}
-@media(max-width:700px){.hoja{padding:16px;margin:0}table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}tr{margin-bottom:10px}td{border-bottom:0}tr td:last-child{border-bottom:1px solid #d3d8df}.ac{float:none;margin-bottom:8px}}
+@media(max-width:700px){.hoja{padding:16px;margin:0}table,thead,tbody,tr,td{display:block;width:100%}thead{display:none}tr{margin-bottom:12px}td{border-bottom:0}tr td:last-child{border-bottom:1px solid #d3d8df}.ot::before{content:"Otras cifras en 24 h";display:block;font-size:11px;font-weight:700;text-transform:uppercase;color:#475569}.ac{float:none;margin-bottom:8px}}
 @media print{body{background:#fff}.ac,nav,header{display:none!important}.hoja{box-shadow:none;margin:0;max-width:none;padding:0}h2{break-after:avoid}@page{size:A4;margin:14mm}}
 </style><!--nav:inicio--><link rel="stylesheet" href="nav.css?v=f1762dc5"><script defer src="nav.js?v=e946d643"></script><!--nav:fin--></head>
 <body>
@@ -36,12 +36,14 @@ function dm(ms){return new Date(ms).toLocaleDateString("es-BO",{timeZone:"Americ
 function a(u,t){return /^https?:/i.test(u||"")?'<a href="'+S.esc(u)+'" target="_blank" rel="noopener">'+S.esc(t)+"</a>":S.esc(t)}
 function refs(ns,I){return (ns||[]).map(function(i){var x=(I.notas||[])[i-1];return x?'<a class="ref" href="'+S.esc(x.url)+'" target="_blank" rel="noopener" title="'+S.esc(x.medio+": "+x.titulo)+'">['+i+"]</a>":""}).join("")}
 function lista(t,xs,I,pref){if(!xs||!xs.length)return"";return"<h2>"+t+"</h2><ul>"+xs.map(function(x){return"<li>"+(pref?pref(x):"")+S.esc(x.t)+refs(x.n,I)+"</li>"}).join("")+"</ul>"}
+function choque(C){var T=C["Toda la emergencia"];if(!T)return"";return["fallecidos","familias"].map(function(k){var s=0,m=0;Object.keys(C).forEach(function(a){if(a!=="Toda la emergencia"&&C[a][k]){s+=C[a][k].v;m++}});
+  return T[k]&&m>1&&s>T[k].v?'<p class="pre">⚠ No sume las cifras por lugar: juntas dan '+n(s)+" "+NOM[k].toLowerCase()+" y el balance general dice "+n(T[k].v)+" (las zonas se superponen o las fuentes no coinciden).</p>":""}).join("")}
 function cifras(e){var as=Object.keys(e.cifras||{});if(!as.length)return"<h2>Cifras</h2><p class='meta'>Ninguna nota del suceso da cifras comprobables todavía.</p>";
- return"<h2>Cifras, con su fuente</h2>"+as.map(function(al){var C=e.cifras[al];
+ return"<h2>Cifras, con su fuente</h2>"+choque(e.cifras)+as.map(function(al){var C=e.cifras[al];
   return"<h3>"+S.esc(al)+"</h3><table><thead><tr><th>Dato</th><th>Vigente</th><th>Quién lo dice</th><th>Otras cifras en 24 h</th></tr></thead><tbody>"+Object.keys(NOM).filter(function(k){return C[k]}).map(function(k){var c=C[k];
    var cambio=(c.cambios||[]).length>1?'<div class="meta">Por día: '+c.cambios.map(function(x){return n(x.v)+" ("+dm(x.ts)+")"}).join(" → ")+"</div>":"";
    var solo=c.antiguo?'<div class="solo">Anterior al último parte de rescate</div>':!c.oficial&&c.respaldo===1?'<div class="solo">Solo lo dice un medio</div>':"";
-   return'<tr'+(c.otras.length?' class="choca"':'')+'><td class="k">'+NOM[k]+cambio+'</td><td><span class="v">'+n(c.v)+"</span>"+solo+"</td><td>"+S.esc(c.quien)+(c.oficial?'<span class="of">autoridad</span>':"")+"<br>"+a(c.u,c.m)+' · <span class="meta">'+f(c.ts)+" · "+c.respaldo+(c.respaldo===1?" medio":" medios")+"</span><span class='cita'>"+S.esc(c.cita)+"</span></td><td>"+
+   return'<tr'+(c.otras.length?' class="choca"':'')+'><td class="k">'+NOM[k]+cambio+'</td><td class="vig"><span class="v">'+n(c.v)+"</span>"+solo+"</td><td>"+S.esc(c.quien)+(c.oficial?'<span class="of">autoridad</span>':"")+"<br>"+a(c.u,c.m)+' · <span class="meta">'+f(c.ts)+" · "+c.respaldo+(c.respaldo===1?" medio":" medios")+"</span><span class='cita'>"+S.esc(c.cita)+"</span></td><td class=\"ot\">"+
    (c.otras.length?c.otras.map(function(o){return"<div><b>"+n(o.v)+"</b> "+a(o.u,o.m)+(o.respaldo>1?" y "+(o.respaldo-1)+" más":"")+' <span class="meta">'+f(o.ts)+"</span></div>"}).join(""):'<span class="meta">Sin contradicción</span>')+"</td></tr>"}).join("")+"</tbody></table>"}).join("")}
 function informe(e){var I=e.informe;if(!I)return"<h2>Informe</h2><p class='meta'>Todavía no hay informe: hacen falta al menos dos notas del suceso con texto legible.</p>";
  var h=lista("Qué pasó",I.resumen,I);
