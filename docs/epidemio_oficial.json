@@ -520,33 +520,33 @@
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON634",
   "https://www.who.int/emergencies/disease-outbreak-news/item/2026-DON638"
  ],
- "actualizado": "2026-12-25T22:59:14.049025Z",
+ "actualizado": "2026-12-26T02:13:42.295859Z",
  "fuentes": {
   "msd": {
    "nombre": "Ministerio de Salud y Deportes — boletines epidemiológicos",
    "ambito": "Bolivia",
    "grupo": "nacional",
-   "metodo": "enlaces de la página",
-   "leidos": 1,
-   "error": "",
-   "responde": true,
-   "ultima": 1798239281308,
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: TimeoutError: The read operation timed out",
+   "responde": false,
+   "ultima": 1798250949916,
    "url": "https://www.minsalud.gob.bo/9104-boletines-epidemiologicos-2026",
-   "segundos": 1.5,
-   "fallos": 0
+   "segundos": 41.4,
+   "fallos": 1
   },
   "msd-ale": {
    "nombre": "Ministerio de Salud y Deportes — alertas y comunicados",
    "ambito": "Bolivia",
    "grupo": "nacional",
-   "metodo": "rss",
+   "metodo": "",
    "leidos": 0,
-   "error": "",
-   "responde": true,
-   "ultima": 1798239281308,
+   "error": "rss: TimeoutError: The read operation timed out · página: TimeoutError: The read operation timed out",
+   "responde": false,
+   "ultima": 1798250949916,
    "url": "https://www.minsalud.gob.bo/",
-   "segundos": 1.1,
-   "fallos": 16
+   "segundos": 82.7,
+   "fallos": 17
   },
   "sedes-scz": {
    "nombre": "SEDES Santa Cruz",
@@ -556,11 +556,11 @@
    "leidos": 0,
    "error": "la página responde pero sin boletines legibles (puede cargar con JavaScript)",
    "responde": true,
-   "ultima": 1798239281309,
+   "ultima": 1798250949917,
    "url": "https://sedescz.gob.bo/",
    "dep": "Santa Cruz",
-   "segundos": 1.8,
-   "fallos": 171
+   "segundos": 2.1,
+   "fallos": 172
   },
   "sedes-lp": {
    "nombre": "SEDES La Paz (incluye SERES El Alto)",
@@ -570,10 +570,10 @@
    "leidos": 7,
    "error": "",
    "responde": true,
-   "ultima": 1798239281309,
+   "ultima": 1798250949916,
    "url": "https://sedeslapaz.gob.bo/",
    "dep": "La Paz",
-   "segundos": 8.1,
+   "segundos": 6.2,
    "fallos": 0
   },
   "sedes-cbba": {
@@ -584,10 +584,10 @@
    "leidos": 1,
    "error": "",
    "responde": true,
-   "ultima": 1798239281309,
+   "ultima": 1798250949917,
    "url": "https://www.sedescochabamba.gob.bo/",
    "dep": "Cochabamba",
-   "segundos": 1.1,
+   "segundos": 1.3,
    "fallos": 0
   },
   "sedes-tja": {
@@ -598,11 +598,11 @@
    "leidos": 0,
    "error": "la página responde pero sin boletines legibles (puede cargar con JavaScript)",
    "responde": true,
-   "ultima": 1798239283096,
+   "ultima": 1798250955657,
    "url": "https://www.tarija.gob.bo/gobierno/servicios-departamentales/sedes",
    "dep": "Tarija",
    "segundos": 3.8,
-   "fallos": 138
+   "fallos": 139
   },
   "sedes-ben": {
    "nombre": "SEDES Beni",
@@ -612,11 +612,11 @@
    "leidos": 0,
    "error": "la página responde pero sin boletines legibles (puede cargar con JavaScript)",
    "responde": true,
-   "ultima": 1798239284236,
+   "ultima": 1798250955874,
    "url": "https://beni.gob.bo/unidades-desconcentradas",
    "dep": "Beni",
-   "segundos": 1.5,
-   "fallos": 171
+   "segundos": 1.6,
+   "fallos": 172
   },
   "senasag": {
    "nombre": "SENASAG — sanidad animal",
@@ -626,10 +626,10 @@
    "leidos": 0,
    "error": "página: HTTP 403",
    "responde": false,
-   "ultima": 1798239288143,
+   "ultima": 1798250972848,
    "url": "https://www.senasag.gob.bo/",
    "segundos": 0.2,
-   "fallos": 171
+   "fallos": 172
   },
   "ops-bol": {
    "nombre": "OPS/OMS — oficina de Bolivia",
@@ -639,7 +639,7 @@
    "leidos": 6,
    "error": "",
    "responde": true,
-   "ultima": 1798239288281,
+   "ultima": 1798250973095,
    "url": "https://www.paho.org/es/bolivia",
    "segundos": 0.0,
    "fallos": 0
@@ -652,7 +652,7 @@
    "leidos": 18,
    "error": "",
    "responde": true,
-   "ultima": 1798239288318,
+   "ultima": 1798250973122,
    "url": "https://www.paho.org/es/alertas-actualizaciones-epidemiologicas",
    "segundos": 0.0,
    "fallos": 0
@@ -665,7 +665,7 @@
    "leidos": 1,
    "error": "",
    "responde": true,
-   "ultima": 1798239288331,
+   "ultima": 1798250973153,
    "url": "https://www.who.int/emergencies/disease-outbreak-news",
    "segundos": 0.8,
    "fallos": 0
@@ -678,10 +678,10 @@
    "leidos": 0,
    "error": "la página responde pero sin boletines legibles (puede cargar con JavaScript)",
    "responde": true,
-   "ultima": 1798239288367,
+   "ultima": 1798250973958,
    "url": "https://www.cdc.gov/han/index.html",
    "segundos": 0.1,
-   "fallos": 171
+   "fallos": 172
   },
   "cdc-viaje": {
    "nombre": "CDC — avisos de salud para viajeros",
@@ -691,7 +691,7 @@
    "leidos": 12,
    "error": "",
    "responde": true,
-   "ultima": 1798239288471,
+   "ultima": 1798250974030,
    "url": "https://wwwnc.cdc.gov/travel/notices",
    "segundos": 0.1,
    "fallos": 0
@@ -704,9 +704,9 @@
    "leidos": 7,
    "error": "",
    "responde": true,
-   "ultima": 1798239288525,
+   "ultima": 1798250974095,
    "url": "https://www.ecdc.europa.eu/en/publications-data/monitoring/weekly-threats-reports",
-   "segundos": 0.4,
+   "segundos": 0.3,
    "fallos": 0
   },
   "promed": {
@@ -717,10 +717,10 @@
    "leidos": 0,
    "error": "rss: HTTP 404 · la página responde pero sin boletines legibles (puede cargar con JavaScript)",
    "responde": true,
-   "ultima": 1798239288561,
+   "ultima": 1798250974435,
    "url": "https://promedmail.org/",
-   "segundos": 1.1,
-   "fallos": 171
+   "segundos": 1.2,
+   "fallos": 172
   },
   "cidrap": {
    "nombre": "CIDRAP — noticias de enfermedades infecciosas",
@@ -730,10 +730,10 @@
    "leidos": 0,
    "error": "rss: HTTP 403 · página: HTTP 403",
    "responde": false,
-   "ultima": 1798239288921,
+   "ultima": 1798250975613,
    "url": "https://www.cidrap.umn.edu/news",
    "segundos": 0.1,
-   "fallos": 171
+   "fallos": 172
   },
   "arg-ben": {
    "nombre": "Argentina — Boletín Epidemiológico Nacional",
@@ -743,10 +743,10 @@
    "leidos": 0,
    "error": "página: HTTP 404",
    "responde": false,
-   "ultima": 1798239289027,
+   "ultima": 1798250975692,
    "url": "https://www.argentina.gob.ar/salud/epidemiologia/boletin-epidemiologico-nacional",
-   "segundos": 1.4,
-   "fallos": 171
+   "segundos": 1.6,
+   "fallos": 172
   },
   "bra-bol": {
    "nombre": "Brasil — boletins epidemiológicos",
@@ -756,7 +756,7 @@
    "leidos": 2,
    "error": "",
    "responde": true,
-   "ultima": 1798239289096,
+   "ultima": 1798250977256,
    "url": "https://www.gov.br/saude/pt-br/centrais-de-conteudo/publicacoes/boletins/epidemiologicos",
    "segundos": 1.6,
    "fallos": 0
@@ -769,10 +769,10 @@
    "leidos": 0,
    "error": "página: HTTP 403",
    "responde": false,
-   "ultima": 1798239289409,
+   "ultima": 1798250978848,
    "url": "https://www.dge.gob.pe/portal/",
-   "segundos": 2.4,
-   "fallos": 171
+   "segundos": 2.0,
+   "fallos": 172
   },
   "pry-dgvs": {
    "nombre": "Paraguay — Vigilancia de la Salud",
@@ -782,9 +782,9 @@
    "leidos": 7,
    "error": "",
    "responde": true,
-   "ultima": 1798239289675,
+   "ultima": 1798250980878,
    "url": "https://dgvs.mspbs.gov.py/",
-   "segundos": 3.0,
+   "segundos": 3.4,
    "fallos": 0
   },
   "chl-epi": {
@@ -795,10 +795,10 @@
    "leidos": 0,
    "error": "página: HTTP 403",
    "responde": false,
-   "ultima": 1798239290454,
+   "ultima": 1798250984244,
    "url": "https://epi.minsal.cl/",
    "segundos": 0.2,
-   "fallos": 97
+   "fallos": 98
   },
   "snis-ve": {
    "nombre": "SNIS-VE — boletines de vigilancia epidemiológica",
@@ -808,10 +808,10 @@
    "leidos": 0,
    "error": "página: URLError: <urlopen error timed out>",
    "responde": false,
-   "ultima": 1798239281309,
+   "ultima": 1798250949916,
    "url": "https://snis.minsalud.gob.bo/publicaciones/98-vigilancia-epidemiologica",
-   "segundos": 272.7,
-   "fallos": 169
+   "segundos": 272.4,
+   "fallos": 170
   },
   "sedes-oru": {
    "nombre": "SEDES Oruro (Epidemiología e Investigación)",
@@ -821,11 +821,11 @@
    "leidos": 0,
    "error": "",
    "responde": true,
-   "ultima": 1798239282400,
+   "ultima": 1798250951191,
    "url": "https://www.sedesoruro.gob.bo/",
    "dep": "Oruro",
-   "segundos": 2.6,
-   "fallos": 151
+   "segundos": 4.5,
+   "fallos": 152
   },
   "sedes-pot": {
    "nombre": "SEDES Potosí",
@@ -835,11 +835,11 @@
    "leidos": 0,
    "error": "",
    "responde": true,
-   "ultima": 1798239282452,
+   "ultima": 1798250952041,
    "url": "https://www.sedespotosi.gob.bo/",
    "dep": "Potosí",
-   "segundos": 2.2,
-   "fallos": 151
+   "segundos": 2.4,
+   "fallos": 152
   },
   "sedes-chu": {
    "nombre": "SEDES Chuquisaca (Vigilancia WEB y SDIS-WEB)",
@@ -849,11 +849,11 @@
    "leidos": 0,
    "error": "página: HTTP 503",
    "responde": false,
-   "ultima": 1798239282848,
+   "ultima": 1798250954441,
    "url": "https://sedeschuquisaca.gob.bo/",
    "dep": "Chuquisaca",
    "segundos": 1.4,
-   "fallos": 151
+   "fallos": 152
   },
   "sedes-pan": {
    "nombre": "SEDES Pando",
@@ -863,37 +863,37 @@
    "leidos": 1,
    "error": "",
    "responde": true,
-   "ultima": 1798239284615,
+   "ultima": 1798250956158,
    "url": "https://pando.gob.bo/sedes/",
    "dep": "Pando",
-   "segundos": 1.3,
+   "segundos": 1.5,
    "fallos": 0
   },
   "msd-dge": {
    "nombre": "Dirección General de Epidemiología — repositorio de boletines",
    "ambito": "Bolivia",
    "grupo": "nacional",
-   "metodo": "enlaces de la página",
-   "leidos": 1,
-   "error": "",
-   "responde": true,
-   "ultima": 1798239284973,
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: TimeoutError: The read operation timed out",
+   "responde": false,
+   "ultima": 1798250957519,
    "url": "https://www.minsalud.gob.bo/component/jdownloads/category/57-direccion-de-epidemiologia?Itemid=465",
-   "segundos": 1.3,
-   "fallos": 0
+   "segundos": 61.2,
+   "fallos": 1
   },
   "msd-ugred": {
    "nombre": "UGRED (Min. de Salud) — riesgos, emergencias y desastres",
    "ambito": "Bolivia",
    "grupo": "nacional",
-   "metodo": "enlaces de la página",
-   "leidos": 1,
-   "error": "",
-   "responde": true,
-   "ultima": 1798239285784,
+   "metodo": "",
+   "leidos": 0,
+   "error": "página: TimeoutError: The read operation timed out",
+   "responde": false,
+   "ultima": 1798250957660,
    "url": "https://minsalud.gob.bo/component/jdownloads/category/52-unidad-de-gestion-de-riesgos-emergencias-y-desastres?Itemid=465",
-   "segundos": 1.3,
-   "fallos": 0
+   "segundos": 61.0,
+   "fallos": 1
   },
   "inlasa": {
    "nombre": "INLASA — Instituto Nacional de Laboratorios de Salud",
@@ -903,10 +903,10 @@
    "leidos": 0,
    "error": "página: URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] ce",
    "responde": false,
-   "ultima": 1798239285937,
+   "ultima": 1798250959438,
    "url": "https://www.inlasa.gob.bo/",
-   "segundos": 2.0,
-   "fallos": 151
+   "segundos": 2.3,
+   "fallos": 152
   },
   "cenetrop": {
    "nombre": "CENETROP — Centro Nacional de Enfermedades Tropicales",
@@ -916,10 +916,10 @@
    "leidos": 0,
    "error": "la página responde pero sin boletines legibles (puede cargar con JavaScript)",
    "responde": true,
-   "ultima": 1798239286226,
+   "ultima": 1798250961716,
    "url": "https://www.cenetrop.org.bo/",
-   "segundos": 1.8,
-   "fallos": 151
+   "segundos": 2.2,
+   "fallos": 152
   },
   "videci": {
    "nombre": "VIDECI — Defensa Civil",
@@ -929,10 +929,10 @@
    "leidos": 0,
    "error": "página: HTTP 403",
    "responde": false,
-   "ultima": 1798239286925,
+   "ultima": 1798250963876,
    "url": "https://www.defensacivil.gob.bo/",
-   "segundos": 0.3,
-   "fallos": 151
+   "segundos": 0.5,
+   "fallos": 152
   },
   "asuss": {
    "nombre": "ASUSS — Seguridad Social de Corto Plazo",
@@ -942,10 +942,10 @@
    "leidos": 0,
    "error": "página: URLError: <urlopen error [Errno -5] No address associated wi",
    "responde": false,
-   "ultima": 1798239287046,
+   "ultima": 1798250964350,
    "url": "https://www.asuss.gob.bo/",
-   "segundos": 1.1,
-   "fallos": 151
+   "segundos": 1.3,
+   "fallos": 152
   },
   "onu-bol": {
    "nombre": "Sistema de las Naciones Unidas en Bolivia",
@@ -955,10 +955,10 @@
    "leidos": 0,
    "error": "la página responde pero sin boletines legibles (puede cargar con JavaScript)",
    "responde": true,
-   "ultima": 1798239287274,
+   "ultima": 1798250965618,
    "url": "https://bolivia.un.org/es",
-   "segundos": 0.2,
-   "fallos": 116
+   "segundos": 0.3,
+   "fallos": 117
   },
   "grus": {
    "nombre": "GRUS — gestión del riesgo de desastres",
@@ -968,10 +968,10 @@
    "leidos": 0,
    "error": "",
    "responde": true,
-   "ultima": 1798239287469,
+   "ultima": 1798250965923,
    "url": "https://grus.org.bo/gestionderiesgodedesastres",
-   "segundos": 5.7,
-   "fallos": 151
+   "segundos": 5.9,
+   "fallos": 152
   },
   "oras": {
    "nombre": "ORAS-CONHU — Organismo Andino de Salud",
@@ -981,9 +981,9 @@
    "leidos": 8,
    "error": "",
    "responde": true,
-   "ultima": 1798239287966,
+   "ultima": 1798250971863,
    "url": "https://www.orasconhu.org/",
-   "segundos": 0.6,
+   "segundos": 0.7,
    "fallos": 0
   },
   "cruz-roja": {
@@ -994,10 +994,10 @@
    "leidos": 0,
    "error": "página: HTTP 403",
    "responde": false,
-   "ultima": 1798239288021,
+   "ultima": 1798250972608,
    "url": "https://www.ifrc.org/es/national-societies-directory/cruz-roja-boliviana",
    "segundos": 0.1,
-   "fallos": 151
+   "fallos": 152
   },
   "practical-action": {
    "nombre": "Practical Action",
@@ -1007,10 +1007,10 @@
    "leidos": 0,
    "error": "la página responde pero sin boletines legibles (puede cargar con JavaScript)",
    "responde": true,
-   "ultima": 1798239288132,
+   "ultima": 1798250972704,
    "url": "https://practicalaction.org/",
    "segundos": 0.1,
-   "fallos": 151
+   "fallos": 152
   }
  },
  "documentos": [

@@ -80,32 +80,6 @@
     </info>
   </alert>
   <alert>
-    <identifier>senamhi-109-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-12-20T21:54:33-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Temperaturas máximas</event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-21T00:00:00-04:00</effective>
-      <expires>2026-12-25T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 109/26 — Temperaturas máximas</headline>
-      <description>SE PRONOSTICA UN ASCENSO DE LAS TEMPERATURAS MÁXIMAS POR ENCIMA DE SUS PROMEDIOS HABITUALES, ALCANZANDO VALORES DE ENTRE 36 °C Y 42 °C. DESDE EL DÍA LUNES 21 HASTA EL DÍA VIERNES 25 DE DICIEMBRE DE 2026, EN:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/669</web>
-      <area>
-        <areaDesc>Charagua (Santa Cruz), San Ignacio (Santa Cruz), Concepción (Santa Cruz), San Matías (Santa Cruz), San José (Santa Cruz), Urubicha (Santa Cruz), Puerto Suarez (Santa Cruz), Villa Montes (Tarija), El Carmen Rivero Tórrez (Santa Cruz), San Rafael (Santa Cruz), San Miguel (Santa Cruz), Ascención de Guarayos (Santa Cruz), Macharetí (Chuquisaca), Roboré (Santa Cruz), Entre Ríos (Tarija), Yacuiba (Tarija), Villa Vaca Guzmán (Chuquisaca), Monteagudo (Chuquisaca), Huacareta (Chuquisaca), Caraparí (Tarija), Gutiérrez (Santa Cruz), Padcaya (Tarija), San Antonio de Lomerio (Santa Cruz), San Javier (Santa Cruz), El Puente (Santa Cruz), Boyuibe (Santa Cruz), Puerto Quijarro (Santa Cruz), Huacaya (Chuquisaca), Padilla (Chuquisaca), Lagunillas (Santa Cruz), Culpina (Chuquisaca), Camiri (Santa Cruz), Cuevo (Santa Cruz), Azurduy (Chuquisaca), San Ramón (Santa Cruz), El Villar (Chuquisaca), Bermejo (Tarija)</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
     <identifier>senamhi-108-26</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-12-20T21:54:27-04:00</sent>
