@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "clima:Trinidad:2026-12-27:lluvia:1",
+  "fecha_hora_local": "2026-12-26 02:35",
+  "ts_ms": 1798266933038,
+  "titulo": "Trinidad 2026-12-27: 36.8 mm de lluvia pronosticados",
+  "tipo_amenaza": "meteorológica",
+  "nivel_num": 1,
+  "nivel_preliminar": "amarilla",
+  "fallecidos_max": 0,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 1,
+  "fuentes": "Open-Meteo (pronóstico)",
+  "lat": -14.83,
+  "lon": -64.9,
+  "lugar": "Trinidad",
+  "departamento": "Beni",
+  "municipio": "Trinidad",
+  "enlaces": "https://open-meteo.com/"
+ },
+ {
   "hecho_id": "noticia:1f6q1v2",
   "fecha_hora_local": "2026-12-25 23:09",
   "ts_ms": 1798254596000,
@@ -30,14 +50,14 @@
   "fallecidos_max": 6,
   "heridos_max": 0,
   "cifras_discrepantes": "no",
-  "n_notas": 7,
-  "fuentes": "EL UNIVERSAL; El Conquistador FM; Facebook; FmBolivia; ICN Diario; La Tercera; Notimérica",
+  "n_notas": 8,
+  "fuentes": "EL UNIVERSAL; El Conquistador FM; Facebook; FmBolivia; ICN Diario; Infobae; La Tercera; Notimérica",
   "lat": -16.169,
   "lon": -68.09,
   "lugar": "La Paz, La Paz",
   "departamento": "La Paz",
   "municipio": "Nuestra Señora de La Paz",
-  "enlaces": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNUt0Z1ZuZmdpNmVoMnRLRmhCZjd0RUY1NUpWNkpUZWFiQk1PY29fSUtDOWhBemFCeFRpTUNKeERYd2VHV041SmJFVEtMaXRHNTAzZ05MODQ3SVZMUFp2MzIwU3lfaWZqTHJNb2pELWlhemV2TUwwcmpLZG9EMmdkaTQtZEk1TC1GaExxcWViUFlCSC13T05JRWNMZk9WVFFpa0RSRzZ2SFpuM2pPU3hlb1FlQ1g?oc=5 | https://news.google.com/rss/articles/CBMiyAFBVV95cUxOOEduV1poSUJ1ZFA0aVBPMzI4QXVUNTF5M3VLVlhldGF3MDdmOTNnZXFUZlNtZXF2b25vNkstS3FEemZVTEF4ODd2TURUbUhZOHBQVDNkdmlXX09QVTZEU3RwbEswX09HVmFNdFBjd3lqRFVHQTNoSEVfeDJhN1ViYU9PQTExZks3QUpOSWRZYjFmR0Vzdlo4MHVYN3ljeWt0T1lQcHBfTTRZUm41Y2FUci15YmtYVHF1MkItSkMtb2RZV1NuZ1N0bg?oc=5 | https://news.google.com/rss/articles/CBMiugFBVV95cUxOb2oyTVVqYWxVVVFQV1N0OV9XbVBEdVlvcktPSEROQ3pRWnJuQTVmU3ZwVjUxNVBnLUxSajJ2QUVjYjdTYlNkc0tDN01pNE9pUHU5UnktcDZrY0ZfbFJJTGpXSnV4UFlMOG5NUFJxR2NVeFEwNWxINW85ZWhFMWhDWHRCMTA2R3FfM05keU8zTmQzQkMwSHBad3NSazItX1J2NVNSOFVhSTJzemd1VFNaMU9YOHJFejh2YlE?oc=5"
+  "enlaces": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNUt0Z1ZuZmdpNmVoMnRLRmhCZjd0RUY1NUpWNkpUZWFiQk1PY29fSUtDOWhBemFCeFRpTUNKeERYd2VHV041SmJFVEtMaXRHNTAzZ05MODQ3SVZMUFp2MzIwU3lfaWZqTHJNb2pELWlhemV2TUwwcmpLZG9EMmdkaTQtZEk1TC1GaExxcWViUFlCSC13T05JRWNMZk9WVFFpa0RSRzZ2SFpuM2pPU3hlb1FlQ1g?oc=5 | https://news.google.com/rss/articles/CBMi0gFBVV95cUxNUXc2YzZnRUVpTHdhbm15X3VhTjNaQTRsZ19RRksyX1RMNjhaTkRHZ2ZVRW5tN3NrXzJ2QjVtU3plaFlPREpGdmhPejdhVlIzV0hjVjlmVjF1cTFUN1VqNXkycGxkMzhGRElzbWZDSVJEeFp3bUFTTU9VVjZweURVZkZxNU5MOFY4Ri0wakRic3ZJb1VDT3I3UmVPUkNnak5WVnIzZGhTTnhyMTNia2NKRWhFUFhxYjJVREpYWlRRLWhCOE55b3BESDJKY1ZWbFBhOEHSAewBQVVfeXFMTXJzbzk2WERuX0JxSzJvN0E0SkQ5ZjUwX2Z6d3FrQ0ZocElFOGZ4blVMdVBBTUtTdTRCNU14bnhxdlh2SkM4a3IwSkdzRER6Tk1GMFhaWUZ5WE16azNyay1CVElvdl9MdFNQUkJLYmxHUjZkVEs5OGhnWFBIRDBUZ3BsUlhxOXJCOUc0ZVBzQVVNcTZPOFFGUUktT1FkZ0Zlbi1Gb3NmX3F4NkgzbjBOV2R2R3RkRTFNU2hEVmswQ0ZEYW9jTFFJYjVfNGJJMUdCb1dFazdLc1FLYjItTlQ3bzVpd1Z3SVZPOElCdjU?oc=5 | https://news.google.com/rss/articles/CBMiyAFBVV95cUxOOEduV1poSUJ1ZFA0aVBPMzI4QXVUNTF5M3VLVlhldGF3MDdmOTNnZXFUZlNtZXF2b25vNkstS3FEemZVTEF4ODd2TURUbUhZOHBQVDNkdmlXX09QVTZEU3RwbEswX09HVmFNdFBjd3lqRFVHQTNoSEVfeDJhN1ViYU9PQTExZks3QUpOSWRZYjFmR0Vzdlo4MHVYN3ljeWt0T1lQcHBfTTRZUm41Y2FUci15YmtYVHF1MkItSkMtb2RZV1NuZ1N0bg?oc=5"
  },
  {
   "hecho_id": "noticia:1tl98cb",
