@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:56y2t4",
+  "fecha_hora_local": "2026-12-26 04:09",
+  "ts_ms": 1798272555000,
+  "titulo": "Bolivia: siete muertos en cuatro accidentes de tránsito en La Paz previos a la Nochebuena - Prensa Mercosur",
+  "tipo_amenaza": "antropogénica",
+  "nivel_num": 2,
+  "nivel_preliminar": "naranja",
+  "fallecidos_max": 7,
+  "heridos_max": 9,
+  "cifras_discrepantes": "sí",
+  "n_notas": 16,
+  "fuentes": "Brújula Digital; Correo del Sur; EL DÍA - Noticias de Bolivia para el mundo; El Deber; La Patria Bolivia; Prensa Mercosur; Red Uno; eju.tv; unitel.bo",
+  "lat": -16.169,
+  "lon": -68.09,
+  "lugar": "La Paz, La Paz",
+  "departamento": "La Paz",
+  "municipio": "Nuestra Señora de La Paz",
+  "enlaces": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQTzFzUjJjVjE5WVVRZ3hmcV8yd0hsV3pjc1RHZEFEenJvRXFfNm9zZ2NaeWdCUWJ4a3A2MHNobVZ5aXM4MUpjU0x2MVVpdGtKYjcyaUpvY0FlX1hqYmpJSnNRRFZtcGlyb21NX1lNUW84cE1YcGRsMG9iVEtNLVlIUkJyVmcyYS1vaVBpVU1GVzc5dmhqUHdEc0NvQzlDOVpQZ0Z0UzIyd3RpdEFPWEtOczFsLWJHbml4UjNqZjJHT0xweENTc3c?oc=5 | https://news.google.com/rss/articles/CBMizAFBVV95cUxPTURtc2xoaG9nM09mcjBEUjFMQ0dFaEF2cUtPYTlYMU9UQ2F0SDI3bmF6d1NXYUVfcFU3MEZTQjNFT05jOXc3NGpJR2ZNTFl0SVBHODVnckI2aXo1aDBpQVdHUC1BMmNNZm42ZS1Dekx1TUNtSmNBOXpJYkR4Z1RXTkg4cWFMdDB3WHBDd0w2a29uVWVGcUY5R2VwaGdSZnY1R3NDNF8zVkpPczJWSGdHdEhrRVU4TVRkMkdmV255b0V6VlYycm4xS3NGdTA?oc=5 | https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZjFwNHpwQmxUOHFyd3MtVTAtRTJ1Q2pGMjNYV0dDNHc2YkZRZTM3MjY1NWMzM1k2ZUZXampuNDRlMDY5WFBiVVczNXV6aV8xRDJzZnNnUkZVY1dxeWxFa1p4b241VWJIcTN3YTRvaExmZ2ZRUVR4VndmRFNCM1FsS2FtcWt6STF1Y2xvOTRvcWlPbTBPTjVPLXJmWkppOGRMWnN0dnhNLV9iSi1nNTFRX0RKYkNDTzZxWmdkNVIySWcwaHpsNnM0SGlRdXlWeDJ6MkdjOUdyV29wMUE?oc=5"
+ },
+ {
   "hecho_id": "clima:Trinidad:2026-12-27:lluvia:1",
   "fecha_hora_local": "2026-12-26 02:35",
   "ts_ms": 1798266933038,
@@ -138,26 +158,6 @@
   "departamento": "Tarija",
   "municipio": "Tarija",
   "enlaces": "https://open-meteo.com/"
- },
- {
-  "hecho_id": "noticia:1uu31cw",
-  "fecha_hora_local": "2026-12-25 19:26",
-  "ts_ms": 1798241217000,
-  "titulo": "La Paz registra siete muertos y dos heridos en cuatro accidentes de tránsito en Nochebuena - EL DÍA - Noticias de Bolivia para el mundo",
-  "tipo_amenaza": "antropogénica",
-  "nivel_num": 2,
-  "nivel_preliminar": "naranja",
-  "fallecidos_max": 7,
-  "heridos_max": 9,
-  "cifras_discrepantes": "sí",
-  "n_notas": 16,
-  "fuentes": "Brújula Digital; Correo del Sur; EL DÍA - Noticias de Bolivia para el mundo; El Deber; El País Tarija; El Potosí; La Patria Bolivia; Red Uno; eju.tv; unitel.bo",
-  "lat": -16.169,
-  "lon": -68.09,
-  "lugar": "La Paz, La Paz",
-  "departamento": "La Paz",
-  "municipio": "Nuestra Señora de La Paz",
-  "enlaces": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPTURtc2xoaG9nM09mcjBEUjFMQ0dFaEF2cUtPYTlYMU9UQ2F0SDI3bmF6d1NXYUVfcFU3MEZTQjNFT05jOXc3NGpJR2ZNTFl0SVBHODVnckI2aXo1aDBpQVdHUC1BMmNNZm42ZS1Dekx1TUNtSmNBOXpJYkR4Z1RXTkg4cWFMdDB3WHBDd0w2a29uVWVGcUY5R2VwaGdSZnY1R3NDNF8zVkpPczJWSGdHdEhrRVU4TVRkMkdmV255b0V6VlYycm4xS3NGdTA?oc=5 | https://news.google.com/rss/articles/CBMi2wFBVV95cUxOZjFwNHpwQmxUOHFyd3MtVTAtRTJ1Q2pGMjNYV0dDNHc2YkZRZTM3MjY1NWMzM1k2ZUZXampuNDRlMDY5WFBiVVczNXV6aV8xRDJzZnNnUkZVY1dxeWxFa1p4b241VWJIcTN3YTRvaExmZ2ZRUVR4VndmRFNCM1FsS2FtcWt6STF1Y2xvOTRvcWlPbTBPTjVPLXJmWkppOGRMWnN0dnhNLV9iSi1nNTFRX0RKYkNDTzZxWmdkNVIySWcwaHpsNnM0SGlRdXlWeDJ6MkdjOUdyV29wMUE?oc=5 | https://news.google.com/rss/articles/CBMiswFBVV95cUxOWk91YWx1WlRHdWZyLXgxWExsOHdmeUhlc1c5czhjQ2F5eW5lZlJac1NaNmhhTnU1WF9fVXZZSGlZQlpSdmdPR3hqZEN3Z0lYVk9YU290VmFsekJ5TWRUeC04Yml5N2FQRmlkTEN1ZVJVeHU0eUFzM2d6TU5FN0NkVlhKSEEwdnRkN2xOTHp5VmhreTV3R2VhOHpuNWQ0aVQ1TEIyellsdzZhWVM5NW81ODF2WQ?oc=5"
  },
  {
   "hecho_id": "noticia:196dd2y",
@@ -1310,14 +1310,14 @@
   "fallecidos_max": 2,
   "heridos_max": 25,
   "cifras_discrepantes": "sí",
-  "n_notas": 3,
-  "fuentes": "Bolivia.com; La Patria Bolivia; Yacuiba Noticias",
+  "n_notas": 5,
+  "fuentes": "Bolivia.com; El País Tarija; El Potosí; La Patria Bolivia; Yacuiba Noticias",
   "lat": -17.97,
   "lon": -67.11,
   "lugar": "Oruro, Oruro",
   "departamento": "Oruro",
   "municipio": "Oruro",
-  "enlaces": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOZy1CUzIyZS1OdjFsR0pIRGg1RnJIYVRmOHJQdVFMekV0Sk14V2t1Vk5wcUkxRkIybGh2dzkzeGE1R2sxVjRTdWtsTWUzVTREYzVWYXFuOUxQemplTnpMTHhmaWpfbE9SbExVNjZwNi11bUFLNHlhZENva2YyMm1wOU9GWmozelRzVGhmclZONnViVnNTTVIwTzUxdmhqcVJQZkxaTGxUVG9YanVUakwyUmp3RnhNc3phSVBtR3Y2cnlvSXlWUHZpWlNXeC1ENE5uYTkzS1dOMUYyZ2ZiN0RPYWpoSkY4a1FFWjdXZjdCZVFZOUtfLWJpb2RTLXlVSEozTFFGZy1lYWkxQzQ?oc=5 | https://news.google.com/rss/articles/CBMiigFBVV95cUxOVDhCa1R0SHh4VFdNOGU5dXpZUTdXTDR4RkpNd0Q0NGZNNXhXUWR1S200cUJoVlh1aGlZaHRCYU1Md09TWmtIS0lFTXRkU3J2S2dSckRUa3BBeUtEU1ZMLWQyTTEtQ09YdlUzaHhtbTZIenhZYkZIbV8yYWVXaDBncFcxVzUxLXdRbEE?oc=5 | https://news.google.com/rss/articles/CBMixwFBVV95cUxPWi1RR0w5eVZXRkp4dzVaN2ZqQURtenFoUG92em9iVW00d2JsRUpiR0NsU3kyZHR1RDdKS0x0aFB5YlZ2dkVldEZZWDM4N0ZaU0ZlV052aXRaemxpSmtDQWpoa2p4S3E1dEwwMHNuOWdMTW5XWHpMQ3dUOHZGSDNjRGVleDFpbHFsTFBsYkJYM1ozeUVyU3BJWVRkM1BVN0t5UmtFM1dwUVM2eUxTeElXbzBCZ2FHbVpLb0JEZmlaRF9QN29NbjFR?oc=5"
+  "enlaces": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxOZy1CUzIyZS1OdjFsR0pIRGg1RnJIYVRmOHJQdVFMekV0Sk14V2t1Vk5wcUkxRkIybGh2dzkzeGE1R2sxVjRTdWtsTWUzVTREYzVWYXFuOUxQemplTnpMTHhmaWpfbE9SbExVNjZwNi11bUFLNHlhZENva2YyMm1wOU9GWmozelRzVGhmclZONnViVnNTTVIwTzUxdmhqcVJQZkxaTGxUVG9YanVUakwyUmp3RnhNc3phSVBtR3Y2cnlvSXlWUHZpWlNXeC1ENE5uYTkzS1dOMUYyZ2ZiN0RPYWpoSkY4a1FFWjdXZjdCZVFZOUtfLWJpb2RTLXlVSEozTFFGZy1lYWkxQzQ?oc=5 | https://news.google.com/rss/articles/CBMilwFBVV95cUxNQVpYZEZkbkVzeVBmSkpXU2tWaFRBOTVXbWJ5MlZXOUZlazVOc19nenE0U2N5V3doMFNYZ0lVYTdvLWhCYUZES3RocWN5cENBWGVnRzdSS1NMZnBfNTM3T2Y2b0xlZHBEYWxvazM3MVBidlBLeUF1cVVoR3oySUN5aGc5dGVMb2dnVEJmNTVnOEN4VkxMZTlj?oc=5 | https://news.google.com/rss/articles/CBMiigFBVV95cUxOVDhCa1R0SHh4VFdNOGU5dXpZUTdXTDR4RkpNd0Q0NGZNNXhXUWR1S200cUJoVlh1aGlZaHRCYU1Md09TWmtIS0lFTXRkU3J2S2dSckRUa3BBeUtEU1ZMLWQyTTEtQ09YdlUzaHhtbTZIenhZYkZIbV8yYWVXaDBncFcxVzUxLXdRbEE?oc=5"
  },
  {
   "hecho_id": "noticia:1br1r5p",
