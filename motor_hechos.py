@@ -329,6 +329,33 @@ def _une_desastres(grupos):
     return out
 
 
+SUCESO_GRANDE = 30       # notas que el agente de IA juzgó del mismo suceso para que mande sobre las reglas de titulares
+
+
+def _une_por_expediente(grupos, exps):
+    """El agente de IA ya juzgó nota por nota qué es de cada suceso grande: esos grupos son un solo hecho,
+    aunque algún titular se haya ubicado mal (un medio tomado por lugar, «Bolivia» sin más)."""
+    for x in exps:
+        notas = [n for n in x.get("notas") or [] if n.get("d") == "mismo"]
+        if len(notas) < SUCESO_GRANDE:
+            continue
+        urls = {u for n in notas for u in (n.get("u"), n.get("u0")) if u}
+        ids = set(x.get("hechos") or [])
+
+        def suyo(d_):
+            us = [c["e"].get("url") for c in d_["g"] if c["e"].get("url")]
+            return any(c["e"]["id"] in ids for c in d_["g"]) or bool(us) and 2 * sum(u in urls for u in us) >= len(us)
+        suyos = [d_ for d_ in grupos if suyo(d_)]
+        if not suyos:
+            continue
+        p = next((d_ for d_ in suyos if any(c["e"]["id"] == x.get("id") for c in d_["g"])), max(suyos, key=lambda d_: len(d_["g"])))
+        lugares = [l for l in x.get("lugares") or [] if "," in l and "(" not in l] or p["lugares"]
+        uno = dict(p, g=[c for d_ in suyos for c in d_["g"]], unido=True, lugares=lugares,
+                   amenazas=set().union(*(d_["amenazas"] for d_ in suyos)), cifras=(x.get("cifras") or {}).get("Toda la emergencia") or {})
+        grupos = [d_ for d_ in grupos if not any(d_ is s for s in suyos)] + [uno]
+    return grupos
+
+
 def _lista(xs):
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " y " + xs[-1]
 
@@ -473,7 +500,7 @@ def prioridad(h, ahora):
     return int(round(min(100, s)))
 
 
-def construir(eventos, preds, ahora=None, dias=30):
+def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
     ahora = ahora or int(time.time() * 1000)
     cls = clasifica_eventos(eventos, preds)
     otros = [e for e in eventos if e.get("origen") not in ("prensa", "reporte")]
@@ -490,13 +517,15 @@ def construir(eventos, preds, ahora=None, dias=30):
             continue
         cand.append({"e": e, "tipo": tipo, "pt": pt, "pe": pe})
     hechos, dichos = [], {}
-    for d_ in _une_desastres(_agrupa(cand)):
+    for d_ in _une_por_expediente(_une_desastres(_agrupa(cand)), expedientes):
         g = d_["g"]; es = [c["e"] for c in g]; tipo = d_["base"][0]["tipo"]
         principal = [c["e"] for c in d_["base"]]                 # el grupo con más notas da identidad, ubicación y tipo (así el hecho no cambia de clave al sumar otros)
         varios = d_["unido"] and len(d_["lugares"]) > 1
         rep = [e for e in es if e.get("origen") == "reporte"]
         base = (rep or sorted(principal, key=lambda e: -((e.get("cifras") or {}).get("notas") or 1)))[0]
         deps = set(d for e in es for d in (e.get("departamentos") or []))
+        if "cifras" in d_:                      # unido por el agente: el lugar y las cifras salen de su expediente, no de un titular mal ubicado
+            deps = {l.rsplit(",", 1)[1].strip() for l in d_["lugares"] if "," in l} or deps
         prensa = [e for e in es if e.get("origen") == "prensa"]
         nombres = {}
         for e in prensa:                    # medios de prensa distintos (un medio con dos nombres cuenta una vez); la fuente oficial no es un «medio»
@@ -518,6 +547,9 @@ def construir(eventos, preds, ahora=None, dias=30):
              "fr": (rep[0].get("fuente_citada") if rep else ""), "ids": [e["id"] for e in es][:40], "ia": any(e.get("ia") for e in es), "en": _enlaces(es)}
         if varios:
             h["lus"] = d_["lugares"]
+        for k, c in (("fal", "fallecidos"), ("her", "heridos"), ("fam", "familias")):
+            if (d_.get("cifras") or {}).get(c):
+                h[k] = d_["cifras"][c]["v"]                  # cifra triangulada, con su fuente en el informe
         dichos[h["id"]] = dd = _dichos(es)
         if varios:                                               # no se compara la cifra de un solo municipio con el total del desastre
             nombres = {_muni(l) for l in d_["lugares"]} & _municipios()
@@ -580,7 +612,8 @@ def generar(docs, ahora=None, log=print):
     except Exception as e:
         ia = " · agente IA: " + type(e).__name__
     TRI.cargar_aprendizaje(docs)            # el peso de cada medio en la credibilidad lo ajusta lo aprendido (aprendizaje.py); sin archivo, los pesos iniciales
-    hechos = construir(ev, preds, ahora)
+    exps = list((_j(os.path.join(docs, "expedientes.json"), {}).get("expedientes") or {}).values())
+    hechos = construir(ev, preds, ahora, expedientes=exps)
     try:    # aprendizaje permanente: los hechos cerrados se suman una sola vez a los contadores por medio y por variable
         import aprendizaje
         ia += " · aprendizaje: " + aprendizaje.actualizar(docs, hechos, ev, ahora)

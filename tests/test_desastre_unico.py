@@ -87,5 +87,32 @@ class DesastreUnico(unittest.TestCase):
         self.assertEqual(h["fal"], 6)
 
 
+class MandaElExpediente(unittest.TestCase):
+    """Cuando el agente de IA ya juzgó nota por nota un suceso grande, el panel no puede repartirlo en varios hechos."""
+    def sucesos(self):
+        lejos = ev("x", "hidrológica", "Rescatan a 26 mineros tras una riada en Bolivia", "", 5, fal=1, dep="Santa Cruz", lugar="San Rafael, Santa Cruz")
+        return desastre() + [lejos]
+
+    def expediente(self, relleno):
+        return {"id": "c", "hechos": ["c"], "lugares": ["Sorata, La Paz", "Mapiri, La Paz", "Tipuani, La Paz"],
+                "notas": [{"d": "mismo", "u": "https://ejemplo.bo/" + i} for i in ("a", "b", "c", "x")] + [{"d": "mismo", "u": f"https://otro.bo/{n}"} for n in range(relleno)],
+                "cifras": {"Toda la emergencia": {"fallecidos": {"v": 9}, "familias": {"v": 700}}}}
+
+    def construir(self, expedientes):
+        es = self.sucesos()
+        preds = {e["id"]: {"tipo": e["categoria"], "p_tipo": .99, "estado": "ocurrido", "p_estado": .99, "alt": "ninguno"} for e in es}
+        return M.construir(es, preds, AHORA, expedientes=expedientes)
+
+    def test_suceso_grande_un_solo_hecho_con_sus_cifras_y_su_departamento(self):
+        self.assertEqual(len(self.construir(())), 2)              # sin expediente, el titular mal ubicado queda aparte
+        hs = self.construir([self.expediente(40)])
+        self.assertEqual(len(hs), 1, [h["ti"] for h in hs])
+        self.assertEqual((hs[0]["fal"], hs[0]["fam"], hs[0]["d"]), (9, 700, ["La Paz"]))
+        self.assertNotIn("San Rafael, Santa Cruz", hs[0]["lus"])
+
+    def test_un_expediente_pequeno_no_manda(self):
+        self.assertEqual(len(self.construir([self.expediente(3)])), 2)
+
+
 if __name__ == "__main__":
     unittest.main()

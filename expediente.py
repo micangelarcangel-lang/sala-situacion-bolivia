@@ -78,8 +78,26 @@ def captar(h, exp, idx, ahora, buscar_fn=IA.buscar, rss=None, log=print):
             n = notas_i.get(j)
             if n:
                 pon(dict(n, origen="sistema"), 2 if nombra else 3)
+    claves = _claves(exp)                     # suceso grande: también notas que hablan de lo mismo aunque se hayan ubicado mal
+    for e in ev_i.values() if claves else ():
+        if (e.get("ts_ult") or e.get("ts") or 0) >= desde and len(claves & set(IA.norm(e.get("titulo") or "").split())) >= 2:
+            for j in [e["id"]] + list(e.get("alias") or []):
+                if j in notas_i:
+                    pon(dict(notas_i[j], origen="sistema"), 4)
     out.sort(key=lambda x: x[:3])
     return [x[3] for x in out], errores
+
+
+COMUNES = frozenset("bolivia paz departamento municipio nacional gobierno autoridades personas tras sobre entre desde hasta este esta estos".split())
+
+
+def _claves(exp):
+    """Palabras propias de un suceso grande: las que repiten al menos uno de cada diez titulares suyos."""
+    tits = [set(IA.norm(n.get("t") or "").split()) for n in exp["notas"] if n.get("d") == "mismo"]
+    if len(tits) < 30:
+        return set()
+    n = collections.Counter(w for t in tits for w in t)
+    return {w for w, c in n.items() if c >= len(tits) / 10 and len(w) >= 5 and w not in COMUNES}
 
 
 def leer_todas(notas, fin, leer_fn=IA.leer, workers=8):
