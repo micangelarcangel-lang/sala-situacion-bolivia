@@ -141,6 +141,11 @@ def clasifica_eventos(eventos, preds):
     return out
 
 
+# Un balance («siete muertos en cuatro accidentes») no es un hecho: si se mezcla con uno, le presta todas sus víctimas.
+SALDO_VIAL = re.compile(r"\ben (?:dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|varios|\d+) (?:accidentes|hechos de transito)\b|\ben hechos de transito\b|"
+                        r"\b(?:dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\d+) accidentes\b.{0,40}\b(?:vidas|muertos|fallecidos|saldo)\b")
+
+
 def _agrupa(cand):
     """Une notas del mismo hecho: mismo tipo, mismo lugar (municipio o, si no hay, departamento), actividad a menos de 4 días y titulares parecidos.
     Un reporte oficial se une a las notas del mismo lugar y tipo sin exigir parecido de titulares."""
@@ -158,8 +163,9 @@ def _agrupa(cand):
         c = cand[i]; e = c["e"]
         lug = e.get("lugar") or (e.get("departamentos") or [""])[0]
         mejor = None
+        saldo = bool(SALDO_VIAL.search(C.norm(e.get("titulo") or "")))
         for g in grupos:
-            if g["tipo"] != c["tipo"]:
+            if g["tipo"] != c["tipo"] or g["saldo"] != saldo:
                 continue
             ult = max(cand[j]["e"].get("ts_ult", cand[j]["e"]["ts"]) for j in g["idx"]); ini = min(cand[j]["e"]["ts"] for j in g["idx"])
             if max(0, max(e["ts"], ini) - min(e.get("ts_ult", e["ts"]), ult)) > 4 * DIA:
@@ -168,10 +174,10 @@ def _agrupa(cand):
             dep_ig = bool(set(e.get("departamentos") or []) & g["deps"])
             sim = max((M[i][j] for j in g["idx"]), default=0) if M is not None else 0
             oficial = e.get("origen") == "reporte" or g["oficial"]
-            if (mismo_lugar and (sim >= .18 or oficial)) or (dep_ig and sim >= .45):
+            if (mismo_lugar and (sim >= .18 or oficial)) or (dep_ig and sim >= .45) or (saldo and dep_ig and e["ts"] - ini <= 2 * DIA):
                 mejor = g; break
         if mejor is None:
-            mejor = {"idx": [], "tipo": c["tipo"], "lug": lug, "deps": set(), "oficial": False}; grupos.append(mejor)
+            mejor = {"idx": [], "tipo": c["tipo"], "lug": lug, "deps": set(), "oficial": False, "saldo": saldo}; grupos.append(mejor)
         mejor["idx"].append(i); mejor["deps"] |= set(e.get("departamentos") or []); mejor["oficial"] = mejor["oficial"] or e.get("origen") == "reporte"
         if lug and not mejor["lug"]:
             mejor["lug"] = lug
