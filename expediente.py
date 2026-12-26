@@ -23,6 +23,7 @@ MAX_NUEVAS = int(os.environ.get("EXPEDIENTE_NOTAS", "40") or 40)   # notas nueva
 RAPIDOS = ["gemini-flash-lite-latest", "gemini-2.5-flash-lite", "gemini-flash-latest"]   # decidir y ordenar son muchas llamadas: modelos rápidos y de cuota amplia
 TOTAL = "Toda la emergencia"
 PERIODO_MIN = 30
+REDACCION = 2            # al subir este número, los informes ya escritos se vuelven a redactar solos
 ACTIVO_H = 72             # un expediente se sigue mientras haya notas del suceso en este plazo
 GUARDA_DIAS = 30
 MAX_EXPEDIENTES = 30
@@ -439,7 +440,7 @@ def redactar(exp, leidas, ahora, fin, llamar=None, clave=None):
     inf, adv, (ac, tot) = IA.verificar(j, leidas, h)
     if not inf["resumen"]:
         return None, "ninguna afirmación del resumen pasó la verificación: " + "; ".join(adv[:3])[:300]
-    inf.update({"generado": ahora, "modelo": modelo, "verificacion": {"afirmaciones": tot, "aceptadas": ac}, "advertencias": adv[:12], "imagenes": IA.imagenes(leidas),
+    inf.update({"red": REDACCION, "generado": ahora, "modelo": modelo, "verificacion": {"afirmaciones": tot, "aceptadas": ac}, "advertencias": adv[:12], "imagenes": IA.imagenes(leidas),
                 "notas": [{"n": i, "medio": n.get("medio") or "", "titulo": (n.get("titulo") or "")[:200], "url": n["url"], "ts": n.get("ts_pub") or n.get("ts") or 0}
                           for i, n in enumerate(leidas, 1)]})
     return inf, ""
@@ -492,7 +493,7 @@ def procesar(h, exp, idx, ahora, fin, buscar_fn=IA.buscar, leer_fn=IA.leer, llam
     exp["descartes"] = (adv + (exp.get("descartes") or []))[:20]
     if decididas:
         exp["actualizado"] = ahora
-    if exp.get("pendiente_informe") or len(mismas) > antes or (not exp.get("informe") and mismas):
+    if exp.get("pendiente_informe") or _viejo(exp) or len(mismas) > antes or (not exp.get("informe") and mismas):
         elegidas = elegir(exp)
         ya = {n.get("url"): n for n in leidas}
         faltan = [{"url": n["u"], "medio": n["m"], "titulo": n["t"], "ts": n["ts"]} for n in elegidas if n["u"] not in ya]
@@ -605,6 +606,10 @@ def _puntos(h, ahora):
     return h.get("m", 0) * 3 + min(h.get("n", 0), 60) + h.get("fal", 0) * 6 + h.get("her", 0) * 2 + (4 if h.get("dec") else 0) - (ahora - h["tu"]) / 3600000 / 6
 
 
+def _viejo(exp):
+    return bool(exp.get("informe")) and exp["informe"].get("red") != REDACCION
+
+
 def trabajo(hechos, exps, ahora, solo=None):
     """Lista (hecho, expediente) a gestionar en este ciclo, lo más importante primero."""
     por_id = {h["id"]: h for h in hechos}
@@ -618,6 +623,8 @@ def trabajo(hechos, exps, ahora, solo=None):
         if solo:
             if solo in e["hechos"] or solo == e["id"]:
                 return [(h, e)]
+        elif ahora - e.get("revisado", 0) >= PERIODO_MIN * 60000 and _viejo(e):
+            out.append((_puntos(h, ahora) + 1000, h, e))        # su informe es de un formato anterior: primero
         elif e["ultima"] >= ahora - ACTIVO_H * 3600000 and ahora - e.get("revisado", 0) >= PERIODO_MIN * 60000:
             out.append((_puntos(h, ahora) - 20 + (ahora - e.get("revisado", 0)) / 3600000 * 5, h, e))
     for h in hechos:
@@ -651,9 +658,12 @@ def actualizar(docs, log=print, ahora=None, solo=None, clave=None, llamar=None, 
     est["unidos"] = fundir(exps, fin=fin, llamar=llamar, clave=clave, log=log)
     enlazar(exps, hechos, idx)
     n = 0
-    for h, exp in trabajo(hechos, exps, ahora, solo=solo)[:1 if solo else MAX_POR_CICLO]:
+    tope = 1 if solo else max(MAX_POR_CICLO, min(3, sum(map(_viejo, exps.values()))))     # el tope de tiempo manda igual
+    for h, exp in trabajo(hechos, exps, ahora, solo=solo)[:tope]:
         if fin - time.time() < 100:
             break
+        if solo and exp.get("informe"):
+            exp["pendiente_informe"] = True          # pedido a mano: se vuelve a redactar
         try:
             diag = procesar(h, exp, idx, ahora, fin, buscar_fn=buscar_fn, leer_fn=leer_fn, llamar=llamar, rss=rss, clave=clave, log=log)
         except Exception as e:

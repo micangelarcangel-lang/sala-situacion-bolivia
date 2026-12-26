@@ -61,7 +61,7 @@ ESQUEMA = """{
  "discrepancias": [{"t": "en qué difieren las notas", "n": [1, 3]}],
  "ignoradas": []
 }
-Indicaciones: «resumen» 3 a 6 afirmaciones (qué ocurrió, dónde, cuándo, magnitud, estado actual). «cronologia» 3 a 10 hitos en orden. «v» es un entero o null (null = ninguna nota da la cifra; 0 solo si una nota dice expresamente que no hubo). Omite lo que ninguna nota informe."""
+Indicaciones: «resumen» 3 a 6 afirmaciones (qué ocurrió, dónde, cuándo, magnitud, estado actual). «cronologia» 3 a 10 hitos en orden. «v» es un entero o null (null = ninguna nota da la cifra; 0 solo si una nota dice expresamente que no hubo). En «respuesta» incluye también las dificultades que las notas informen (falta de agua o de hidrantes, accesos cortados, falta de equipos). Omite lo que ninguna nota informe."""
 
 LISTAS = ("resumen", "cronologia", "atencion_medica", "respuesta", "declaraciones", "discrepancias")
 CIFRAS = ("fallecidos", "heridos", "evacuados", "damnificados")

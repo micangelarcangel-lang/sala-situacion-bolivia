@@ -159,6 +159,18 @@ class Expediente(unittest.TestCase):
         self.assertEqual(self.m.redacciones, 1)
         self.assertTrue(e["informe"]["resumen"])
 
+    def test_pedido_a_mano_vuelve_a_redactar(self):
+        self.corre()
+        E.actualizar(self.d, log=lambda *a: None, ahora=AHORA + H, llamar=self.m, buscar_fn=buscar, leer_fn=leer, solo="h1")
+        self.assertEqual(self.m.redacciones, 2)
+
+    def test_un_informe_de_formato_anterior_se_redacta_de_nuevo_solo(self):
+        j = self.corre()
+        j["expedientes"]["h1"]["informe"]["red"] = 1
+        self.pon("expedientes.json", j)
+        e = self.corre(AHORA + H)["expedientes"]["h1"]
+        self.assertEqual((self.m.redacciones, e["informe"]["red"]), (2, E.REDACCION))
+
     def test_otro_hecho_con_las_mismas_notas_no_abre_otro_expediente(self):
         self.corre()
         self.pon("hechos.json", {"hechos": [hecho("h1", ["https://a.bo/1"]), hecho("h2", ["https://d.bo/4", "https://b.bo/2"], ti="Muertos en Mapiri")]})
