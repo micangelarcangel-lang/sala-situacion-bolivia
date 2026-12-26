@@ -125,6 +125,33 @@ var SALA = (function () {
   TRI.nivel = function (n) { return n >= TRI.umbralAlta ? "Alta" : n >= TRI.umbralMedia ? "Media" : "Baja"; };
   /*TRI:fin*/
   var URL_PEDIR = "https://script.google.com/macros/s/AKfycbzxWSLP0Vz_vJdugCpOngN-uYVsTEwW9b64phK1Q-xdmLJwiUhGhrUHqLp3srPE5sP0/exec?pedir=1";
-  return {DEPS: DEPS, CAT: CAT, COLCAT: COLCAT, ORIGEN: ORIGEN, NIVTXT: NIVTXT, esc: esc, fecha: fecha, diaKey: diaKey, badgeNivel: badgeNivel, badgeOrigen: badgeOrigen, urlOk: urlOk, cargar: cargar,
+  /* búsqueda que perdona: sin tildes y, si se pide, con una o dos letras cambiadas («insendio», «siguencoma») */
+  function llano(t) { return String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, " ").trim(); }
+  function distancia(a, b, m) { var la = a.length, lb = b.length, d = [], i, j, c; if (Math.abs(la - lb) > m) return m + 1; for (i = 0; i <= la; i++) d[i] = [i]; for (j = 1; j <= lb; j++) d[0][j] = j;
+    for (i = 1; i <= la; i++) for (j = 1; j <= lb; j++) { c = a[i - 1] === b[j - 1] ? 0 : 1; d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
+    return d[la][lb]; }
+  function coincide(txt, q, aprox) {
+    var t = llano(txt), ws = llano(q).split(" ").filter(function (w) { return w.length >= 3; }), tk;
+    if (!ws.length) return t.indexOf(llano(q)) >= 0;
+    return ws.every(function (w) {
+      var r = w.length > 5 && w.slice(-1) === "s" ? w.slice(0, -1) : w, m = r.length >= 9 ? 2 : 1;
+      if (t.indexOf(r) >= 0) return true;
+      if (!aprox || r.length < 5) return false;
+      tk = tk || t.split(" ");
+      return tk.some(function (x) { return x.length >= 4 && (distancia(x, r, m) <= m || distancia(x.slice(0, r.length), r, m) <= m); });
+    });
+  }
+  /* informes redactados por IA (uno por suceso) sobre lo buscado; si no hay coincidencia exacta, la parecida */
+  function informesIA(q, dep) {
+    return cargar("expedientes.json").then(function (j) {
+      var L = Object.keys(j.expedientes || {}).map(function (k) { return j.expedientes[k]; }).filter(function (e) { return e.informe && (!dep || (e.deps || []).indexOf(dep) >= 0); }).sort(function (a, b) { return b.ultima - a.ultima; });
+      var txt = function (e) { return [e.titulo_informe, e.titulo, (e.lugares || []).join(" "), (e.deps || []).join(" ")].join(" "); };
+      if (q) { var ex = L.filter(function (e) { return coincide(txt(e), q); }); L = ex.length ? ex : L.filter(function (e) { return coincide(txt(e), q, true); }); }
+      if (!L.length) return "";
+      return '<div style="margin:8px 0 4px"><b>Redactados por IA</b> <span class="nota">un informe por suceso, con cada cifra citada</span></div><ul style="margin:0 0 10px 18px;padding:0">' + L.slice(0, 8).map(function (e) {
+        return '<li style="margin:5px 0"><a href="expediente.html?id=' + encodeURIComponent(e.id) + '">' + esc(e.titulo_informe || e.titulo) + '</a> <span class="nota">' + esc((e.deps || []).join(", ")) + " · " + fecha(e.ultima, true) + "</span></li>"; }).join("") + "</ul>";
+    }).catch(function () { return ""; });
+  }
+  return {coincide: coincide, informesIA: informesIA, DEPS: DEPS, CAT: CAT, COLCAT: COLCAT, ORIGEN: ORIGEN, NIVTXT: NIVTXT, esc: esc, fecha: fecha, diaKey: diaKey, badgeNivel: badgeNivel, badgeOrigen: badgeOrigen, urlOk: urlOk, cargar: cargar,
     mapaSVG: mapaSVG, barrasH: barrasH, serieDiaria: serieDiaria, leyenda: leyenda, descargar: descargar, csv: csv, URL_PEDIR: URL_PEDIR, TRI: TRI};
 })();
