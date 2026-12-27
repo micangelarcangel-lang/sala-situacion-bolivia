@@ -28,32 +28,6 @@
     </info>
   </alert>
   <alert>
-    <identifier>senamhi-110-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-12-25T16:55:13-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Lluvia con tormenta eléctrica </event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-26T00:00:00-04:00</effective>
-      <expires>2026-12-26T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 110/26 — Lluvia con tormenta eléctrica </headline>
-      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA NOCHE DEL DÍA SÁBADO 26 DE DICIEMBRE DE 2026, AFECTANDO A:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/670</web>
-      <area>
-        <areaDesc>Charagua (Santa Cruz), Villa Montes (Tarija), Macharetí (Chuquisaca), Entre Ríos (Tarija), Padcaya (Tarija), Yacuiba (Tarija), Villa Vaca Guzmán (Chuquisaca), Monteagudo (Chuquisaca), Culpina (Chuquisaca), Huacareta (Chuquisaca), Caraparí (Tarija), Gutiérrez (Santa Cruz), Vallegrande (Santa Cruz), Tarija (Tarija), San Lorenzo (Tarija), Azurduy (Chuquisaca), Villa Serrano (Chuquisaca), Padilla (Chuquisaca), Boyuibe (Santa Cruz), Huacaya (Chuquisaca), Lagunillas (Santa Cruz), San Lucas (Chuquisaca), Camiri (Santa Cruz), Incahuasi (Chuquisaca), Cuevo (Santa Cruz), El Villar (Chuquisaca), Uriondo (Tarija), Tomina (Chuquisaca), Mojocoya (Chuquisaca), Tarvita (Chuquisaca), Pucará (Santa Cruz), Sopachui (Chuquisaca), Villa Charcas (Chuquisaca), Bermejo (Tarija), Alcalá (Chuquisaca), Postrervalle (Santa Cruz)</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
     <identifier>senamhi-63-2026</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-12-24T21:08:35-04:00</sent>
@@ -102,32 +76,6 @@
       <web>https://www.senamhi.gob.bo/pdf_alertas/alerta_1561.pdf</web>
       <area>
         <areaDesc>La Paz, Cochabamba, Santa Cruz, Beni, Pando, Oruro, Potosí, Tarija</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
-    <identifier>senamhi-108-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-12-20T21:54:27-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Viento moderado, temporalmente fuerte</event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-21T00:00:00-04:00</effective>
-      <expires>2026-12-26T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 108/26 — Viento moderado, temporalmente fuerte</headline>
-      <description>SE PRONOSTICAN VIENTOS MODERADOS, TEMPORALMENTE FUERTES, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 km/h, A REGISTRARSE DESDE EL DÍA LUNES 21 HASTA MAÑANA DEL DÍA SÁBADO 26 DE DICIEMBRE DEL 2026, AFECTANDO A:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/668</web>
-      <area>
-        <areaDesc>Charagua (Santa Cruz), Pailón (Santa Cruz), Yapacaní (Santa Cruz), El Puente (Santa Cruz), San Julián (Santa Cruz), Cuatro Cañadas (Santa Cruz), Santa Rosa (Santa Cruz), San Pedro (Santa Cruz), Cabezas (Santa Cruz), Buena Vista (Santa Cruz), San Juan (Santa Cruz), Warnes (Santa Cruz), Santa Cruz de la Sierra (Santa Cruz), San Carlos (Santa Cruz), Portachuelo (Santa Cruz), Okinawa Uno (Santa Cruz), La Guardia (Santa Cruz), Porongo (Santa Cruz), El Torno (Santa Cruz), Fernández Alonso (Santa Cruz), Cotoca (Santa Cruz), San Antonio de Lomerio (Santa Cruz), General Saavedra (Santa Cruz), Mineros (Santa Cruz), San Ramón (Santa Cruz), Colpa Bélgica (Santa Cruz), Montero (Santa Cruz)</areaDesc>
       </area>
     </info>
   </alert>

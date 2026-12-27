@@ -1149,9 +1149,9 @@
    "Charagua (Santa Cruz)": 8
   }
  },
- "actualizado": "2026-12-26T23:56:26.886009Z",
+ "actualizado": "2026-12-27T03:16:58.898282Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 1035,
- "slack_dia": "2026-12-26"
+ "detecciones_fuera_de_limites": 1007,
+ "slack_dia": "2026-12-27"
 }
