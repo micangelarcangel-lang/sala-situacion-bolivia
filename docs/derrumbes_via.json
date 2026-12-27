@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-27T10:39:23.489405Z",
+ "actualizado": "2026-12-27T13:53:02.635928Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
-  "candidatos": 41,
-  "consultados": 0,
-  "ajustados": 25,
+  "candidatos": 42,
+  "consultados": 1,
+  "ajustados": 26,
   "sin_via": 28,
   "errores": 0,
   "ultimo_error": ""
@@ -13752,6 +13752,40 @@
    "lat0": -16.0645,
    "lon0": -67.13684,
    "resuelto": "2026-12-25"
+  },
+  "noticia:19c4aof": {
+   "lat": -17.40112,
+   "lon": -66.1831,
+   "dist_ajuste_m": 2749,
+   "precision": "texto",
+   "tramo": [
+    [
+     -66.1831,
+     -17.40112
+    ],
+    [
+     -66.1831,
+     -17.40112
+    ],
+    [
+     -66.18389,
+     -17.40105
+    ],
+    [
+     -66.18453,
+     -17.401
+    ]
+   ],
+   "via": {
+    "nombre": "Avenida Cañada Cochabamba",
+    "ref": "",
+    "clase": "trunk",
+    "tipo_es": "Troncal (red fundamental)",
+    "osm": "way/276671989"
+   },
+   "lat0": -17.39,
+   "lon0": -66.16,
+   "resuelto": "2026-12-27"
   }
  }
 }
