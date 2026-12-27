@@ -29,7 +29,7 @@ W = {"gold": 20., "gold_ninguno": 25., "corr": 40., "debil": .5, "debil_corro": 
 
 def destapa(t):
     """Algunos medios disfrazan palabras para esquivar la moderación de las redes («f^llec¡das»): se restituyen las letras."""
-    return re.sub(r"(?<=[a-záéíóúñ])¡(?=[a-záéíóúñ])", "i", re.sub(r"(?<=[a-záéíóúñ])\^(?=[a-záéíóúñ])", "a", str(t or ""), flags=re.I), flags=re.I)
+    return re.sub(r"(?<=[a-záéíóúñ])¡(?=[a-záéíóúñ])", "i", re.sub(r"(?<=[a-záéíóúñ])[\^@](?=[a-záéíóúñ])", "a", str(t or ""), flags=re.I), flags=re.I)
 
 
 def norm(t):

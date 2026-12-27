@@ -16,6 +16,7 @@ Salida: docs/hechos.json
 """
 import os, re, json, math, time, hashlib
 import clasificador as C
+import relevancia as REL               # qué entra a la Sala (una sola regla para el motor y para las listas del sitio)
 import triangulacion as TRI              # una sola escala (Alta/Media/Baja) y una sola regla para eventos y hechos
 
 DIA = 86400000
@@ -84,7 +85,7 @@ def fotos_hechos(docs, hechos, ahora, presupuesto=70, max_urls=80):
 
 def _titulo(t):
     """Titular legible: sin la institución entre paréntesis de los reportes oficiales ni el nombre del medio al final."""
-    return C.limpia_titulo(re.sub(r"\s*\((Ministerio|MSyD)[^)]*\)?\s*$", "", t or ""))
+    return C.limpia_titulo(re.sub(r"\s*\((Ministerio|MSyD)[^)]*\)?\s*$", "", re.sub(r"^\s*20\d{6}\s+", "", t or "")))   # sin fecha pegada al inicio
 
 
 def _tokens(t):
@@ -92,10 +93,10 @@ def _tokens(t):
 
 
 # países y ciudades extranjeras frecuentes en la prensa; si la nota los nombra y no nombra un lugar de Bolivia, el hecho no es de Bolivia
-EXT = re.compile(r"\b(per[uú]|peruan[oa]s?|chile|chilen[oa]s?|argentin[oa]s?|brasil|brasile[ñn][oa]s?|paraguay|paraguay[oa]s?|uruguay|colombia|colombian[oa]s?|ecuador|venezuela|venezolan[oa]s?|"
+EXT = re.compile(r"\b(per[uú]|peruan[oa]s?|chile|chilen[oa]s?|argentin[oa]s?|brasil|brasile[ñn][oa]s?|paraguay|paraguay[oa]s?|uruguay|colombia|colombian[oa]s?|ecuador|venezuela|venezolan\w*|funvisis|estado sucre|"
                  r"m[eé]xic[oa]|mexican[oa]s?|estados unidos|ee\.? ?uu|eeuu|cuba|haiti|hait[ií]|espa[ñn]a|italia|francia|alemania|reino unido|rusia|ucrania|china|india|jap[oó]n|filipinas|indonesia|"
                  r"turqu[ií]a|ir[aá]n|israel|gaza|siria|afganist[aá]n|pakist[aá]n|nigeria|sud[aá]n|etiop[ií]a|piura|lima|el cairo|cairo|egipto|bogot[aá]|manizales|buenos aires|santiago de chile|s[aã]o paulo|"
-                 r"madrid|barcelona|nueva york|miami|california|texas|florida)\b")
+                 r"madrid|barcelona|nueva york|miami|california|texas|florida|el salvador|salvadore[nñ][oa]s?|guatemala|honduras|nicaragua|costa rica|panam[aá]|puerto rico|republica dominicana)\b")
 BOL = re.compile(r"\b(bolivia|bolivian[oa]s?|la paz|el alto|cochabamba|santa cruz|oruro|potos[ií]|sucre|chuquisaca|tarija|beni|pando|trinidad|cobija|yacuiba|tipuani|chapare|yungas)\b")
 
 
@@ -111,7 +112,7 @@ INST = re.compile(r"\b(defensa civil|senamhi|sedes|sedeges|gobernaci[oó]n|alcal
 def _tiene_lugar(e):
     """Hecho en Bolivia: nombra un lugar o un departamento de Bolivia, o una institución boliviana; nunca un país o ciudad extranjeros."""
     tit = e.get("titulo") or ""
-    if extranjero(tit):
+    if extranjero(tit) or REL.medio_extranjero(e.get("fuente"), tit):
         return False
     if e.get("origen") == "reporte" or e.get("lugar") or BOL.search(C.norm(tit)):
         return bool(e.get("departamentos")) or e.get("lat") is not None
@@ -183,7 +184,9 @@ def _agrupa(cand):
             mismo_lugar = bool(lug) and lug == g["lug"]
             dep_ig = bool(set(e.get("departamentos") or []) & g["deps"])
             if clase:           # calor y balances viales: un solo hecho por departamento, el que tuvo actividad más reciente
-                if dep_ig and e["ts"] - ult <= 2 * DIA and (mejor is None or ult > reciente):
+                m = (e.get("cifras") or {}).get("fallecidos") or 0     # calor: el mismo saldo de muertes es el mismo suceso aunque la nota se haya ubicado en otro departamento
+                mismo_saldo = clase == "calor" and m >= 3 and any(((cand[j]["e"].get("cifras") or {}).get("fallecidos") or 0) == m for j in g["idx"])
+                if (dep_ig or mismo_saldo) and e["ts"] - ult <= 2 * DIA and (mejor is None or ult > reciente):
                     mejor, reciente = g, ult
                 continue
             sim = max((M[i][j] for j in g["idx"]), default=0) if M is not None else 0
@@ -562,8 +565,10 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
         notas = sum(((e.get("cifras") or {}).get("notas") or 1) for e in es if e.get("origen") != "reporte")
         if calor:                                    # el titular más grave encabeza; «lluvia» de un pronóstico no le cambia el subtipo
             base = max(principal, key=lambda e: ((e.get("cifras") or {}).get("fallecidos") or 0, (e.get("cifras") or {}).get("notas") or 1))
+            if base.get("lat") is not None:
+                loc = base                           # el punto del mapa es el del titular que encabeza
         h = {"id": base["id"], "t": tipo, "s": "calor" if calor else subtipo(tipo, " ".join(e.get("titulo", "") for e in principal)),
-             "ti": _titulo_desastre(d_["amenazas"], d_["lugares"]) if varios and d_["amenazas"] else _titulo(base.get("titulo")),
+             "ti": _titulo_desastre(d_["amenazas"], d_["lugares"]) if varios and d_["amenazas"] and not calor else _titulo(base.get("titulo")),   # en la ola de calor encabeza el titular más grave, no «Lluvias»
              "lu": loc.get("lugar") or "", "d": sorted(deps), "la": loc.get("lat"), "lo": loc.get("lon"), "ts": t0, "tu": t1, "n": notas, "m": len(medios), "md": medios[:8],
              "of": bool(rep), "nv": nivel, "nt": base.get("nivel_txt") or "", "fam": cf("familias"), "fal": cf("fallecidos"), "her": cf("heridos"), "dec": any((e.get("cifras") or {}).get("declaratoria") for e in es),
              "p": [round(min(c["pt"] for c in g), 2), round(min(c["pe"] for c in g), 2)], "u": next((e.get("url") for e in es if e.get("url") and e.get("origen") == "prensa"), ""),
@@ -591,7 +596,8 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
         h["ic"] = icono(tipo, h["s"])
         h["k"] = hashlib.sha1(f'{tipo}|{C.norm(h["lu"] or (h["d"] or [""])[0])}|{time.strftime("%Y-%m-%d", time.gmtime(min(e["ts"] for e in principal) / 1000 - 4 * 3600))}'.encode()).hexdigest()[:10]
         h["pr"] = prioridad(h, ahora)
-        hechos.append(h)
+        if REL.es_de_sala(h["ti"], h["t"], h.get("fal"), h.get("her"), h.get("fam")):
+            hechos.append(h)
     _devuelve_prestadas(hechos, dichos, ahora)
     hechos.sort(key=lambda h: (-h["pr"], -h["tu"]))
     return hechos

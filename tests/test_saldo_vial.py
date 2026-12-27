@@ -58,6 +58,12 @@ class CalorDeVariosDias(unittest.TestCase):
         self.assertEqual([(h["s"], h["fal"], len(h["ids"])) for h in hs], [("calor", 13, 3), ("calor", 0, 1)], [h["ti"] for h in hs])
         self.assertIn("13 personas", hs[0]["ti"])
 
+    def test_el_mismo_saldo_ubicado_en_otro_departamento_no_se_cuenta_dos_veces(self):
+        notas = [ev("a", "meteorológica", "Tarija: Suman 13 muertes en medio de intenso calor por ola de calor", "", 8, fal=13, dep="Tarija", lugar="Tarija, Tarija"),
+                 ev("x", "meteorológica", "Autoridades reportan al menos 13 fallecidos en medio de ola de calor en el sur de Bolivia", "", 2, fal=13, dep="Santa Cruz", lugar="Santa Cruz, Santa Cruz")]
+        hs = hechos(notas)
+        self.assertEqual([(h["fal"], len(h["ids"])) for h in hs], [(13, 2)], [(h["ti"], h["lu"]) for h in hs])
+
 
 if __name__ == "__main__":
     unittest.main()

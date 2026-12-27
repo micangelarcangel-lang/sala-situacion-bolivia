@@ -10,6 +10,7 @@
   var REX_GEO_RUIDO = /(?:^|[^a-z])(?:ma|progre|neo)?sismo\b.*\b(?:bursatil|politico|electoral|mediatico)|\bmasismo\b|\b(?:terremoto|sismo|temblor)\b.{0,25}\b(?:politico|electoral|bursatil)|\b(?:terremoto|sismo)\b.{0,60}\b(?:salomon|indonesia|japon|turquia|filipinas|nepal|taiwan|nueva zelanda|iran|mexico|california|alaska)\b/;
   function fueraDeAlcance(e) {
     if (e.origen !== "prensa") return false;
+    if (e.sala === false) return true;   /* lo marca el motor (relevancia.py): no cuenta una amenaza ni un daño a personas */
     var t = String(e.titulo || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     if (REX_FIG.test(t)) return true;
     if (REX_GEO_RUIDO.test(t)) return true;

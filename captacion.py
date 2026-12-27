@@ -41,7 +41,17 @@ def _get(url, t=10, n=2_500_000):
     if time.time() > getattr(_DL, "fin", 1e18):
         raise TimeoutError("presupuesto de tiempo del portal agotado")
     r = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=min(t, 12))
-    return r.read(n).decode("utf-8", "replace")
+    return _texto(r.read(n))
+
+
+def _texto(b):
+    """Bytes a texto sin comerse letras: varios portales sirven en Windows-1252 y, leídos como UTF-8, «según» quedaba «segn»."""
+    try:
+        return b.decode("utf-8")
+    except UnicodeDecodeError as ex:
+        if ex.start > len(b) - 4:          # solo quedó cortado el último carácter al llegar al tope de lectura
+            return b.decode("utf-8", "replace")
+        return b.decode("cp1252", "replace")
 
 
 TOPE_FECHAS = int(os.environ.get("CAPTACION_FECHAS", "40") or 40)     # páginas que se leen por ciclo para fijar la fecha real de notas sin fecha

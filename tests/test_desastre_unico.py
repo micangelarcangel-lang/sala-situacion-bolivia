@@ -72,7 +72,8 @@ class DesastreUnico(unittest.TestCase):
             ev("v", "hidrológica", "Riada en Mapiri afecta cultivos de la zona", "Mapiri", 24 * 9),
         ]
         hs = hechos(desastre() + otros)
-        self.assertEqual(len(hs), 5, [h["ti"] for h in hs])
+        self.assertEqual(len(hs), 4, [h["ti"] for h in hs])                  # el homicidio no es un hecho de la Sala
+        self.assertNotIn("h", [i for h in hs for i in h["ids"]])
         self.assertTrue(set(self.grande(hs)[0]["ids"]) == {"a", "b", "c"})
 
     def test_pueblo_vecino_no_hereda_la_cifra_del_desastre(self):

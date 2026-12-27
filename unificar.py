@@ -4,6 +4,7 @@ Salida: docs/eventos_unificados.json (acumulativo, 400 días), docs/datos/evento
 Cada registro: id, origen, categoria, titulo, ts (ms), nivel (0-3 o null), nivel_txt, oficial, lugar, departamentos[], lat, lon, detalle, fuente, url, cifras{}"""
 import os, re, csv, json, time, datetime as dt
 import triangulacion as TRI          # la escala, la regla y la taxonomía de fuentes viven ahí (una sola vez)
+import relevancia
 
 TZ = dt.timezone(dt.timedelta(hours=-4))
 NIV = {"VERDE": 0, "AMARILLA": 1, "AMARILLO": 1, "NARANJA": 2, "ROJA": 3, "ROJO": 3}
@@ -725,6 +726,10 @@ def actualizar(docs, geo=None, retener_dias=400):
             print("Reubicación falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     TRI.cargar_aprendizaje(docs)
     triangular(todos)
+    try:   # las listas de notas del sitio muestran solo lo que es de la Sala (relevancia.py); la nota descartada queda en el registro
+        print(f"Relevancia: {relevancia.marcar(todos)} nota(s) de prensa quedan fuera de las listas (no cuentan una amenaza ni daño a personas)")
+    except Exception as ex_:
+        print("Marca de relevancia falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     json.dump({"generado": int(time.time() * 1000), "n": len(todos), "eventos": todos}, open(ruta, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     os.makedirs(os.path.join(docs, "datos"), exist_ok=True)
     with open(os.path.join(docs, "datos", "eventos_unificados.csv"), "w", encoding="utf-8-sig", newline="") as f:
