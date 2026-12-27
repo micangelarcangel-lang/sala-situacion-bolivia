@@ -400,7 +400,7 @@
   },
   "2026-12-27": {
    "Santa Cruz": 15,
-   "Beni": 45
+   "Beni": 57
   }
  },
  "municipios": {
@@ -1128,16 +1128,17 @@
   },
   "2026-12-27": {
    "Baures (Beni)": 27,
-   "Exaltación (Beni)": 10,
+   "Exaltación (Beni)": 13,
+   "Santa Rosa (Beni)": 11,
    "San Rafael (Santa Cruz)": 9,
-   "Santa Rosa (Beni)": 8,
+   "Magdalena (Beni)": 6,
    "San Ignacio (Santa Cruz)": 5,
    "San José (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-27T16:28:23.736522Z",
+ "actualizado": "2026-12-27T19:34:22.055600Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 1012,
+ "detecciones_fuera_de_limites": 1016,
  "slack_dia": "2026-12-27"
 }
