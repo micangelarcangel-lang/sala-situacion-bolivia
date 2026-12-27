@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T23:51:07.719596Z",
+ "actualizado": "2026-12-27T00:11:30.429595Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -147,7 +147,7 @@
    "n_municipios": 36,
    "texto": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA NOCHE DEL DÍA SÁBADO 26 DE DICIEMBRE DE 2026, AFECTANDO A:",
    "numero": "110/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
@@ -441,7 +441,7 @@
    "n_municipios": 27,
    "texto": "SE PRONOSTICAN VIENTOS MODERADOS, TEMPORALMENTE FUERTES, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 km/h, A REGISTRARSE DESDE EL DÍA LUNES 21 HASTA MAÑANA DEL DÍA SÁBADO 26 DE DICIEMBRE DEL 2026, AFECTANDO A:",
    "numero": "108/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
