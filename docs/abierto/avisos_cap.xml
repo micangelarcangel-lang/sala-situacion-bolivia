@@ -2,6 +2,32 @@
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
   <alert>
+    <identifier>senamhi-111-26</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-26T17:52:14-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Lluvia con tormenta eléctrica </event>
+      <urgency>Expected</urgency>
+      <severity>Severe</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-27T00:00:00-04:00</effective>
+      <expires>2026-12-28T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO METEOROLÓGICO N° 111/26 — Lluvia con tormenta eléctrica </headline>
+      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA MADRUGADA DEL DÍA DOMINGO 27 HASTA LA MADRUGADA DEL DÍA LUNES 28 DE DICIEMBRE DE 2026 EN:</description>
+      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/671</web>
+      <area>
+        <areaDesc>San Ignacio (Beni), Colcha "K" (Potosí), Apolo (La Paz), San Pablo (Potosí), Villa Tunari (Cochabamba), Santa Ana (Beni), Yapacaní (Santa Cruz), San Andrés (Beni), San Borja (Beni), Loreto (Beni), Salinas de Garcí Mendoza (Oruro), Llica (Potosí), Turco (Oruro), Cocapata (Cochabamba), San Lucas (Chuquisaca), Calacoto (La Paz), Villa Vaca Guzmán (Chuquisaca), Palos Blancos (La Paz), San Pedro de Quemes (Potosí), Culpina (Chuquisaca), Monteagudo (Chuquisaca), Comarapa (Santa Cruz), Vallegrande (Santa Cruz), Sabaya (Oruro), Corque (Oruro), San Buenaventura (La Paz), El Puente (Santa Cruz), Reyes (Beni), Gutiérrez (Santa Cruz), Huacareta (Chuquisaca), La Asunta (La Paz), Chimoré (Cochabamba), Curahuara de Carangas (Oruro), Aiquile (Cochabamba), Guanay (La Paz), Charaña (La Paz), Puerto Menor de Rurrenabaque (Beni), San Antonio de Esmoruco (Potosí), Pojo (Cochabamba), San Agustín (Potosí), Pasorapa (Cochabamba), Santa Rosa (Santa Cruz), Entre Ríos (Cochabamba), Totora (Cochabamba), Camargo (</areaDesc>
+      </area>
+    </info>
+  </alert>
+  <alert>
     <identifier>senamhi-110-26</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-12-25T16:55:13-04:00</sent>
