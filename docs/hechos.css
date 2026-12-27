@@ -20,3 +20,9 @@
 .hx-dif{margin-top:6px;padding:6px 9px;border-left:3px solid #d9822b;background:rgba(217,130,43,.10);border-radius:6px;font-size:12px;line-height:1.55}.hx-dif>b{display:block}.hx-dif span{color:var(--mut)}.hx-dif em{font-style:normal;display:inline-block;margin-right:10px}
 
 .hx-exp{display:inline-block;background:#1d6fb8;color:#fff;border:1px solid #6fb0ee;border-radius:8px;padding:5px 12px;font-weight:700;font-size:12.5px;text-decoration:none;white-space:nowrap}
+
+/* leyenda de los íconos de hechos, dentro del mapa (esquina inferior izquierda) */
+.hx-ley{position:absolute;left:10px;bottom:10px;z-index:3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;max-width:70%;padding:7px 11px;border-radius:10px;background:rgba(8,18,36,.88);border:1px solid rgba(255,255,255,.16);color:#eaf2ff;font-size:12px;pointer-events:none}
+.hx-ley b{font-size:11px;text-transform:uppercase;letter-spacing:.04em;opacity:.75}
+.hx-ley span{display:inline-flex;align-items:center;gap:5px}
+.hx-ley svg{width:18px;height:18px;flex:none}

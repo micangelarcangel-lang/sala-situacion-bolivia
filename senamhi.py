@@ -137,7 +137,7 @@ def _zonas(poligono, geo):
                 muns.append((a, u["n"] + " (" + u["d"] + ")"))
     deps = [n for a, n in sorted(deps, reverse=True)]
     muns = [n for a, n in sorted(muns, reverse=True)]
-    return deps, muns[:60], len(muns)
+    return deps, muns, len(muns)          # todos: con un tope de 60 el mapa y la población del aviso quedaban a menos de la mitad
 
 
 def avisos_meteo(previo, geo, limite=12):
@@ -159,7 +159,7 @@ def avisos_meteo(previo, geo, limite=12):
         a.update({"tipo": "meteorológica", "publicada": pub, "inicio": ini, "fin": fin, "nivel": nivel, "fenomeno": fen,
                   "titulo": f"AVISO METEOROLÓGICO N° {r['code']} — {fen}", "pdf": clave, "url": clave,
                   "descripcion": re.sub(r"\s+", " ", r.get("description") or "").strip()})
-        if geo and "departamentos" not in a:
+        if geo and ("departamentos" not in a or (a.get("n_municipios") or 0) > len(a.get("municipios") or [])):   # recalcula los guardados incompletos
             try:
                 d, m, n = _zonas(r["dropArea"], geo)
                 a.update({"departamentos": d, "municipios": m, "n_municipios": n})

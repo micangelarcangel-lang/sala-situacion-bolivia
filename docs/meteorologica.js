@@ -179,10 +179,16 @@ var MET = (function () {
     return dato("Avisos de este fenómeno", (mis.length + 1) + ' desde el ' + fd(ini)) +
       (ant ? dato("Aviso anterior", '<a href="#" data-av="' + ant._i + '">' + esc(ant.numero || "") + '</a> · ' + vigTxt(ant)) : "") + (sig ? dato("Aviso siguiente", '<a href="#" data-av="' + sig._i + '">' + esc(sig.numero || "") + '</a> · ' + vigTxt(sig)) : "");
   }
+  function queDice(a) {   /* la primera frase del aviso oficial, sin la lista de municipios y sin MAYÚSCULAS corridas */
+    var t = String(a.descripcion || a.texto || "").split(/\bEN\s*:/)[0].replace(/\s+/g, " ").replace(/^\s*se pronostica,?\s*/i, "").replace(/[\s,;:.]+$/, "").trim();
+    return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() + "." : "";
+  }
   function fichaAviso(a) {
     var f = fenDe(a._k), p = a._p, pm = popMuns(a._ms), I = infraDe(a._ms), pr = a._ms.map(function (k) { return T.M[k]; }).sort(function (x, y) { return (y.pob || 0) - (x.pob || 0); }).slice(0, 5), sin = (a.n_municipios || 0) - a._ms.length;
     var di = p.dir ? p.dir.n + ' (' + p.dir.s + '): el viento sopla del ' + p.dir.s + ' hacia el ' + p.dir.h : null;
+    var dice = queDice(a);
     return '<div class="xc gfi">' + cab(NT[Math.min(3, a._n)], NC[Math.min(3, a._n)], M.ico(a._k, 20) + ' ' + esc(a._f), 'Aviso ' + esc(a.numero || "") + ' · publicado ' + esc((a.publicada || "").slice(0, 16)) + ' · SENAMHI') +
+      (dice ? '<div class="gsec">Qué se pronostica</div><p style="margin:0 0 4px">' + esc(dice) + '</p>' : "") +
       '<div class="gsec">Parámetros del aviso</div><div class="gpars">' + dato("Nivel", '<span style="color:' + NC[Math.min(3, a._n)] + '">' + NT[Math.min(3, a._n)] + '</span>') + dato("Vigencia", vigTxt(a) + ' <small>(' + ndias(a) + ' día' + (ndias(a) === 1 ? "" : "s") + ')</small>') + dato("Estado", resta(a)) +
       (p.vel ? dato("Velocidad del viento", rg(p.vel, " km/h")) : "") + (di ? dato("Dirección", di, true) : "") + (p.mm ? dato("Lluvia acumulada", rg(p.mm, " mm")) : "") + (p.t ? dato(a._k === "cal" ? "Temperatura máxima" : "Temperatura", rg(p.t, " °C")) : "") + (p.dT ? dato("Descenso", rg(p.dT, " °C") + ' <small>bajo lo normal de cada región</small>') : "") +
       dato("Departamentos", esc((a.departamentos || []).join(", ")) || "—", true) + dato("Municipios", (a.n_municipios || a._ms.length) + (sin > 0 ? ' <small>(' + sin + ' sin identificar en el mapa)</small>' : "")) + dato("Cifras en el aviso", parTxt(a) === "sin cifras en el aviso" ? "no indica" : "sí") + '</div>' +
@@ -223,8 +229,9 @@ var MET = (function () {
       '<p class="nota" style="margin:8px 0 0">Hecho reportado por la prensa: no es un aviso ni está confirmado. El punto marca el lugar nombrado en la nota, no el sitio exacto.</p>' + (e.url ? '<a class="btn" href="' + esc(e.url) + '" target="_blank" rel="noopener">Abrir la nota →</a> ' : '') + (ok ? '<a class="btn" href="evento.html?id=' + encodeURIComponent(e.id) + '">Abrir ficha del hecho →</a>' : '') + '</div>';
   }
   function detalle() {
-    var el = $("mDet"); if (!el) return; var h;
-    if (!SEL) h = '<div class="xc xhint"><h3>' + (st.v === "avisos" ? "Avisos" : st.v === "pron" ? "Pronóstico" : st.v === "viento" ? "Viento y nubes" : "Prensa") + '</h3>' + (st.v === "avisos" ? 'Toque un municipio coloreado para ver los parámetros del aviso, la población y los servicios.' : st.v === "pron" ? (FX.estado === "ok" ? 'Toque el mapa para ver el pronóstico de 7 días del punto del modelo más cercano y el aviso oficial del municipio.' : 'El pronóstico se consulta al modelo Open-Meteo desde su navegador.') : st.v === "viento" ? 'Toque un punto del mapa para ver el viento y la nubosidad previstos en ese lugar para las próximas 48 h.' : 'Toque un reporte para ver su detalle.') + '</div>';
+    var el = $("mDet"); if (!el) return; var h, V = !SEL && st.v === "avisos" ? filtrados().slice().sort(function (a, b) { return b._n - a._n || b.fin.localeCompare(a.fin); }) : [];
+    if (V.length) h = (V.length > 1 ? '<div class="xc gfi"><div class="gsec">' + V.length + ' avisos en este filtro</div><table class="mlist">' + V.map(function (a) { return '<tr data-i="' + a._i + '"><td>' + M.ico(a._k, 16) + '</td><td><b style="color:' + NC[Math.min(3, a._n)] + '">' + NT[Math.min(3, a._n)] + '</b> · ' + esc(a._f) + '<br><small class="nota">' + vigTxt(a) + '</small></td></tr>'; }).join("") + '</table></div>' : "") + fichaAviso(V[0]);
+    else if (!SEL) h = '<div class="xc xhint"><h3>' + (st.v === "avisos" ? "Avisos" : st.v === "pron" ? "Pronóstico" : st.v === "viento" ? "Viento y nubes" : "Prensa") + '</h3>' + (st.v === "avisos" ? 'Toque un municipio coloreado para ver los parámetros del aviso, la población y los servicios.' : st.v === "pron" ? (FX.estado === "ok" ? 'Toque el mapa para ver el pronóstico de 7 días del punto del modelo más cercano y el aviso oficial del municipio.' : 'El pronóstico se consulta al modelo Open-Meteo desde su navegador.') : st.v === "viento" ? 'Toque un punto del mapa para ver el viento y la nubosidad previstos en ese lugar para las próximas 48 h.' : 'Toque un reporte para ver su detalle.') + '</div>';
     else if (SEL.t === "av") h = fichaAviso(AV[SEL.i]); else if (SEL.t === "mun") h = fichaMun(SEL.k); else if (SEL.t === "fx") h = fichaPron(SEL.i); else if (SEL.t === "vi") h = fichaViento(SEL.ll); else h = fichaPrensa(SEL.e);
     el.innerHTML = h;
     [].forEach.call(el.querySelectorAll("a[data-av]"), function (a) { a.onclick = function (e) { e.preventDefault(); SEL = {t: "av", i: +a.dataset.av}; selecciona(true); }; });
@@ -425,7 +432,7 @@ var MET = (function () {
       [].forEach.call(document.querySelectorAll(".cvw button"), function (b) { b.onclick = function () { vista(b.dataset.v, false); }; b.classList.toggle("on", b.dataset.v === st.v); });
       [].forEach.call(document.querySelectorAll(".xtabs button"), function (b) { b.onclick = function () { [].forEach.call(document.querySelectorAll(".xtabs button"), function (z) { z.classList.toggle("on", z === b); $(z.dataset.s).style.display = z === b ? "" : "none"; }); }; });
       map = M.crear({id: "mMap", av: "mAv", tool: "#mTool", bajo: bajo, alto: alto, listo: listo, refInfra: "del municipio", evitar: ["pn-i", "wd"]});
-      PN = M.panelCapas($("mCapas"), GRUPOS, function () { refrescaMapa(); }, {vista: st.v, mapa: function () { return map; }});
+      PN = M.panelCapas($("mCapas"), GRUPOS, function () { refrescaMapa(); }, {vista: st.v, abierto: false, mapa: function () { return map; }});
       pulso(); if (window.CLIMA) CLIMA.iniciar("meteo", cfgMon());
       cargarPron();
     });

@@ -495,7 +495,7 @@ var MAPAZ = (function () {
      grupos = [{t, items: [{id, t, on, sw (color del interruptor), v (vista en la que aplica; omitir = siempre)}]}]
      cb(id, activo) se llama al cambiar; devuelve {get, set, vista, abre}. */
   function panelCapas(host, grupos, cb, o) {
-    o = o || {}; var E = {}, vista = o.vista || null, ab = o.abierto != null ? o.abierto : (window.innerWidth > 760), SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5" opacity=".55"/></svg>';
+    o = o || {}; var E = {}, vista = o.vista || null, ab = o.abierto != null ? o.abierto : false, SVG = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5" opacity=".55"/></svg>';
     if (VEC && !grupos._bv) {                                           /* ríos y carreteras opcionales en todos los módulos, junto a departamentos y municipios */
       grupos._bv = 1; var base = grupos.filter(function (g) { return /^Base/.test(g.t); })[0];
       var bvi = [{id: "bv-rios", t: "Ríos y arroyos (mapa base)", on: true, sw: "#38c8ff", h: "Red hídrica del mapa base (OpenStreetMap)"}, {id: "bv-vias", t: "Carreteras y ferrocarril (mapa base)", on: true, sw: "#ffad2a", h: "Red vial del mapa base (OpenStreetMap)"}];

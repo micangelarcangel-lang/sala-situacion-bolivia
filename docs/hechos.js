@@ -9,7 +9,7 @@ var HECHOS = (function () {
   var NOMT = {"geológica": "Geológica", "meteorológica": "Meteorológica", "hidrológica": "Hidrológica", "climatológica": "Climatológica", "biológica": "Biológica", "tecnológica": "Tecnológica", "antropogénica": "Antropogénica"};
   var TRI = S.TRI;      // una sola escala de confianza (Alta/Media/Baja) y una sola regla: la misma de eventos, módulos, avisos e informes (lib.js ↔ triangulacion.py)
   var NIVC = {"Roja": "#d7263d", "Naranja": "#f26a1b", "Amarilla": "#f5b700", "Verde": "#1b8a4e"};
-  var DATA = null, TIPO = "", MAP = null, ST = {per: 14, nc: "am", todos: true, mapa: true, lista: false}, VIS = [], PUESTA = false;
+  var DATA = null, TIPO = "", MAP = null, ST = {per: 1, nc: "am", todos: true, mapa: true, lista: false}, VIS = [], PUESTA = false;
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function dec(t) { var x = document.createElement("textarea"); x.innerHTML = String(t || ""); return x.value.replace(/ /g, " ").replace(/\s+/g, " ").trim(); }
   function hace(ms) { var h = (Date.now() - ms) / 36e5; return h < 1 ? "hace menos de 1 h" : h < 48 ? "hace " + Math.round(h) + " h" : "hace " + Math.round(h / 24) + " días"; }
@@ -18,7 +18,7 @@ var HECHOS = (function () {
   function chip(t, c, tit) { return '<span class="hx-chip" style="--c:' + c + '"' + (tit ? ' title="' + esc(tit) + '"' : "") + ">" + t + "</span>"; }
   function css() {
     if (document.getElementById("hx-css")) return;
-    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261224a"; document.head.appendChild(l);
+    var l = document.createElement("link"); l.id = "hx-css"; l.rel = "stylesheet"; l.href = "hechos.css?v=20261227a"; document.head.appendChild(l);
   }
   function ico(k, px) { try { return window.MAPAZ && MAPAZ.ICO && MAPAZ.ICO[k] ? MAPAZ.ico(k, px) : ""; } catch (e) { return ""; } }
   function corto(l) { return String(l || "").split(",")[0]; }
@@ -94,8 +94,8 @@ var HECHOS = (function () {
     var na = VIS.filter(function (h) { return h.nc === "Alta"; }).length, nm = VIS.filter(function (h) { return h.nc === "Media"; }).length;
     var lista = ST.lista ? VIS : [];
     box.className = "card hx" + (ST.lista ? " hx-abierta" : "");
-    box.innerHTML = '<div class="hx-h"><span class="hx-tt">' + ico(VIS[0] ? VIS[0].ic : "otr", 20) + ' Hechos en curso · ' + (NOMT[TIPO] || "") + '</span><span class="hx-n"><b>' + VIS.length + '</b> en ' + ST.per + ' días · <span style="color:' + TRI.texto.Alta + '">' + na + ' con confianza alta</span> · <span style="color:' + TRI.texto.Media + '">' + nm + ' media</span></span>' +
-      '<div class="hx-ctl"><label>Período <select id="hxPer">' + [7, 14, 30].map(function (d) { return '<option value="' + d + '"' + (d === ST.per ? " selected" : "") + ">" + d + " días</option>"; }).join("") + '</select></label>' +
+    box.innerHTML = '<div class="hx-h"><span class="hx-tt">' + ico(VIS[0] ? VIS[0].ic : "otr", 20) + ' Hechos en curso · ' + (NOMT[TIPO] || "") + '</span><span class="hx-n"><b>' + VIS.length + '</b> en ' + (ST.per === 1 ? "las últimas 24 h" : ST.per + " días") + ' · <span style="color:' + TRI.texto.Alta + '">' + na + ' con confianza alta</span> · <span style="color:' + TRI.texto.Media + '">' + nm + ' media</span></span>' +
+      '<div class="hx-ctl"><label>Período <select id="hxPer">' + [1, 7, 14, 30].map(function (d) { return '<option value="' + d + '"' + (d === ST.per ? " selected" : "") + ">" + (d === 1 ? "24 horas" : d + " días") + "</option>"; }).join("") + '</select></label>' +
       '<label>Mostrar <select id="hxCf"><option value="am"' + (ST.nc === "am" ? " selected" : "") + '>Confianza alta y media</option><option value="a"' + (ST.nc === "a" ? " selected" : "") + '>Solo confianza alta</option><option value="t"' + (ST.nc === "t" ? " selected" : "") + '>Todos</option></select></label>' +
       '<label class="hx-sw"><input type="checkbox" id="hxMapa"' + (ST.mapa ? " checked" : "") + '> En el mapa</label><button type="button" class="hx-mas" id="hxLista">' + (ST.lista ? "Ocultar detalle" : "Ver detalle") + '</button></div></div>' +
       (VIS.length ? '<div class="hx-tira">' + VIS.slice(0, 14).map(pastilla).join("") + "</div>" : '<div class="hx-v">Sin hechos de este tipo con este filtro. Pruebe «Todos» o un período más largo.</div>') +
@@ -115,6 +115,14 @@ var HECHOS = (function () {
       return {type: "Feature", geometry: {type: "Point", coordinates: [h.lo, h.la]}, properties: {k: h.k, ic: "i-" + h.ic, z: .78 + h.pr / 100 * .5, pr: h.pr}};
     })};
   }
+  var NOMI = {sis: "Sismo", der: "Derrumbe", llu: "Lluvia", gra: "Granizo", vie: "Viento", fri: "Frío", cal: "Calor", inu: "Inundación o riada", fue: "Incendio forestal", seq: "Sequía", bio: "Salud", exp: "Explosión", inc: "Incendio", col: "Colapso", dre: "Derrame", ind: "Incidente industrial", tra: "Tránsito", otr: "Otro"};
+  function leyendaMapa() {   /* solo los íconos que de verdad están en el mapa */
+    if (!MAP || !MAP.getContainer) return; var c = MAP.getContainer(), el = c.querySelector(".hx-ley"), vistos = [];
+    feats().features.forEach(function (f) { var k = f.properties.ic.slice(2); if (vistos.indexOf(k) < 0) vistos.push(k); });
+    if (!ST.mapa || !vistos.length) { if (el) el.remove(); return; }
+    if (!el) { el = document.createElement("div"); el.className = "hx-ley"; c.appendChild(el); }
+    el.innerHTML = "<b>Hechos · " + (ST.per === 1 ? "24 h" : ST.per + " días") + "</b>" + vistos.map(function (k) { return "<span>" + ico(k, 18) + (NOMI[k] || k) + "</span>"; }).join("");
+  }
   function porK(k) { return VIS.filter(function (h) { return h.k === k; })[0]; }
   function poner(m) {
     if (!m || m.__hx) return; m.__hx = true;
@@ -126,7 +134,7 @@ var HECHOS = (function () {
         if (!m.getLayer("hx-c")) m.addLayer({id: "hx-c", type: "symbol", source: "hx", layout: {"icon-image": ["get", "ic"], "icon-size": ["interpolate", ["linear"], ["zoom"], 4, ["*", .75, ["get", "z"]], 8, ["*", 1., ["get", "z"]], 11, ["*", 1.3, ["get", "z"]]], "icon-allow-overlap": true, "icon-ignore-placement": true, "symbol-sort-key": ["-", 100, ["get", "pr"]], visibility: ST.mapa ? "visible" : "none"}});
       } catch (e) { /* el mapa aún no tiene estilo: se reintenta en el siguiente evento */ }
     }
-    arma(); m.on("styledata", function () { if (!m.getLayer("hx-c")) arma(); });
+    arma(); leyendaMapa(); m.on("styledata", function () { if (!m.getLayer("hx-c")) arma(); });
     m.on("mousemove", "hx-c", function (e) {
       var h = porK(e.features[0].properties.k); if (!h) return; m.getCanvas().style.cursor = "pointer";
       pop.setLngLat(e.features[0].geometry.coordinates).setHTML('<div class="hx-pop"><b>' + esc(dec(h.ti)) + "</b><div>" + esc(lugar(h)) + " · " + hace(h.tu) + '</div><div class="hx-c">' + chips(h) + "</div>" + (h.cx ? "<div>Las cifras no coinciden entre fuentes: vea el detalle.</div>" : "") + "</div>").addTo(m);
@@ -134,8 +142,8 @@ var HECHOS = (function () {
     m.on("mouseleave", "hx-c", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
     m.on("click", "hx-c", function (e) { resalta(e.features[0].properties.k); });
   }
-  function capa() { try { if (MAP && MAP.getSource("hx")) MAP.getSource("hx").setData(feats()); } catch (e) { /* sin mapa */ } }
-  function vis() { try { if (MAP && MAP.getLayer("hx-c")) MAP.setLayoutProperty("hx-c", "visibility", ST.mapa ? "visible" : "none"); } catch (e) { /* sin mapa */ } }
+  function capa() { try { if (MAP && MAP.getSource("hx")) MAP.getSource("hx").setData(feats()); leyendaMapa(); } catch (e) { /* sin mapa */ } }
+  function vis() { try { if (MAP && MAP.getLayer("hx-c")) MAP.setLayoutProperty("hx-c", "visibility", ST.mapa ? "visible" : "none"); leyendaMapa(); } catch (e) { /* sin mapa */ } }
   function resalta(k) {
     var el = document.querySelector('.hx-r[data-k="' + k + '"]');
     if (!el) { ST.todos = true; render(); el = document.querySelector('.hx-r[data-k="' + k + '"]'); }
