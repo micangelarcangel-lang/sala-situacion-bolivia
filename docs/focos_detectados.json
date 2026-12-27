@@ -1136,9 +1136,9 @@
    "San José (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-27T19:34:22.055600Z",
+ "actualizado": "2026-12-27T22:44:33.776449Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 1016,
+ "detecciones_fuera_de_limites": 1019,
  "slack_dia": "2026-12-27"
 }
