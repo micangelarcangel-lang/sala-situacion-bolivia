@@ -717,7 +717,7 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
         nivel = 3 if (fa >= 10 or he >= 30) else 2 if (fa >= 3 or he >= 10) else 1
         lat = lon = None; lugar, metodo = "", "sin ubicar"
         if geo:
-            lat, lon, lugar, metodo = busqueda.ubicar_por_nombre(geo, tit + " " + det)
+            lat, lon, lugar, metodo = busqueda.ubicar_nota(geo, tit, det)
         tipo = busqueda.tipo_por_texto(tit + " " + det)
         if tipo == "otra" and tipo_m:
             tipo = tipo_m                      # las palabras clave no lo ven; el modelo sí (lo confirma después el clasificador del motor)

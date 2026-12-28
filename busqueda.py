@@ -85,10 +85,36 @@ def _indice(geo):
     return _IDX[k]
 
 
-# Hay municipios cuyo nombre es también una palabra común del titular: «Mineros» (Santa Cruz) es la palabra de «36 mineros atrapados». Esos nombres solo cuentan como lugar si el
-# titular los presenta como lugar («municipio de Mineros», «en Mineros» con mayúscula). Antes, «36 mineros atrapados en Sorata» se ubicaba en Mineros, Santa Cruz, a 450 km.
-COMUNES = {"mineros", "presto"}
-_CUE_FUERTE = {"municipio", "localidad", "poblacion", "provincia", "canton", "distrito"}
+# Hay municipios cuyo nombre es también una palabra corriente o un apellido: «36 mineros atrapados», «mueren 50 vacas», «en una curva», «Reyes Villa declaró». Esos nombres solo
+# cuentan como lugar si el texto los presenta como lugar («municipio de Mineros», «en Mineros», «Mineros: …»). Antes, «36 mineros atrapados en Sorata» caía en Mineros, Santa Cruz.
+COMUNES = {"mineros", "presto", "vacas", "curva", "cabezas", "trigal", "batallas", "malla", "paria", "turco", "escara", "mojinete", "reyes", "porvenir", "magdalena",
+           "esmeralda", "exaltacion", "bolivar", "gutierrez", "padilla", "toledo", "el choro", "las carreras", "la guardia", "todos santos"}
+_CUE_FUERTE = {"municipio", "localidad", "poblacion", "provincia", "canton", "distrito", "alcaldia", "alcalde", "alcaldesa", "ciudad", "comunidad"}
+# «la vía Cochabamba-Santa Cruz», «la carretera entre La Paz y Oruro»: son el nombre de un camino, no el lugar del hecho
+_PROPIO = r"[A-ZÁÉÍÓÚÑ][\wáéíóúñü]*(?:\s+(?:(?:de|del)\s+(?:la\s+)?)?[A-ZÁÉÍÓÚÑ][\wáéíóúñü]*)*"
+_VIA = re.compile(r"\b(?:[Dd]oble [Vv]ía|[Vv]ías?|[Cc]arreteras?|[Rr]utas?|[Cc]aminos?|[Tt]ramos?|[Aa]utopista)\s+(?:(?:antigua|nueva|troncal|principal|internacional|interdepartamental)\s+)?"
+                  r"(?:(?:entre\s+" + _PROPIO + r"\s+y\s+" + _PROPIO + r")|(?:(?:a|al)\s+)?" + _PROPIO + r"(?:\s*[-–—]\s*" + _PROPIO + r")+)")
+
+
+def _con_mayuscula(nn, texto):
+    """Un nombre propio lleva mayúscula: «El Alto» es la ciudad; «el alto riesgo», no. En un texto escrito todo en minúsculas (una búsqueda tecleada) no se puede exigir."""
+    if texto == texto.lower():
+        return True
+    toks = re.findall(r"[^\W\d_]+", texto)
+    rn = [norm(w) for w in toks]
+    nt = nn.split()
+    visto = False
+    for i in range(len(rn) - len(nt) + 1):
+        if rn[i:i + len(nt)] == nt:
+            visto = True
+            if toks[i + len(nt) - 1][0].isupper():
+                return True
+    return not visto          # si el texto no permite comparar palabra a palabra, no se descarta
+
+
+def norm_con_signos(t):
+    """Sin acentos y en minúsculas, conservando los signos (para reconocer «Montero: …»)."""
+    return "".join(c for c in unicodedata.normalize("NFD", str(t or "").lower()) if unicodedata.category(c) != "Mn")
 
 
 def _presentado_como_lugar(nn, t, texto):
@@ -98,12 +124,14 @@ def _presentado_como_lugar(nn, t, texto):
     rn = [norm(w) for _, w in toks]
     nt = nn.split()
     cap = any(rn[i:i + len(nt)] == nt and i > 0 and toks[i][1][0].isupper() and not toks[i][1].isupper() for i in range(len(rn) - len(nt) + 1))
+    if re.match(r"\s*" + r"\s+".join(nt) + r"\s*:", norm_con_signos(texto)):
+        return True
     pos = t.find(" " + nn + " ")
     while pos >= 0:
         ant = t[:pos].split()[-2:]
         prev = ant[-1] if ant else ""
         prev2 = ant[-2] if len(ant) > 1 else ""
-        if prev in _CUE_FUERTE or (prev in ("de", "del") and prev2 in _CUE_FUERTE) or (prev == "en" and cap):
+        if prev in _CUE_FUERTE or (prev in ("de", "del") and prev2 in _CUE_FUERTE) or (prev == "en" and cap) or (cap and prev in ("a", "hacia") and prev2 in ("via", "carretera", "camino", "ruta")) or (cap and prev == "via" and nt[0] == "la"):
             return True
         pos = t.find(" " + nn + " ", pos + 1)
     return False
@@ -114,15 +142,72 @@ def ubicar_por_nombre(geo, texto):
     titular lo presenta como lugar."""
     # el nombre del medio que Google Noticias pega al titular («… - El Potosí») no es un lugar del hecho
     texto = re.sub(r"\s[-–—|]\s(?:el potos[ií]|el alte[nñ]o|la patria|opini[oó]n|el diario|el d[ií]a|el deber|red uno|unitel|eju\.?\s?tv|br[uú]jula digital|la raz[oó]n|los tiempos|correo del sur|anf|fides|erbol|visi[oó]n 360|ox[ií]geno|atb|el mundo|p[aá]gina siete|urgente\.bo)\b", " ", str(texto or ""), flags=re.I)
+    return _ubicar(geo, _texto_util(geo, texto))
+
+
+def _texto_util(geo, texto):
+    """El texto sin los nombres de camino, si así queda otro lugar. Si lo que queda es solo un departamento y el camino nombra un municipio de ese departamento, se usa entero."""
+    sin_via = _VIA.sub(" ", texto)
+    if sin_via == texto:
+        return texto
+    r = _ubicar(geo, sin_via)
+    if r[0] is None:
+        return texto
+    if not preciso(r[3]):
+        entero = _ubicar(geo, texto)
+        if preciso(entero[3]) and entero[2].endswith(", " + r[2].replace(" (departamento)", "")):
+            return texto
+    return sin_via
+
+
+# «el alto riesgo», «el alto de Etzegarate»: ahí «alto» no es la ciudad
+_ALTO_OTRA = re.compile(r"\bel alto (?:riesgo|costo|precio|numero|indice|nivel|mando|porcentaje|grado|consumo|potencial|valor|peligro|flujo|volumen|trafico|rendimiento|contenido|impacto|caudal|oleaje|de)\b")
+
+
+def _es_el_alto(t, texto):
+    """¿«el alto» es la ciudad? No, si es «el alto riesgo»; sí, si lleva mayúscula o (escrito en minúsculas) va al inicio o tras «en», «de»…"""
+    if not re.search(r"\bel alto\b", _ALTO_OTRA.sub(" ", t)):
+        return False
+    return _con_mayuscula("el alto", texto) or bool(re.search(r"(?:^ |\b(?:en|de|desde|hacia|la paz y) )el alto\b", t))
+
+
+def _municipios(geo, texto):
+    """Los municipios que el texto nombra como lugar: (largo del nombre, posición, lat, lon, nombre, departamento)."""
+    t = " " + norm(texto) + " "
+    mun, _dep = _indice(geo)
+    t_mun = t.replace(" villa copacabana ", " ")          # barrio de La Paz, no el municipio de Copacabana
+    out = []
+    for nn, lat, lon, nombre, d in mun:
+        k = t_mun.find(" " + nn + " ")
+        if k < 0:
+            continue
+        if nn == "el alto" and not _es_el_alto(t_mun, texto):
+            continue
+        if nn in COMUNES and not _presentado_como_lugar(nn, t_mun, texto):
+            continue                                    # «36 mineros atrapados»: es la palabra, no el municipio
+        if nn != "el alto" and nn.split()[0] in ("el", "la", "las", "los") and not _con_mayuscula(nn, texto):
+            continue
+        if nn == "ingavi" and " provincia ingavi " in t_mun:
+            continue                                    # la provincia Ingavi está en La Paz; el municipio Ingavi, en Pando
+        out.append((len(nn), k, lat, lon, nombre, d))
+    return out
+
+
+def candidatos(geo, texto):
+    """Los lugares «Municipio, Departamento» que el texto sostiene con las reglas de hoy."""
+    texto = _texto_util(geo, str(texto or ""))
+    out = {f"{n}, {d}" for _l, _k, _la, _lo, n, d in _municipios(geo, texto)}
+    alias = _por_alias(" " + norm(texto) + " ", _indice(geo)[0])
+    return out | ({alias[2]} if alias else set())
+
+
+def _ubicar(geo, texto):
     t = " " + norm(texto) + " "
     mun, dep = _indice(geo)
     mejor = None
-    for nn, lat, lon, nombre, d in mun:
-        k = t.find(" " + nn + " ")
-        if k >= 0 and nn in COMUNES and not _presentado_como_lugar(nn, t, texto):
-            continue                                    # «36 mineros atrapados»: es la palabra, no el municipio
-        if k >= 0 and (mejor is None or len(nn) > mejor[0] or (len(nn) == mejor[0] and k < mejor[1])):
-            mejor = (len(nn), k, lat, lon, nombre, d)
+    for largo, k, lat, lon, nombre, d in _municipios(geo, texto):
+        if mejor is None or largo > mejor[0] or (largo == mejor[0] and k < mejor[1]):
+            mejor = (largo, k, lat, lon, nombre, d)
     if mejor:
         return mejor[2], mejor[3], f"{mejor[4]}, {mejor[5]}", "nombre de municipio en el titular"
     alias = _por_alias(t, mun)
@@ -137,6 +222,26 @@ def ubicar_por_nombre(geo, texto):
                 if nom == nombre:
                     return lat, lon, nombre + " (departamento)", "gentilicio en el titular (aprox.)"
     return None, None, "", "sin ubicar"
+
+
+def preciso(metodo):
+    """¿El lugar es un municipio, ciudad o barrio (no solo un departamento)?"""
+    return "municipio" in (metodo or "") or "ciudad o barrio" in (metodo or "")
+
+
+def ubicar_nota(geo, titulo, resumen=""):
+    """El titular manda. El resumen solo afina: puede dar el municipio cuando el titular no lo dice, pero no lleva el hecho fuera del departamento que nombra el titular."""
+    a = ubicar_por_nombre(geo, titulo)
+    if preciso(a[3]) or not str(resumen or "").strip():
+        return a
+    b = ubicar_por_nombre(geo, f"{titulo}. {resumen}")
+    if b[0] is None:
+        return a
+    if a[0] is not None:
+        dep = a[2].replace(" (departamento)", "")
+        if not (preciso(b[3]) and b[2].endswith(", " + dep)):
+            return a
+    return b
 
 
 # ------------------------------------------------------------------ búsqueda en vivo

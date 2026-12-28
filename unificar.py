@@ -100,7 +100,7 @@ def _medios_directos(docs, geo, horas=96):
             f, h = ih.cifras(t)
             lat = lon = None; lugar, metodo = "", "sin ubicar"
             if geo:
-                lat, lon, lugar, metodo = busqueda.ubicar_por_nombre(geo, t + " " + (x.get("resumen") or ""))
+                lat, lon, lugar, metodo = busqueda.ubicar_nota(geo, t, x.get("resumen") or "")
             out.append({"id": "noticia:rss:" + hashlib.md5(x["url"].encode()).hexdigest()[:12], "ts": ts, "fuente": x["medio"], "tipo": busqueda.tipo_por_texto(t + " " + (x.get("resumen") or "")),
                         "nivel": 3 if (f >= 10 or h >= 30) else 2 if (f >= 3 or h >= 10) else 1, "titulo": t, "detalle": (x.get("resumen") or "")[:300], "url": x["url"], "fall": f, "her": h,
                         "lat": lat, "lon": lon, "lugar": lugar, "metodo": metodo})
@@ -182,20 +182,29 @@ def _precision(e):
 
 
 def revalidar(evs, geo):
-    """Una nota de prensa se ubicó con las reglas del día en que entró. Si quedó en un municipio cuyo nombre es también una palabra común («Mineros, Santa Cruz» por «36 mineros
-    atrapados en Sorata»), se calcula de nuevo con las reglas de hoy. Solo toca ese caso: el resto de las ubicaciones no se modifica."""
+    """Una nota de prensa se ubicó con las reglas del día en que entró. Si quedó en un municipio que hoy ninguno de sus textos sostiene («Mineros» por «36 mineros atrapados»,
+    «El Alto» por «el alto riesgo», «Cochabamba» por «la vía Cochabamba-Santa Cruz»), se calcula de nuevo. Las ubicaciones que sí se sostienen no se tocan."""
     import busqueda
     n = 0
+    municipios = {f"{m[3]}, {m[4]}": m[0] for m in busqueda._indice(geo)[0]}
     for e in evs:
-        if e.get("origen") != "prensa" or e.get("lat") is None or busqueda.norm((e.get("lugar") or "").rsplit(", ", 1)[0]) not in busqueda.COMUNES:
+        if e.get("origen") != "prensa" or e.get("lat") is None or e.get("metodo") != "nombre de municipio en el titular":
             continue
-        lat, lon, lugar, met = busqueda.ubicar_por_nombre(geo, (e.get("titulo") or "") + " " + (e.get("detalle") or ""))
+        nombre = municipios.get(e.get("lugar") or "")
+        if not nombre:
+            continue
+        titulo, detalle = e.get("titulo") or "", e.get("detalle") or ""
+        textos = [titulo, f"{titulo}. {detalle}"] + [x[2] for x in (e.get("notas") or []) if isinstance(x, (list, tuple)) and len(x) > 2 and isinstance(x[2], str)]
+        if not any(f" {nombre} " in f" {busqueda.norm(t)} " for t in textos):
+            continue                                  # el lugar salió de un resumen que ya no se guarda: no se puede comprobar, no se toca
+        if any(e.get("lugar") in busqueda.candidatos(geo, t) for t in textos):
+            continue
+        lat, lon, lugar, met = busqueda.ubicar_nota(geo, titulo, detalle)
         if lugar == (e.get("lugar") or ""):
             continue
         e["lat"], e["lon"], e["lugar"], e["metodo"] = lat, lon, lugar, met
         dep = lugar.rsplit(", ", 1)[-1] if ", " in lugar else lugar.replace(" (departamento)", "")
-        if dep:
-            e["departamentos"] = [dep]
+        e["departamentos"] = [dep] if dep else []
         n += 1
     return n
 
