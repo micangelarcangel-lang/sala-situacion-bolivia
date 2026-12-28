@@ -1,12 +1,12 @@
 {
- "actualizado": "2026-12-28T16:30:12.534887Z",
+ "actualizado": "2026-12-28T20:41:52.899307Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
-  "candidatos": 44,
-  "consultados": 1,
-  "ajustados": 27,
-  "sin_via": 32,
+  "candidatos": 46,
+  "consultados": 2,
+  "ajustados": 28,
+  "sin_via": 33,
   "errores": 0,
   "ultimo_error": ""
  },
@@ -13788,6 +13788,79 @@
    "resuelto": "2026-12-28",
    "precision": "sin_via",
    "motivo": "la nota no habla de una carretera o camino"
+  },
+  "noticia:vivo:2b556010250c": {
+   "lat": -17.41017,
+   "lon": -66.16836,
+   "dist_ajuste_m": 1079,
+   "precision": "cercana",
+   "tramo": [
+    [
+     -66.16718,
+     -17.41036
+    ],
+    [
+     -66.16749,
+     -17.41029
+    ],
+    [
+     -66.16769,
+     -17.41025
+    ],
+    [
+     -66.16777,
+     -17.41024
+    ],
+    [
+     -66.1678,
+     -17.41023
+    ],
+    [
+     -66.16792,
+     -17.41021
+    ],
+    [
+     -66.16813,
+     -17.41019
+    ],
+    [
+     -66.16836,
+     -17.41017
+    ],
+    [
+     -66.16836,
+     -17.41017
+    ],
+    [
+     -66.16905,
+     -17.41016
+    ],
+    [
+     -66.16942,
+     -17.41016
+    ],
+    [
+     -66.16974,
+     -17.41015
+    ]
+   ],
+   "via": {
+    "nombre": "Avenida Guillermo Killman",
+    "ref": "",
+    "clase": "trunk",
+    "tipo_es": "Troncal (red fundamental)",
+    "osm": "way/315707949"
+   },
+   "lat0": -17.4005,
+   "lon0": -66.16774,
+   "resuelto": "2026-12-28"
+  },
+  "noticia:vivo:75af4e62e7b9": {
+   "lat0": -14.948,
+   "lon0": -68.38583,
+   "resuelto": "2026-12-28",
+   "precision": "sin_via",
+   "motivo": "el texto solo nombra el departamento"
   }
  }
 }
