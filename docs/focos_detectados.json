@@ -394,7 +394,9 @@
    "Beni": 57
   },
   "2026-12-28": {
-   "Santa Cruz": 15
+   "Santa Cruz": 36,
+   "Tarija": 2,
+   "Beni": 3
   }
  },
  "municipios": {
@@ -1113,13 +1115,21 @@
    "San José (Santa Cruz)": 1
   },
   "2026-12-28": {
-   "San José (Santa Cruz)": 11,
-   "San Miguel (Santa Cruz)": 4
+   "San José (Santa Cruz)": 12,
+   "Charagua (Santa Cruz)": 8,
+   "San Ignacio (Santa Cruz)": 5,
+   "San Miguel (Santa Cruz)": 4,
+   "Cabezas (Santa Cruz)": 4,
+   "Yacuiba (Tarija)": 2,
+   "Pailón (Santa Cruz)": 2,
+   "San Andrés (Beni)": 2,
+   "Concepción (Santa Cruz)": 1,
+   "Santa Ana (Beni)": 1
   }
  },
- "actualizado": "2026-12-28T17:43:34.810184Z",
+ "actualizado": "2026-12-28T21:11:52.484164Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 995,
+ "detecciones_fuera_de_limites": 1016,
  "slack_dia": "2026-12-28"
 }
