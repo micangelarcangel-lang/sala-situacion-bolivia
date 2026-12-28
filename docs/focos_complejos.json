@@ -1,172 +1,7 @@
 {
- "actualizado": "2026-12-28T05:06:12.540181Z",
- "dia": "2026-12-27",
+ "actualizado": "2026-12-28T08:20:29.905401Z",
+ "dia": "2026-12-28",
  "complejos": [
-  {
-   "n": 30,
-   "frp_mw": 409.2,
-   "lat": -14.426,
-   "lon": -67.242,
-   "departamento": "Beni",
-   "municipio": "Reyes",
-   "municipios": [
-    "Reyes",
-    "Puerto Menor de Rurrenabaque"
-   ],
-   "bbox": [
-    -67.335,
-    -14.682,
-    -67.206,
-    -14.393
-   ],
-   "id": "2026-12-27:1"
-  },
-  {
-   "n": 13,
-   "frp_mw": 324.6,
-   "lat": -12.821,
-   "lon": -66.463,
-   "departamento": "Beni",
-   "municipio": "Santa Rosa",
-   "municipios": [
-    "Santa Rosa",
-    "Exaltación"
-   ],
-   "bbox": [
-    -66.542,
-    -12.855,
-    -66.401,
-    -12.782
-   ],
-   "id": "2026-12-27:2"
-  },
-  {
-   "n": 17,
-   "frp_mw": 311.4,
-   "lat": -16.438,
-   "lon": -59.958,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
-   "municipios": [
-    "San Rafael"
-   ],
-   "bbox": [
-    -59.961,
-    -16.457,
-    -59.955,
-    -16.412
-   ],
-   "id": "2026-12-27:3"
-  },
-  {
-   "n": 33,
-   "frp_mw": 295.6,
-   "lat": -13.217,
-   "lon": -66.664,
-   "departamento": "Beni",
-   "municipio": "Santa Rosa",
-   "municipios": [
-    "Santa Rosa"
-   ],
-   "bbox": [
-    -66.688,
-    -13.274,
-    -66.648,
-    -13.161
-   ],
-   "id": "2026-12-27:4"
-  },
-  {
-   "n": 9,
-   "frp_mw": 244.9,
-   "lat": -17.713,
-   "lon": -59.934,
-   "departamento": "Santa Cruz",
-   "municipio": "San José",
-   "municipios": [
-    "San José"
-   ],
-   "bbox": [
-    -59.936,
-    -17.718,
-    -59.93,
-    -17.711
-   ],
-   "id": "2026-12-27:5"
-  },
-  {
-   "n": 11,
-   "frp_mw": 243.9,
-   "lat": -14.096,
-   "lon": -67.266,
-   "departamento": "Beni",
-   "municipio": "Reyes",
-   "municipios": [
-    "Reyes"
-   ],
-   "bbox": [
-    -67.321,
-    -14.142,
-    -67.239,
-    -14.042
-   ],
-   "id": "2026-12-27:6"
-  },
-  {
-   "n": 27,
-   "frp_mw": 208.0,
-   "lat": -13.353,
-   "lon": -63.405,
-   "departamento": "Beni",
-   "municipio": "Magdalena",
-   "municipios": [
-    "Magdalena",
-    "Baures"
-   ],
-   "bbox": [
-    -63.497,
-    -13.498,
-    -63.351,
-    -13.308
-   ],
-   "id": "2026-12-27:7"
-  },
-  {
-   "n": 16,
-   "frp_mw": 176.5,
-   "lat": -16.26,
-   "lon": -63.456,
-   "departamento": "Santa Cruz",
-   "municipio": "El Puente",
-   "municipios": [
-    "El Puente"
-   ],
-   "bbox": [
-    -63.495,
-    -16.265,
-    -63.446,
-    -16.252
-   ],
-   "id": "2026-12-27:8"
-  },
-  {
-   "n": 20,
-   "frp_mw": 165.5,
-   "lat": -12.834,
-   "lon": -65.117,
-   "departamento": "Beni",
-   "municipio": "Exaltación",
-   "municipios": [
-    "Exaltación"
-   ],
-   "bbox": [
-    -65.186,
-    -12.935,
-    -65.039,
-    -12.761
-   ],
-   "id": "2026-12-27:9"
-  },
   {
    "n": 25,
    "frp_mw": 120.7,
@@ -183,63 +18,43 @@
     -62.001,
     -13.565
    ],
-   "id": "2026-12-27:10"
+   "id": "2026-12-28:1"
   },
   {
-   "n": 9,
-   "frp_mw": 111.9,
-   "lat": -14.801,
-   "lon": -66.511,
-   "departamento": "Beni",
-   "municipio": "Santa Ana",
+   "n": 11,
+   "frp_mw": 95.5,
+   "lat": -17.375,
+   "lon": -60.128,
+   "departamento": "Santa Cruz",
+   "municipio": "San José",
    "municipios": [
-    "Santa Ana",
-    "San Borja"
+    "San José"
    ],
    "bbox": [
-    -66.575,
-    -14.806,
-    -66.501,
-    -14.761
+    -60.132,
+    -17.382,
+    -60.121,
+    -17.37
    ],
-   "id": "2026-12-27:11"
+   "id": "2026-12-28:2"
   },
   {
-   "n": 14,
-   "frp_mw": 93.6,
-   "lat": -14.536,
-   "lon": -67.064,
+   "n": 11,
+   "frp_mw": 93.9,
+   "lat": -13.166,
+   "lon": -66.675,
    "departamento": "Beni",
-   "municipio": "Reyes",
+   "municipio": "Santa Rosa",
    "municipios": [
-    "Reyes"
+    "Santa Rosa"
    ],
    "bbox": [
-    -67.069,
-    -14.561,
-    -67.059,
-    -14.51
+    -66.685,
+    -13.186,
+    -66.67,
+    -13.161
    ],
-   "id": "2026-12-27:12"
-  },
-  {
-   "n": 8,
-   "frp_mw": 60.5,
-   "lat": -14.944,
-   "lon": -67.074,
-   "departamento": "Beni",
-   "municipio": "San Borja",
-   "municipios": [
-    "San Borja",
-    "Puerto Menor de Rurrenabaque"
-   ],
-   "bbox": [
-    -67.124,
-    -14.991,
-    -67.039,
-    -14.926
-   ],
-   "id": "2026-12-27:13"
+   "id": "2026-12-28:3"
   },
   {
    "n": 10,
@@ -257,25 +72,7 @@
     -66.15,
     -12.728
    ],
-   "id": "2026-12-27:14"
-  },
-  {
-   "n": 13,
-   "frp_mw": 26.2,
-   "lat": -21.832,
-   "lon": -63.289,
-   "departamento": "Tarija",
-   "municipio": "Yacuiba",
-   "municipios": [
-    "Yacuiba"
-   ],
-   "bbox": [
-    -63.295,
-    -21.835,
-    -63.275,
-    -21.827
-   ],
-   "id": "2026-12-27:15"
+   "id": "2026-12-28:4"
   }
  ]
 }
