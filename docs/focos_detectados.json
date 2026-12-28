@@ -370,7 +370,7 @@
    "Cochabamba": 11
   },
   "2026-12-24": {
-   "Santa Cruz": 243,
+   "Santa Cruz": 242,
    "Beni": 218,
    "La Paz": 18,
    "Tarija": 137,
@@ -1136,9 +1136,9 @@
    "San José (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-27T22:44:33.776449Z",
+ "actualizado": "2026-12-28T01:53:03.548549Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 1019,
- "slack_dia": "2026-12-27"
+ "detecciones_fuera_de_limites": 993,
+ "slack_dia": "2026-12-28"
 }
