@@ -2,6 +2,32 @@
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
   <alert>
+    <identifier>senamhi-113-26</identifier>
+    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
+    <sent>2026-12-28T20:07:01-04:00</sent>
+    <status>Actual</status>
+    <msgType>Alert</msgType>
+    <source>SENAMHI Bolivia</source>
+    <scope>Public</scope>
+    <info>
+      <language>es-BO</language>
+      <category>Met</category>
+      <event>Lluvia fuerte</event>
+      <urgency>Expected</urgency>
+      <severity>Severe</severity>
+      <certainty>Likely</certainty>
+      <effective>2026-12-29T00:00:00-04:00</effective>
+      <expires>2026-12-29T23:59:59-04:00</expires>
+      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
+      <headline>AVISO METEOROLÓGICO N° 113/26 — Lluvia fuerte</headline>
+      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE, MONTOS ACUMULADOS ENTRE 20 Y 40 mm. A OCURRIR EL DÍA MARTES 29 DE DICIEMBRE DE 2026, AFECTANDO A:</description>
+      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/674</web>
+      <area>
+        <areaDesc>Calacoto (La Paz), Charaña (La Paz), Pelechuco (La Paz), Sicasica (La Paz), Caquiaviri (La Paz), La (Marka) San Andrés de Mach (La Paz), Sorata (La Paz), Santiago de Machaca (La Paz), Pucarani (La Paz), Santiago de Callapa (La Paz), Nuestra Señora de La Paz (La Paz), Charazani (La Paz), Corocoro (La Paz), Jesús de Machaka (La Paz), Colquiri (La Paz), Umala (La Paz), Viacha (La Paz), Ichoca (La Paz), Papel Pampa (La Paz), Sapahaqui (La Paz), Batallas (La Paz), Guanay (La Paz), Quime (La Paz), San Pedro de Curahuara (La Paz), Achacachi (La Paz), Palca (La Paz), Laja (La Paz), Cairoma (La Paz), Mocomoco (La Paz), Chuma (La Paz), Yaco (La Paz), Ayo Ayo (La Paz), Patacamaya (La Paz), Mecapaca (La Paz), Catacora (La Paz), Curva (La Paz), Calamarca (La Paz), Irupana (La Paz), Ayata (La Paz), Luribay (La Paz), Comanche (La Paz), Puerto Mayor de Carabuco (La Paz), Chacarilla (La Paz), Tiahuanacu (La Paz), Malla (La Paz), El Alto (La Paz), Puerto Acosta (La Paz), Yanacachi (La Paz), Colquencha (</areaDesc>
+      </area>
+    </info>
+  </alert>
+  <alert>
     <identifier>senamhi-112-26</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-12-28T14:10:24-04:00</sent>
@@ -24,32 +50,6 @@
       <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/673</web>
       <area>
         <areaDesc>Charagua (Santa Cruz), Pailón (Santa Cruz), Yapacaní (Santa Cruz), El Puente (Santa Cruz), San Julián (Santa Cruz), Cuatro Cañadas (Santa Cruz), Santa Rosa (Santa Cruz), San Pedro (Santa Cruz), Cabezas (Santa Cruz), Buena Vista (Santa Cruz), San Juan (Santa Cruz), Warnes (Santa Cruz), Santa Cruz de la Sierra (Santa Cruz), San Carlos (Santa Cruz), Portachuelo (Santa Cruz), Okinawa Uno (Santa Cruz), La Guardia (Santa Cruz), Porongo (Santa Cruz), El Torno (Santa Cruz), Fernández Alonso (Santa Cruz), Cotoca (Santa Cruz), San Antonio de Lomerio (Santa Cruz), General Saavedra (Santa Cruz), Mineros (Santa Cruz), San Ramón (Santa Cruz), Colpa Bélgica (Santa Cruz), Montero (Santa Cruz)</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
-    <identifier>senamhi-111-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-12-26T17:52:14-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Lluvia con tormenta eléctrica </event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-27T00:00:00-04:00</effective>
-      <expires>2026-12-28T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 111/26 — Lluvia con tormenta eléctrica </headline>
-      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA MADRUGADA DEL DÍA DOMINGO 27 HASTA LA MADRUGADA DEL DÍA LUNES 28 DE DICIEMBRE DE 2026 EN:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/671</web>
-      <area>
-        <areaDesc>San Ignacio (Beni), Colcha "K" (Potosí), Apolo (La Paz), San Pablo (Potosí), Villa Tunari (Cochabamba), Santa Ana (Beni), Yapacaní (Santa Cruz), San Andrés (Beni), San Borja (Beni), Loreto (Beni), Salinas de Garcí Mendoza (Oruro), Llica (Potosí), Turco (Oruro), Cocapata (Cochabamba), San Lucas (Chuquisaca), Calacoto (La Paz), Villa Vaca Guzmán (Chuquisaca), Palos Blancos (La Paz), San Pedro de Quemes (Potosí), Culpina (Chuquisaca), Monteagudo (Chuquisaca), Comarapa (Santa Cruz), Vallegrande (Santa Cruz), Sabaya (Oruro), Corque (Oruro), San Buenaventura (La Paz), El Puente (Santa Cruz), Reyes (Beni), Gutiérrez (Santa Cruz), Huacareta (Chuquisaca), La Asunta (La Paz), Chimoré (Cochabamba), Curahuara de Carangas (Oruro), Aiquile (Cochabamba), Guanay (La Paz), Charaña (La Paz), Puerto Menor de Rurrenabaque (Beni), San Antonio de Esmoruco (Potosí), Pojo (Cochabamba), San Agustín (Potosí), Pasorapa (Cochabamba), Santa Rosa (Santa Cruz), Entre Ríos (Cochabamba), Totora (Cochabamba), Camargo (</areaDesc>
       </area>
     </info>
   </alert>

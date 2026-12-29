@@ -82,7 +82,7 @@ fecha,departamento,municipio,riesgo,amenaza,vulnerabilidad,falta_capacidad,nivel
 2026-12-28,Cochabamba,Tacachi,1.71,0.09,2.21,4.52,Muy bajo,no
 2026-12-28,Cochabamba,Tacopaya,5.76,5,8.75,4.38,Medio,no
 2026-12-28,Cochabamba,Tapacarí,5.67,4.64,9.52,4.12,Medio,no
-2026-12-28,Cochabamba,Tarata,3.22,2.69,4.73,2.63,Bajo,no
+2026-12-28,Cochabamba,Tarata,3.65,3.89,4.73,2.63,Bajo,no
 2026-12-28,Cochabamba,Tiquipaya,2.12,4.14,1.11,2.09,Bajo,no
 2026-12-28,Cochabamba,Tiraque,4.64,4.45,6.87,3.27,Medio,no
 2026-12-28,Cochabamba,Toco,3.74,2.37,4.42,4.97,Bajo,no
@@ -327,7 +327,7 @@ fecha,departamento,municipio,riesgo,amenaza,vulnerabilidad,falta_capacidad,nivel
 2026-12-28,Santa Cruz,Vallegrande,3.55,6.71,2.13,3.12,Bajo,no
 2026-12-28,Santa Cruz,Warnes,3.4,7.7,1.76,2.89,Bajo,no
 2026-12-28,Santa Cruz,Yapacaní,5.16,8.32,4.2,3.94,Medio,no
-2026-12-28,Tarija,Bermejo,3.61,8.81,1.7,3.15,Bajo,no
+2026-12-28,Tarija,Bermejo,3.44,7.61,1.7,3.15,Bajo,no
 2026-12-28,Tarija,Caraparí,4.08,7.42,2.37,3.85,Medio,no
 2026-12-28,Tarija,El Puente,3.45,3.42,4.23,2.84,Bajo,no
 2026-12-28,Tarija,Entre Ríos,4.1,6.37,4.33,2.49,Medio,no
