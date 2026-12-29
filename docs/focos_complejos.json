@@ -1,24 +1,42 @@
 {
- "actualizado": "2026-12-29T19:02:49.726799Z",
+ "actualizado": "2026-12-29T22:09:16.998335Z",
  "dia": "2026-12-29",
  "complejos": [
   {
-   "n": 8,
-   "frp_mw": 299.2,
-   "lat": -17.694,
-   "lon": -59.954,
+   "n": 10,
+   "frp_mw": 382.4,
+   "lat": -17.686,
+   "lon": -59.962,
    "departamento": "Santa Cruz",
    "municipio": "San José",
    "municipios": [
     "San José"
    ],
    "bbox": [
-    -59.992,
+    -59.993,
     -17.717,
     -59.928,
     -17.658
    ],
    "id": "2026-12-29:1"
+  },
+  {
+   "n": 10,
+   "frp_mw": 105.4,
+   "lat": -16.024,
+   "lon": -60.228,
+   "departamento": "Santa Cruz",
+   "municipio": "San Ignacio",
+   "municipios": [
+    "San Ignacio"
+   ],
+   "bbox": [
+    -60.255,
+    -16.028,
+    -60.224,
+    -16.011
+   ],
+   "id": "2026-12-29:2"
   },
   {
    "n": 11,
@@ -36,29 +54,11 @@
     -60.121,
     -17.37
    ],
-   "id": "2026-12-29:2"
-  },
-  {
-   "n": 8,
-   "frp_mw": 72.0,
-   "lat": -16.024,
-   "lon": -60.228,
-   "departamento": "Santa Cruz",
-   "municipio": "San Ignacio",
-   "municipios": [
-    "San Ignacio"
-   ],
-   "bbox": [
-    -60.255,
-    -16.028,
-    -60.224,
-    -16.011
-   ],
    "id": "2026-12-29:3"
   },
   {
-   "n": 9,
-   "frp_mw": 29.4,
+   "n": 10,
+   "frp_mw": 39.4,
    "lat": -18.381,
    "lon": -62.391,
    "departamento": "Santa Cruz",
