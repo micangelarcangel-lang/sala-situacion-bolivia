@@ -1,25 +1,7 @@
 {
- "actualizado": "2026-12-29T06:31:23.582341Z",
- "dia": "2026-12-28",
+ "actualizado": "2026-12-29T09:43:31.853769Z",
+ "dia": "2026-12-29",
  "complejos": [
-  {
-   "n": 25,
-   "frp_mw": 120.7,
-   "lat": -13.577,
-   "lon": -62.012,
-   "departamento": "Beni",
-   "municipio": "Baures",
-   "municipios": [
-    "Baures"
-   ],
-   "bbox": [
-    -62.027,
-    -13.597,
-    -62.001,
-    -13.565
-   ],
-   "id": "2026-12-28:1"
-  },
   {
    "n": 11,
    "frp_mw": 95.5,
@@ -36,43 +18,25 @@
     -60.121,
     -17.37
    ],
-   "id": "2026-12-28:2"
+   "id": "2026-12-29:1"
   },
   {
-   "n": 11,
-   "frp_mw": 93.9,
-   "lat": -13.166,
-   "lon": -66.675,
-   "departamento": "Beni",
-   "municipio": "Santa Rosa",
+   "n": 9,
+   "frp_mw": 29.4,
+   "lat": -18.381,
+   "lon": -62.391,
+   "departamento": "Santa Cruz",
+   "municipio": "Charagua",
    "municipios": [
-    "Santa Rosa"
+    "Charagua"
    ],
    "bbox": [
-    -66.685,
-    -13.186,
-    -66.67,
-    -13.161
+    -62.395,
+    -18.388,
+    -62.387,
+    -18.375
    ],
-   "id": "2026-12-28:3"
-  },
-  {
-   "n": 10,
-   "frp_mw": 42.6,
-   "lat": -12.735,
-   "lon": -66.154,
-   "departamento": "Beni",
-   "municipio": "Exaltación",
-   "municipios": [
-    "Exaltación"
-   ],
-   "bbox": [
-    -66.159,
-    -12.74,
-    -66.15,
-    -12.728
-   ],
-   "id": "2026-12-28:4"
+   "id": "2026-12-29:2"
   }
  ]
 }
