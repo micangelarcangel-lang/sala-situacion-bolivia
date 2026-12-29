@@ -13,7 +13,7 @@ def n(t):
 BO = ("bolivia", "bolivian", "la paz", "el alto", "cochabamba", "santa cruz", "oruro", "potosi", "sucre", "tarija", "beni", "pando", "chuquisaca", "trinidad", "cobija",
       "yungas", "caranavi", "chapare", "quillacollo", "sacaba", "montero", "yacuiba", "villazon", "uyuni", "riberalta", "camiri", "cuatro canadas", "el sillar")
 # ciudades/hechos extranjeros concretos: se descartan aunque aparezca una palabra boliviana (p. ej. «hospitales de La Paz, de Getafe…»)
-EXT_FUERTE = ("viejo san juan", "san juan de puerto rico", "getafe", "toledo", "madrid", "adamuz", "urda", "barcelona", "valencia", "sevilla", "bogota", "medellin", "lima peru", "buenos aires", "santiago de chile", "sao paulo",
+EXT_FUERTE = ("san jose del cabo", "los cabos", "a coruna", "a coruña", "viejo san juan", "san juan de puerto rico", "getafe", "toledo", "madrid", "adamuz", "urda", "barcelona", "valencia", "sevilla", "bogota", "medellin", "lima peru", "buenos aires", "santiago de chile", "sao paulo",
               "rio de janeiro", "ciudad de mexico", "el bronco", "texas", "california", "nueva york", "pensilvania", "florida", "kiev", "gaza", "tel aviv", "teheran",
               "damasco", "siria", "corcega", "galapagos", "montevideo", "brooklyn", "praga", "guinea", "los angeles", "eaton", "salomon", "casa blanca", "trump", "gran sabana", "estado bolivar", "caracas", "maracaibo", "ciudad bolivar")
 EXT_PAIS = ("espana", "mexico", "mexican", "chile", "chileno", "argentin", "peru ", "peruano", "brasil ", "colombia", "venezuela", "ecuador", "paraguay", "uruguay", "estados unidos",

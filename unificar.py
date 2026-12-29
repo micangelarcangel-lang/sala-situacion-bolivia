@@ -657,6 +657,27 @@ def fijar_actividad(eventos):
     return n
 
 
+def corregir_cifras(eventos):
+    """Lo ya guardado que contó animales como personas («200 pollos mueren»): se vuelve a contar con las reglas vigentes."""
+    ih, n = _ih(), 0
+    for e in (eventos if ih else []):
+        c = e.get("cifras") or {}
+        if e.get("origen") != "prensa" or not c.get("fallecidos"):
+            continue
+        det = e.get("detalle") or ""
+        textos = [t for t in [e.get("titulo"), det if len(det) <= 280 else ""] + [x[2] for x in e.get("notas") or [] if len(x) > 2] if t]
+        if not any(ih.ANIMAL_MUERE.search(ih.norm(t)) for t in textos):
+            continue
+        f, h = max(ih.cifras(t)[0] for t in textos), c.get("heridos") or 0
+        if f >= c["fallecidos"]:
+            continue
+        nivel = lambda x: 3 if (x >= 10 or h >= 30) else 2 if (x >= 3 or h >= 10) else 1
+        if e.get("nivel") == nivel(c["fallecidos"]):
+            e["nivel"] = nivel(f)
+        c["fallecidos"] = f; n += 1
+    return n
+
+
 def quitar_no_notas(eventos):
     """Saca de lo ya guardado los «eventos» de prensa cuya dirección es la portada de un sitio o una página de etiqueta/categoría/autor
     (listan notas, no son una). Devuelve la lista limpia."""
@@ -751,6 +772,12 @@ def actualizar(docs, geo=None, retener_dias=400):
             print(f"Fechas: {corregidas} nota(s) de prensa guardadas con fecha de lectura se llevaron a su fecha real")
     except Exception as ex_:
         print("Corrección de fechas falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
+    try:
+        contadas = corregir_cifras(previo.values())
+        if contadas:
+            print(f"Cifras: {contadas} nota(s) contaban animales muertos como personas")
+    except Exception as ex_:
+        print("Corrección de cifras falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     releidas = fijar_actividad(previo.values())
     if releidas:
         print(f"Fechas: {releidas} nota(s) releídas figuraban con actividad reciente que no tenían")

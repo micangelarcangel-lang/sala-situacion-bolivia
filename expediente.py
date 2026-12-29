@@ -13,6 +13,7 @@ Salida: docs/expedientes.json. Sin clave de IA no hace nada. Uso manual: python 
 import os, re, json, time, collections, datetime as dt
 import concurrent.futures as cf
 import informe_ia as IA
+import alcance
 
 DIA = 86400000
 MAX_POR_CICLO = int(os.environ.get("EXPEDIENTE_MAX", "1") or 1)
@@ -362,6 +363,12 @@ def _triangula(ds):
     if sube and of and not vig["oficial"]:                 # sin autoridad en 24 h vale la última oficial, salvo que dos medios den una cifra mayor
         altas = [d for d in vals if d["v"] > of[-1]["v"] and d["ts"] > of[-1]["ts"]]
         vig = altas[-1] if len({IA.clave_medio(d["m"]) for d in altas}) >= 2 else of[-1]
+    if ds[0]["k"] == "fallecidos":    # el saldo no baja porque después se cuente una sola zona: vale el mayor que repiten tres medios, salvo una corrección cercana
+        apoyo = lambda v: len({IA.clave_medio(x["m"]) for x in ds if x["v"] == v})
+        tope = max((d["v"] for d in ds if apoyo(d["v"]) >= 3), default=0)
+        if vig["v"] * 3 < tope * 2:
+            grandes = [d for d in ds if d["v"] == tope]
+            vig = ([d for d in grandes if d["oficial"]] or grandes)[-1]
     if ds[0]["k"] in ("familias", "viviendas"):    # un parte parcial («casi 60 familias») no reemplaza al total que repiten varios medios
         apoyo = lambda v: len({IA.clave_medio(x["m"]) for x in ds if x["v"] == v})
         tope = max((d["v"] for d in vals if apoyo(d["v"]) >= 3), default=0)
@@ -433,6 +440,8 @@ def triangular(datos, lugares=(), titulos=None):
 
 # ---- alcance de cada cifra: el total del país no es la cifra de un suceso de un departamento
 NACIONAL = re.compile(r"\b(en (todo )?(el )?pais|a nivel nacional|en (toda )?bolivia|bolivia (suma|registra|reporta|contabiliza)|(informe|balance|reporte|recuento) nacional|en todo el territorio)\b")
+# «solo una muerte confirmada con certificado» es otro indicador (los confirmados), no el saldo del suceso
+SUBCONJUNTO = re.compile(r"\b(certificado de defuncion|solo se (?:habia |ha )?confirmado)\b")
 _CALOR = re.compile(r"\b(altas temperaturas|ola de calor|golpes? de calor|calor extremo)\b")
 _AGUA = re.compile(r"\b(riadas?|inundacion\w*|lluvias?|desbordes?|mazamorras?)\b")
 
@@ -444,14 +453,20 @@ def _trozo(d):
 
 
 def del_suceso(datos, exp):
-    """Quita de un suceso de un solo departamento las cifras del país o que suman otra causa (lluvias y calor juntos)."""
+    """Quita las cifras que no pueden ser del suceso (más familias que hogares) y, si es de un solo departamento, las del país o las que
+    suman otra causa (lluvias y calor juntos)."""
+    tope = alcance.hogares(exp.get("lugares"))
+    datos = [d for d in datos if not (tope and d["k"] == "familias" and d["v"] > tope) and not alcance.ajena(_trozo(d), exp.get("lugares"), exp.get("deps"))
+             and not (d["k"] == "fallecidos" and SUBCONJUNTO.search(IA.norm(d.get("cita") or "")))]
     if len(exp.get("deps") or []) > 1:
         return datos
     mixta = lambda d: bool(_CALOR.search(IA.norm(d.get("cita") or "")) and _AGUA.search(IA.norm(d.get("cita") or "")))
-    nac = lambda d: mixta(d) or bool(NACIONAL.search(IA.norm(_trozo(d))))
-    del_pais = {(d["k"], d["v"]) for d in datos if nac(d)}
     sitios = [IA.norm(x) for x in (exp.get("lugares") or []) + (exp.get("deps") or []) if x] + ["paceno"]
     local = lambda d: any(x in IA.norm(_trozo(d)) for x in sitios)
+    titulos = {n.get("u"): n.get("t") or "" for n in exp.get("notas") or []}
+    amplio = lambda d: bool(alcance.AMPLIO.search(alcance.norm(d.get("cita")))) or d["v"] >= 1000 and bool(alcance.AMPLIO.search(alcance.norm(titulos.get(d.get("u")))))
+    nac = lambda d: mixta(d) or bool(NACIONAL.search(IA.norm(_trozo(d)))) or amplio(d) and not local(d)
+    del_pais = {(d["k"], d["v"]) for d in datos if nac(d)}
     return [d for d in datos if not nac(d) and ((d["k"], d["v"]) not in del_pais or local(d))]
 
 

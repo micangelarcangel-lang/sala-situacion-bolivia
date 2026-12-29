@@ -104,6 +104,23 @@ def _valor(s):
     return int(s) if s.isdigit() else NUM.get(s)
 
 
+# lo que muere pero no es una persona: «200 pollos mueren», «200 cabezas de ganado»
+ANIMALES = frozenset("animal animales ganado cabezas reses res vacas vaca toros terneros ovejas oveja llamas alpacas cerdos cerdo chanchos pollos pollo gallinas aves peces pez "
+                     "perros perro gatos gato caballos caballo burros burro cabras cabra chivos camelidos vicunas patos conejos abejas colmenas toro ternero ave gallina cerdito res".split())
+ANIMAL_MUERE = re.compile(r"\b(?:" + "|".join(sorted(ANIMALES, key=len, reverse=True)) + r")\b")
+
+
+_SINGULAR = {"murio", "muere", "fallecio", "fallece", "muerto", "muerta", "fallecido", "fallecida"}
+
+
+def _cuenta_animales(tok, j):
+    """¿El número de la posición j cuenta animales? (mira la primera palabra con contenido que le sigue)."""
+    for x in tok[j + 1:j + 4]:
+        if x not in ("mil", "millones", "de", "ejemplares", "unas", "unos"):
+            return x in ANIMALES
+    return False
+
+
 _VAGOS = {"varios", "varias", "algunos", "algunas", "muchos", "muchas", "otros", "otras", "cuantos"}
 _UNIDAD = {"de", "horas", "hrs", "h", "km", "kilometro", "kilometros", "metro", "metros", "mts", "ano", "anos", "minutos", "dias", "meses", "por", "bs", "bolivianos"}
 
@@ -123,7 +140,7 @@ def cifras(texto):
                 tipo = "h"
             else:
                 continue
-            v = None
+            v, de_animales = None, False
             for j in range(i - 1, max(i - 13, -1), -1):
                 x = tok[j]
                 if x.startswith(("fallec", "muert", "muri", "muer", "herid", "lesionad")):
@@ -133,15 +150,20 @@ def cifras(texto):
                 n = int(x) if x.isdigit() else NUM.get(x)
                 if n == 1 and i - j > 3:  # «un» lejos de la palabra clave («a un barranco ... heridos») no es una cantidad
                     continue
+                if n and _cuenta_animales(tok, j):
+                    if n > 1 and w in _SINGULAR:
+                        continue            # «protegía a sus 15 ovejas y murió»: un verbo en singular no habla de quince
+                    de_animales = True      # «200 pollos mueren»: esa cifra es de animales, no de personas
+                    break
                 if n and not (j + 1 < len(tok) and tok[j + 1] in _UNIDAD):
                     v = n; break
-            if v is None:
+            if v is None and not de_animales:
                 for j in range(i + 1, min(i + 4, len(tok))):
                     x = tok[j]
                     n = int(x) if x.isdigit() else NUM.get(x)
                     if n == 1 and j > i + 1 and w.endswith("s"):   # «heridos en un choque»: con el plural, ese «un» es artículo, no una cantidad («muerte de un joven» sí es 1)
                         continue
-                    if n and not (j + 1 < len(tok) and tok[j + 1] in _UNIDAD):
+                    if n and not _cuenta_animales(tok, j) and not (j + 1 < len(tok) and tok[j + 1] in _UNIDAD):
                         v = n; break
                     if x.startswith(("herid", "fallecid", "muert", "lesionad")):
                         break
@@ -150,7 +172,7 @@ def cifras(texto):
                     fall = max(fall, v)
                 else:
                     her = max(her, v)
-    if fall == 0 and re.search(r"\bun (?:fallecido|muerto)\b|\bmurio\b", t):
+    if fall == 0 and re.search(r"\bun (?:fallecido|muerto)\b|\bmurio\b", t) and not ANIMAL_MUERE.search(t):
         fall = 1
     return fall, her
 

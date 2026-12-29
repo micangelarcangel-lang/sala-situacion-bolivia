@@ -15,6 +15,7 @@ explicativa). Para cada nota el clasificador (clasificador.py) decide el tipo de
 Salida: docs/hechos.json
 """
 import os, re, json, math, time, hashlib
+import alcance                          # ¿la cifra es del suceso o es un balance del país?
 import clasificador as C
 import relevancia as REL               # qué entra a la Sala (una sola regla para el motor y para las listas del sitio)
 import triangulacion as TRI              # una sola escala (Alta/Media/Baja) y una sola regla para eventos y hechos
@@ -235,6 +236,30 @@ def _municipios():
     return _MUN["v"]
 
 
+CAPITAL = {"La Paz": "Nuestra Señora de La Paz", "Santa Cruz": "Santa Cruz de la Sierra", "Cochabamba": "Cochabamba", "Oruro": "Oruro", "Potosí": "Potosí", "Chuquisaca": "Sucre",
+           "Tarija": "Tarija", "Beni": "Trinidad", "Pando": "Cobija"}
+
+
+def _centro(lugar):
+    """Punto de un municipio («Villa Montes, Tarija»), tomado de su polígono; {} si no está."""
+    if "c" not in _MUN:
+        g = _j(os.path.join(os.path.dirname(os.path.abspath(__file__)), "geo.json"), {})
+        _MUN["c"] = {}
+        for u in g.get("mun", []):
+            partes = u.get("g") or []
+            if u.get("t") == "MultiPolygon":
+                partes = [p[0] for p in partes if p]
+            else:
+                partes = partes[:1]
+            if partes:
+                anillo = max(partes, key=len)
+                _MUN["c"][(C.norm(u["n"]), C.norm(u.get("d") or ""))] = {"lat": round(sum(p[1] for p in anillo) / len(anillo), 3), "lon": round(sum(p[0] for p in anillo) / len(anillo), 3)}
+    if "," not in (lugar or ""):
+        return {}
+    mun, dep = lugar.rsplit(",", 1)
+    return _MUN["c"].get((C.norm(mun), C.norm(dep)), {})
+
+
 def _titulares(es):
     for e in es:
         yield e.get("titulo") or ""
@@ -381,7 +406,7 @@ def _une_por_expediente(grupos, exps):
             continue
         p = next((d_ for d_ in suyos if any(c["e"]["id"] == x.get("id") for c in d_["g"])), max(suyos, key=lambda d_: len(d_["g"])))
         lugares = [l for l in x.get("lugares") or [] if "," in l and "(" not in l] or p["lugares"]
-        uno = dict(p, g=[c for d_ in suyos for c in d_["g"]], unido=True, lugares=lugares,
+        uno = dict(p, g=[c for d_ in suyos for c in d_["g"]], unido=True, lugares=lugares, sitios=alcance.municipios(x.get("lugares")),
                    amenazas=set().union(*(d_["amenazas"] for d_ in suyos)), cifras=(x.get("cifras") or {}).get("Toda la emergencia") or {})
         grupos = [d_ for d_ in grupos if not any(d_ is s for s in suyos)] + [uno]
     return grupos
@@ -568,15 +593,19 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
                 if m and TRI.canon_medio(m):
                     nombres.setdefault(TRI.clave_medio(m), TRI.canon_medio(m))
         medios = sorted(nombres.values())
+        md_todos = [n[0] for e in prensa for n in e.get("notas") or [] if n] + medios
         t0, t1 = min(e["ts"] for e in es), max(e.get("ts_ult") or e["ts"] for e in es)
         cf = lambda k: max(((e.get("cifras") or {}).get(k) or 0) for e in es)
         con_lat = [e for e in principal if e.get("lat") is not None]
         loc = (rep or con_lat or principal)[0]
+        sitios = d_.get("sitios") or []
+        if sitios and not rep and loc.get("lugar") not in sitios:     # el expediente dice dónde fue: el punto va ahí, no donde lo puso un titular
+            loc = next((e for e in es if e.get("lugar") == sitios[0] and e.get("lat") is not None), None) or dict(_centro(sitios[0]), lugar=sitios[0])
         nivel = max((e.get("nivel") or 0) for e in es)
         notas = sum(((e.get("cifras") or {}).get("notas") or 1) for e in es if e.get("origen") != "reporte")
         if calor:                                    # el titular más grave encabeza; «lluvia» de un pronóstico no le cambia el subtipo
             base = max(principal, key=lambda e: ((e.get("cifras") or {}).get("fallecidos") or 0, (e.get("cifras") or {}).get("notas") or 1))
-            if base.get("lat") is not None:
+            if base.get("lat") is not None and not sitios:
                 loc = base                           # el punto del mapa es el del titular que encabeza
         h = {"id": base["id"], "t": tipo, "s": "calor" if calor else subtipo(tipo, " ".join(e.get("titulo", "") for e in principal)),
              "ti": _titulo_desastre(d_["amenazas"], d_["lugares"]) if varios and d_["amenazas"] and not calor else _titulo(base.get("titulo")),   # en la ola de calor encabeza el titular más grave, no «Lluvias»
@@ -593,6 +622,18 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
         if varios:                                               # no se compara la cifra de un solo municipio con el total del desastre
             nombres = {_muni(l) for l in d_["lugares"]} & _municipios()
             dd = [d for d in dd if d[0] == "atr" or len(_nombrados(d[4], nombres)) != 1]
+        if not sitios and not rep:      # balance del país o lugar mal puesto: el titular manda sobre el punto que puso el ubicador
+            otro = alcance.otro_departamento(h["ti"], h["lu"])
+            if alcance.AMPLIO.search(alcance.norm(h["ti"])) or alcance.lugar_por_el_medio(h["lu"], md_todos, [n[2] for e in prensa for n in e.get("notas") or [] if len(n) > 2]):
+                h["lu"], h["la"], h["lo"], h["d"], deps = "", None, None, [], set()
+            elif otro:
+                real = next(d for d in DEPS if alcance.norm(d) == otro)
+                h["lu"], h["d"], deps = real + " (departamento)", [real], {real}
+                h.update(_centro(f"{CAPITAL[real]}, {real}") or {"lat": None, "lon": None})
+                h["la"], h["lo"] = h.pop("lat"), h.pop("lon")
+        donde = h.get("lus") or ([h["lu"]] if h["lu"] else [])
+        for k in ("fal", "her", "fam"):                      # un balance del país no es la cifra del suceso
+            h[k], dd = alcance.depura(k, h[k], dd, donde, h["d"])
         dif, atr = _resume(dd, h)
         if dif:
             h["cx"] = dif                                        # cifras que no coinciden entre fuentes: [valor, medio, hora]
