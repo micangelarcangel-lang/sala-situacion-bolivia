@@ -403,10 +403,21 @@ def fechar(exp, ahora):
         d["ts"] = ts.get(d["u"], d["ts"])
 
 
+_CORTADAS = re.compile(r"\bfamilias?\s+(?:\w+\s+){0,3}?(?:incomunicad|aislad)\w*")
+_AYUDA = re.compile(r"\b(paquetes?|viveres|vituallas|raciones|kits?|carpas|colchones|frazadas|ayuda)\b[^;]{0,90}\b(para|a)\s+(las\s+|unas\s+)?[\d.]+\s+familias?\b")
+
+
+def _otra_cosa(d):
+    """«4.000 familias incomunicadas» o «víveres para 190 familias» no son familias afectadas."""
+    x = IA.norm(d.get("cita") or "")
+    return d["k"] == "familias" and not re.search(r"damnificad|afectad", x) and bool(_CORTADAS.search(x) or _AYUDA.search(x))
+
+
 def triangular(datos, lugares=(), titulos=None):
     """Por alcance y dato: cifra vigente (la oficial más reciente; si no hay oficial, la más reciente), cuántos medios la respaldan, qué otras se dicen y cómo cambió."""
     canonizar(datos, lugares, titulos)
     datos = [d for d in datos if not (d["k"] == "evacuados" and re.search(r"\bfamilias?\b", IA.norm(d.get("cita") or "")))]     # familias no son personas
+    datos = [d for d in datos if not _otra_cosa(d)]
     out = {}
     for a in sorted({d["grupo"] for d in datos}, key=lambda a: (a != TOTAL, -sum(1 for d in datos if d["grupo"] == a), a)):
         for k in DATOS:

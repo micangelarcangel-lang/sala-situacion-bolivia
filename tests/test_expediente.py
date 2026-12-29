@@ -179,6 +179,17 @@ class Expediente(unittest.TestCase):
         self.assertIn("h2", x["h1"]["hechos"])
 
 
+class OtraCosa(unittest.TestCase):
+    def test_incomunicadas_y_ayuda_entregada_no_son_familias_afectadas(self):
+        citas = [("al menos 4.000 familias se mantienen incomunicadas debido al desborde", 4000, True),
+                 ("Paquetes de alimentos (fideo, aceite y azúcar) para 190 familias", 190, True),
+                 ("450 familias afectadas y comunidades aisladas en Tipuani", 450, False),
+                 ("cerca de 2.000 familias damnificadas y comunidades incomunicadas", 2000, False),
+                 ("La riada dejó a 10 familias sin techo", 10, False)]
+        for cita, v, fuera in citas:
+            self.assertEqual(E._otra_cosa({"k": "familias", "v": v, "cita": cita}), fuera, cita)
+
+
 class Alcance(unittest.TestCase):
     """El total del país no es la cifra de un suceso de un departamento."""
 
