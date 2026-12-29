@@ -179,5 +179,43 @@ class Expediente(unittest.TestCase):
         self.assertIn("h2", x["h1"]["hechos"])
 
 
+class Alcance(unittest.TestCase):
+    """El total del país no es la cifra de un suceso de un departamento."""
+
+    def dato(self, v, cita, k="fallecidos", quien="Defensa Civil", medio="Unitel", h=2):
+        return {"k": k, "v": v, "u": f"https://x.bo/{k}{v}{medio}", "m": medio, "ts": AHORA - h * H, "quien": quien, "cita": cita, "dicho": "", "oficial": True}
+
+    def exp(self, datos, deps=("La Paz",)):
+        return {"deps": list(deps), "lugares": ["Sorata", "Mapiri"], "datos": datos, "notas": [], "inicio": AHORA - 48 * H}
+
+    def test_no_toma_el_total_nacional(self):
+        e = self.exp([
+            self.dato(10, "el departamento de La Paz registra la mayor cantidad de víctimas, con 10 fallecidos", medio="Erbol", h=5),
+            self.dato(19, "Defensa Civil contabiliza 19 fallecidos a causa de las riadas y las altas temperaturas", h=2),
+            self.dato(19, "Suben a 19 los fallecidos por eventos climáticos", medio="Fides", h=1),
+            self.dato(9, "El Gobierno reportó 14 fallecidos en el país, nueve de ellos en el norte de La Paz.", medio="ABI", h=6),
+            self.dato(5, "Bolivia suma 19 fallecidos y cinco desaparecidos", k="desaparecidos"),
+        ])
+        E.calcular(e, AHORA)
+        c = e["cifras"][E.TOTAL]
+        self.assertEqual(c["fallecidos"]["v"], 10)
+        self.assertEqual([o["v"] for o in c["fallecidos"]["otras"]], [9])
+        self.assertNotIn("desaparecidos", c)
+        self.assertEqual(len(e["datos"]), 5)                       # nada se borra: solo no se usa para este suceso
+
+    def test_un_suceso_de_varios_departamentos_si_usa_el_total(self):
+        e = self.exp([self.dato(19, "Bolivia suma 19 fallecidos por las lluvias")], deps=("La Paz", "Beni"))
+        E.calcular(e, AHORA)
+        self.assertEqual(e["cifras"][E.TOTAL]["fallecidos"]["v"], 19)
+
+    def test_un_parte_parcial_no_reemplaza_al_total_de_familias(self):
+        datos = [self.dato(760, "hay 760 familias damnificadas", k="familias", medio=m, h=6) for m in ("Erbol", "Unitel", "Fides")]
+        datos.append(self.dato(60, "afecciones que perjudican a casi 60 familias damnificadas", k="familias", quien="Sedes", medio="ABI", h=1))
+        e = self.exp(datos)
+        E.calcular(e, AHORA)
+        self.assertEqual(e["cifras"][E.TOTAL]["familias"]["v"], 760)
+        self.assertIn(60, [o["v"] for o in e["cifras"][E.TOTAL]["familias"]["otras"]])
+
+
 if __name__ == "__main__":
     unittest.main()

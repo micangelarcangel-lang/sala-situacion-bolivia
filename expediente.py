@@ -362,6 +362,12 @@ def _triangula(ds):
     if sube and of and not vig["oficial"]:                 # sin autoridad en 24 h vale la última oficial, salvo que dos medios den una cifra mayor
         altas = [d for d in vals if d["v"] > of[-1]["v"] and d["ts"] > of[-1]["ts"]]
         vig = altas[-1] if len({IA.clave_medio(d["m"]) for d in altas}) >= 2 else of[-1]
+    if ds[0]["k"] in ("familias", "viviendas"):    # un parte parcial («casi 60 familias») no reemplaza al total que repiten varios medios
+        apoyo = lambda v: len({IA.clave_medio(x["m"]) for x in ds if x["v"] == v})
+        tope = max((d["v"] for d in vals if apoyo(d["v"]) >= 3), default=0)
+        if vig["v"] * 3 < tope:
+            grandes = [d for d in vals if d["v"] * 3 >= tope]
+            vig = ([d for d in grandes if d["oficial"]] or grandes)[-1]
     campos = ("v", "m", "ts", "u", "quien", "cita", "oficial")
     otras = {}
     for d in reversed(vals):                       # una línea por cifra distinta, con cuántos medios la dicen
@@ -414,13 +420,37 @@ def triangular(datos, lugares=(), titulos=None):
     return out
 
 
+# ---- alcance de cada cifra: el total del país no es la cifra de un suceso de un departamento
+NACIONAL = re.compile(r"\b(en (todo )?(el )?pais|a nivel nacional|en (toda )?bolivia|bolivia (suma|registra|reporta|contabiliza)|(informe|balance|reporte|recuento) nacional|en todo el territorio)\b")
+_CALOR = re.compile(r"\b(altas temperaturas|ola de calor|golpes? de calor|calor extremo)\b")
+_AGUA = re.compile(r"\b(riadas?|inundacion\w*|lluvias?|desbordes?|mazamorras?)\b")
+
+
+def _trozo(d):
+    """La parte de la frase que dice la cifra."""
+    cita = d.get("cita") or ""
+    return next((t for t in re.split(r"[;:]\s|,\s|\.\s", cita) if str(d["v"]) in IA.numeros(t, fuente=True)), cita)
+
+
+def del_suceso(datos, exp):
+    """Quita de un suceso de un solo departamento las cifras del país o que suman otra causa (lluvias y calor juntos)."""
+    if len(exp.get("deps") or []) > 1:
+        return datos
+    mixta = lambda d: bool(_CALOR.search(IA.norm(d.get("cita") or "")) and _AGUA.search(IA.norm(d.get("cita") or "")))
+    nac = lambda d: mixta(d) or bool(NACIONAL.search(IA.norm(_trozo(d))))
+    del_pais = {(d["k"], d["v"]) for d in datos if nac(d)}
+    sitios = [IA.norm(x) for x in (exp.get("lugares") or []) + (exp.get("deps") or []) if x] + ["paceno"]
+    local = lambda d: any(x in IA.norm(_trozo(d)) for x in sitios)
+    return [d for d in datos if not nac(d) and ((d["k"], d["v"]) not in del_pais or local(d))]
+
+
 def calcular(exp, ahora):
     fechar(exp, ahora)
     if exp.get("ultima"):
         exp["ultima"] = min(exp["ultima"], ahora)
     for d in exp["datos"]:
         d["oficial"] = bool(OFICIAL.search(IA.norm(d.get("quien") or "")))
-    exp["cifras"] = triangular(exp["datos"], exp.get("lugares") or [], {n["u"]: n["t"] for n in exp["notas"]})
+    exp["cifras"] = triangular(del_suceso(exp["datos"], exp), exp.get("lugares") or [], {n["u"]: n["t"] for n in exp["notas"]})
 
 
 # ------------------------------------------------------------------ REDACTAR

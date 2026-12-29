@@ -54,6 +54,11 @@ def _texto(b):
         return b.decode("cp1252", "replace")
 
 
+# Direcciones cuya fecha solo es un indicio: la que pone un buscador (día en que la indexó) o la de modificación del mapa del sitio.
+# Notas de hace años entraban así como si fueran de hoy; su fecha se comprueba en la propia página.
+SOLO_INDICIO, _SIN_PUBLICACION = set(), set()
+
+
 TOPE_FECHAS = int(os.environ.get("CAPTACION_FECHAS", "40") or 40)     # páginas que se leen por ciclo para fijar la fecha real de notas sin fecha
 
 
@@ -190,7 +195,11 @@ def _sitemap(base):
                 continue
             loc = e.findtext("{*}loc") or ""
             tit = next((c.text or "" for c in e.iter() if _tag(c) == "title"), "")
-            fecha = next((c.text or "" for c in e.iter() if _tag(c) in ("publication_date",)), "") or e.findtext("{*}lastmod") or ""
+            fecha = next((c.text or "" for c in e.iter() if _tag(c) in ("publication_date",)), "")
+            if not fecha:
+                fecha = e.findtext("{*}lastmod") or ""           # sirve para descartar lo viejo, no para fechar
+                if loc:
+                    _SIN_PUBLICACION.add(loc)
             out.append((tit.strip() or _titulo_de_url(loc), loc, _ts(fecha)))
         if out:
             out.sort(key=lambda r: -r[2])
@@ -345,6 +354,8 @@ def captar_portal(nombre, base, horas, tope=90):
                 k = r[1].split("?")[0]
                 if k not in vistos:
                     vistos.add(k); todas.append(r)
+                    if fn is _bing or (fn is _sitemap and r[1] in _SIN_PUBLICACION):
+                        SOLO_INDICIO.add(r[1])
         if len(todas) >= 150 and fn is not _portada:
             break
     if todas:
@@ -686,14 +697,17 @@ def captar(docs, geo=None, horas=72, log=print, portales=None):
     # portada reaparecían cada ciclo como «de hoy»). Se toma de su dirección o de su página; si no se logra, espera al siguiente ciclo.
     registro = fecha_nota.Registro(docs, ahora)
     aprobadas = [c for c, (pasa, _v, _t) in zip(cand, pg) if pasa]
+    estrictas = set()
     for c in aprobadas:                                    # la fecha de la dirección corrige a un feed que da la de edición
+        if c["link"] in SOLO_INDICIO and not fecha_nota.en_url(c["link"]):
+            c["ts"] = 0; estrictas.add(c["link"])          # se comprueba en la página
         tu = fecha_nota.en_url(c["link"])
         if tu and (not c["ts"] or c["ts"] - tu > fecha_nota.MARGEN_URL_H * 3600000):
             c["ts"] = min(tu, ahora)
     # La lectura de fechas tiene su PROPIO tiempo (45 s): si dependiera del presupuesto de la captación, que los portales suelen agotar,
     # no se leería ninguna página y las notas sin fecha esperarían para siempre (así ocurrió en el primer ciclo en producción).
     fechas = fecha_nota.resolver_lote([c["link"] for c in aprobadas if not c["ts"]], registro, leer=_leer_pagina, tope=TOPE_FECHAS,
-                                      hasta=time.time() + 45, hilos=8)
+                                      hasta=time.time() + 45, hilos=8, estrictas=estrictas)
     registro.guardar()
     sin_fecha = viejas = 0
     n_regla = n_modelo = 0

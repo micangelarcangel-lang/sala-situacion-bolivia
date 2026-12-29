@@ -670,6 +670,38 @@ def corregir_fechas(eventos, registro=None, ahora=None):
     return n
 
 
+def sello_de_buscador(e):
+    """Mediodía exacto de La Paz: la marca de una fecha puesta por un buscador, no leída del medio."""
+    return e.get("origen") == "prensa" and len(e.get("medios") or []) <= 1 and 16 * 3600 <= (e.get("ts", 0) // 1000) % 86400 < 16 * 3600 + 120
+
+
+def comprobar_sellos(eventos, imagenes=None, registro=None, leer=None, tope=40, hasta=None):
+    """Notas ya guardadas con fecha de buscador: se corrigen con la fecha de su página y salen las que resultan ser de archivo.
+    Devuelve (lista limpia, cuántas salieron, cuántas se corrigieron)."""
+    import fecha_nota as FN
+    imagenes, fuera, corregidas, dudosas = imagenes or {}, set(), 0, []
+    for e in eventos:
+        if not sello_de_buscador(e) or not e.get("url"):
+            continue
+        img = (imagenes.get(e["url"]) or {}).get("img") or ""
+        m = re.search(r"noticiasfides\.com/images/news/(20\d\d)/(\d\d)/", img)
+        d = dt.datetime.fromtimestamp(e["ts"] / 1000, dt.timezone.utc)
+        if m and (d.year * 12 + d.month) - (int(m[1]) * 12 + int(m[2])) >= 2:
+            fuera.add(e["id"])                          # la foto propia de la nota es de meses o años atrás
+        else:
+            dudosas.append(e)
+    if registro is not None and leer is not None and dudosas:
+        fechas = FN.resolver_lote([e["url"] for e in dudosas], registro, leer=leer, tope=tope, hasta=hasta, estrictas={e["url"] for e in dudosas})
+        for e in dudosas:
+            t, r = fechas.get(e["url"]), registro.get(e["url"])
+            if t:
+                if e["ts"] - t > FN.MARGEN_URL_H * 3600000:
+                    e["ts"] = e["ts_ult"] = t; corregidas += 1
+            elif r and r[1] == "x" and "noticiasfides.com" in e["url"]:
+                fuera.add(e["id"])                      # ese medio sí trae archivo antiguo: sin fecha comprobable no se muestra
+    return [e for e in eventos if e["id"] not in fuera], len(fuera), corregidas
+
+
 def actualizar(docs, geo=None, retener_dias=400):
     ubicar = None
     if geo:
@@ -712,6 +744,18 @@ def actualizar(docs, geo=None, retener_dias=400):
             print(f"Prensa: {n0 - len(previo)} página(s) de portada, etiqueta o categoría retiradas de la base (no son notas)")
     except Exception as ex_:
         print("Depuración de portadas falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
+    try:   # fechas que puso un buscador: se comprueban y las notas de archivo salen
+        import fecha_nota, captacion
+        red = bool(os.environ.get("GITHUB_ACTIONS"))
+        reg = fecha_nota.Registro(docs)
+        lista, fuera, corr = comprobar_sellos(list(previo.values()), _j(os.path.join(docs, "imagenes.json"), {}), reg,
+                                              captacion._leer_pagina if red else None, hasta=time.time() + 40)
+        reg.guardar()
+        previo = {e["id"]: e for e in lista}
+        if fuera or corr:
+            print(f"Fechas de buscador: {fuera} nota(s) de archivo retiradas y {corr} con su fecha real")
+    except Exception as ex_:
+        print("Comprobación de fechas falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
     lim = int(time.time() * 1000) - retener_dias * 86400000
     todos = sorted([e for e in previo.values() if e["ts"] >= lim], key=lambda e: -e["ts"])
     if geo:

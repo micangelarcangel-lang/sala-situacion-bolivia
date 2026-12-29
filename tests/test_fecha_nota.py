@@ -268,5 +268,41 @@ class HistorialDeTransito(unittest.TestCase):
         self.assertLess(res[0]["ultima_nota"], ahora - 15 * DIA)
 
 
+class Archivo(unittest.TestCase):
+    """Notas de hace años que un buscador vuelve a fechar como de hoy."""
+    AHORA = ms(2026, 12, 28, 20)
+
+    def test_el_archivo_antiguo_de_fides_no_es_una_nota_de_hoy(self):
+        for u in ("https://www.noticiasfides.com/nacional/sociedad/accidente-de-avioneta-en-santa-ana-363733-363653",
+                  "https://www.noticiasfides.com/economia/transporte-pesado-vuelve-a-bloquear-418745"):
+            self.assertFalse(FN.es_articulo(u), u)
+        for u in ("https://www.noticiasfides.com/nacional/seguridad/ministro-de-defensa-confirma-una-persona-fallecida-en-mina-en-sorata",
+                  "https://eju.tv/2026/12/intensa-granizada-en-irupana-ocasiona-que-240-familias-pierdan-sus-viviendas/"):
+            self.assertTrue(FN.es_articulo(u), u)
+
+    def test_sin_fecha_en_la_pagina_la_fecha_de_un_buscador_no_vale(self):
+        u, v = "https://x.bo/nota-de-buscador", "https://x.bo/nota-de-portada"
+        reg = FN.Registro(None, self.AHORA)
+        out = FN.resolver_lote([u, v], reg, leer=lambda _u: "<html></html>", estrictas={u})
+        self.assertNotIn(u, out)
+        self.assertIn(v, out)
+        self.assertNotIn(u, FN.resolver_lote([u], reg, leer=lambda _u: self.fail("no se relee"), estrictas={u}))
+
+    def test_lo_guardado_se_corrige_o_sale(self):
+        import unificar as U
+        def ev(i, url, medios=("M",)):
+            return {"id": i, "origen": "prensa", "url": url, "ts": ms(2026, 12, 26, 12), "ts_ult": ms(2026, 12, 26, 12), "medios": list(medios)}
+        foto = "https://www.noticiasfides.com/nacional/sucre-fuerte-granizo"
+        sin = "https://www.noticiasfides.com/nacional/sin-fecha"
+        vieja, otra = "https://otro.bo/vieja", "https://otro.bo/sin-fecha"
+        paginas = {vieja: '<meta property="article:published_time" content="2022-11-03T10:00:00-04:00">'}
+        lista, fuera, corr = U.comprobar_sellos([ev("a", foto), ev("b", sin), ev("c", vieja), ev("d", otra)],
+                                                {foto: {"img": "https://www.noticiasfides.com/images/news/2017/10/c-x.jpg"}},
+                                                FN.Registro(None, self.AHORA), lambda u: paginas.get(u, "<html></html>"))
+        self.assertEqual([e["id"] for e in lista], ["c", "d"])
+        self.assertEqual(lista[0]["ts"], ms(2022, 11, 3, 10))
+        self.assertEqual((fuera, corr), (2, 1))
+
+
 if __name__ == "__main__":
     unittest.main()

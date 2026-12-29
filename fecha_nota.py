@@ -150,12 +150,18 @@ def fecha_conocida(url, registro=None, ahora=None):
     return _valida(en_url(url), ahora) or (registro.fecha(url) if registro else 0)
 
 
+# Archivo de la web anterior de Noticias Fides (la dirección termina en número): notas de años atrás que los buscadores vuelven a fechar como recientes.
+_RX_ARCHIVO = re.compile(r"noticiasfides\.com/[^?#]*-\d{5,6}/?(?:[?#]|$)", re.I)
+
 _RX_LISTADO = re.compile(r"/(tags?|category|categor[ií]as?|etiquetas?|temas?|author|autor(?:es)?|page|secci[oó]n|secciones|search|buscar|busqueda)(/|$)", re.I)
 
 
 def es_articulo(url):
     """False para la portada de un sitio y para las páginas de etiqueta, categoría, autor, paginación o búsqueda: listan notas, no son una nota.
-    (Una etiqueta como «Municipio San Julián» o la portada de un centro de comunicaciones no es un hecho ocurrido «hoy».)"""
+    (Una etiqueta como «Municipio San Julián» o la portada de un centro de comunicaciones no es un hecho ocurrido «hoy».)
+    Tampoco las notas del archivo antiguo de un medio (ver _RX_ARCHIVO)."""
+    if _RX_ARCHIVO.search(url or ""):
+        return False
     try:
         from urllib.parse import urlsplit
         u = urlsplit(url or "")
@@ -173,13 +179,17 @@ def corregir_ts(ts, url, registro=None, ahora=None):
     return f if f and (ts or 0) - f > MARGEN_URL_H * HORA else ts
 
 
-def resolver_lote(urls, registro, leer=None, tope=25, hilos=6, hasta=None):
+def resolver_lote(urls, registro, leer=None, tope=25, hilos=6, hasta=None, estrictas=frozenset()):
     """{dirección: fecha_ms} de las direcciones cuya fecha se logró fijar. Las demás NO aparecen: no se sellan con «ahora»
     (se reintentan en el siguiente ciclo; tras TOPE_INTENTOS lecturas fallidas se queda con la primera vez que se vieron).
-    `leer(url)` devuelve el HTML; `tope` limita cuántas páginas se leen por ciclo; `hasta` es el instante (time.time) límite."""
+    `leer(url)` devuelve el HTML; `tope` limita cuántas páginas se leen por ciclo; `hasta` es el instante (time.time) límite.
+    `estrictas`: direcciones cuya fecha solo vino de un buscador o de la fecha de modificación; sin fecha en la dirección o en la página no entran nunca."""
     ahora, out, pend = registro.ahora, {}, []
     for u in dict.fromkeys(urls):
-        t = _valida(en_url(u), ahora) or registro.fecha(u)
+        r = registro.get(u)
+        if u in estrictas and r and r[1] == "x":
+            continue                                   # ya se leyó: la página no dice cuándo se publicó
+        t = _valida(en_url(u), ahora) or (registro.fecha(u) if u not in estrictas else (r[0] if r and r[1] == "p" else 0))
         if t:
             out[u] = t
         else:
@@ -203,6 +213,9 @@ def resolver_lote(urls, registro, leer=None, tope=25, hilos=6, hasta=None):
             continue
         if t:
             registro.poner(u, t, "p"); out[u] = t
+        elif u in estrictas:
+            n = (previo[3] if previo else 0) + 1
+            registro.poner(u, 0, "x" if leida or n >= TOPE_INTENTOS else "?", n)
         elif leida:                                    # la página no declara fecha: vale la primera vez que se la vio
             visto = previo[2] if previo else ahora
             registro.poner(u, visto, "v"); out[u] = visto
