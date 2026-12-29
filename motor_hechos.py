@@ -156,6 +156,12 @@ SALDO_VIAL = re.compile(r"\ben (?:dos|tres|cuatro|cinco|seis|siete|ocho|nueve|di
                         r"\b(?:dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|\d+) accidentes\b.{0,40}\b(?:vidas|muertos|fallecidos|saldo)\b")
 
 
+# Un accidente o un incendio ocurre un día: sin un titular casi igual, lo publicado días después es otro. (Si se encadenan, un
+# hecho de hace semanas aparece como «de hace horas».) Quedan fuera de la regla los rescates en mina y los incendios forestales.
+PUNTUALES = ("antropogénica", "tecnológica")
+DURA_DIAS = re.compile(r"\b(?:atrapad|sepultad)[oa]s?\b|\bminer[oa]s?\b|\bsocavon|\bforestal")
+
+
 def _agrupa(cand):
     """Une notas del mismo hecho: mismo tipo, mismo lugar (municipio o, si no hay, departamento), actividad a menos de 4 días y titulares parecidos.
     Un reporte oficial se une a las notas del mismo lugar y tipo sin exigir parecido de titulares."""
@@ -190,6 +196,8 @@ def _agrupa(cand):
                     mejor, reciente = g, ult
                 continue
             sim = max((M[i][j] for j in g["idx"]), default=0) if M is not None else 0
+            if c["tipo"] in PUNTUALES and e["ts"] - ini > 2 * DIA and sim < .45 and not DURA_DIAS.search(tn):
+                continue
             oficial = e.get("origen") == "reporte" or g["oficial"]
             if (mismo_lugar and (sim >= .18 or oficial)) or (dep_ig and sim >= .45):
                 mejor = g; break
@@ -538,6 +546,9 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
             continue                        # rótulo de 4 palabras o menos sin nada que lo identifique como hecho («Concejo de la paz»): no es un titular
         if tipo == "ninguno" or est != "ocurrido" or not _tiene_lugar(e) or (e.get("ts_ult") or e["ts"]) < ahora - dias * DIA:
             continue
+        cf = e.get("cifras") or {}
+        if e.get("origen") == "prensa" and REL.es_delito(e.get("titulo"), tipo, cf.get("fallecidos"), cf.get("heridos")):
+            continue                        # un crimen de la misma ciudad no es parte del accidente, ni le suma muertos, ni lo vuelve reciente
         cand.append({"e": e, "tipo": tipo, "pt": pt, "pe": pe})
     hechos, dichos = [], {}
     for d_ in _une_por_expediente(_une_desastres(_agrupa(cand)), expedientes):

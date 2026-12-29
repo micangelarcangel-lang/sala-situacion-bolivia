@@ -35,6 +35,35 @@ class Clasificacion(unittest.TestCase):
         self.assertEqual(cat("Minibús se embarranca en la zona alta del barrio minero San José", "geológica"), "antropogénica")
 
 
+class Union(unittest.TestCase):
+    """Lo publicado otro día sobre otra cosa no se pega a un accidente ni lo vuelve «de hoy»."""
+    def _n(self, i, dia, titulo, tipo="antropogénica"):
+        return {"e": {"id": i, "ts": dia * 86400000, "titulo": titulo, "lugar": "Cochabamba, Cochabamba", "departamentos": ["Cochabamba"], "origen": "prensa"}, "tipo": tipo, "pt": 1, "pe": 1}
+
+    def test_accidentes_de_distintos_dias_no_se_encadenan(self):
+        import motor_hechos as M
+        n = [self._n("a", 1, "Accidente de tránsito en la avenida Blanco Galindo de Cochabamba deja dos heridos"),
+             self._n("b", 4, "Accidente de tránsito en la carretera a Sacaba deja un fallecido"),
+             self._n("c", 7, "Accidente de tránsito en el kilómetro 8 hacia Quillacollo con tres lesionados")]
+        self.assertEqual(len(M._agrupa(n)), 3)
+        antes, M.PUNTUALES = M.PUNTUALES, ()
+        try:
+            self.assertLess(len(M._agrupa(n)), 3, "sin la regla se encadenaban: si no, la prueba no prueba nada")
+        finally:
+            M.PUNTUALES = antes
+
+    def test_un_rescate_en_mina_si_dura_varios_dias(self):
+        import motor_hechos as M
+        g = M._agrupa([self._n("a", 1, "Mineros atrapados en socavón de Cochabamba", "tecnológica"), self._n("b", 4, "Siguen buscando a los mineros atrapados en socavón de Cochabamba", "tecnológica")])
+        self.assertEqual(len(g), 1)
+
+    def test_un_crimen_no_es_parte_del_accidente(self):
+        import relevancia as R
+        self.assertTrue(R.es_delito("Acribillan a un joven dentro de su vivienda", "antropogénica", 1))
+        self.assertTrue(R.es_delito("Asesinan a una mujer embarazada en el trópico", "antropogénica", 1))
+        self.assertFalse(R.es_delito("Embarrancamiento deja un fallecido y cinco heridos", "antropogénica", 1, 5))
+
+
 class Alcance(unittest.TestCase):
     def test_hechos_extranjeros_se_descartan(self):
         for t in ("Al menos 64 heridos en una colisión entre dos trenes en la provincia egipcia de Giza",

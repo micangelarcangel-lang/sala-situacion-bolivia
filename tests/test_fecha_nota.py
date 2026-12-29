@@ -179,9 +179,18 @@ class BaseUnificada(unittest.TestCase):
     AHORA = ms(2026, 12, 20, 9)
 
     def test_una_nota_releida_no_se_rejuvenece(self):
-        previo, nuevo = {"ts": 100, "ts_ult": 300}, {"ts": 500}
+        previo, nuevo = {"id": "a", "ts": 100, "ts_ult": 300, "medios": ["X"]}, {"id": "a", "ts": 500, "medios": ["X"]}
         U.conservar_fecha(nuevo, previo)
-        self.assertEqual((nuevo["ts"], nuevo["ts_ult"]), (100, 500))
+        self.assertEqual((nuevo["ts"], nuevo["ts_ult"]), (100, 300))     # la misma nota con fecha nueva no la vuelve reciente
+        otra = {"id": "a", "ts": 500, "ts_ult": 500, "medios": ["X", "Y"]}
+        U.conservar_fecha(otra, previo)
+        self.assertEqual((otra["ts"], otra["ts_ult"]), (100, 500))       # otro medio sí es actividad nueva
+
+    def test_repara_la_actividad_inflada_de_una_nota_sola(self):
+        sola = {"origen": "prensa", "ts": 100, "ts_ult": 900, "medios": ["X"]}
+        grupo = {"origen": "prensa", "ts": 100, "ts_ult": 900, "medios": ["X", "Y"], "alias": ["b"]}
+        self.assertEqual(U.fijar_actividad([sola, grupo]), 1)
+        self.assertEqual((sola["ts_ult"], grupo["ts_ult"]), (100, 900))
 
     def test_corrige_lo_ya_guardado_con_sello_de_lectura(self):
         hoy = ms(2026, 12, 20, 8)

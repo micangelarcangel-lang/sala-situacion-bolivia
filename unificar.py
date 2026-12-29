@@ -638,10 +638,23 @@ def indice_territorios(docs):
 
 
 def conservar_fecha(nuevo, previo):
-    """Una nota de prensa que vuelve a leerse NUNCA se rejuvenece: conserva su fecha más antigua; su última actividad es la más reciente."""
-    nuevo["ts_ult"] = max(nuevo.get("ts_ult", nuevo["ts"]), previo.get("ts_ult", previo["ts"]))
+    """Una nota de prensa que vuelve a leerse NUNCA se rejuvenece: conserva su fecha más antigua y su última actividad.
+    Solo OTRA nota (otro medio u otro enlace) mueve la actividad: releer la misma no la vuelve «de hace horas»."""
+    otras = set(nuevo.get("alias") or []) - set(previo.get("alias") or []) - {previo.get("id")}
+    otras |= set(nuevo.get("medios") or []) - set(previo.get("medios") or [])
+    ult = previo.get("ts_ult", previo["ts"])
+    nuevo["ts_ult"] = max(nuevo.get("ts_ult", nuevo["ts"]), ult) if otras else ult
     nuevo["ts"] = min(nuevo["ts"], previo["ts"])
     return nuevo
+
+
+def fijar_actividad(eventos):
+    """Repara lo ya guardado: una nota sola, sin otra que la acompañe, no tiene más actividad que su propia publicación."""
+    n = 0
+    for e in eventos:
+        if e.get("origen") == "prensa" and not e.get("alias") and len(e.get("medios") or []) <= 1 and (e.get("ts_ult") or e["ts"]) > e["ts"]:
+            e["ts_ult"] = e["ts"]; n += 1
+    return n
 
 
 def quitar_no_notas(eventos):
@@ -738,6 +751,9 @@ def actualizar(docs, geo=None, retener_dias=400):
             print(f"Fechas: {corregidas} nota(s) de prensa guardadas con fecha de lectura se llevaron a su fecha real")
     except Exception as ex_:
         print("Corrección de fechas falló: " + type(ex_).__name__ + " " + str(ex_)[:80])
+    releidas = fijar_actividad(previo.values())
+    if releidas:
+        print(f"Fechas: {releidas} nota(s) releídas figuraban con actividad reciente que no tenían")
     try:   # portadas de sitios y páginas de etiqueta/categoría/autor que se colaron como «evento»
         n0 = len(previo); previo = {e["id"]: e for e in quitar_no_notas(list(previo.values()))}
         if len(previo) < n0:

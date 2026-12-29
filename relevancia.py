@@ -25,7 +25,7 @@ AMENAZA = re.compile(r"\b(?:" + "|".join([
 ACCIDENTE = re.compile(r"\b(?:accident\w*|choqu\w*|chocar?on|vuelc\w*|volc\w*|embarranc\w*|atropell\w*|arrollad\w*|colision\w*|despist\w*|embesti\w*|impact\w*|"
                        r"cae[rn]?\b|caida|ahog\w*|electrocut\w*|mina)")
 VICTIMA = re.compile(r"\b(?:muert\w*|muere\w*|murio|murieron|fallec\w*|herid\w*|lesionad\w*|desaparecid\w*|atrapad\w*|sin vida|pierde la vida|decesos?|victimas?)\b")
-DELITO = re.compile(r"\b(?:asalt\w*|atrac[oa]\w*|robos?|roban|robad[oa]s?|hurtos?|balead[oa]s?|balacera|tiroteo|ataques? armad\w*|sicari\w*|asesin\w*|homicid\w*|feminicid\w*|"
+DELITO = re.compile(r"\b(?:asalt\w*|atrac[oa]\w*|robos?|roban|robad[oa]s?|hurtos?|balead[oa]s?|balacera|tiroteo|ataques? armad\w*|sicari\w*|acribill\w*|linch\w*|asesin\w*|homicid\w*|feminicid\w*|"
                     r"infanticid\w*|violacion|violad[oa]s?|abusos? sexual\w*|estafa\w*|narco\w*|cocaina|marihuana|drogas?|aprehend\w*|arrestad\w*|capturan|capturad[oa]s?|condenad?[oa]?s?|"
                     r"sentencia\w*|juicio|audiencia|exigen justicia|piden justicia|delincuen\w*|antisocial\w*|ebri[oa]s?|ebriedad|alcohol\w*|borrach\w*|celos|rina|golpiza|acuchill\w*|apunal\w*)\b")
 NO_SUCESO = re.compile(r"\b(?:se llama|que significa|conozca|sabias que|rogativa\w*|ultimo adios|despiden|homenaje\w*|rinden tributo|horoscopo|asi (?:enfrentan|viven)|pesebre\w*|villancico\w*|simulacro\w*)\b")
@@ -37,6 +37,11 @@ MEDIO_EXT = re.compile(r"(?:el ?salvador|guatemala|honduras|nicaragua|costa ?ric
 
 def medio_extranjero(fuente, titulo):
     return bool(MEDIO_EXT.search(norm(fuente))) and "bolivi" not in norm(titulo)
+
+
+def es_delito(titulo, tipo="", fal=0, her=0):
+    """Crimen o incidente por alcohol sin víctimas masivas: no es un hecho de la Sala ni puede sumarse a otro."""
+    return tipo not in NATURALES and (fal or 0) < 5 and (her or 0) < 10 and bool(DELITO.search(norm(titulo)))
 
 
 def es_de_sala(titulo, tipo="", fal=0, her=0, fam=0):
