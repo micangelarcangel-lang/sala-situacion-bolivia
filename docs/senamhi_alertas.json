@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-28T23:45:53.526715Z",
+ "actualizado": "2026-12-29T00:01:14.583426Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
    "tipo": "meteorológica",
-   "publicada": "2026-12-28 19:33:25",
+   "publicada": "2026-12-28 20:07:01",
    "inicio": "2026-12-29",
    "fin": "2026-12-29",
    "nivel": "NARANJA",
@@ -12,7 +12,7 @@
    "titulo": "AVISO METEOROLÓGICO N° 113/26 — Lluvia fuerte",
    "pdf": "https://sena.senamhi.gob.bo/public/forecast-public-reports/674",
    "url": "https://sena.senamhi.gob.bo/public/forecast-public-reports/674",
-   "descripcion": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE, A OCURRIR EL DÍA MARTES 29 DE DICIEMBRE DE 2026, AFECTANDO A:",
+   "descripcion": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE, MONTOS ACUMULADOS ENTRE 20 Y 40 mm. A OCURRIR EL DÍA MARTES 29 DE DICIEMBRE DE 2026, AFECTANDO A:",
    "departamentos": [
     "La Paz"
    ],
@@ -90,7 +90,7 @@
     "Tito Yupanqui (La Paz)"
    ],
    "n_municipios": 71,
-   "texto": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE, A OCURRIR EL DÍA MARTES 29 DE DICIEMBRE DE 2026, AFECTANDO A:",
+   "texto": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE, MONTOS ACUMULADOS ENTRE 20 Y 40 mm. A OCURRIR EL DÍA MARTES 29 DE DICIEMBRE DE 2026, AFECTANDO A:",
    "numero": "113/26",
    "vigente": true,
    "nivel_num": 2
@@ -310,7 +310,7 @@
    "n_municipios": 141,
    "texto": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE CON TORMENTAS ELÉCTRICAS AISLADAS, A OCURRIR DESDE LA MADRUGADA DEL DÍA DOMINGO 27 HASTA LA MADRUGADA DEL DÍA LUNES 28 DE DICIEMBRE DE 2026 EN:",
    "numero": "111/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
