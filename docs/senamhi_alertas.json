@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T23:58:23.015490Z",
+ "actualizado": "2026-12-30T00:13:50.922932Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -92,7 +92,7 @@
    "n_municipios": 71,
    "texto": "SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE, MONTOS ACUMULADOS ENTRE 20 Y 40 mm. A OCURRIR EL DÍA MARTES 29 DE DICIEMBRE DE 2026, AFECTANDO A:",
    "numero": "113/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
