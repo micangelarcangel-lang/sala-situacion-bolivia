@@ -2,32 +2,6 @@
 <!-- Reproducción en CAP 1.2 de los avisos vigentes de SENAMHI; la fuente oficial es senamhi.gob.bo. Municipios por intersección de polígonos (aproximado). Severidad según el color del aviso: amarilla = Moderate, naranja = Severe, roja = Extreme (convención de la sala, no de SENAMHI). -->
 <alerts xmlns:cap="urn:oasis:names:tc:emergency:cap:1.2">
   <alert>
-    <identifier>senamhi-113-26</identifier>
-    <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
-    <sent>2026-12-28T20:07:01-04:00</sent>
-    <status>Actual</status>
-    <msgType>Alert</msgType>
-    <source>SENAMHI Bolivia</source>
-    <scope>Public</scope>
-    <info>
-      <language>es-BO</language>
-      <category>Met</category>
-      <event>Lluvia fuerte</event>
-      <urgency>Expected</urgency>
-      <severity>Severe</severity>
-      <certainty>Likely</certainty>
-      <effective>2026-12-29T00:00:00-04:00</effective>
-      <expires>2026-12-29T23:59:59-04:00</expires>
-      <senderName>SENAMHI Bolivia (reproducido por Sala de Situación Bolivia)</senderName>
-      <headline>AVISO METEOROLÓGICO N° 113/26 — Lluvia fuerte</headline>
-      <description>SE PRONOSTICA, LLUVIA MODERADA, TEMPORALMENTE FUERTE, MONTOS ACUMULADOS ENTRE 20 Y 40 mm. A OCURRIR EL DÍA MARTES 29 DE DICIEMBRE DE 2026, AFECTANDO A:</description>
-      <web>https://sena.senamhi.gob.bo/public/forecast-public-reports/674</web>
-      <area>
-        <areaDesc>Calacoto (La Paz), Charaña (La Paz), Pelechuco (La Paz), Sicasica (La Paz), Caquiaviri (La Paz), La (Marka) San Andrés de Mach (La Paz), Sorata (La Paz), Santiago de Machaca (La Paz), Pucarani (La Paz), Santiago de Callapa (La Paz), Nuestra Señora de La Paz (La Paz), Charazani (La Paz), Corocoro (La Paz), Jesús de Machaka (La Paz), Colquiri (La Paz), Umala (La Paz), Viacha (La Paz), Ichoca (La Paz), Papel Pampa (La Paz), Sapahaqui (La Paz), Batallas (La Paz), Guanay (La Paz), Quime (La Paz), San Pedro de Curahuara (La Paz), Achacachi (La Paz), Palca (La Paz), Laja (La Paz), Cairoma (La Paz), Mocomoco (La Paz), Chuma (La Paz), Yaco (La Paz), Ayo Ayo (La Paz), Patacamaya (La Paz), Mecapaca (La Paz), Catacora (La Paz), Curva (La Paz), Calamarca (La Paz), Irupana (La Paz), Ayata (La Paz), Luribay (La Paz), Comanche (La Paz), Puerto Mayor de Carabuco (La Paz), Chacarilla (La Paz), Tiahuanacu (La Paz), Malla (La Paz), El Alto (La Paz), Puerto Acosta (La Paz), Yanacachi (La Paz), Colquencha (</areaDesc>
-      </area>
-    </info>
-  </alert>
-  <alert>
     <identifier>senamhi-112-26</identifier>
     <sender>sala-situacion-bolivia@users.noreply.github.com</sender>
     <sent>2026-12-28T14:10:24-04:00</sent>
