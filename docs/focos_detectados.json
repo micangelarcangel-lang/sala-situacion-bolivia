@@ -389,10 +389,11 @@
    "Beni": 2
   },
   "2026-12-30": {
-   "Santa Cruz": 108,
-   "Beni": 11,
-   "Tarija": 3,
-   "Chuquisaca": 2
+   "Santa Cruz": 156,
+   "Beni": 33,
+   "Tarija": 4,
+   "Chuquisaca": 7,
+   "Oruro": 1
   }
  },
  "municipios": {
@@ -1106,25 +1107,26 @@
    "Colpa Bélgica (Santa Cruz)": 1
   },
   "2026-12-30": {
-   "San Miguel (Santa Cruz)": 43,
-   "San Ignacio (Santa Cruz)": 16,
-   "San José (Santa Cruz)": 15,
+   "San Miguel (Santa Cruz)": 47,
+   "San José (Santa Cruz)": 23,
+   "San Matías (Santa Cruz)": 20,
+   "San Ignacio (Santa Cruz)": 17,
+   "San Rafael (Santa Cruz)": 15,
    "Concepción (Santa Cruz)": 11,
    "San Andrés (Beni)": 11,
-   "San Rafael (Santa Cruz)": 8,
-   "San Matías (Santa Cruz)": 6,
-   "Pailón (Santa Cruz)": 3,
+   "Exaltación (Beni)": 6,
+   "Pailón (Santa Cruz)": 5,
+   "Charagua (Santa Cruz)": 5,
+   "Santa Rosa (Beni)": 5,
+   "San Ignacio (Beni)": 4,
    "Urubicha (Santa Cruz)": 3,
    "Yacuiba (Tarija)": 3,
-   "Ascención de Guarayos (Santa Cruz)": 2,
-   "Roboré (Santa Cruz)": 1,
-   "Macharetí (Chuquisaca)": 1,
-   "Sucre (Chuquisaca)": 1
+   "Villa Vaca Guzmán (Chuquisaca)": 3
   }
  },
- "actualizado": "2026-12-30T17:06:32.083674Z",
+ "actualizado": "2026-12-30T20:14:16.175759Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 827,
+ "detecciones_fuera_de_limites": 881,
  "slack_dia": "2026-12-30"
 }
