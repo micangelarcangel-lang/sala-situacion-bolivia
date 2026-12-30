@@ -12,7 +12,7 @@ import unicodedata
 
 # marcas que por sí solas dicen «esto es un total de todo el país o de decenas de municipios»
 AMPLIO = re.compile(r"\b(?:en todo el pais|a nivel nacional|en toda bolivia|en todo el territorio|(?:informe|balance|reporte|recuento) nacional|"
-                    r"(?:los )?(?:cinco|seis|siete|ocho|nueve|[5-9]) departamentos|(?:[4-9]\d|[12]\d\d|3[0-4]\d) municipios)\b")
+                    r"(?:los )?(?:cinco|seis|siete|ocho|nueve|[5-9]) departamentos|(?:sur|resto|oriente|occidente) del pais|(?:distintas|varias|otras) regiones (?:del pais|de bolivia)|(?:[4-9]\d|[12]\d\d|3[0-4]\d) municipios)\b")
 PAIS = re.compile(r"\b(?:bolivia|pais)\b")
 # cómo nombra una frase a cada departamento
 DEPARTAMENTOS = {"la paz": r"la paz|pacen[oa]s?", "santa cruz": r"santa cruz|crucen[oa]s?", "cochabamba": r"cochabamba|cochabambin[oa]s?", "oruro": r"oruro|orureni?[oa]s?",
@@ -34,7 +34,12 @@ def _poblacion():
                 muns = json.load(f)["municipios"]
         except (OSError, ValueError, KeyError):
             muns = {}
-        _POB["v"] = {tuple(norm(x).replace(" ", "") for x in k.split("|", 1)): v.get("p2026") or 0 for k, v in muns.items() if "|" in k}
+        _POB["v"] = {}
+        for k, v in muns.items():
+            if "|" in k:
+                dep, mun = k.split("|", 1)
+                for nombre in {mun, mun.split(" - ")[-1]}:           # «Villa Ricardo Mugia - Icla» también es «Icla»
+                    _POB["v"][(norm(dep).replace(" ", ""), norm(nombre).replace(" ", ""))] = v.get("p2026") or 0
     return _POB["v"]
 
 
@@ -71,6 +76,21 @@ def ajena(texto, lugares, deps=()):
         return False
     s = norm(texto)
     return any(d not in propios and re.search(r"\b(?:" + rx + r")\b", s) for d, rx in DEPARTAMENTOS.items()) and not nombra(s, lugares)
+
+
+def lugar_ajeno(nombre, lugares, deps=()):
+    """¿El lugar al que se atribuye una cifra es de otro departamento? («Camiri», «Icla, Chuquisaca», «Chuquisaca y Santa Cruz»)."""
+    propios = {norm(d).replace(" ", "") for d in (deps or [])}
+    s = norm(nombre)
+    if not propios or not s or nombra(s, lugares):
+        return False
+    if any(d.replace(" ", "") not in propios and re.search(r"\b(?:" + rx + r")\b", s) for d, rx in DEPARTAMENTOS.items()):
+        return True
+    if re.match(r"(san|santa) ", s):                    # «San José», «Santa María»: nombres que repiten muchas comunidades
+        return False
+    solo = s.replace(" ", "")
+    donde = {dep for dep, mun in _poblacion() if mun == solo}
+    return bool(donde) and not donde & propios
 
 
 def es_balance(texto, lugares, deps=()):

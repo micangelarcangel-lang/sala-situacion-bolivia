@@ -76,5 +76,18 @@ class Motor(unittest.TestCase):
             self.assertTrue(motor_hechos._centro(f"{capital}, {dep}"), capital)
 
 
+
+
+class LugarAjeno(unittest.TestCase):
+    def test_lugar_de_otro_departamento(self):
+        for lugar in ("Camiri", "Icla", "Icla, Chuquisaca", "Chuquisaca y Santa Cruz"):
+            self.assertTrue(alcance.lugar_ajeno(lugar, SORATA, ["La Paz"]), lugar)
+        for lugar in ("Tipuani", "Yuna", "Sud Yungas", "norte de La Paz", "San José"):
+            self.assertFalse(alcance.lugar_ajeno(lugar, SORATA, ["La Paz"]), lugar)
+
+    def test_balance_que_mezcla_el_sur_del_pais(self):
+        self.assertTrue(alcance.AMPLIO.search(alcance.norm("Las riadas en el norte de La Paz y en comunidades del sur del país dejaron 10 desaparecidos")))
+
+
 if __name__ == "__main__":
     unittest.main()

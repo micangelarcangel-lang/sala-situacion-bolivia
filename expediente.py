@@ -456,6 +456,7 @@ def del_suceso(datos, exp):
     """Quita las cifras que no pueden ser del suceso (más familias que hogares) y, si es de un solo departamento, las del país o las que
     suman otra causa (lluvias y calor juntos)."""
     tope = alcance.hogares(exp.get("lugares"))
+    datos = [d for d in datos if not alcance.lugar_ajeno(d.get("alcance"), exp.get("lugares"), exp.get("deps"))]      # Camiri no es de Sorata
     datos = [d for d in datos if not (tope and d["k"] == "familias" and d["v"] > tope) and not alcance.ajena(_trozo(d), exp.get("lugares"), exp.get("deps"))
              and not (d["k"] == "fallecidos" and SUBCONJUNTO.search(IA.norm(d.get("cita") or "")))]
     if len(exp.get("deps") or []) > 1:
@@ -465,7 +466,9 @@ def del_suceso(datos, exp):
     local = lambda d: any(x in IA.norm(_trozo(d)) for x in sitios)
     titulos = {n.get("u"): n.get("t") or "" for n in exp.get("notas") or []}
     amplio = lambda d: bool(alcance.AMPLIO.search(alcance.norm(d.get("cita")))) or d["v"] >= 1000 and bool(alcance.AMPLIO.search(alcance.norm(titulos.get(d.get("u")))))
-    nac = lambda d: mixta(d) or bool(NACIONAL.search(IA.norm(_trozo(d)))) or amplio(d) and not local(d)
+    pais = lambda d: IA.norm(d.get("alcance") or "") == "bolivia" and not any(x in IA.norm(d.get("cita") or "") for x in sitios[:-1] if x not in deps_n)
+    deps_n = [IA.norm(x) for x in exp.get("deps") or []]
+    nac = lambda d: mixta(d) or pais(d) or bool(NACIONAL.search(IA.norm(_trozo(d)))) or amplio(d) and not alcance.nombra(_trozo(d), exp.get("lugares"))
     del_pais = {(d["k"], d["v"]) for d in datos if nac(d)}
     return [d for d in datos if not nac(d) and ((d["k"], d["v"]) not in del_pais or local(d))]
 
