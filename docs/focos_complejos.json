@@ -1,12 +1,30 @@
 {
- "actualizado": "2026-12-30T04:34:06.405091Z",
- "dia": "2026-12-29",
+ "actualizado": "2026-12-30T07:26:51.939551Z",
+ "dia": "2026-12-30",
  "complejos": [
   {
-   "n": 10,
-   "frp_mw": 382.4,
-   "lat": -17.686,
-   "lon": -59.962,
+   "n": 28,
+   "frp_mw": 484.4,
+   "lat": -16.537,
+   "lon": -61.493,
+   "departamento": "Santa Cruz",
+   "municipio": "San Miguel",
+   "municipios": [
+    "San Miguel"
+   ],
+   "bbox": [
+    -61.579,
+    -16.551,
+    -61.478,
+    -16.301
+   ],
+   "id": "2026-12-30:1"
+  },
+  {
+   "n": 19,
+   "frp_mw": 428.6,
+   "lat": -17.685,
+   "lon": -59.963,
    "departamento": "Santa Cruz",
    "municipio": "San José",
    "municipios": [
@@ -14,47 +32,29 @@
    ],
    "bbox": [
     -59.993,
-    -17.717,
+    -17.72,
     -59.928,
-    -17.658
+    -17.652
    ],
-   "id": "2026-12-29:1"
+   "id": "2026-12-30:2"
   },
   {
-   "n": 10,
-   "frp_mw": 105.4,
-   "lat": -16.024,
-   "lon": -60.228,
-   "departamento": "Santa Cruz",
-   "municipio": "San Ignacio",
+   "n": 8,
+   "frp_mw": 43.6,
+   "lat": -15.668,
+   "lon": -63.668,
+   "departamento": "Beni",
+   "municipio": "San Andrés",
    "municipios": [
-    "San Ignacio"
+    "San Andrés"
    ],
    "bbox": [
-    -60.255,
-    -16.028,
-    -60.224,
-    -16.011
+    -63.676,
+    -15.671,
+    -63.661,
+    -15.665
    ],
-   "id": "2026-12-29:2"
-  },
-  {
-   "n": 11,
-   "frp_mw": 95.5,
-   "lat": -17.375,
-   "lon": -60.128,
-   "departamento": "Santa Cruz",
-   "municipio": "San José",
-   "municipios": [
-    "San José"
-   ],
-   "bbox": [
-    -60.132,
-    -17.382,
-    -60.121,
-    -17.37
-   ],
-   "id": "2026-12-29:3"
+   "id": "2026-12-30:3"
   },
   {
    "n": 10,
@@ -72,7 +72,25 @@
     -62.387,
     -18.375
    ],
-   "id": "2026-12-29:4"
+   "id": "2026-12-30:4"
+  },
+  {
+   "n": 8,
+   "frp_mw": 35.2,
+   "lat": -17.248,
+   "lon": -58.475,
+   "departamento": "Santa Cruz",
+   "municipio": "San Matías",
+   "municipios": [
+    "San Matías"
+   ],
+   "bbox": [
+    -58.49,
+    -17.256,
+    -58.47,
+    -17.245
+   ],
+   "id": "2026-12-30:5"
   }
  ]
 }

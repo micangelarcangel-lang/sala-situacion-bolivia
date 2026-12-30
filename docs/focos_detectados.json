@@ -1,13 +1,5 @@
 {
  "dias": {
-  "2026-11-13": {
-   "Santa Cruz": 583,
-   "Cochabamba": 6,
-   "Beni": 60,
-   "Tarija": 17,
-   "Chuquisaca": 15,
-   "La Paz": 1
-  },
   "2026-11-14": {
    "Santa Cruz": 504,
    "Beni": 120,
@@ -395,26 +387,15 @@
    "Tarija": 1,
    "Potosí": 1,
    "Beni": 2
+  },
+  "2026-12-30": {
+   "Santa Cruz": 108,
+   "Beni": 11,
+   "Tarija": 3,
+   "Chuquisaca": 2
   }
  },
  "municipios": {
-  "2026-11-13": {
-   "San José (Santa Cruz)": 124,
-   "Roboré (Santa Cruz)": 82,
-   "Pailón (Santa Cruz)": 44,
-   "San Ignacio (Santa Cruz)": 32,
-   "El Puente (Santa Cruz)": 31,
-   "Charagua (Santa Cruz)": 28,
-   "Concepción (Santa Cruz)": 28,
-   "San Miguel (Santa Cruz)": 26,
-   "Santa Rosa (Santa Cruz)": 23,
-   "Yapacaní (Santa Cruz)": 23,
-   "San Joaquín (Beni)": 23,
-   "San Andrés (Beni)": 21,
-   "San Juan (Santa Cruz)": 20,
-   "San Rafael (Santa Cruz)": 18,
-   "Ascención de Guarayos (Santa Cruz)": 18
-  },
   "2026-11-14": {
    "San José (Santa Cruz)": 99,
    "San Ignacio (Santa Cruz)": 58,
@@ -1123,11 +1104,27 @@
    "Exaltación (Beni)": 2,
    "Nueva Esperanza (Pando)": 1,
    "Colpa Bélgica (Santa Cruz)": 1
+  },
+  "2026-12-30": {
+   "San Miguel (Santa Cruz)": 43,
+   "San Ignacio (Santa Cruz)": 16,
+   "San José (Santa Cruz)": 15,
+   "Concepción (Santa Cruz)": 11,
+   "San Andrés (Beni)": 11,
+   "San Rafael (Santa Cruz)": 8,
+   "San Matías (Santa Cruz)": 6,
+   "Pailón (Santa Cruz)": 3,
+   "Urubicha (Santa Cruz)": 3,
+   "Yacuiba (Tarija)": 3,
+   "Ascención de Guarayos (Santa Cruz)": 2,
+   "Roboré (Santa Cruz)": 1,
+   "Macharetí (Chuquisaca)": 1,
+   "Sucre (Chuquisaca)": 1
   }
  },
- "actualizado": "2026-12-30T04:34:06.405091Z",
+ "actualizado": "2026-12-30T07:26:51.939551Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 810,
+ "detecciones_fuera_de_limites": 827,
  "slack_dia": "2026-12-30"
 }
