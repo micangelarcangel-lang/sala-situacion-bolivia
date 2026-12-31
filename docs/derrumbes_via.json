@@ -1,11 +1,11 @@
 {
- "actualizado": "2026-12-31T11:25:13.489040Z",
+ "actualizado": "2026-12-31T15:45:42.208873Z",
  "fuente": "OpenStreetMap (Overpass API): vías highway = motorway, trunk, primary, secondary, tertiary",
  "aviso": "Estimación: la nota de prensa casi nunca da el punto exacto. Si hay mención de ruta se usa la vía que coincide con el texto; si no, la vía importante más cercana a ≤ 6 km; si tampoco, no se asigna vía. Tipo de camino según OpenStreetMap, no la clasificación oficial de la ABC.",
  "estado": {
-  "candidatos": 47,
-  "consultados": 0,
-  "ajustados": 32,
+  "candidatos": 48,
+  "consultados": 1,
+  "ajustados": 33,
   "sin_via": 35,
   "errores": 0,
   "ultimo_error": ""
@@ -15579,6 +15579,36 @@
    "resuelto": "2026-12-30",
    "precision": "sin_via",
    "motivo": "el texto solo nombra el departamento"
+  },
+  "noticia:1wz899e": {
+   "lat": -17.38052,
+   "lon": -66.15708,
+   "dist_ajuste_m": 1100,
+   "precision": "texto",
+   "tramo": [
+    [
+     -66.1571,
+     -17.38043
+    ],
+    [
+     -66.15708,
+     -17.38052
+    ],
+    [
+     -66.15708,
+     -17.38052
+    ]
+   ],
+   "via": {
+    "nombre": "Avenida General Andrés de Santa Cruz",
+    "ref": "",
+    "clase": "secondary",
+    "tipo_es": "Secundaria",
+    "osm": "way/896916472"
+   },
+   "lat0": -17.39,
+   "lon0": -66.16,
+   "resuelto": "2026-12-31"
   }
  }
 }
