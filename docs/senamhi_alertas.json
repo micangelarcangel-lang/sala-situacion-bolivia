@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-30T23:45:39.301004Z",
+ "actualizado": "2026-12-31T00:00:55.641745Z",
  "fuente": "https://www.senamhi.gob.bo/alertas2.php",
  "alertas": [
   {
@@ -141,7 +141,7 @@
    "n_municipios": 27,
    "texto": "SE PRONOSTICAN VIENTOS MODERADOS, TEMPORALMENTE FUERTES, DE DIRECCIÓN NOROESTE, CON VELOCIDADES ENTRE 60 Y 90 Km/h, A REGISTRARSE DESDE EL DÍA MARTES 29 HASTA EL DÍA MIÉRCOLES 30 DE DICIEMBRE DEL 2026, AFECTANDO A:",
    "numero": "112/26",
-   "vigente": true,
+   "vigente": false,
    "nivel_num": 2
   },
   {
