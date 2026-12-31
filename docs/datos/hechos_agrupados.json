@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:13u8lz3",
+  "fecha_hora_local": "2026-12-31 05:03",
+  "ts_ms": 1798707780000,
+  "titulo": "Al menos 20 muertos en Bolivia por El Niño - Diario El Salvador",
+  "tipo_amenaza": "climatológica",
+  "nivel_num": 3,
+  "nivel_preliminar": "roja",
+  "fallecidos_max": 20,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 1,
+  "fuentes": "Diario El Salvador",
+  "lat": "",
+  "lon": "",
+  "lugar": "",
+  "departamento": "",
+  "municipio": "",
+  "enlaces": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNWDhJZDBoMjNmbHdpVkhyZENTTEM1WjNPaUNXMU94OFRGRU52eXVyQ014czY3RTRxcERhRTFfc2RZNXBzQTBhTVo4cnR6dHhYQmo0WVdXbjJwdFQ1Wkw4X2Vra2FhbUx5WjNVT3ByUnVpcEkzd0RuQ2x5ZjJrN085V0VORDVJQUFtTEdlakxkZm5QQQ?oc=5"
+ },
+ {
   "hecho_id": "noticia:l5uruy",
   "fecha_hora_local": "2026-12-30 20:33",
   "ts_ms": 1798677190000,
