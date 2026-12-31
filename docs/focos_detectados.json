@@ -363,7 +363,7 @@
    "Potosí": 1
   },
   "2026-12-26": {
-   "Santa Cruz": 182,
+   "Santa Cruz": 183,
    "Beni": 223,
    "La Paz": 28,
    "Tarija": 19,
@@ -1056,7 +1056,7 @@
    "Exaltación (Beni)": 39,
    "San José (Santa Cruz)": 38,
    "Santa Rosa (Beni)": 33,
-   "San Ignacio (Santa Cruz)": 28,
+   "San Ignacio (Santa Cruz)": 29,
    "San Rafael (Santa Cruz)": 25,
    "El Puente (Santa Cruz)": 21,
    "Magdalena (Beni)": 19,
@@ -1124,9 +1124,9 @@
    "Villa Vaca Guzmán (Chuquisaca)": 3
   }
  },
- "actualizado": "2026-12-30T23:33:14.451602Z",
+ "actualizado": "2026-12-31T02:34:48.234578Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 881,
- "slack_dia": "2026-12-30"
+ "detecciones_fuera_de_limites": 782,
+ "slack_dia": "2026-12-31"
 }
