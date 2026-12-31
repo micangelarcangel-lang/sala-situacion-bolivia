@@ -386,7 +386,7 @@
    "Oruro": 1
   },
   "2026-12-31": {
-   "Santa Cruz": 37
+   "Santa Cruz": 45
   }
  },
  "municipios": {
@@ -1102,15 +1102,16 @@
   "2026-12-31": {
    "San Matías (Santa Cruz)": 16,
    "San Rafael (Santa Cruz)": 10,
+   "San Ignacio (Santa Cruz)": 7,
    "Puerto Suarez (Santa Cruz)": 5,
    "San José (Santa Cruz)": 3,
-   "San Ignacio (Santa Cruz)": 2,
+   "Concepción (Santa Cruz)": 3,
    "San Julián (Santa Cruz)": 1
   }
  },
- "actualizado": "2026-12-31T16:53:42.281437Z",
+ "actualizado": "2026-12-31T19:54:36.683789Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 816,
+ "detecciones_fuera_de_limites": 826,
  "slack_dia": "2026-12-31"
 }
