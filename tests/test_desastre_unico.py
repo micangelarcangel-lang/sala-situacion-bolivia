@@ -39,30 +39,35 @@ def desastre():
 
 
 class DesastreUnico(unittest.TestCase):
-    def grande(self, hs):
-        return [h for h in hs if h.get("lus")]
-
-    def test_lluvia_riada_y_derrumbe_en_tres_municipios_son_un_hecho(self):
+    def test_cada_municipio_por_separado_y_lo_que_nombra_varios_es_del_departamento(self):
         hs = hechos(desastre())
+        self.assertEqual(sorted(h["lu"] for h in hs), ["La Paz (departamento)", "Mapiri, La Paz"])
+        dep = [h for h in hs if h["lu"] == "La Paz (departamento)"][0]
+        self.assertEqual((set(dep["ids"]), dep["atr"]), ({"b", "c"}, 35))
+        self.assertNotIn("lus", dep)
+
+    def test_las_cifras_que_chocan_en_un_municipio_se_ven_con_su_medio(self):
+        es = [ev("o1", "hidrológica", "Riada en Sorata deja 300 familias afectadas", "Sorata", 8, fam=300, notas=[("ABI", 8, "Riada en Sorata deja 300 familias afectadas")]),
+              ev("o2", "hidrológica", "Riada en Sorata deja 450 familias afectadas", "Sorata", 5, fam=450, notas=[("Erbol", 5, "Riada en Sorata deja 450 familias afectadas")])]
+        hs = hechos(es)
         self.assertEqual(len(hs), 1, [h["ti"] for h in hs])
-        for mun in ("Mapiri", "Tipuani", "Sorata"):
-            self.assertIn(mun, hs[0]["ti"])
-        self.assertEqual(hs[0]["atr"], 35)
+        self.assertEqual({(v, m) for v, m, _ in hs[0]["cx"]["fam"]}, {(300, "ABI"), (450, "Erbol")})
 
-    def test_las_cifras_que_chocan_se_ven_con_su_medio(self):
-        cx = hechos(desastre())[0]["cx"]["fam"]
-        self.assertEqual({(v, m) for v, m, _ in cx}, {(910, "ABI"), (450, "Erbol")})
-
-    def test_reporte_general_sin_municipio_se_suma(self):
+    def test_reporte_regional_no_se_carga_a_un_municipio(self):
         general = ev("g", "hidrológica", "Inundaciones en el norte paceño dejan siete fallecidos", "", 7, fam=910, lugar="La Paz, La Paz")
         hs = hechos(desastre() + [general])
-        self.assertEqual(len(hs), 1, [h["ti"] for h in hs])
-        self.assertNotIn("La Paz, La Paz", hs[0]["lus"])
+        self.assertEqual(sorted(h["lu"] for h in hs), ["La Paz (departamento)", "Mapiri, La Paz"])
+        self.assertIn("g", [h for h in hs if h["lu"] == "La Paz (departamento)"][0]["ids"])
+        mapiri = [h for h in hs if h["lu"] == "Mapiri, La Paz"][0]
+        self.assertEqual((mapiri["fal"], mapiri["fam"]), (0, 0))        # las 910 familias de sus notas son «del norte paceño», no de Mapiri
 
-    def test_muerto_en_la_mina_del_mismo_municipio_se_suma(self):
+    def test_muerto_en_la_mina_se_suma_solo_a_su_municipio(self):
+        derrumbe = ev("r", "geológica", "Derrumbe deja 35 mineros atrapados en Sorata", "Sorata", 20)
         muerte = ev("m", "tecnológica", "Ministro confirma una persona fallecida en mina en Sorata", "Sorata", 25, fal=1)
-        hs = hechos(desastre() + [muerte])
-        self.assertEqual(len(hs), 1, [h["ti"] for h in hs])
+        hs = hechos(desastre() + [derrumbe, muerte])
+        suyos = [h for h in hs if h["lu"] == "Sorata, La Paz"]
+        self.assertEqual(len(suyos), 1, [h["ti"] for h in hs])
+        self.assertTrue({"r", "m"} <= set(suyos[0]["ids"]))
 
     def test_no_se_mezclan_hechos_distintos(self):
         otros = [
@@ -72,9 +77,10 @@ class DesastreUnico(unittest.TestCase):
             ev("v", "hidrológica", "Riada en Mapiri afecta cultivos de la zona", "Mapiri", 24 * 9),
         ]
         hs = hechos(desastre() + otros)
-        self.assertEqual(len(hs), 4, [h["ti"] for h in hs])                  # el homicidio no es un hecho de la Sala
+        self.assertEqual(len(hs), 5, [h["ti"] for h in hs])                  # el homicidio no es un hecho de la Sala
         self.assertNotIn("h", [i for h in hs for i in h["ids"]])
-        self.assertTrue(set(self.grande(hs)[0]["ids"]) == {"a", "b", "c"})
+        for ids in ({"a"}, {"b", "c"}, {"s"}, {"w"}, {"v"}):
+            self.assertIn(ids, [set(h["ids"]) for h in hs])
 
     def test_pueblo_vecino_no_hereda_la_cifra_del_desastre(self):
         chuma = ev("k", "hidrológica", "Defensa Civil coordina acciones con Chuma ante afectaciones por lluvias", "Chuma", 40, fal=6,
@@ -104,15 +110,33 @@ class MandaElExpediente(unittest.TestCase):
         preds = {e["id"]: {"tipo": e["categoria"], "p_tipo": .99, "estado": "ocurrido", "p_estado": .99, "alt": "ninguno"} for e in es}
         return M.construir(es, preds, AHORA, expedientes=expedientes)
 
-    def test_suceso_grande_un_solo_hecho_con_sus_cifras_y_su_departamento(self):
-        self.assertEqual(len(self.construir(())), 2)              # sin expediente, el titular mal ubicado queda aparte
+    def test_suceso_grande_cada_municipio_aparte_y_lo_general_en_el_balance_del_departamento(self):
+        self.assertEqual(len(self.construir(())), 3)              # sin expediente, el titular mal ubicado queda aparte
         hs = self.construir([self.expediente(40)])
-        self.assertEqual(len(hs), 1, [h["ti"] for h in hs])
-        self.assertEqual((hs[0]["fal"], hs[0]["fam"], hs[0]["d"]), (9, 700, ["La Paz"]))
-        self.assertNotIn("San Rafael, Santa Cruz", hs[0]["lus"])
+        self.assertEqual(sorted(h["lu"] for h in hs), ["La Paz (departamento)", "Mapiri, La Paz"])
+        bal = [h for h in hs if h.get("bal")][0]
+        self.assertEqual((bal["fal"], bal["fam"], bal["d"]), (9, 700, ["La Paz"]))
+        self.assertIn("x", bal["ids"])                            # mal ubicado en Santa Cruz: va al balance del suceso
+        self.assertNotIn("Santa Cruz", [d for h in hs for d in h["d"]])
 
     def test_un_expediente_pequeno_no_manda(self):
-        self.assertEqual(len(self.construir([self.expediente(3)])), 2)
+        hs = self.construir([self.expediente(3)])
+        self.assertEqual(len(hs), 3, [h["ti"] for h in hs])
+        self.assertFalse(any(h.get("bal") for h in hs))
+
+
+class NoSonHechosDeAhora(unittest.TestCase):
+    """Totales del año o del país y reparto de ayuda: contexto, no un hecho en curso."""
+    def es(self, titulo, deps=("La Paz",), fam=0, fal=0):
+        return M.es_balance({"ti": titulo, "d": list(deps), "fam": fam, "fal": fal, "her": 0})
+
+    def test_totales_y_ayuda(self):
+        self.assertTrue(self.es("Cochabamba: 33.036 familias afectadas en lo que va del año", ("Cochabamba",), fam=33036))
+        self.assertTrue(self.es("El fenómeno de El Niño golpea a 226.113 familias", (), fam=226113))
+        self.assertTrue(self.es("Gobernación entrega camión de alimentos a familias de Yapacaní", ("Santa Cruz",), fam=2200))
+
+    def test_un_hecho_de_hoy_no_es_balance(self):
+        self.assertFalse(self.es("Riada en Mapiri deja dos fallecidos y 40 familias afectadas", fam=40, fal=2))
 
 
 if __name__ == "__main__":

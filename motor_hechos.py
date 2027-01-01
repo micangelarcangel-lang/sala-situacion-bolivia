@@ -182,8 +182,15 @@ def _agrupa(cand):
         mejor = None
         tn = C.norm(e.get("titulo") or "")
         clase = "saldo" if SALDO_VIAL.search(tn) else "calor" if c["tipo"] == "meteorológica" and CALOR.search(tn) else ""
+        agua = c["tipo"] in AGUA
+        varios_m = agua and len(_nombrados(tn, _municipios())) >= 2
+        if varios_m:
+            lug = ""
         for g in grupos:
             if g["tipo"] != c["tipo"] or g["clase"] != clase:
+                continue
+            # cada municipio tiene su propia dinámica: lo de uno no se une con lo de otro, ni con un balance de varios
+            if agua and not clase and ((_propio(lug) and _propio(g["lug"]) and lug != g["lug"]) or (varios_m and _propio(g["lug"])) or (g["varios"] and _propio(lug))):
                 continue
             ult = max(cand[j]["e"].get("ts_ult", cand[j]["e"]["ts"]) for j in g["idx"]); ini = min(cand[j]["e"]["ts"] for j in g["idx"])
             if max(0, max(e["ts"], ini) - min(e.get("ts_ult", e["ts"]), ult)) > 4 * DIA:
@@ -203,9 +210,9 @@ def _agrupa(cand):
             if (mismo_lugar and (sim >= .18 or oficial)) or (dep_ig and sim >= .45):
                 mejor = g; break
         if mejor is None:
-            mejor = {"idx": [], "tipo": c["tipo"], "lug": lug, "deps": set(), "oficial": False, "clase": clase}; grupos.append(mejor)
+            mejor = {"idx": [], "tipo": c["tipo"], "lug": lug, "deps": set(), "oficial": False, "clase": clase, "varios": varios_m}; grupos.append(mejor)
         mejor["idx"].append(i); mejor["deps"] |= set(e.get("departamentos") or []); mejor["oficial"] = mejor["oficial"] or e.get("origen") == "reporte"
-        if lug and not mejor["lug"]:
+        if lug and not mejor["lug"] and not mejor["varios"]:
             mejor["lug"] = lug
     return [[cand[i] for i in g["idx"]] for g in grupos]
 
@@ -316,7 +323,8 @@ def _une_desastres(grupos):
         es = [c["e"] for c in g]; tipo = g[0]["tipo"]
         sub = subtipo(tipo, " ".join(e.get("titulo", "") for e in es))
         info.append({"sub": sub, "tipo": tipo, "agua": tipo in AGUA and (AGUA[tipo] is None or sub in AGUA[tipo]),
-                     "deps": {d for e in es for d in (e.get("departamentos") or [])}, "lugares": {e["lugar"] for e in es if _propio(e.get("lugar"))},
+                     "deps": {d for e in es for d in (e.get("departamentos") or [])},
+                     "lugares": {e["lugar"] for e in es if _propio(e.get("lugar")) and len(_nombrados(e.get("titulo") or "", _municipios())) < 2},
                      "t0": min(e["ts"] for e in es), "t1": max(e.get("ts_ult") or e["ts"] for e in es),
                      "pts": [(e["lat"], e["lon"]) for e in es if e.get("lat") is not None and e.get("lon") is not None and _propio(e.get("lugar"))],
                      "regiones": _regiones(es), "familias": _familias(es)})
@@ -344,17 +352,8 @@ def _une_desastres(grupos):
                 continue
             if a["pts"] and b["pts"] and min(_km(p, q) for p in a["pts"] for q in b["pts"]) > RADIO_KM:
                 continue
-            if (a["lugares"] & b["lugares"]) or any(a["mun"] & j and b["mun"] & j for j in a["juntos"] | b["juntos"]):
+            if (a["lugares"] & b["lugares"]) or (not a["lugares"] and not b["lugares"]):
                 padre[raiz(m)] = raiz(n)
-    # reporte general sin municipio («el norte paceño»): se suma al desastre del mismo departamento y fechas que nombra la misma zona o da la misma cifra de familias
-    for n in agua:
-        a = info[n]
-        if a["lugares"]:
-            continue
-        cand = [m for m in agua if info[m]["lugares"] and a["deps"] & info[m]["deps"] and cerca_en_tiempo(a, info[m])
-                and (a["regiones"] & info[m]["regiones"] or a["familias"] & info[m]["familias"])]
-        if cand:
-            padre[raiz(n)] = raiz(max(cand, key=lambda m: _notas_de_grupo(grupos[m])))
     # consecuencia dentro de la zona del desastre: personas atrapadas que el modelo archivó como hecho tecnológico (p. ej. una mina anegada)
     tit = [[C.norm(t) for t in _titulares([c["e"] for c in g])] for g in grupos]
     atrapa = [any(ATRAPADOS.search(t) for t in ts) for ts in tit]
@@ -378,7 +377,7 @@ def _une_desastres(grupos):
         for n in miembros:
             for c in grupos[n]:
                 lu = c["e"].get("lugar") or ""
-                if _propio(lu):
+                if _propio(lu) and not (info[n]["agua"] and len(_nombrados(c["e"].get("titulo") or "", _municipios())) >= 2):
                     peso[lu] = peso.get(lu, 0) + ((c["e"].get("cifras") or {}).get("notas") or 1)
         out.append({"g": [c for n in miembros for c in grupos[n]], "base": grupos[miembros[0]], "lugares": sorted(peso, key=lambda l: -peso[l]), "unido": len(miembros) > 1,
                     "amenazas": {info[n]["sub"] for n in miembros if info[n]["agua"]}})
@@ -406,10 +405,46 @@ def _une_por_expediente(grupos, exps):
             continue
         p = next((d_ for d_ in suyos if any(c["e"]["id"] == x.get("id") for c in d_["g"])), max(suyos, key=lambda d_: len(d_["g"])))
         lugares = [l for l in x.get("lugares") or [] if "," in l and "(" not in l] or p["lugares"]
+        calor = any(CALOR.search(C.norm(c["e"].get("titulo"))) for c in p["base"])
+        if len(lugares) >= 2 and not calor:
+            nuevos, absorbidos = _por_municipio(suyos, lugares, x.get("cifras") or {})
+            grupos = [d_ for d_ in grupos if not any(d_ is s for s in absorbidos)] + nuevos
+            continue
         uno = dict(p, g=[c for d_ in suyos for c in d_["g"]], unido=True, lugares=lugares, sitios=alcance.municipios(x.get("lugares")),
                    amenazas=set().union(*(d_["amenazas"] for d_ in suyos)), cifras=(x.get("cifras") or {}).get("Toda la emergencia") or {})
+        if calor:       # la ola de calor es de una región, no de un municipio: un hecho del departamento con el balance del suceso
+            uno.update(lugares=[], sitios=[], balance=True, departamentos=sorted({l.rsplit(",", 1)[1].strip() for l in lugares if "," in l}))
         grupos = [d_ for d_ in grupos if not any(d_ is s for s in suyos)] + [uno]
     return grupos
+
+
+def _junta(ds, **extra):
+    p = max(ds, key=lambda d_: (not _mal_puesto(d_), _notas_de_grupo(d_["g"])))
+    return dict(p, g=[c for d_ in ds for c in d_["g"]], unido=p["unido"] or len(ds) > 1, amenazas=set().union(*(d_["amenazas"] for d_ in ds)), **extra)
+
+
+def _mal_puesto(d_):
+    """¿El grupo está en un municipio que ninguno de sus titulares nombra? (ubicador confundido: un medio, «en Bolivia»)."""
+    muns = {_muni(l) for l in d_["lugares"]}
+    return bool(muns) and not any(_nombrados(t, muns) for t in _titulares([c["e"] for c in d_["g"]]))
+
+
+def _por_municipio(suyos, lugares, cifras):
+    """Los grupos de un suceso que abarca varios municipios: cada municipio conserva sus notas; lo general de su departamento queda como balance aparte.
+    Devuelve (nuevos, absorbidos): lo de otros departamentos o municipios se deja como estaba."""
+    out, usados = [], set()
+    for lug in lugares:
+        propios = [d_ for d_ in suyos if id(d_) not in usados and d_["lugares"][:1] == [lug]]
+        if propios:
+            usados.update(id(d_) for d_ in propios)
+            out.append(_junta(propios, lugares=[lug], sitios=[lug], cifras=cifras.get(lug.rsplit(",", 1)[0]) or {}))
+    deps = {l.rsplit(",", 1)[1].strip() for l in lugares}
+    resto = [d_ for d_ in suyos if id(d_) not in usados
+             and (_mal_puesto(d_) or not d_["lugares"] and {x for c in d_["g"] for x in c["e"].get("departamentos") or []} <= deps)]
+    if resto:
+        usados.update(id(d_) for d_ in resto)
+        out.append(_junta(resto, lugares=[], sitios=[], balance=True, departamentos=sorted(deps), cifras=cifras.get("Toda la emergencia") or {}))
+    return out, [d_ for d_ in suyos if id(d_) in usados]
 
 
 def _lista(xs):
@@ -486,33 +521,42 @@ def _resume(dichos, ficha):
     return dif, atr
 
 
+def _regional(texto, mun):
+    """¿La frase habla de una zona, del país o de otros municipios?"""
+    t = C.norm(texto)
+    return bool(REGION.search(t) or alcance.AMPLIO.search(alcance.norm(texto)) or _nombrados(t, _municipios()) - {mun})
+
+
 def _devuelve_prestadas(hechos, dichos, ahora):
-    """Un municipio vecino no se queda con la cifra del desastre mayor: si la repite y ningún titular que lo nombre la dice, esa cifra es del desastre."""
-    for g in [h for h in hechos if h.get("lus")]:
-        del_grande = {(d[0], d[1]) for d in dichos[g["id"]]}
-        for h in hechos:
-            if h.get("lus") or not _propio(h["lu"]) or h["t"] not in AGUA or not set(h["d"]) & set(g["d"]) or max(0, max(h["ts"], g["ts"]) - min(h["tu"], g["tu"])) > HUECO_MS:
+    """Un municipio no se queda con una cifra que ningún titular que lo nombre dice, si es la del desastre mayor o solo la da una nota regional."""
+    grandes = [h for h in hechos if h.get("lus")]
+    for h in hechos:
+        if h.get("lus") or not _propio(h["lu"]) or h["t"] not in AGUA:
+            continue
+        mun = _muni(h["lu"])
+        propios = [d for d in dichos[h["id"]] if " " + mun + " " in " " + C.norm(d[4]) + " "]
+        del_grande = {(d[0], d[1]) for g in grandes if set(h["d"]) & set(g["d"]) and max(0, max(h["ts"], g["ts"]) - min(h["tu"], g["tu"])) <= HUECO_MS for d in dichos[g["id"]]}
+        cambio = False
+        for k in ("fal", "fam"):
+            if not h[k] or any(d[0] == k and d[1] == h[k] for d in propios):
                 continue
-            mun = " " + _muni(h["lu"]) + " "
-            propios = [d for d in dichos[h["id"]] if mun in " " + C.norm(d[4]) + " "]
-            cambio = False
-            for k in ("fal", "fam"):
-                if h[k] and (k, h[k]) in del_grande and not any(d[0] == k and d[1] == h[k] for d in propios):
-                    h[k] = max((d[1] for d in propios if d[0] == k), default=0)
-                    cambio = True
-            if not cambio:
-                continue
-            if h["fal"] < 3 and h["fam"] < 100 and not h["dec"]:
-                h["nv"] = min(h["nv"], 1)
-            if h["nt"]:
-                h["nt"] = NOMNIV[min(h["nv"], 3)] + " (preliminar)"
-            dif, atr = _resume(propios, h)
-            h.pop("cx", None); h.pop("atr", None)
-            if dif:
-                h["cx"] = dif
-            if atr:
-                h["atr"] = atr
-            h["pr"] = prioridad(h, ahora)
+            apoyos = [d for d in dichos[h["id"]] if d[0] == k and d[1] == h[k]]
+            if (k, h[k]) in del_grande or apoyos and all(_regional(d[4], mun) for d in apoyos):
+                h[k] = max((d[1] for d in propios if d[0] == k), default=0)
+                cambio = True
+        if not cambio:
+            continue
+        if h["fal"] < 3 and h["fam"] < 100 and not h["dec"]:
+            h["nv"] = min(h["nv"], 1)
+        if h["nt"]:
+            h["nt"] = NOMNIV[min(h["nv"], 3)] + " (preliminar)"
+        dif, atr = _resume(propios, h)
+        h.pop("cx", None); h.pop("atr", None)
+        if dif:
+            h["cx"] = dif
+        if atr:
+            h["atr"] = atr
+        h["pr"] = prioridad(h, ahora)
 
 
 def _corrobora(g_tipo, deps, t0, t1, otros):
@@ -583,8 +627,8 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
         varios = d_["unido"] and len(d_["lugares"]) > 1
         rep = [e for e in es if e.get("origen") == "reporte"]
         base = (rep or sorted(principal, key=lambda e: -((e.get("cifras") or {}).get("notas") or 1)))[0]
-        deps = set(d for e in es for d in (e.get("departamentos") or []))
-        if "cifras" in d_:                      # unido por el agente: el lugar y las cifras salen de su expediente, no de un titular mal ubicado
+        deps = set(d_.get("departamentos") or [d for e in es for d in (e.get("departamentos") or [])])
+        if "cifras" in d_ and d_["lugares"]:    # unido por el agente: el lugar y las cifras salen de su expediente, no de un titular mal ubicado
             deps = {l.rsplit(",", 1)[1].strip() for l in d_["lugares"] if "," in l} or deps
         prensa = [e for e in es if e.get("origen") == "prensa"]
         nombres = {}
@@ -598,7 +642,7 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
         cf = lambda k: max(((e.get("cifras") or {}).get(k) or 0) for e in es)
         con_lat = [e for e in principal if e.get("lat") is not None]
         loc = (rep or con_lat or principal)[0]
-        sitios = d_.get("sitios") or []
+        sitios = d_.get("sitios") or (d_["lugares"] if tipo in AGUA and d_["unido"] and len(d_["lugares"]) == 1 else [])
         if sitios and not rep and loc.get("lugar") not in sitios:     # el expediente dice dónde fue: el punto va ahí, no donde lo puso un titular
             loc = next((e for e in es if e.get("lugar") == sitios[0] and e.get("lat") is not None), None) or dict(_centro(sitios[0]), lugar=sitios[0])
         nivel = max((e.get("nivel") or 0) for e in es)
@@ -608,13 +652,15 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
             if base.get("lat") is not None and not sitios:
                 loc = base                           # el punto del mapa es el del titular que encabeza
         h = {"id": base["id"], "t": tipo, "s": "calor" if calor else subtipo(tipo, " ".join(e.get("titulo", "") for e in principal)),
-             "ti": _titulo_desastre(d_["amenazas"], d_["lugares"]) if varios and d_["amenazas"] and not calor else _titulo(base.get("titulo")),   # en la ola de calor encabeza el titular más grave, no «Lluvias»
+             "ti": _titulo_desastre(d_["amenazas"], d_["lugares"]) if d_["unido"] and len(d_["amenazas"] - {""}) >= 2 and d_["lugares"] and not calor else _titulo(base.get("titulo")),   # en la ola de calor encabeza el titular más grave, no «Lluvias»
              "lu": loc.get("lugar") or "", "d": sorted(deps), "la": loc.get("lat"), "lo": loc.get("lon"), "ts": t0, "tu": t1, "n": notas, "m": len(medios), "md": medios[:8],
              "of": bool(rep), "nv": nivel, "nt": base.get("nivel_txt") or "", "fam": cf("familias"), "fal": cf("fallecidos"), "her": cf("heridos"), "dec": any((e.get("cifras") or {}).get("declaratoria") for e in es),
              "p": [round(min(c["pt"] for c in g), 2), round(min(c["pe"] for c in g), 2)], "u": next((e.get("url") for e in es if e.get("url") and e.get("origen") == "prensa"), ""),
              "fr": (rep[0].get("fuente_citada") if rep else ""), "ids": [e["id"] for e in es][:40], "ia": any(e.get("ia") for e in es), "en": _enlaces(es)}
         if varios:
             h["lus"] = d_["lugares"]
+        if d_.get("balance"):
+            h["bal"] = 1
         for k, c in (("fal", "fallecidos"), ("her", "heridos"), ("fam", "familias")):
             if (d_.get("cifras") or {}).get(c):
                 h[k] = d_["cifras"][c]["v"]                  # cifra triangulada, con su fuente en el informe
@@ -631,6 +677,16 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
                 h["lu"], h["d"], deps = real + " (departamento)", [real], {real}
                 h.update(_centro(f"{CAPITAL[real]}, {real}") or {"lat": None, "lon": None})
                 h["la"], h["lo"] = h.pop("lat"), h.pop("lon")
+        if tipo in AGUA and not sitios and not rep and len(deps) == 1 and (
+                not d_["lugares"] and (d_.get("balance") or _propio(h["lu"]) or len(_nombrados(h["ti"], _municipios())) >= 2 or "departament" in C.norm(h["ti"]))
+                or calor and _propio(h["lu"]) and not _nombrados(h["ti"], {_muni(h["lu"])})):
+            real = next(iter(deps))                  # balance de varios municipios: es del departamento, no del primero que nombra el titular
+            if real in CAPITAL:
+                c_ = _centro(f"{CAPITAL[real]}, {real}")
+                h["lu"], h["la"], h["lo"] = real + " (departamento)", c_.get("lat"), c_.get("lon")
+        elif tipo in AGUA and len(d_["lugares"]) == 1:
+            suyo = {_muni(d_["lugares"][0])}         # las cifras de un titular que nombra otros municipios no son de este
+            dd = dichos[h["id"]] = [d for d in dd if d[0] == "atr" or _nombrados(d[4], _municipios()) <= suyo]
         donde = h.get("lus") or ([h["lu"]] if h["lu"] else [])
         for k in ("fal", "her", "fam"):                      # un balance del país no es la cifra del suceso
             h[k], dd = alcance.depura(k, h[k], dd, donde, h["d"])
@@ -645,6 +701,8 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
         tri = TRI.evaluar(len(orig), fams)
         h["fi"] = tri["fuentes"]; h["nc"] = tri["nivel"]; h["pu"] = TRI.puntaje(fams, orig)      # fuentes independientes · nivel (Alta/Media/Baja) · credibilidad 0–100
         h["_or"] = [[o["clave"], o["medio"], o["ts"], list(o["copias"])] for o in orig]          # privado: lo usa aprendizaje.py (quién publicó primero y quién copió) y no se publica
+        if not rep and es_balance(h):
+            continue                                       # total del país o del año: no es un hecho de ahora
         h["ic"] = icono(tipo, h["s"])
         h["k"] = hashlib.sha1(f'{tipo}|{C.norm(h["lu"] or (h["d"] or [""])[0])}|{time.strftime("%Y-%m-%d", time.gmtime(min(e["ts"] for e in principal) / 1000 - 4 * 3600))}'.encode()).hexdigest()[:10]
         h["pr"] = prioridad(h, ahora)
@@ -653,6 +711,76 @@ def construir(eventos, preds, ahora=None, dias=30, expedientes=()):
     _devuelve_prestadas(hechos, dichos, ahora)
     hechos.sort(key=lambda h: (-h["pr"], -h["tu"]))
     return hechos
+
+
+# totales del año o de todo el país: sirven de contexto, no son un hecho que esté ocurriendo
+ANUAL = re.compile(r"\ben lo que va\b|\bgestion 20\d\d\b|\bacumulad|\bbalance anual\b|\b(?:efectos?|eventos?) (?:del?|por) (?:el )?(?:super )?(?:fenomeno (?:de )?)?(?:el )?nino\b")
+NACIONAL = re.compile(r"\ben bolivia\b|\bpais\b|\b\d{2,3} municipios\b")
+# llevar o prometer ayuda es respuesta, no un hecho nuevo
+AYUDA = re.compile(r"\b(?:entrega|envia|distribuye|reparte)\w* (?:un |una |los |las )?(?:camion|cisterna|alimentos|ayuda|viveres|vituallas|agua)|\bayuda humanitaria\b")
+PROMESA = re.compile(r"\bcompromete\w* (?:ayuda|apoyo)\b")
+INSTITUCION = re.compile(r"^(?:el |la )?(?:gobernacion|defensa civil|salud|gobierno|viceminist\w+|ministr\w+|sedes|sinager)\b.{0,60}\breport")
+ALGUN_DEP = re.compile(r"\b(la paz|pacen\w+|santa cruz|crucen\w+|cochabamb\w+|oruro|potos\w+|chuquisa\w+|tarij\w+|beni\w*|pando)\b")
+MUERTE = re.compile(r"fallec|muert|muri|deceso|victima|sin vida|cuerpo")
+
+
+def es_balance(h):
+    """¿Es un total (del año, del país, o el parte de una institución sin lugar) o solo reparto de ayuda?"""
+    t = C.norm(h.get("ti") or "")
+    if ANUAL.search(t) or PROMESA.search(t) or (h.get("fam") or 0) >= 10000:
+        return True
+    if len(h.get("d") or []) != 1 and (alcance.AMPLIO.search(alcance.norm(h.get("ti") or "")) or NACIONAL.search(t)):
+        return True
+    if INSTITUCION.search(t) and not ALGUN_DEP.search(t) and not _nombrados(t, _municipios()):
+        return True
+    return bool(AYUDA.search(t) and not h.get("fal") and not h.get("her"))
+
+
+def cifras_por_municipio(hechos, docs, ahora):
+    """Las cifras del hecho de un municipio salen de lo que las notas dicen de ESE municipio (lugares.py), no del total del suceso.
+    En un hecho de todo un departamento solo quedan las cifras que dice su propio titular (o el balance del expediente)."""
+    import lugares as LG
+    import informe_hecho as ih
+    por = {r["clave"]: r for r in LG.construir(docs, ahora)["lugares"] if r["tipo"] == "municipio"}
+    n = 0
+    for h in hechos:
+        t = C.norm(h.get("ti") or "")
+        if h["t"] == "climatológica" and h.get("s") != "calor" and h.get("fal") and not MUERTE.search(t):
+            h["fal"] = 0                                   # una sequía o una quema no heredan los muertos de la ola de calor
+            (h.get("cx") or {}).pop("fal", None)
+        if h["t"] not in AGUA or h.get("s") not in ("", "lluvia", "riada", "inundación", "derrumbe", "granizo") or h.get("of") or h.get("lus") or h.get("bal") or re.search(r"sismo|temblor", t):
+            continue
+        lu = h.get("lu") or ""
+        if "(departamento)" in lu:
+            f, her = ih.cifras(h.get("ti") or "")
+            h["fal"], h["her"] = min(h.get("fal") or 0, f), min(h.get("her") or 0, her)
+            if "familias" not in t:
+                h["fam"] = 0
+            h.pop("cx", None)
+        elif _propio(lu):
+            mun, dep = [x.strip() for x in lu.rsplit(",", 1)]
+            r = por.get(dep + "|" + mun)
+            if not r:
+                continue
+            cx = {}
+            del_titulo = dict(zip(("fal", "her"), ih.cifras(h.get("ti") or "")), fam=ih.afectacion(h.get("ti") or "")[0])
+            if not _nombrados(h.get("ti") or "", {C.norm(mun)}):
+                del_titulo = {}
+            for k, c in (("fal", "fallecidos"), ("her", "heridos"), ("fam", "familias")):
+                d = r["cifras"].get(c)
+                h[k] = d["v"] if d else del_titulo.get(k, 0)
+                if d and d["otras"]:
+                    cx[k] = [[d["v"], d["m"], d["ts"]]] + [[o["v"], o["m"], o["ts"]] for o in d["otras"]]
+            h.pop("cx", None); h.pop("atr", None)
+            if cx:
+                h["cx"] = cx
+        else:
+            continue
+        h["pr"] = prioridad(h, ahora)
+        n += 1
+    if n:
+        hechos.sort(key=lambda h: (-h["pr"], -h["tu"]))
+    return n
 
 
 def revisar(eventos, preds, ahora, n=40):
@@ -695,6 +823,10 @@ def generar(docs, ahora=None, log=print):
     TRI.cargar_aprendizaje(docs)            # el peso de cada medio en la credibilidad lo ajusta lo aprendido (aprendizaje.py); sin archivo, los pesos iniciales
     exps = list((_j(os.path.join(docs, "expedientes.json"), {}).get("expedientes") or {}).values())
     hechos = construir(ev, preds, ahora, expedientes=exps)
+    try:    # cada municipio con sus propias cifras
+        ia += f" · {cifras_por_municipio(hechos, docs, ahora)} hechos con cifras de su municipio"
+    except Exception as e:
+        ia += " · cifras por municipio: " + type(e).__name__ + " " + str(e)[:80]
     try:    # aprendizaje permanente: los hechos cerrados se suman una sola vez a los contadores por medio y por variable
         import aprendizaje
         ia += " · aprendizaje: " + aprendizaje.actualizar(docs, hechos, ev, ahora)

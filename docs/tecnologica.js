@@ -9,7 +9,7 @@
 var TEC = (function () {
   var S = SALA, X = S2, M = MAPAZ, A, T, D, map = null, PN = null, LG = {d: "", m: ""}, SEL = null, HE = [], MOD = null, NREV = 0;
   var DIA = 864e5, NOW = Date.now();
-  var st = {v: "hechos", tipo: "", per: 30, pob: false, sal: false, eme: false};
+  var st = {v: "hechos", tipo: "", per: 1, pob: false, sal: false, eme: false};
   var TIPOS = [
     ["ind", "Accidente industrial o minero", /accidente (laboral|minero|industrial)|mineros? (mueren?|muri|fallec|atrapad|sepultad|herid)|(mina|socav[oó]n).{0,40}(derrumb|colaps|atrapad|fallec|muert)|(trabajador|obrer|oper[ao]rio)\w*.{0,60}(quemadur|fallec|muri|herid|terapia).{0,60}(planta|f[aá]brica|empresa|mina|obra|ingenio)|(planta|f[aá]brica|ingenio).{0,60}(trabajador|obrer)\w*.{0,40}(quemadur|herid|fallec|terapia)|intoxicaci[oó]n.{0,30}\bmina/i],
     ["exp", "Explosión o fuga de gas", /explosi[oó]n(?! de (delicias|sabor|color|alegr|vida|creatividad|talento|ventas|precios))|explot(a|an|ó|aron|ar)\b|estall[oó]|fuga de gas|garrafas?|bombonas?|cilindros? de (gas|glp)|gasoducto|poliducto|detonaci[oó]n|deflagraci/i],
@@ -57,7 +57,7 @@ var TEC = (function () {
   /* ---------- tarjetas ---------- */
   function pulso() {
     var L = lista(true), cv = L.filter(function (h) { return h.vic > 0; }), fa = L.reduce(function (a, h) { return a + h.fa; }, 0), he = L.reduce(function (a, h) { return a + h.he; }, 0), ct = {}; L.forEach(function (h) { ct[h.k] = (ct[h.k] || 0) + 1; });
-    var ul = L.slice().sort(function (a, b) { return b.t1 - a.t1; })[0], c2 = L.filter(function (h) { return h.nc === "Alta" || h.nc === "Media"; }).length, per = st.per ? st.per + " días" : "período disponible", h = "";
+    var ul = L.slice().sort(function (a, b) { return b.t1 - a.t1; })[0], c2 = L.filter(function (h) { return h.nc === "Alta" || h.nc === "Media"; }).length, per = st.per === 1 ? "24 h" : st.per ? st.per + " días" : "período disponible", h = "";
     h += tarjeta("#ff8a4c", "bolt", "Hechos detectados · " + per, fmt(L.length) + ' <small>hechos</small>', cv.length ? '<b>' + cv.length + ' con víctimas</b>: ' + fa + ' fallecido(s) y ' + he + ' herido(s) según la prensa.' : 'Ninguno con víctimas informadas.', '<div class="nota" style="margin-top:4px">Solo prensa: no hay fuente oficial abierta. Preliminar.</div>');
     h += tarjeta("#c2255c", "list", "Por tipo", top(ct, 1).length ? esc(TN[top(ct, 1)[0]].split(" o ")[0]) + ' <small>' + ct[top(ct, 1)[0]] + '</small>' : "—", top(ct, 5).length ? top(ct, 5).map(function (k) { return '<span style="display:inline-flex;align-items:center;gap:4px;margin:2px 10px 2px 0">' + M.ico(k, 16) + esc(TN[k]) + ' <b>' + ct[k] + '</b></span>'; }).join("") : 'Sin hechos en este período y lugar.', "");
     h += tarjeta("#0b7285", "clock", "Último hecho", ul ? ahora(ul.t1) : "—", ul ? '<b>' + esc(ul.titulo.slice(0, 110)) + '</b><br>' + esc(ul.lug) : 'Sin hechos.', "");
@@ -131,7 +131,7 @@ var TEC = (function () {
     var ch = function (t, k, val, cur, ico) { return '<button type="button" data-k="' + k + '" data-v="' + val + '"' + (String(cur) === String(val) ? ' class="on"' : "") + '>' + (ico || "") + t + '</button>'; };
     var ct = {}; lista(true).forEach(function (h) { ct[h.k] = (ct[h.k] || 0) + 1; });
     $("tCtl").innerHTML = '<div class="cg"><b>Tipo</b>' + ch("Todos", "tipo", "", st.tipo) + TIPOS.map(function (t) { return ch(t[1].split(" o ")[0].replace("Accidente industrial", "Industrial / minero") + (ct[t[0]] ? " (" + ct[t[0]] + ")" : ""), "tipo", t[0], st.tipo, M.ico(t[0], 16)); }).join("") + '</div>' +
-      '<div class="cg"><b>Período</b>' + ch("7 días", "per", 7, st.per) + ch("30 días", "per", 30, st.per) + ch("Todo lo disponible", "per", 0, st.per) + '</div>';
+      '<div class="cg"><b>Período</b>' + ch("24 h", "per", 1, st.per) + ch("7 días", "per", 7, st.per) + ch("30 días", "per", 30, st.per) + ch("Todo lo disponible", "per", 0, st.per) + '</div>';
     [].forEach.call($("tCtl").querySelectorAll("button[data-k]"), function (b) { b.onclick = function () { st[b.dataset.k] = b.dataset.k === "per" ? +b.dataset.v : b.dataset.v; SEL = null; dibuja(); }; });
   }
   function ayuda() {
@@ -165,7 +165,7 @@ var TEC = (function () {
     [].forEach.call($("tTab").querySelectorAll("tr[data-id]"), function (r) { r.onclick = function () { SEL = {id: r.dataset.id}; var h = HE.filter(function (x) { return x.id === r.dataset.id; })[0]; if (h && h.lat != null && map && map._ok) map.easeTo({center: [h.lon, h.lat], zoom: Math.max(map.getZoom(), 8), duration: 700}); detalle(); tabla(); }; });
   }
   function graficos() {
-    var L = lista(), sem = 7 * DIA, nS = st.per === 7 ? 1 : 6, ks = TIPOS.map(function (t) { return t[0]; }), cat = [], dat = {}; ks.forEach(function (k) { dat[k] = []; });
+    var L = lista(), sem = 7 * DIA, nS = st.per && st.per <= 7 ? 1 : 6, ks = TIPOS.map(function (t) { return t[0]; }), cat = [], dat = {}; ks.forEach(function (k) { dat[k] = []; });
     for (var i = nS - 1; i >= 0; i--) { var ini = NOW - (i + 1) * sem; cat.push(i === 0 ? "últ. 7 d" : "hace " + (i + 1) + " sem"); ks.forEach(function (k) { dat[k].push(HE.filter(function (h) { return enLugar(h) && h.k === k && h.t1 >= ini && h.t1 < ini + sem; }).length); }); }
     X.chart("tG1", {tooltip: {trigger: "axis", axisPointer: {type: "shadow"}}, legend: {top: 0}, grid: {left: 36, right: 12, top: 34, bottom: 28}, xAxis: {type: "category", data: cat}, yAxis: {type: "value", minInterval: 1},
       series: ks.map(function (k) { return {name: TN[k], type: "bar", stack: "s", data: dat[k], itemStyle: {color: COL[k]}}; })});

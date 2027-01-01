@@ -125,6 +125,14 @@ _VAGOS = {"varios", "varias", "algunos", "algunas", "muchos", "muchas", "otros",
 _UNIDAD = {"de", "horas", "hrs", "h", "km", "kilometro", "kilometros", "metro", "metros", "mts", "ano", "anos", "minutos", "dias", "meses", "por", "bs", "bolivianos"}
 
 
+def _es_edad(tok, j):
+    """«de 31 y 32 años», «de 8, 10 y 12 años»: edades, no víctimas."""
+    k = j + 1
+    while k < len(tok) and (tok[k] in ("y", "e") or tok[k].isdigit()):
+        k += 1
+    return k < len(tok) and tok[k] in ("anos", "ano", "meses")
+
+
 def cifras(texto):
     """Mayores cifras de fallecidos y heridos que menciona un texto (cifras de prensa, sin validar).
     Para cada palabra clave busca el número más cercano antes (hasta 5 palabras) o, si no hay, justo después."""
@@ -155,7 +163,7 @@ def cifras(texto):
                         continue            # «protegía a sus 15 ovejas y murió»: un verbo en singular no habla de quince
                     de_animales = True      # «200 pollos mueren»: esa cifra es de animales, no de personas
                     break
-                if n and not (j + 1 < len(tok) and tok[j + 1] in _UNIDAD):
+                if n and not (j + 1 < len(tok) and tok[j + 1] in _UNIDAD) and not _es_edad(tok, j):
                     v = n; break
             if v is None and not de_animales:
                 for j in range(i + 1, min(i + 4, len(tok))):
@@ -163,7 +171,7 @@ def cifras(texto):
                     n = int(x) if x.isdigit() else NUM.get(x)
                     if n == 1 and j > i + 1 and w.endswith("s"):   # «heridos en un choque»: con el plural, ese «un» es artículo, no una cantidad («muerte de un joven» sí es 1)
                         continue
-                    if n and not _cuenta_animales(tok, j) and not (j + 1 < len(tok) and tok[j + 1] in _UNIDAD):
+                    if n and not _cuenta_animales(tok, j) and not (j + 1 < len(tok) and tok[j + 1] in _UNIDAD) and not _es_edad(tok, j):
                         v = n; break
                     if x.startswith(("herid", "fallecid", "muert", "lesionad")):
                         break

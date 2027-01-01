@@ -105,7 +105,7 @@ var HECHOS = (function () {
     $("hxCf").onchange = function () { ST.nc = this.value; render(); capa(); };
     $("hxMapa").onchange = function () { ST.mapa = this.checked; vis(); };
     $("hxLista").onclick = function () { ST.lista = !ST.lista; render(); };
-    [].forEach.call(box.querySelectorAll(".hx-p"), function (b) { b.onclick = function () { if (MAP) volar(b.dataset.k); else { ST.lista = true; render(); resalta(b.dataset.k); } }; });
+    [].forEach.call(box.querySelectorAll(".hx-p"), function (b) { b.onclick = function () { volar(b.dataset.k); }; });
     [].forEach.call(box.querySelectorAll(".hx-ver"), function (b) { b.onclick = function () { volar(b.dataset.k); }; });
   }
 
@@ -149,7 +149,8 @@ var HECHOS = (function () {
     if (!el) { ST.todos = true; render(); el = document.querySelector('.hx-r[data-k="' + k + '"]'); }
     if (el) { el.scrollIntoView({behavior: "smooth", block: "center"}); el.classList.add("hx-on"); setTimeout(function () { el.classList.remove("hx-on"); }, 2400); }
   }
-  function volar(k) { var h = porK(k); if (!h || !MAP) return; try { MAP.flyTo({center: [h.lo, h.la], zoom: Math.max(MAP.getZoom(), 8.5), duration: 900}); var c = MAP.getContainer(); c.scrollIntoView({behavior: "smooth", block: "center"}); } catch (e) { /* sin mapa */ } }
+  function volar(k) { var h = porK(k); if (!h) return; if (!MAP || h.la == null || h.lo == null) { ST.lista = true; render(); resalta(k); return; }   // sin ubicación no se mueve el mapa (iría al océano)
+    try { MAP.flyTo({center: [h.lo, h.la], zoom: Math.max(MAP.getZoom(), 8.5), duration: 900}); var c = MAP.getContainer(); c.scrollIntoView({behavior: "smooth", block: "center"}); } catch (e) { /* sin mapa */ } }
   function buscaMapa(n) {
     if (window.HECHOS_SIN_CAPA) return;   // la página ya dibuja sus propios puntos de hechos
     var ms = []; try { ms = window.RVISTA && RVISTA.mapas ? RVISTA.mapas() : []; } catch (e) { ms = []; }

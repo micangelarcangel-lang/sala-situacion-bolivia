@@ -92,6 +92,8 @@ _BASURA = [
     re.compile(r"^\W*[👉➡▶►•|]"),                                                                                   # botón o viñeta
     re.compile(r"\b(avenida|av\.|calle)\b.*\bn[°º.]\s*\d{2,}", re.I),                                              # dirección postal
     re.compile(r"\b(aqu[ií] en vivo|en vivo ahora|se[nñ]al en vivo)\b", re.I),
+    re.compile(r"\b(sismo m[aá]s reciente|[uú]ltimos sismos y temblores|terremoto (?:muy )?(?:leve|moderado|d[eé]bil|fuerte) mag)", re.I),  # páginas automáticas de sismos (el dato oficial ya entra por sismos)
+    re.compile(r"^\W*ni (?:la|el|las|los) \w+ (?:nos |los |lo )?detiene", re.I),                                  # lema publicitario («¡Ni la lluvia detiene…!»)
 ]
 
 

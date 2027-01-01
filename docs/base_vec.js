@@ -123,7 +123,7 @@ var BASEVEC = (function () {
   /* control plegable «Líneas del mapa» (bajo los botones de zoom) */
   function control(map, osc) {
     if (map._leyL || typeof maplibregl === "undefined") return; css();
-    var ctl = {onAdd: function () { var d = document.createElement("details"); d.className = "maplibregl-ctrl mz-leg"; try { d.open = localStorage.getItem("sala:leyL") === "1"; } catch (e) {} d.innerHTML = '<summary>Líneas del mapa</summary><div class="bv-in">' + leyenda(osc) + '</div>'; d.addEventListener("toggle", function () { try { localStorage.setItem("sala:leyL", d.open ? "1" : "0"); } catch (e) {} }); return d; }, onRemove: function () {}};
+    var ctl = {onAdd: function () { var d = document.createElement("details"); d.className = "maplibregl-ctrl mz-leg"; d.innerHTML = '<summary>Líneas del mapa</summary><div class="bv-in">' + leyenda(osc) + '</div>'; return d; }, onRemove: function () {}};
     map._leyL = ctl; map.addControl(ctl, "top-right");
   }
   /* ---- ¿qué es esta línea? ---- */

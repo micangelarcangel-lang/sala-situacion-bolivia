@@ -24,6 +24,11 @@ def actualizar(docs, log=print, horas=48, geo=None):
     ruta = os.path.join(docs, "textos_hechos.json")
     previo = _j(ruta, {}).get("hechos", {})
     cache = {n["url"]: n for h in previo.values() for n in h.get("notas", []) if n.get("url") and n.get("leido") and ("ficha" in n or n.get("largo", 0) < 150)}
+    for nota in cache.values():                       # lecturas guardadas: las cifras se vuelven a calcular de su frase de evidencia con las reglas de hoy
+        ficha = nota.get("ficha") or {}
+        for i, (k, ev) in enumerate((("fallecidos", "ev_f"), ("heridos", "ev_h"))):
+            if ficha.get(k) and ficha.get(ev):
+                ficha[k] = ih.cifras(ficha[ev])[i]
     notas_de = {}
     d = {e["id"]: e for e in _j(os.path.join(docs, "data.json"), {}).get("eventos", [])}
     for e in _j(os.path.join(docs, "eventos_unificados.json"), {}).get("eventos", []):

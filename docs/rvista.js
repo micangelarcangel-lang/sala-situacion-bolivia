@@ -132,8 +132,12 @@ var RVISTA = (function () {
     b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/></svg><span>Reporte de esta vista</span>';
     b.onclick = genera; return b;
   }
+  /* la página que ya trae su botón de reporte no recibe otro */
+  function propio() { var b = document.getElementById("mbar"); return !!(b && b.querySelector("#bInf")); }
+  function quita() { [].forEach.call(document.querySelectorAll(".rv-btn"), function (b) { var s = b.previousElementSibling; if (s && s.className === "sp") s.remove(); b.remove(); }); }
   function pon() {
     var nav = document.querySelector(".tnav"), bar = document.getElementById("mbar");
+    if (propio()) { quita(); return true; }
     if (document.querySelector(".rv-btn")) return true;
     if (nav) { var sp = document.createElement("span"); sp.className = "sp"; sp.setAttribute("data-rv", "no"); nav.appendChild(sp); nav.appendChild(boton()); return true; }
     if (bar) { bar.appendChild(boton()); return true; }
@@ -144,10 +148,10 @@ var RVISTA = (function () {
     st.textContent = ".rv-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(120,170,235,.55);background:linear-gradient(180deg,rgba(46,134,222,.28),rgba(46,134,222,.12));color:var(--ink,#e8eef7);border-radius:10px;padding:6px 12px;font:600 12.5px system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);transition:transform .15s,box-shadow .15s}.rv-btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(46,134,222,.35)}.rv-btn:focus-visible{outline:2px solid #5aa9f0;outline-offset:2px}.rv-fl{position:fixed;right:16px;top:84px;z-index:60}";
     document.head.appendChild(st);
     var n = 0, t = setInterval(function () {
-      if (pon() || ++n > 40) { clearInterval(t); if (!document.querySelector(".rv-btn") && document.getElementById("app")) { var b = boton(); b.classList.add("rv-fl"); document.body.appendChild(b); } }
+      if (pon() || ++n > 40) { clearInterval(t); if (!propio() && !document.querySelector(".rv-btn") && document.getElementById("app")) { var b = boton(); b.classList.add("rv-fl"); document.body.appendChild(b); } }
     }, 250);
     /* los módulos redibujan su cabecera al cambiar de lugar: se vuelve a poner si desaparece */
-    var mo = new MutationObserver(function () { if (!document.querySelector(".rv-btn")) pon(); });
+    var mo = new MutationObserver(function () { if (propio()) quita(); else if (!document.querySelector(".rv-btn")) pon(); });
     mo.observe(document.getElementById("app") || document.body, {childList: true, subtree: true});
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", inicia); else inicia();
