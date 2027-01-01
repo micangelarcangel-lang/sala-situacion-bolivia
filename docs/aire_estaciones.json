@@ -1,6 +1,6 @@
 {
- "actualizado": "2027-01-01T02:41:03Z",
- "fuentes": {"sensor_community": {"estado": "sin_datos", "n": 0, "error": "fallaron 1 de 14 ciudades (Riberalta); último error: data.sensor.community/airrohr/v1/filter/area=-11.0,-66.06,25: URLError: <urlopen error [Errno 104] Connection reset by peer>"}, "openaq": {"estado": "sin_clave", "n": 0, "error": ""}},
+ "actualizado": "2027-01-01T06:01:04Z",
+ "fuentes": {"sensor_community": {"estado": "sin_datos", "n": 0, "error": ""}, "openaq": {"estado": "sin_clave", "n": 0, "error": ""}},
  "estaciones": [],
  "aviso": "Son mediciones puntuales de sensores y estaciones, no un promedio de la ciudad; los sensores de bajo costo pueden sobrestimar con humedad alta."
 }
