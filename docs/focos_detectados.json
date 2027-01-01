@@ -1,14 +1,5 @@
 {
  "dias": {
-  "2026-11-15": {
-   "Santa Cruz": 152,
-   "Beni": 95,
-   "Chuquisaca": 2,
-   "Oruro": 4,
-   "Tarija": 2,
-   "Potosí": 8,
-   "La Paz": 3
-  },
   "2026-11-16": {
    "Santa Cruz": 150,
    "Beni": 158,
@@ -387,26 +378,12 @@
   },
   "2026-12-31": {
    "Santa Cruz": 45
+  },
+  "2027-01-01": {
+   "Santa Cruz": 28
   }
  },
  "municipios": {
-  "2026-11-15": {
-   "Reyes (Beni)": 58,
-   "San Rafael (Santa Cruz)": 55,
-   "San Ignacio (Santa Cruz)": 33,
-   "Concepción (Santa Cruz)": 27,
-   "San Miguel (Santa Cruz)": 20,
-   "San Ramón (Beni)": 14,
-   "San Andrés (Beni)": 10,
-   "Santa Rosa (Beni)": 8,
-   "Llica (Potosí)": 8,
-   "Charagua (Santa Cruz)": 7,
-   "El Carmen Rivero Tórrez (Santa Cruz)": 4,
-   "Vallegrande (Santa Cruz)": 4,
-   "Magdalena (Beni)": 3,
-   "El Villar (Chuquisaca)": 2,
-   "Oruro (Oruro)": 2
-  },
   "2026-11-16": {
    "San Rafael (Santa Cruz)": 53,
    "Puerto Siles (Beni)": 33,
@@ -1107,11 +1084,19 @@
    "San José (Santa Cruz)": 3,
    "Concepción (Santa Cruz)": 3,
    "San Julián (Santa Cruz)": 1
+  },
+  "2027-01-01": {
+   "San Ignacio (Santa Cruz)": 14,
+   "Puerto Suarez (Santa Cruz)": 7,
+   "San Miguel (Santa Cruz)": 3,
+   "San Matías (Santa Cruz)": 2,
+   "San Rafael (Santa Cruz)": 1,
+   "Charagua (Santa Cruz)": 1
   }
  },
- "actualizado": "2027-01-01T05:05:48.839144Z",
+ "actualizado": "2027-01-01T08:19:04.690027Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 703,
+ "detecciones_fuera_de_limites": 704,
  "slack_dia": "2027-01-01"
 }

@@ -1,67 +1,30 @@
 {
- "actualizado": "2027-01-01T05:05:48.839144Z",
- "dia": "2026-12-31",
+ "actualizado": "2027-01-01T08:19:04.690027Z",
+ "dia": "2027-01-01",
  "complejos": [
   {
-   "n": 28,
-   "frp_mw": 484.4,
-   "lat": -16.537,
-   "lon": -61.493,
+   "n": 14,
+   "frp_mw": 53.8,
+   "lat": -15.935,
+   "lon": -60.983,
    "departamento": "Santa Cruz",
-   "municipio": "San Miguel",
+   "municipio": "San Ignacio",
    "municipios": [
-    "San Miguel"
+    "San Ignacio"
    ],
    "bbox": [
-    -61.579,
-    -16.551,
-    -61.478,
-    -16.301
+    -61.021,
+    -15.944,
+    -60.975,
+    -15.907
    ],
-   "id": "2026-12-31:1"
+   "id": "2027-01-01:1"
   },
   {
-   "n": 10,
-   "frp_mw": 257.0,
-   "lat": -13.177,
-   "lon": -66.555,
-   "departamento": "Beni",
-   "municipio": "Santa Rosa",
-   "municipios": [
-    "Santa Rosa",
-    "Exaltación"
-   ],
-   "bbox": [
-    -66.573,
-    -13.182,
-    -66.412,
-    -13.163
-   ],
-   "id": "2026-12-31:2"
-  },
-  {
-   "n": 10,
-   "frp_mw": 254.4,
-   "lat": -16.439,
-   "lon": -59.953,
-   "departamento": "Santa Cruz",
-   "municipio": "San Rafael",
-   "municipios": [
-    "San Rafael"
-   ],
-   "bbox": [
-    -59.959,
-    -16.447,
-    -59.948,
-    -16.432
-   ],
-   "id": "2026-12-31:3"
-  },
-  {
-   "n": 34,
-   "frp_mw": 157.2,
-   "lat": -17.262,
-   "lon": -58.465,
+   "n": 18,
+   "frp_mw": 43.3,
+   "lat": -17.271,
+   "lon": -58.458,
    "departamento": "Santa Cruz",
    "municipio": "San Matías",
    "municipios": [
@@ -70,64 +33,28 @@
    "bbox": [
     -58.5,
     -17.291,
-    -58.447,
+    -58.434,
     -17.244
    ],
-   "id": "2026-12-31:4"
+   "id": "2027-01-01:2"
   },
   {
-   "n": 14,
-   "frp_mw": 60.6,
-   "lat": -17.667,
-   "lon": -59.957,
+   "n": 12,
+   "frp_mw": 23.6,
+   "lat": -19.057,
+   "lon": -58.031,
    "departamento": "Santa Cruz",
-   "municipio": "San José",
+   "municipio": "Puerto Suarez",
    "municipios": [
-    "San José"
+    "Puerto Suarez"
    ],
    "bbox": [
-    -59.99,
-    -17.72,
-    -59.813,
-    -17.651
+    -58.034,
+    -19.061,
+    -58.026,
+    -19.053
    ],
-   "id": "2026-12-31:5"
-  },
-  {
-   "n": 8,
-   "frp_mw": 49.7,
-   "lat": -17.285,
-   "lon": -61.456,
-   "departamento": "Santa Cruz",
-   "municipio": "San Miguel",
-   "municipios": [
-    "San Miguel"
-   ],
-   "bbox": [
-    -61.496,
-    -17.3,
-    -61.438,
-    -17.274
-   ],
-   "id": "2026-12-31:6"
-  },
-  {
-   "n": 8,
-   "frp_mw": 43.6,
-   "lat": -15.668,
-   "lon": -63.668,
-   "departamento": "Beni",
-   "municipio": "San Andrés",
-   "municipios": [
-    "San Andrés"
-   ],
-   "bbox": [
-    -63.676,
-    -15.671,
-    -63.661,
-    -15.665
-   ],
-   "id": "2026-12-31:7"
+   "id": "2027-01-01:3"
   }
  ]
 }
