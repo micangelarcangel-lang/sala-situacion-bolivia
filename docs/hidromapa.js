@@ -205,6 +205,7 @@ var HMAP = (function () {
       ev = e; if (rq) return;
       rq = requestAnimationFrame(function () {
         rq = 0; if (!ev) return; var e2 = ev, h = "", tt;
+        if (vis("hx-c") && m.queryRenderedFeatures(e2.point, {layers: ["hx-c"]}).length) { if (H.mostrado) { pop.remove(); H.mostrado = false; } return; }   // sobre un hecho, solo su globo
         if (vis("pn-c") && m.queryRenderedFeatures(e2.point, {layers: ["pn-c"]}).length) return;
         if (H.vista === "lluvia" && H.lluvia && !hit(e2.point).length) {
           var r = idw(H.lluvia.pts, e2.lngLat.lng, e2.lngLat.lat);

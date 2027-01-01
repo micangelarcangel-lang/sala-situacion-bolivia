@@ -328,16 +328,16 @@ var HID = (function () {
     PR.forEach(function (e) {
       if (e.lat == null || !RI.test(e.titulo) || PREV.test(e.titulo) || act(e) < t0 || !LUGAR.ev(T, LG, e)) return;
       var k = e.lugar || (e.departamentos || [])[0] || e.id, c = e.cifras || {}, G = g[k] || (g[k] = {rep: null, med: {}, notas: 0, fam: 0, decl: false, fa: 0, he: 0, ult: 0});
-      (e.medios || []).forEach(function (m) { G.med[m] = 1; }); G.notas += c.notas || 1; G.fam = Math.max(G.fam, c.familias || 0); G.decl = G.decl || !!c.declaratoria; G.fa = Math.max(G.fa, c.fallecidos || 0); G.he = Math.max(G.he, c.heridos || 0); G.ult = Math.max(G.ult, act(e));
+      (e.medios || []).forEach(function (m) { G.med[m] = 1; }); G.notas += c.notas || 1; G.fam = Math.max(G.fam, c.familias || 0); G.decl = G.decl || !!c.declaratoria; G.fa = Math.max(G.fa, c.fallecidos || 0); G.he = Math.max(G.he, c.heridos || 0); G.ult = Math.max(G.ult, act(e)); G.ini = Math.min(G.ini || e.ts, e.ts);
       var pr = function (x) { return (x.origen === "reporte" ? 1e6 : 0) + (x.nivel || 0) * 1e3 + ((x.cifras || {}).notas || 1); };
       if (!G.rep || pr(e) > pr(G.rep)) G.rep = e;
     });
     return Object.keys(g).map(function (k) {
       var G = g[k], o = {}; for (var q in G.rep) o[q] = G.rep[q];
-      o.cifras = {familias: G.fam, declaratoria: G.decl, fallecidos: G.fa, heridos: G.he, notas: G.notas}; o.medios = Object.keys(G.med); o.ts_ult = G.ult; return o;
+      o.cifras = {familias: G.fam, declaratoria: G.decl, fallecidos: G.fa, heridos: G.he, notas: G.notas}; o.medios = Object.keys(G.med); o.ts_ult = G.ult; o.ini = G.ini; return o;
     }).sort(function (a, b) { return act(b) - act(a); });
   }
-  function agoE(e) { var h = (Date.now() - act(e)) / 36e5; return h < 1 ? "hace menos de 1 h" : h < 48 ? "hace " + Math.round(h) + " h" : "hace " + Math.round(h / 24) + " días"; }
+  function agoE(e) { return S.cuando(e.ini || e.ts, act(e)); }
   function resE(e) { var c = e.cifras || {}, a = []; if (c.familias) a.push(fmt(c.familias, 0) + " familias afectadas"); if (c.declaratoria) a.push("declaratoria de desastre"); if (c.fallecidos) a.push(c.fallecidos + " fallecido(s)"); if (c.heridos) a.push(c.heridos + " herido(s)"); return a.join(" · "); }
   function prensaL() { var t0 = Date.now() - 30 * DIA; return PR.filter(function (e) { return e.lat != null && e.ts >= t0 && LUGAR.ev(T, LG, e); }); }
   function geoDep(L) {

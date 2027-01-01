@@ -60,7 +60,7 @@ var TEC = (function () {
     var ul = L.slice().sort(function (a, b) { return b.t1 - a.t1; })[0], c2 = L.filter(function (h) { return h.nc === "Alta" || h.nc === "Media"; }).length, per = st.per === 1 ? "24 h" : st.per ? st.per + " días" : "período disponible", h = "";
     h += tarjeta("#ff8a4c", "bolt", "Hechos detectados · " + per, fmt(L.length) + ' <small>hechos</small>', cv.length ? '<b>' + cv.length + ' con víctimas</b>: ' + fa + ' fallecido(s) y ' + he + ' herido(s) según la prensa.' : 'Ninguno con víctimas informadas.', '<div class="nota" style="margin-top:4px">Solo prensa: no hay fuente oficial abierta. Preliminar.</div>');
     h += tarjeta("#c2255c", "list", "Por tipo", top(ct, 1).length ? esc(TN[top(ct, 1)[0]].split(" o ")[0]) + ' <small>' + ct[top(ct, 1)[0]] + '</small>' : "—", top(ct, 5).length ? top(ct, 5).map(function (k) { return '<span style="display:inline-flex;align-items:center;gap:4px;margin:2px 10px 2px 0">' + M.ico(k, 16) + esc(TN[k]) + ' <b>' + ct[k] + '</b></span>'; }).join("") : 'Sin hechos en este período y lugar.', "");
-    h += tarjeta("#0b7285", "clock", "Último hecho", ul ? ahora(ul.t1) : "—", ul ? '<b>' + esc(ul.titulo.slice(0, 110)) + '</b><br>' + esc(ul.lug) : 'Sin hechos.', "");
+    h += tarjeta("#0b7285", "clock", "Último hecho", ul ? (S.viene(ul.t0, ul.t1) ? "desde el " + S.diaMes(ul.t0) : ahora(ul.t1)) : "—", ul ? '<b>' + esc(ul.titulo.slice(0, 110)) + '</b><br>' + esc(ul.lug) : 'Sin hechos.', "");
     h += tarjeta(c2 === L.length && L.length ? "#2e9e5b" : "#e08a00", "check", "Corroboración", fmt(c2) + ' <small>de ' + fmt(L.length) + ' con confianza alta o media</small>', L.length - c2 ? (L.length - c2) + ' hecho(s) con confianza baja: una sola fuente por ahora, sin otro medio ni fuente oficial que lo respalde.' : 'Todos con confianza alta o media.', '<div class="nota" style="margin-top:4px">' + esc(TRI.regla) + '</div>');
     $("tPul").innerHTML = h;
   }
@@ -76,7 +76,7 @@ var TEC = (function () {
     var pos = {}, F = [];
     lista().forEach(function (h) {
       if (h.lat == null) return; var key = h.lat.toFixed(2) + "|" + h.lon.toFixed(2), i = pos[key] = (pos[key] || 0) + 1, a = i * 2.4, r = i === 1 ? 0 : .035 + .012 * Math.floor(i / 6);
-      F.push({type: "Feature", geometry: {type: "Point", coordinates: [h.lon + r * Math.cos(a), h.lat + r * Math.sin(a)]}, properties: {id: h.id, k: h.k, s: h.s, h: Math.round((NOW - h.t1) / 36e5), t: h.titulo.slice(0, 120), l: h.lug, fa: h.fa, he: h.he, nm: h.nm, ago: ahora(h.t1), tn: TN[h.k]}});
+      F.push({type: "Feature", geometry: {type: "Point", coordinates: [h.lon + r * Math.cos(a), h.lat + r * Math.sin(a)]}, properties: {id: h.id, k: h.k, s: h.s, h: Math.round((NOW - h.t1) / 36e5), t: h.titulo.slice(0, 120), l: h.lug, fa: h.fa, he: h.he, nm: h.nm, ago: S.cuando(h.t0, h.t1), tn: TN[h.k]}});
     });
     return M.fc(F);
   }
@@ -143,7 +143,7 @@ var TEC = (function () {
     var el = $("tDet"); if (!el) return;
     var h = SEL && SEL.id ? HE.filter(function (x) { return x.id === SEL.id; })[0] : null;
     if (h) {
-      el.innerHTML = '<div class="xc gfi"><div class="gfi-h"><div style="display:flex;gap:10px;align-items:center">' + M.ico(h.k, 34) + '<div><h3>' + esc(TN[h.k]) + '</h3><div class="nota">' + esc(h.lug) + ' · ' + fch(h.t0) + ' · ' + ahora(h.t1) + '</div></div></div></div>' +
+      el.innerHTML = '<div class="xc gfi"><div class="gfi-h"><div style="display:flex;gap:10px;align-items:center">' + M.ico(h.k, 34) + '<div><h3>' + esc(TN[h.k]) + '</h3><div class="nota">' + esc(h.lug) + ' · ' + fch(h.t0) + ' · ' + (S.viene(h.t0, h.t1) ? "última nota " : "") + ahora(h.t1) + '</div></div></div></div>' +
         '<p style="margin:8px 0"><b>' + esc(h.titulo) + '</b></p><div class="gpars">' + dato("Fallecidos", h.fa ? h.fa : "ninguno informado") + dato("Heridos", h.he ? h.he : "ninguno informado") + dato("Confianza", (h.nc || "Baja") + " · " + h.fi + (h.fi === 1 ? " fuente independiente" : " fuentes independientes")) + dato("Medios", h.nm) + dato("Notas agrupadas", h.n) + '</div>' +
         '<div class="gsec">Notas</div>' + h.enl.map(function (e) { return '<div class="nota" style="margin:4px 0"><a href="' + esc(S.urlOk(e.u)) + '" target="_blank" rel="noopener">' + esc(e.t.slice(0, 110)) + '</a> · ' + esc(e.f || "") + '</div>'; }).join("") +
         '<div class="nota" style="margin-top:8px">' + chip(h.fi >= 2 ? "Respaldado por " + h.fi + " fuentes independientes" : "Una sola fuente por ahora", h.fi >= 2 ? TRI.texto.Alta : TRI.texto.Media) + ' Cifras tomadas de los titulares; la prensa puede variar. <b>Ubicación = ' + (h.m ? 'centro del municipio mencionado' : 'departamento mencionado') + ', no el punto exacto:</b> por eso no se calcula población expuesta.</div></div>';

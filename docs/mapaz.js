@@ -151,7 +151,7 @@ var MAPAZ = (function () {
   /* capa de la superficie (se dibuja bajo los contornos); evitar = capas del módulo que tienen su propia ventanita al pasar el cursor */
   function capaMalla(map, evitar) {
     if (map.getSource("pgi")) return;
-    var pp = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 12, maxWidth: "270px"}), otras = ["inf-s", "inf-s2", "inf-s1", "inf-e", "inf-p"].concat(evitar || []), rq = 0, ev = null;
+    var pp = new maplibregl.Popup({closeButton: false, closeOnClick: false, offset: 12, maxWidth: "270px"}), otras = ["inf-s", "inf-s2", "inf-s1", "inf-e", "inf-p", "hx-c"].concat(evitar || []), rq = 0, ev = null;
     function pon() {
       if (map.getSource("pgi") || !MG) return;
       var S = superficie(); if (!S) return;

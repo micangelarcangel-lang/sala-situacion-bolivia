@@ -253,12 +253,12 @@
       var cp = (D.focos_complejos && D.focos_complejos.complejos) || [];
       $("mvK").innerHTML = kpi("Eventos en curso", fe.length, "últimas " + NOM[H], "#2a7fd1", "list") + kpi("Sismos", fs.length, mx ? "el mayor: M " + mx.toFixed(1) : "ninguno en esta ventana", "#d7263d", "pulse") +
         kpi("Complejos de focos de calor", cp.length, "grupos de detecciones vecinas (NASA FIRMS)", "#f26a1b", "fire") + kpi("Avisos del SENAMHI", (D.avisos || []).length, "vigentes, por municipio", "#c98a00", "shield");
-      var L = fe.map(function (f) { var p = f.properties; return {t: p.t, l: p.l, ts: p.ts, id: p.id, cat: p.c, pr: p.pr, d: cifras(p), col: S.COLCAT[p.c] || "#9aa7bd", c: f.geometry.coordinates}; })
+      var L = fe.map(function (f) { var p = f.properties; return {t: p.t, l: p.l, ts: p.ts, ini: p.ini, id: p.id, cat: p.c, pr: p.pr, d: cifras(p), col: S.COLCAT[p.c] || "#9aa7bd", c: f.geometry.coordinates}; })
         .concat(fs.map(function (f) { var p = f.properties; return {t: "Sismo M " + (+p.mag).toFixed(1), l: p.l, ts: p.ts, id: p.id, cat: +p.mag >= 4 ? "geológica" : "sismo menor", pr: +p.mag * 10, d: "", col: "#d7263d", c: f.geometry.coordinates}; }))
         .sort(function (a, b) { return grupo(a) - grupo(b) || b.pr - a.pr || b.ts - a.ts; });
       $("mvN").textContent = !listo ? "Cargando…" : L.length ? L.length + " en esta ventana · primero los naturales, por gravedad" : "Ningún evento en esta ventana";
       $("mvLista").innerHTML = L.slice(0, 60).map(function (x) {
-        return '<li><button type="button" class="mv-r" data-lon="' + x.c[0] + '" data-lat="' + x.c[1] + '" data-id="' + S.esc(x.id) + '"><i style="background:' + x.col + '"></i><span class="t">' + S.esc(x.t) + '</span>' + (x.d ? '<span class="d">' + x.d + '</span>' : "") + '<span class="s">' + S.esc(x.l) + (x.l ? " · " : "") + X.ago(x.ts) + '</span></button></li>';
+        return '<li><button type="button" class="mv-r" data-lon="' + x.c[0] + '" data-lat="' + x.c[1] + '" data-id="' + S.esc(x.id) + '"><i style="background:' + x.col + '"></i><span class="t">' + S.esc(x.t) + '</span>' + (x.d ? '<span class="d">' + x.d + '</span>' : "") + '<span class="s">' + S.esc(x.l) + (x.l ? " · " : "") + (S.viene(x.ini, x.ts) ? "desde el " + S.diaMes(x.ini) + " · última nota " : "") + X.ago(x.ts) + '</span></button></li>';
       }).join("") || '<li class="vacio">Pruebe una ventana más larga: 3 o 7 días.</li>';
     }
     sel.onclick = function (e) {
@@ -278,7 +278,7 @@
     Promise.all([pide("hechos.json"), pide("expedientes_indice.json").catch(function () { return {}; })]).then(function (x) {
       EXP = x[1] || {}; listo = true;
       evs = (x[0].hechos || []).filter(function (h) { return h.la != null && h.lo != null; }).map(function (h) {
-        return {type: "Feature", properties: {t: h.ti, c: h.t, id: h.id, l: h.lu || "", ts: h.tu || h.ts, pr: h.pr || 0, fal: h.fal || 0, her: h.her || 0, fam: h.fam || 0, m: h.m || 0}, geometry: {type: "Point", coordinates: [h.lo, h.la]}};
+        return {type: "Feature", properties: {t: h.ti, c: h.t, id: h.id, l: h.lu || "", ts: h.tu || h.ts, ini: h.ts, pr: h.pr || 0, fal: h.fal || 0, her: h.her || 0, fam: h.fam || 0, m: h.m || 0}, geometry: {type: "Point", coordinates: [h.lo, h.la]}};
       });
       pinta();
     }).catch(function () { listo = true; evs = []; pinta(); $("mvN").textContent = "No se pudieron leer los hechos; recargue la página."; });

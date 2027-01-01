@@ -11,6 +11,11 @@ var SALA = (function () {
     catch (e) { return new Date(ms).toISOString(); }
   }
   function diaKey(ms) { try { return new Date(ms).toLocaleDateString("en-CA", {timeZone: "America/La_Paz"}); } catch (e) { return new Date(ms).toISOString().slice(0, 10); } }
+  /* Cuándo es un hecho. La hora de la última nota que lo menciona no es la del hecho: si viene de antes, se dice desde cuándo. */
+  function diaMes(ms) { try { return new Date(ms).toLocaleDateString("es-BO", {day: "numeric", month: "short", timeZone: "America/La_Paz"}).replace(".", ""); } catch (e) { return new Date(ms).toISOString().slice(5, 10); } }
+  function hace(ms) { var h = (Date.now() - ms) / 36e5; return h < 1 ? "hace menos de 1 h" : h < 48 ? "hace " + Math.round(h) + " h" : "hace " + Math.round(h / 24) + " días"; }
+  function viene(ini, ult) { return !!ini && (ult || ini) - ini > 20 * 36e5; }
+  function cuando(ini, ult) { return viene(ini, ult) ? "desde el " + diaMes(ini) + " · última nota " + hace(ult) : hace(ult || ini); }
   function badgeNivel(e) {
     if (e.nivel === null || e.nivel === undefined) return '<span class="badge bn">Sin nivel</span>';
     return '<span class="badge b' + e.nivel + '">' + NIVTXT[e.nivel] + '</span>';
@@ -152,6 +157,6 @@ var SALA = (function () {
         return '<li style="margin:5px 0"><a href="expediente.html?id=' + encodeURIComponent(e.id) + '">' + esc(e.titulo_informe || e.titulo) + '</a> <span class="nota">' + esc((e.deps || []).join(", ")) + " · " + fecha(e.ultima, true) + "</span></li>"; }).join("") + "</ul>";
     }).catch(function () { return ""; });
   }
-  return {coincide: coincide, informesIA: informesIA, DEPS: DEPS, CAT: CAT, COLCAT: COLCAT, ORIGEN: ORIGEN, NIVTXT: NIVTXT, esc: esc, fecha: fecha, diaKey: diaKey, badgeNivel: badgeNivel, badgeOrigen: badgeOrigen, urlOk: urlOk, cargar: cargar,
+  return {coincide: coincide, informesIA: informesIA, DEPS: DEPS, CAT: CAT, COLCAT: COLCAT, ORIGEN: ORIGEN, NIVTXT: NIVTXT, esc: esc, fecha: fecha, diaKey: diaKey, diaMes: diaMes, viene: viene, cuando: cuando, badgeNivel: badgeNivel, badgeOrigen: badgeOrigen, urlOk: urlOk, cargar: cargar,
     mapaSVG: mapaSVG, barrasH: barrasH, serieDiaria: serieDiaria, leyenda: leyenda, descargar: descargar, csv: csv, URL_PEDIR: URL_PEDIR, TRI: TRI};
 })();

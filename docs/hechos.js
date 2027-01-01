@@ -13,7 +13,6 @@ var HECHOS = (function () {
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; }); }
   function dec(t) { var x = document.createElement("textarea"); x.innerHTML = String(t || ""); return x.value.replace(/ /g, " ").replace(/\s+/g, " ").trim(); }
   function hace(ms) { var h = (Date.now() - ms) / 36e5; return h < 1 ? "hace menos de 1 h" : h < 48 ? "hace " + Math.round(h) + " h" : "hace " + Math.round(h / 24) + " días"; }
-  function fch(ms) { try { return new Date(ms).toLocaleDateString("es-BO", {day: "2-digit", month: "short", timeZone: "America/La_Paz"}); } catch (e) { return ""; } }
   function fmt(n) { return Number(n).toLocaleString("es-BO"); }
   function chip(t, c, tit) { return '<span class="hx-chip" style="--c:' + c + '"' + (tit ? ' title="' + esc(tit) + '"' : "") + ">" + t + "</span>"; }
   function css() {
@@ -68,7 +67,7 @@ var HECHOS = (function () {
   function fila(h, i) {
     var u = h.u && /^https?:\/\//.test(h.u) ? ' <a class="hx-u" target="_blank" rel="noopener" href="' + esc(h.u) + '" title="Abrir la nota">nota ↗</a>' : "";
     return '<li class="hx-r" data-k="' + esc(h.k) + '"><span class="hx-ic">' + ico(h.ic, 26) + '</span><div class="hx-b"><div class="hx-t">' + esc(dec(h.ti)) + u + '</div>' +
-      '<div class="hx-m">' + esc(lugar(h)) + ' · ' + hace(h.tu) + (h.tu - h.ts > 36e5 * 20 ? " · activo desde " + fch(h.ts) : "") + '</div><div class="hx-c">' + chips(h) + '</div>' + difieren(h) + '</div>' +
+      '<div class="hx-m">' + esc(lugar(h)) + ' · ' + S.cuando(h.ts, h.tu) + '</div><div class="hx-c">' + chips(h) + '</div>' + difieren(h) + '</div>' +
       '<div class="hx-a">' + (EXP[h.id] ? '<a class="hx-exp" href="expediente.html?id=' + encodeURIComponent(EXP[h.id]) + '" title="Informe único del suceso, con la fuente de cada cifra">Ver informe</a>' : "") + (h.la != null && h.lu ? '<button type="button" class="hx-ver" data-k="' + esc(h.k) + '">Ver en el mapa</button>' : "") + '<a class="hx-mal" target="_blank" rel="noopener" href="' + esc(urlCorr(h)) + '" title="Si el tipo o el estado están mal, corríjalo: el modelo aprende">¿Mal clasificado?</a></div></li>';
   }
   function revisar() {
@@ -86,7 +85,7 @@ var HECHOS = (function () {
   function pastilla(h) {
     var c = TRI.texto[h.nc] || TRI.texto.Baja, im = impacto(h);
     return '<button type="button" class="hx-p" data-k="' + esc(h.k) + '" style="--c:' + c + '" title="' + esc(dec(h.ti) + " — confianza " + (h.nc || "Baja").toLowerCase()) + '"><span class="hx-ic">' + ico(h.ic, 24) + '</span><span class="hx-pt"><b>' + esc(h.lus && h.lus.length > 1 ? corto(h.lus[0]) + " y " + (h.lus.length - 1) + " más" : (h.lu || (h.d && h.d[0]) || "Bolivia")) + '</b><small>' +
-      hace(h.tu).replace("hace ", "") + (im.length ? " · " + esc(im[0]) : "") + "</small></span></button>";
+      (S.viene(h.ts, h.tu) ? "desde el " + S.diaMes(h.ts) : hace(h.tu).replace("hace ", "")) + (im.length ? " · " + esc(im[0]) : "") + "</small></span></button>";
   }
   function render() {
     var box = document.getElementById("hxBox"); if (!box || !DATA) return;
@@ -137,7 +136,7 @@ var HECHOS = (function () {
     arma(); leyendaMapa(); m.on("styledata", function () { if (!m.getLayer("hx-c")) arma(); });
     m.on("mousemove", "hx-c", function (e) {
       var h = porK(e.features[0].properties.k); if (!h) return; m.getCanvas().style.cursor = "pointer";
-      pop.setLngLat(e.features[0].geometry.coordinates).setHTML('<div class="hx-pop"><b>' + esc(dec(h.ti)) + "</b><div>" + esc(lugar(h)) + " · " + hace(h.tu) + '</div><div class="hx-c">' + chips(h) + "</div>" + (h.cx ? "<div>Las cifras no coinciden entre fuentes: vea el detalle.</div>" : "") + "</div>").addTo(m);
+      pop.setLngLat(e.features[0].geometry.coordinates).setHTML('<div class="hx-pop"><b>' + esc(dec(h.ti)) + "</b><div>" + esc(lugar(h)) + " · " + S.cuando(h.ts, h.tu) + '</div><div class="hx-c">' + chips(h) + "</div>" + (h.cx ? "<div>Las cifras no coinciden entre fuentes: vea el detalle.</div>" : "") + "</div>").addTo(m);
     });
     m.on("mouseleave", "hx-c", function () { pop.remove(); m.getCanvas().style.cursor = ""; });
     m.on("click", "hx-c", function (e) { resalta(e.features[0].properties.k); });
