@@ -1,5 +1,25 @@
 [
  {
+  "hecho_id": "noticia:12xqm6w",
+  "fecha_hora_local": "2027-01-01 14:13",
+  "ts_ms": 1798827211000,
+  "titulo": "Diez personas murieron tras el embarrancamiento de un vehículo en la que viajaban músicos de 'Sabor Cumbiero' - Red Uno",
+  "tipo_amenaza": "antropogénica",
+  "nivel_num": 1,
+  "nivel_preliminar": "amarilla",
+  "fallecidos_max": 1,
+  "heridos_max": 0,
+  "cifras_discrepantes": "no",
+  "n_notas": 1,
+  "fuentes": "Red Uno",
+  "lat": "",
+  "lon": "",
+  "lugar": "",
+  "departamento": "",
+  "municipio": "",
+  "enlaces": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxOdmFNX1piTnh0LXFTbWJWd0xveUgzS3Fodmd3ZE1WTWVtNlRDV3V3T3RxZDRJOG9OOTVVNGdmb3F2U0djVnRVcFF6M0Y5UmNUS01BX3NmUEtvWUZjeDBIb2R3TXpabm1jbWRNREplX2JmcnBpRTdzZGs4d3lPQTdiZ1FPTEc5X3pISWlqWDRKdnczdS1CVTlaVy1GQ2RyNHpaZlNjZUFUVGFjZEVENnBiaGplZC1ZR000UnhQeHVzLVk5MXBsSjZmbE1HY2lnUWpCaGNsXzludWMwWV9tR2hGcDVjbTRqcHFCU1lGOE1B?oc=5"
+ },
+ {
   "hecho_id": "noticia:hig7u3",
   "fecha_hora_local": "2027-01-01 10:03",
   "ts_ms": 1798812208000,

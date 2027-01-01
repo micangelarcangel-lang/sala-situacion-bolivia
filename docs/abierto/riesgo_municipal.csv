@@ -1,340 +1,340 @@
 fecha,departamento,municipio,riesgo,amenaza,vulnerabilidad,falta_capacidad,nivel,indice_parcial
-2026-12-31,Beni,Baures,5.21,4.85,4.11,7.12,Medio,no
-2026-12-31,Beni,Exaltación,6.75,7.02,6.2,7.06,Alto,no
-2026-12-31,Beni,Guayaramerín,4.26,6.71,1.31,8.78,Medio,no
-2026-12-31,Beni,Huacaraje,3.26,1.65,2.58,8.15,Bajo,no
-2026-12-31,Beni,Loreto,6.47,7.7,6.16,5.71,Alto,no
-2026-12-31,Beni,Magdalena,3.68,3.65,2.47,5.53,Bajo,no
-2026-12-31,Beni,Puerto Menor de Rurrenabaque,5.68,8.93,3.28,6.25,Medio,no
-2026-12-31,Beni,Puerto Siles,4.39,3.58,2.53,9.32,Medio,no
-2026-12-31,Beni,Reyes,6.05,9.53,5.38,4.32,Alto,no
-2026-12-31,Beni,Riberalta,5.27,8.7,3.08,5.45,Medio,no
-2026-12-31,Beni,San Andrés,6.08,7.28,5.6,5.52,Alto,no
-2026-12-31,Beni,San Borja,7.36,7.44,6.99,7.68,Alto,no
-2026-12-31,Beni,San Ignacio,6.33,8.53,5.54,5.38,Alto,no
-2026-12-31,Beni,San Javier,6.66,8.37,5.77,6.13,Alto,no
-2026-12-31,Beni,San Joaquín,4.46,5.82,2.09,7.31,Medio,no
-2026-12-31,Beni,San Ramón,5.16,5.89,2.71,8.6,Medio,no
-2026-12-31,Beni,Santa Ana,5.73,7.99,5.2,4.53,Medio,no
-2026-12-31,Beni,Santa Rosa,5.37,6.71,3.27,7.06,Medio,no
-2026-12-31,Beni,Trinidad,2.96,8.77,1.55,1.9,Bajo,no
-2026-12-31,Chuquisaca,Alcalá,4.55,3.57,3.93,6.72,Medio,no
-2026-12-31,Chuquisaca,Azurduy,6.05,5.02,8.15,5.42,Alto,no
-2026-12-31,Chuquisaca,Camargo,5.23,6.77,4.77,4.44,Medio,no
-2026-12-31,Chuquisaca,Culpina,5.66,5.02,7.45,4.85,Medio,no
-2026-12-31,Chuquisaca,El Villar,4.69,3.42,5.56,5.43,Medio,no
-2026-12-31,Chuquisaca,Huacareta,5.06,4.62,5.48,5.12,Medio,no
-2026-12-31,Chuquisaca,Huacaya,4.51,3.42,3.49,7.69,Medio,no
-2026-12-31,Chuquisaca,Incahuasi,5.77,3.42,8.07,6.97,Medio,no
-2026-12-31,Chuquisaca,Las Carreras,5.44,5.02,4.68,6.87,Medio,no
-2026-12-31,Chuquisaca,Macharetí,6.2,7.57,3.65,8.63,Alto,no
-2026-12-31,Chuquisaca,Mojocoya,3.32,1.31,5.36,5.21,Bajo,no
-2026-12-31,Chuquisaca,Monteagudo,5.34,7.68,3.65,5.43,Medio,no
-2026-12-31,Chuquisaca,Padilla,3.85,2.45,5.16,4.5,Bajo,no
-2026-12-31,Chuquisaca,Poroma,6.06,5.28,9.3,4.53,Alto,no
-2026-12-31,Chuquisaca,Presto,4.48,2.69,7.72,4.34,Medio,no
-2026-12-31,Chuquisaca,San Lucas,6.72,5.7,7.77,6.85,Alto,no
-2026-12-31,Chuquisaca,Sopachui,3.91,2.69,7.02,3.16,Bajo,no
-2026-12-31,Chuquisaca,Sucre,3.1,9.05,1.88,1.75,Bajo,no
-2026-12-31,Chuquisaca,Tarabuco,4.41,3.17,7.92,3.41,Medio,no
-2026-12-31,Chuquisaca,Tarvita,6.49,6.25,7.44,5.88,Alto,no
-2026-12-31,Chuquisaca,Tomina,3.07,1.98,5.12,2.86,Bajo,no
-2026-12-31,Chuquisaca,Villa Abecia,5.16,4.22,4.64,7.04,Medio,no
-2026-12-31,Chuquisaca,Villa Charcas,4.09,1.31,7.82,6.66,Medio,no
-2026-12-31,Chuquisaca,Villa Ricardo Mugia - Icla,4.82,3.42,6.85,4.77,Medio,no
-2026-12-31,Chuquisaca,Villa Serrano,3.45,1.65,5.4,4.61,Bajo,no
-2026-12-31,Chuquisaca,Villa Vaca Guzmán,5.56,6.52,4.57,5.79,Medio,no
-2026-12-31,Chuquisaca,Yamparáez,5.14,4.48,6.75,4.49,Medio,no
-2026-12-31,Chuquisaca,Yotala,3.97,4.14,3.92,3.85,Bajo,no
-2026-12-31,Chuquisaca,Zudañez,4.35,4.14,5.82,3.41,Medio,no
-2026-12-31,Cochabamba,Aiquile,5.72,6.57,6.42,4.43,Medio,no
-2026-12-31,Cochabamba,Alalay,3.8,1.31,9.18,4.58,Bajo,no
-2026-12-31,Cochabamba,Anzaldo,4.03,2.37,8.41,3.29,Medio,no
-2026-12-31,Cochabamba,Arani,2.87,2.37,3.68,2.71,Bajo,no
-2026-12-31,Cochabamba,Arbieto,3.03,1.31,6.41,3.3,Bajo,no
-2026-12-31,Cochabamba,Arque,6.23,6.39,9,4.2,Alto,no
-2026-12-31,Cochabamba,Ayopaya,5.48,4.94,8.82,3.78,Medio,no
-2026-12-31,Cochabamba,Bolivar,4.08,1.31,9.46,5.49,Medio,no
-2026-12-31,Cochabamba,Capinota,4.43,6.17,5.38,2.61,Medio,no
-2026-12-31,Cochabamba,Chimoré,4.95,8.59,4.5,3.15,Medio,no
-2026-12-31,Cochabamba,Cliza,2.6,5.44,1.57,2.05,Bajo,no
-2026-12-31,Cochabamba,Cocapata,6.2,4.78,8.98,5.56,Alto,no
-2026-12-31,Cochabamba,Cochabamba,2.38,9.14,1.48,1,Bajo,no
-2026-12-31,Cochabamba,Colcapirhua,2.02,5.84,0.61,2.31,Bajo,no
-2026-12-31,Cochabamba,Colomi,4.76,4.64,6.5,3.57,Medio,no
-2026-12-31,Cochabamba,Entre Ríos,5.3,5.82,4.96,5.15,Medio,no
-2026-12-31,Cochabamba,Mizque,5.44,6.17,6.82,3.83,Medio,no
-2026-12-31,Cochabamba,Morochata,5.88,5.34,8.89,4.27,Medio,no
-2026-12-31,Cochabamba,Omereque,4.48,4.14,4.45,4.89,Medio,no
-2026-12-31,Cochabamba,Pasorapa,3.95,2.69,4,5.73,Bajo,no
-2026-12-31,Cochabamba,Pocona,4.49,3.02,7,4.27,Medio,no
-2026-12-31,Cochabamba,Pojo,5.59,3.72,7.81,6.01,Medio,no
-2026-12-31,Cochabamba,Puerto Villarroel,4.88,8.53,4.93,2.76,Medio,no
-2026-12-31,Cochabamba,Punata,2.8,3.02,2.47,2.95,Bajo,no
-2026-12-31,Cochabamba,Quillacollo,2.61,5.28,1.45,2.33,Bajo,no
-2026-12-31,Cochabamba,Sacaba,3.03,5.68,2.01,2.43,Bajo,no
-2026-12-31,Cochabamba,Sacabamba,2.85,0.25,7.49,6.17,Bajo,no
-2026-12-31,Cochabamba,San Benito,2.56,2.69,2.41,2.58,Bajo,no
-2026-12-31,Cochabamba,Santivañez,3.05,1.98,4.16,3.43,Bajo,no
-2026-12-31,Cochabamba,Shinahota,4.26,6.22,4.53,2.75,Medio,no
-2026-12-31,Cochabamba,Sicaya,3.55,3.02,6.24,2.36,Bajo,no
-2026-12-31,Cochabamba,Sipesipe,4.04,5.64,4.07,2.88,Medio,no
-2026-12-31,Cochabamba,Tacachi,1.71,0.09,2.21,4.52,Muy bajo,no
-2026-12-31,Cochabamba,Tacopaya,5.76,5,8.75,4.38,Medio,no
-2026-12-31,Cochabamba,Tapacarí,5.67,4.64,9.52,4.12,Medio,no
-2026-12-31,Cochabamba,Tarata,3.65,3.89,4.73,2.63,Bajo,no
-2026-12-31,Cochabamba,Tiquipaya,2.12,4.14,1.11,2.09,Bajo,no
-2026-12-31,Cochabamba,Tiraque,3.34,1.65,6.87,3.27,Bajo,no
-2026-12-31,Cochabamba,Toco,3.74,2.37,4.42,4.97,Bajo,no
-2026-12-31,Cochabamba,Tolata,3.48,3.91,3.07,3.51,Bajo,no
-2026-12-31,Cochabamba,Totora,5.22,5.44,8.61,3.04,Medio,no
-2026-12-31,Cochabamba,Vacas,3.64,1.98,7.3,3.33,Bajo,no
-2026-12-31,Cochabamba,Vila Vila,5.06,2.51,9.34,5.53,Medio,no
-2026-12-31,Cochabamba,Villa Gualberto Villarroel,2.25,0.25,4.03,5.65,Bajo,no
-2026-12-31,Cochabamba,Villa Rivero,3.35,1.98,4.16,4.54,Bajo,no
-2026-12-31,Cochabamba,Villa Tunari,5.62,8.67,6,3.41,Medio,no
-2026-12-31,Cochabamba,Vinto,3.09,5.28,2.4,2.33,Bajo,no
-2026-12-31,La Paz,Achacachi,5.4,6.61,5.65,4.21,Medio,no
-2026-12-31,La Paz,Achocalla,2.51,1.31,4.69,2.58,Bajo,no
-2026-12-31,La Paz,Alto Beni,3.72,2.11,5.53,4.42,Bajo,no
-2026-12-31,La Paz,Apolo,7.8,7.34,7.68,8.43,Alto,no
-2026-12-31,La Paz,Aucapata,4.71,1.66,7.81,8.05,Medio,no
-2026-12-31,La Paz,Ayata,6.36,4.14,8.14,7.64,Alto,no
-2026-12-31,La Paz,Ayo Ayo,2.09,0.25,7.18,2.53,Bajo,no
-2026-12-31,La Paz,Batallas,4.33,3.42,6.18,3.85,Medio,no
-2026-12-31,La Paz,Cairoma,4.11,1.98,6.69,5.22,Medio,no
-2026-12-31,La Paz,Cajuata,3.65,1.65,4.65,6.34,Bajo,no
-2026-12-31,La Paz,Calacoto,6.48,6.1,7.13,6.26,Alto,no
-2026-12-31,La Paz,Calamarca,2.98,1.31,5.81,3.46,Bajo,no
-2026-12-31,La Paz,Caquiaviri,5.53,3.72,6.48,7.03,Medio,no
-2026-12-31,La Paz,Caranavi,4.88,6.32,4.57,4.02,Medio,no
-2026-12-31,La Paz,Catacora,5.55,3.89,5.08,8.66,Medio,no
-2026-12-31,La Paz,Chacarilla,6.52,4.9,7.7,7.34,Alto,no
-2026-12-31,La Paz,Charazani,4.65,1.65,7.99,7.61,Medio,no
-2026-12-31,La Paz,Charaña,4.39,1.98,6.34,6.73,Medio,no
-2026-12-31,La Paz,Chua Cocani,4.09,4.34,4.34,3.63,Medio,no
-2026-12-31,La Paz,Chulumani,4.42,5.42,3.46,4.62,Medio,no
-2026-12-31,La Paz,Chuma,6.85,5.68,7.37,7.69,Alto,no
-2026-12-31,La Paz,Collana,3.08,1.65,3.86,4.57,Bajo,no
-2026-12-31,La Paz,Colquencha,3.64,2.37,4,5.08,Bajo,no
-2026-12-31,La Paz,Colquiri,3.16,0.85,7.45,4.97,Bajo,no
-2026-12-31,La Paz,Comanche,3.98,1.98,6.89,4.61,Bajo,no
-2026-12-31,La Paz,Combaya,3.98,1.65,7.65,4.96,Bajo,no
-2026-12-31,La Paz,Copacabana,5.73,6.25,6.52,4.62,Medio,no
-2026-12-31,La Paz,Coripata,2.18,0.46,3.8,5.49,Bajo,no
-2026-12-31,La Paz,Corocoro,4.99,3.82,6.74,4.81,Medio,no
-2026-12-31,La Paz,Coroico,4.35,5.02,4.09,4.02,Medio,no
-2026-12-31,La Paz,Curva,5.28,1.98,8.49,8.75,Medio,no
-2026-12-31,La Paz,Desaguadero,1.73,0.25,4,2.61,Muy bajo,no
-2026-12-31,La Paz,El Alto,3.15,9.12,1.91,1.8,Bajo,no
-2026-12-31,La Paz,Escoma,5.22,2.37,8.15,7.34,Medio,no
-2026-12-31,La Paz,Guanay,4.61,6.45,4.11,3.7,Medio,no
-2026-12-31,La Paz,Huarina,3.45,2.37,5.64,3.07,Bajo,no
-2026-12-31,La Paz,Huatajata,1.63,0.25,2.11,4.09,Muy bajo,no
-2026-12-31,La Paz,Humanata,3.19,0.09,9.26,6.99,Bajo,no
-2026-12-31,La Paz,Ichoca,5.64,4.64,7.94,4.88,Medio,no
-2026-12-31,La Paz,Inquisivi,5.47,4.37,8.1,4.63,Medio,no
-2026-12-31,La Paz,Irupana,5.25,5.72,5.14,4.92,Medio,no
-2026-12-31,La Paz,Ixiamas,6.64,6.6,5.65,7.86,Alto,no
-2026-12-31,La Paz,Jesús de Machaka,3.88,1.98,5.25,5.63,Bajo,no
-2026-12-31,La Paz,La (Marka) San Andrés de Mach,4.65,2.37,6.96,6.1,Medio,no
-2026-12-31,La Paz,La Asunta,6.25,5.42,6.27,7.19,Alto,no
-2026-12-31,La Paz,Laja,4.3,3.72,6.29,3.39,Medio,no
-2026-12-31,La Paz,Luribay,5.7,6.77,6.12,4.47,Medio,no
-2026-12-31,La Paz,Malla,3.97,1.31,7.29,6.55,Bajo,no
-2026-12-31,La Paz,Mapiri,4.81,5.42,3.21,6.42,Medio,no
-2026-12-31,La Paz,Mecapaca,4.81,5.79,4.62,4.17,Medio,no
-2026-12-31,La Paz,Mocomoco,7.04,5.44,8.5,7.54,Alto,no
-2026-12-31,La Paz,Nazacara de Pacajes,4.15,1.65,6.83,6.33,Medio,no
-2026-12-31,La Paz,Nuestra Señora de La Paz,1.94,9.19,0.79,1,Muy bajo,no
-2026-12-31,La Paz,Palca,5.31,5.28,7.77,3.65,Medio,no
-2026-12-31,La Paz,Palos Blancos,5.54,6.52,4.81,5.42,Medio,no
-2026-12-31,La Paz,Papel Pampa,4.71,5.44,6.47,2.98,Medio,no
-2026-12-31,La Paz,Patacamaya,3.79,3.18,5.26,3.24,Bajo,no
-2026-12-31,La Paz,Pelechuco,5.82,4.14,5.74,8.28,Medio,no
-2026-12-31,La Paz,Pucarani,4.21,4.34,6.73,2.56,Medio,no
-2026-12-31,La Paz,Puerto Acosta,7.35,6.62,8.96,6.68,Alto,no
-2026-12-31,La Paz,Puerto Mayor de Carabuco,5.86,3.82,8.1,6.5,Medio,no
-2026-12-31,La Paz,Puerto Mayor de Guaqui,2.71,1.65,5.43,2.22,Bajo,no
-2026-12-31,La Paz,Puerto Pérez,4.07,3.02,7.77,2.87,Medio,no
-2026-12-31,La Paz,Quiabaya,4.65,1.65,7.96,7.63,Medio,no
-2026-12-31,La Paz,Quime,2.96,1.98,4.94,2.64,Bajo,no
-2026-12-31,La Paz,San Buenaventura,4.53,6.97,2.6,5.13,Medio,no
-2026-12-31,La Paz,San Pedro de Curahuara,5.6,4.71,6.49,5.75,Medio,no
-2026-12-31,La Paz,San Pedro de Tiquina,4.51,3.02,5.77,5.26,Medio,no
-2026-12-31,La Paz,Santiago de Callapa,5.32,2.78,8.86,6.09,Medio,no
-2026-12-31,La Paz,Santiago de Huata,2.07,0.09,4.98,3.54,Bajo,no
-2026-12-31,La Paz,Santiago de Machaca,5.31,3.02,5.99,8.27,Medio,no
-2026-12-31,La Paz,Sapahaqui,5.88,5.7,7.8,4.56,Medio,no
-2026-12-31,La Paz,Sicasica,4.24,4.77,5.97,2.68,Medio,no
-2026-12-31,La Paz,Sorata,5.88,5.02,6.85,5.91,Medio,no
-2026-12-31,La Paz,Tacacoma,3.97,1.31,6.42,7.45,Bajo,no
-2026-12-31,La Paz,Taraco,3.38,1.31,6.91,4.26,Bajo,no
-2026-12-31,La Paz,Teoponte,4.76,4.71,5.39,4.26,Medio,no
-2026-12-31,La Paz,Tiahuanacu,3.37,1.31,6.68,4.37,Bajo,no
-2026-12-31,La Paz,Tipuani,4.02,8.57,3.21,2.37,Medio,no
-2026-12-31,La Paz,Tito Yupanqui,3.79,1.31,7.34,5.66,Bajo,no
-2026-12-31,La Paz,Umala,4.99,4.14,6.4,4.68,Medio,no
-2026-12-31,La Paz,Viacha,3.58,6.48,2.79,2.55,Bajo,no
-2026-12-31,La Paz,Villa Ancoraimes,5.34,3.42,8.15,5.47,Medio,no
-2026-12-31,La Paz,Villa Libertad Licoma,2.11,0.09,4.09,4.61,Bajo,no
-2026-12-31,La Paz,Waldo Ballivian,2.15,0.25,3.81,5.25,Bajo,no
-2026-12-31,La Paz,Yaco,2.78,0.46,7.22,5.98,Bajo,no
-2026-12-31,La Paz,Yanacachi,2.82,3.42,2.76,2.37,Bajo,no
-2026-12-31,Oruro,Andamarca,4.22,5.11,5.89,2.5,Medio,no
-2026-12-31,Oruro,Antequera,3.08,1.98,3.23,4.56,Bajo,no
-2026-12-31,Oruro,Belén de Andamarca,2.84,1.31,3.82,4.6,Bajo,no
-2026-12-31,Oruro,Caracollo,5.12,6.32,4.99,4.26,Medio,no
-2026-12-31,Oruro,Carangas,2.6,0.46,5.09,6.87,Bajo,no
-2026-12-31,Oruro,Challapata,5.98,6.14,7.33,4.76,Medio,no
-2026-12-31,Oruro,Chipaya,5.16,4.14,5.29,6.29,Medio,no
-2026-12-31,Oruro,Choquecota,2.13,0.46,4.21,4.61,Bajo,no
-2026-12-31,Oruro,Coipasa,1.78,0.46,2.4,4.67,Muy bajo,no
-2026-12-31,Oruro,Corque,5.32,5.34,5.92,4.77,Medio,no
-2026-12-31,Oruro,Cruz de Machacamarca,2.76,0.85,3.81,6.49,Bajo,no
-2026-12-31,Oruro,Curahuara de Carangas,5.89,4.92,6.38,6.52,Medio,no
-2026-12-31,Oruro,El Choro,4.65,4.77,6.94,3.04,Medio,no
-2026-12-31,Oruro,Escara,2.95,1.31,4.18,4.7,Bajo,no
-2026-12-31,Oruro,Esmeralda,2.6,0.85,3.21,6.41,Bajo,no
-2026-12-31,Oruro,Eucaliptus,3.51,1.98,5.25,4.16,Bajo,no
-2026-12-31,Oruro,Huachacalla,1.82,0.46,1.7,7.1,Muy bajo,no
-2026-12-31,Oruro,Huanuni,2.64,4.62,1.34,2.95,Bajo,no
-2026-12-31,Oruro,Huayllamarca,4.24,1.65,6.08,7.57,Medio,no
-2026-12-31,Oruro,La Rivera,3.58,1.31,5.08,6.9,Bajo,no
-2026-12-31,Oruro,Machacamarca,3.23,3.89,2.36,3.65,Bajo,no
-2026-12-31,Oruro,Oruro,2.65,9.03,1.12,1.84,Bajo,no
-2026-12-31,Oruro,Pampa Aullagas,5.11,2.85,6.27,7.46,Medio,no
-2026-12-31,Oruro,Paria,4.66,5.19,6.77,2.87,Medio,no
-2026-12-31,Oruro,Pazña,3.98,3.42,4.8,3.85,Bajo,no
-2026-12-31,Oruro,Poopó,2.65,1.65,3.2,3.5,Bajo,no
-2026-12-31,Oruro,Sabaya,4.91,4.29,4.26,6.46,Medio,no
-2026-12-31,Oruro,Salinas de Garcí Mendoza,5.27,4.92,4.41,6.74,Medio,no
-2026-12-31,Oruro,Santiago de Huari,4.02,2.37,6.25,4.38,Medio,no
-2026-12-31,Oruro,Santuario de Quillacas,2.77,0.85,4.67,5.37,Bajo,no
-2026-12-31,Oruro,Todos Santos,3.36,2.37,2.29,6.98,Bajo,no
-2026-12-31,Oruro,Toledo,5.48,5.12,6.49,4.96,Medio,no
-2026-12-31,Oruro,Totora,4.09,1.65,6.63,6.27,Medio,no
-2026-12-31,Oruro,Turco,3.99,2.11,5.68,5.31,Bajo,no
-2026-12-31,Oruro,Yunguyo del Litoral,1.42,0.25,1.29,4.49,Muy bajo,no
-2026-12-31,Pando,Bella Flor,3.91,2.45,3.32,7.32,Bajo,no
-2026-12-31,Pando,Bolpebra,3.22,2.37,3.56,3.97,Bajo,no
-2026-12-31,Pando,Cobija,2.05,7.57,0.66,1.71,Bajo,no
-2026-12-31,Pando,Filadelfia,5.05,4.69,3.56,7.7,Medio,no
-2026-12-31,Pando,Ingavi,3.05,0.46,6.31,8.99,Bajo,no
-2026-12-31,Pando,Nueva Esperanza,3.38,0.89,4.65,9.32,Bajo,no
-2026-12-31,Pando,Porvenir,2.72,3.02,1.47,4.55,Bajo,no
-2026-12-31,Pando,Puerto Gonzalo Moreno,4.07,2.51,4.35,6.16,Medio,no
-2026-12-31,Pando,Puerto Rico,4.28,5.72,3.05,4.51,Medio,no
-2026-12-31,Pando,San Lorenzo,4.72,4.22,3.68,6.78,Medio,no
-2026-12-31,Pando,San Pedro,5.15,2.37,6.87,8.41,Medio,no
-2026-12-31,Pando,Santa Rosa,3.44,1.98,3.62,5.69,Bajo,no
-2026-12-31,Pando,Santos Mercado,3.99,1.31,5.28,9.15,Bajo,no
-2026-12-31,Pando,Sena,5.61,3.82,5.33,8.68,Medio,no
-2026-12-31,Pando,Villa Nueva,2.61,0.46,4.4,8.06,Bajo,no
-2026-12-31,Potosí,Acasio,2.68,0.09,8.46,4.57,Bajo,no
-2026-12-31,Potosí,Arampampa,2.11,0.09,9.03,2.09,Bajo,no
-2026-12-31,Potosí,Atocha,2.08,1.31,1.99,3.45,Bajo,no
-2026-12-31,Potosí,Betanzos,6.05,5.69,7.25,5.36,Alto,no
-2026-12-31,Potosí,"Caiza ""D""",4.68,3.49,4.39,6.71,Medio,no
-2026-12-31,Potosí,Caripuyo,3.74,0.89,9.22,6.39,Bajo,no
-2026-12-31,Potosí,Chaquí,5.22,3.42,7.55,5.51,Medio,no
-2026-12-31,Potosí,Chayanta,4.72,2.37,7.24,6.11,Medio,no
-2026-12-31,Potosí,Chuquihuta Ayllu Jucumani,3.65,0.85,8.56,6.67,Bajo,no
-2026-12-31,Potosí,Ckochas,3.87,0.85,9.29,7.36,Bajo,no
-2026-12-31,Potosí,"Colcha ""K""",3.16,4.85,1.47,4.44,Bajo,no
-2026-12-31,Potosí,Colquechaca,5.69,3.42,8.88,6.09,Medio,no
-2026-12-31,Potosí,Cotagaita,5.73,5.5,5.47,6.23,Medio,no
-2026-12-31,Potosí,Llallagua,3.4,3.42,3.54,3.25,Bajo,no
-2026-12-31,Potosí,Llica,3.32,2.45,2.25,6.66,Bajo,no
-2026-12-31,Potosí,Mojinete,2.62,0.46,4.25,8.46,Bajo,no
-2026-12-31,Potosí,Ocurí,5.69,2.69,9.64,7.12,Medio,no
-2026-12-31,Potosí,Pocoata,6.79,4.94,8.76,7.22,Alto,no
-2026-12-31,Potosí,Porco,2.95,2.37,2.35,4.61,Bajo,no
-2026-12-31,Potosí,Potosí,3.1,8.87,1.65,2.03,Bajo,no
-2026-12-31,Potosí,Puna,6.03,5.19,6.54,6.45,Alto,no
-2026-12-31,Potosí,Ravelo,5.97,3.49,9.19,6.62,Medio,no
-2026-12-31,Potosí,Sacaca,4.86,1.98,9.12,6.35,Medio,no
-2026-12-31,Potosí,San Agustín,3.09,2.51,1.99,5.92,Bajo,no
-2026-12-31,Potosí,San Antonio de Esmoruco,4.42,1.98,6.51,6.7,Medio,no
-2026-12-31,Potosí,San Pablo,5.75,5.57,5.44,6.26,Medio,no
-2026-12-31,Potosí,San Pedro,4.66,1.65,9.76,6.3,Medio,no
-2026-12-31,Potosí,San Pedro de Quemes,3.43,3.57,1.69,6.7,Bajo,no
-2026-12-31,Potosí,Tacobamba,6.13,4.48,9.84,5.24,Alto,no
-2026-12-31,Potosí,Tahua,3.71,2.46,3.48,5.95,Bajo,no
-2026-12-31,Potosí,Tinguipaya,6.26,3.91,9.57,6.56,Alto,no
-2026-12-31,Potosí,Tomave,5.14,4.22,6.11,5.28,Medio,no
-2026-12-31,Potosí,Toro Toro,5.26,2.78,9.05,5.78,Medio,no
-2026-12-31,Potosí,Tupiza,3.59,6.39,2.27,3.2,Bajo,no
-2026-12-31,Potosí,Uncía,4.34,3.02,6.38,4.23,Medio,no
-2026-12-31,Potosí,Urmiri,3.07,0.46,8.4,6.91,Bajo,no
-2026-12-31,Potosí,Uyuni,2.23,2.37,2.97,1.57,Bajo,no
-2026-12-31,Potosí,Villazón,3.95,5.57,2.73,4.07,Bajo,no
-2026-12-31,Potosí,Vitiche,5.34,4.14,5.72,6.42,Medio,no
-2026-12-31,Potosí,Yocalla,3.93,3.02,5.54,3.64,Bajo,no
-2026-12-31,Santa Cruz,Ascención de Guarayos,5.72,7.28,4.97,5.17,Medio,no
-2026-12-31,Santa Cruz,Boyuibe,4.96,4.92,3.09,8,Medio,no
-2026-12-31,Santa Cruz,Buena Vista,3.7,5.17,2.79,3.52,Bajo,no
-2026-12-31,Santa Cruz,Cabezas,5.69,7.28,4.32,5.85,Medio,no
-2026-12-31,Santa Cruz,Camiri,3.24,7,1.13,4.29,Bajo,no
-2026-12-31,Santa Cruz,Charagua,5.95,9.05,4.18,5.57,Medio,no
-2026-12-31,Santa Cruz,Colpa Bélgica,2.56,3.26,1.55,3.33,Bajo,no
-2026-12-31,Santa Cruz,Comarapa,5.92,7.34,4.63,6.11,Medio,no
-2026-12-31,Santa Cruz,Concepción,6.87,6.71,5.8,8.34,Alto,no
-2026-12-31,Santa Cruz,Cotoca,2.61,3.65,1.86,2.63,Bajo,no
-2026-12-31,Santa Cruz,Cuatro Cañadas,4.31,3.65,3.51,6.27,Medio,no
-2026-12-31,Santa Cruz,Cuevo,3.38,4.34,1.65,5.4,Bajo,no
-2026-12-31,Santa Cruz,El Carmen Rivero Tórrez,3.22,1.05,3.42,9.3,Bajo,no
-2026-12-31,Santa Cruz,El Puente,6.9,6.71,5.8,8.43,Alto,no
-2026-12-31,Santa Cruz,El Torno,3.73,7.28,2.99,2.39,Bajo,no
-2026-12-31,Santa Cruz,Fernández Alonso,4.47,4.11,3.84,5.67,Medio,no
-2026-12-31,Santa Cruz,General Saavedra,3.6,3.65,3.07,4.18,Bajo,no
-2026-12-31,Santa Cruz,Gutiérrez,5.46,5.94,4.61,5.94,Medio,no
-2026-12-31,Santa Cruz,La Guardia,2.72,3.89,1.51,3.42,Bajo,no
-2026-12-31,Santa Cruz,Lagunillas,4.18,4.92,3.08,4.81,Medio,no
-2026-12-31,Santa Cruz,Mairana,2.4,0.85,4.45,3.64,Bajo,no
-2026-12-31,Santa Cruz,Mineros,4.11,6.52,2.37,4.51,Medio,no
-2026-12-31,Santa Cruz,Montero,2.61,7.7,1.16,2,Bajo,no
-2026-12-31,Santa Cruz,Moromoro,2.97,0.85,4.73,6.5,Bajo,no
-2026-12-31,Santa Cruz,Okinawa Uno,2.38,5.17,1.57,1.67,Bajo,no
-2026-12-31,Santa Cruz,Pailón,5.84,7.28,4,6.82,Medio,no
-2026-12-31,Santa Cruz,Pampa Grande,2.79,1.26,4.66,3.7,Bajo,no
-2026-12-31,Santa Cruz,Porongo,1.75,4.45,0.69,1.73,Muy bajo,no
-2026-12-31,Santa Cruz,Portachuelo,2.38,6.22,0.62,3.51,Bajo,no
-2026-12-31,Santa Cruz,Postrervalle,3.61,1.65,3.93,7.24,Bajo,no
-2026-12-31,Santa Cruz,Pucará,2.46,0.89,3.83,4.37,Bajo,no
-2026-12-31,Santa Cruz,Puerto Quijarro,1.42,0.46,1.12,5.05,Muy bajo,no
-2026-12-31,Santa Cruz,Puerto Suarez,3.06,3.82,0.91,8.22,Bajo,no
-2026-12-31,Santa Cruz,Quirusillas,2.38,0.85,2.59,6.15,Bajo,no
-2026-12-31,Santa Cruz,Roboré,3.31,4.45,1.43,5.69,Bajo,no
-2026-12-31,Santa Cruz,Saipina,4.71,3.98,4.13,6.37,Medio,no
-2026-12-31,Santa Cruz,Samaipata,2.69,2.05,3.01,3.16,Bajo,no
-2026-12-31,Santa Cruz,San Antonio de Lomerio,3.86,2.06,3.25,8.6,Bajo,no
-2026-12-31,Santa Cruz,San Carlos,3.68,3.65,3.17,4.29,Bajo,no
-2026-12-31,Santa Cruz,San Ignacio,5.77,7.42,4.94,5.25,Medio,no
-2026-12-31,Santa Cruz,San Javier,3.24,1.65,4.08,5.04,Bajo,no
-2026-12-31,Santa Cruz,San José,5.25,5.65,5.31,4.82,Medio,no
-2026-12-31,Santa Cruz,San Juan,3.19,4.11,2.38,3.32,Bajo,no
-2026-12-31,Santa Cruz,San Julián,5.47,7.7,3.71,5.73,Medio,no
-2026-12-31,Santa Cruz,San Matías,4.56,3.65,3.3,7.87,Medio,no
-2026-12-31,Santa Cruz,San Miguel,5.96,4.85,5.16,8.48,Medio,no
-2026-12-31,Santa Cruz,San Pedro,4.1,5.17,1.87,7.13,Medio,no
-2026-12-31,Santa Cruz,San Rafael,4.64,4.09,5.31,4.61,Medio,no
-2026-12-31,Santa Cruz,San Ramón,5.47,7.14,3.31,6.94,Medio,no
-2026-12-31,Santa Cruz,Santa Cruz de la Sierra,2.32,9.16,0.8,1.69,Bajo,no
-2026-12-31,Santa Cruz,Santa Rosa,5.99,7.14,3.99,7.53,Medio,no
-2026-12-31,Santa Cruz,Trigal,1.55,0.85,0.89,4.91,Muy bajo,no
-2026-12-31,Santa Cruz,Urubicha,4.99,4.78,3.32,7.83,Medio,no
-2026-12-31,Santa Cruz,Vallegrande,3.32,5.51,2.13,3.12,Bajo,no
-2026-12-31,Santa Cruz,Warnes,3.4,7.7,1.76,2.89,Bajo,no
-2026-12-31,Santa Cruz,Yapacaní,5.16,8.32,4.2,3.94,Medio,no
-2026-12-31,Tarija,Bermejo,3.61,8.81,1.7,3.15,Bajo,no
-2026-12-31,Tarija,Caraparí,4.08,7.42,2.37,3.85,Medio,no
-2026-12-31,Tarija,El Puente,3.45,3.42,4.23,2.84,Bajo,no
-2026-12-31,Tarija,Entre Ríos,4.34,7.57,4.33,2.49,Medio,no
-2026-12-31,Tarija,Padcaya,5.24,8.27,4.44,3.91,Medio,no
-2026-12-31,Tarija,San Lorenzo,3.69,6.41,3.8,2.05,Bajo,no
-2026-12-31,Tarija,Tarija,2.55,9.08,1.08,1.69,Bajo,no
-2026-12-31,Tarija,Uriondo,4.1,8.3,3.68,2.25,Medio,no
-2026-12-31,Tarija,Villa Montes,3.11,8.27,1.57,2.3,Bajo,no
-2026-12-31,Tarija,Yacuiba,3.66,9.76,2.1,2.39,Bajo,no
-2026-12-31,Tarija,Yunchará,4.59,4.77,5.17,3.93,Medio,no
+2027-01-01,Beni,Baures,5.22,4.85,4.11,7.14,Medio,no
+2027-01-01,Beni,Exaltación,6.75,7.02,6.2,7.07,Alto,no
+2027-01-01,Beni,Guayaramerín,4.26,6.71,1.31,8.78,Medio,no
+2027-01-01,Beni,Huacaraje,3.26,1.65,2.58,8.15,Bajo,no
+2027-01-01,Beni,Loreto,6.47,7.7,6.16,5.71,Alto,no
+2027-01-01,Beni,Magdalena,3.68,3.65,2.47,5.54,Bajo,no
+2027-01-01,Beni,Puerto Menor de Rurrenabaque,5.68,8.93,3.28,6.26,Medio,no
+2027-01-01,Beni,Puerto Siles,4.39,3.58,2.53,9.32,Medio,no
+2027-01-01,Beni,Reyes,6.04,9.53,5.38,4.3,Alto,no
+2027-01-01,Beni,Riberalta,5.26,8.7,3.08,5.44,Medio,no
+2027-01-01,Beni,San Andrés,6.09,7.28,5.6,5.54,Alto,no
+2027-01-01,Beni,San Borja,7.36,7.44,6.99,7.68,Alto,no
+2027-01-01,Beni,San Ignacio,6.02,7.33,5.54,5.39,Alto,no
+2027-01-01,Beni,San Javier,6.33,7.17,5.77,6.15,Alto,no
+2027-01-01,Beni,San Joaquín,4.46,5.82,2.09,7.31,Medio,no
+2027-01-01,Beni,San Ramón,5.16,5.89,2.71,8.6,Medio,no
+2027-01-01,Beni,Santa Ana,5.73,7.99,5.2,4.53,Medio,no
+2027-01-01,Beni,Santa Rosa,5.38,6.71,3.27,7.07,Medio,no
+2027-01-01,Beni,Trinidad,2.88,7.97,1.55,1.92,Bajo,no
+2027-01-01,Chuquisaca,Alcalá,4.55,3.57,3.93,6.72,Medio,no
+2027-01-01,Chuquisaca,Azurduy,6.04,5.02,8.15,5.38,Alto,no
+2027-01-01,Chuquisaca,Camargo,5.23,6.77,4.77,4.42,Medio,no
+2027-01-01,Chuquisaca,Culpina,5.65,5.02,7.45,4.81,Medio,no
+2027-01-01,Chuquisaca,El Villar,4.69,3.42,5.56,5.44,Medio,no
+2027-01-01,Chuquisaca,Huacareta,5.05,4.62,5.48,5.09,Medio,no
+2027-01-01,Chuquisaca,Huacaya,4.51,3.42,3.49,7.69,Medio,no
+2027-01-01,Chuquisaca,Incahuasi,5.77,3.42,8.07,6.96,Medio,no
+2027-01-01,Chuquisaca,Las Carreras,5.44,5.02,4.68,6.87,Medio,no
+2027-01-01,Chuquisaca,Macharetí,5.97,6.77,3.65,8.63,Medio,no
+2027-01-01,Chuquisaca,Mojocoya,3.32,1.31,5.36,5.22,Bajo,no
+2027-01-01,Chuquisaca,Monteagudo,5.33,7.68,3.65,5.41,Medio,no
+2027-01-01,Chuquisaca,Padilla,3.84,2.45,5.16,4.46,Bajo,no
+2027-01-01,Chuquisaca,Poroma,6.06,5.28,9.3,4.53,Alto,no
+2027-01-01,Chuquisaca,Presto,4.47,2.69,7.72,4.31,Medio,no
+2027-01-01,Chuquisaca,San Lucas,6.72,5.7,7.77,6.83,Alto,no
+2027-01-01,Chuquisaca,Sopachui,3.9,2.69,7.02,3.14,Bajo,no
+2027-01-01,Chuquisaca,Sucre,3.1,9.05,1.88,1.75,Bajo,no
+2027-01-01,Chuquisaca,Tarabuco,4.4,3.17,7.92,3.38,Medio,no
+2027-01-01,Chuquisaca,Tarvita,6.05,5.05,7.44,5.88,Alto,no
+2027-01-01,Chuquisaca,Tomina,3.07,1.98,5.12,2.84,Bajo,no
+2027-01-01,Chuquisaca,Villa Abecia,5.16,4.22,4.64,7.04,Medio,no
+2027-01-01,Chuquisaca,Villa Charcas,4.08,1.31,7.82,6.65,Medio,no
+2027-01-01,Chuquisaca,Villa Ricardo Mugia - Icla,4.82,3.42,6.85,4.78,Medio,no
+2027-01-01,Chuquisaca,Villa Serrano,3.44,1.65,5.4,4.58,Bajo,no
+2027-01-01,Chuquisaca,Villa Vaca Guzmán,5.57,6.52,4.57,5.8,Medio,no
+2027-01-01,Chuquisaca,Yamparáez,5.14,4.48,6.75,4.49,Medio,no
+2027-01-01,Chuquisaca,Yotala,3.96,4.14,3.92,3.84,Bajo,no
+2027-01-01,Chuquisaca,Zudañez,4.35,4.14,5.82,3.42,Medio,no
+2027-01-01,Cochabamba,Aiquile,5.34,5.37,6.42,4.42,Medio,no
+2027-01-01,Cochabamba,Alalay,3.8,1.31,9.18,4.57,Bajo,no
+2027-01-01,Cochabamba,Anzaldo,4.03,2.37,8.41,3.29,Medio,no
+2027-01-01,Cochabamba,Arani,2.87,2.37,3.68,2.72,Bajo,no
+2027-01-01,Cochabamba,Arbieto,3.03,1.31,6.41,3.31,Bajo,no
+2027-01-01,Cochabamba,Arque,6.23,6.39,9,4.19,Alto,no
+2027-01-01,Cochabamba,Ayopaya,5.47,4.94,8.82,3.76,Medio,no
+2027-01-01,Cochabamba,Bolivar,4.08,1.31,9.46,5.49,Medio,no
+2027-01-01,Cochabamba,Capinota,4.42,6.17,5.38,2.6,Medio,no
+2027-01-01,Cochabamba,Chimoré,4.64,6.99,4.5,3.19,Medio,no
+2027-01-01,Cochabamba,Cliza,2.6,5.44,1.57,2.04,Bajo,no
+2027-01-01,Cochabamba,Cocapata,4.63,1.98,8.98,5.56,Medio,no
+2027-01-01,Cochabamba,Cochabamba,2.39,9.14,1.48,1.01,Bajo,no
+2027-01-01,Cochabamba,Colcapirhua,2.02,5.84,0.61,2.32,Bajo,no
+2027-01-01,Cochabamba,Colomi,4.76,4.64,6.5,3.58,Medio,no
+2027-01-01,Cochabamba,Entre Ríos,4.9,4.62,4.96,5.15,Medio,no
+2027-01-01,Cochabamba,Mizque,5.44,6.17,6.82,3.82,Medio,no
+2027-01-01,Cochabamba,Morochata,5.88,5.34,8.89,4.27,Medio,no
+2027-01-01,Cochabamba,Omereque,4.48,4.14,4.45,4.89,Medio,no
+2027-01-01,Cochabamba,Pasorapa,3.95,2.69,4,5.73,Bajo,no
+2027-01-01,Cochabamba,Pocona,4.49,3.02,7,4.28,Medio,no
+2027-01-01,Cochabamba,Pojo,5.59,3.72,7.81,6.01,Medio,no
+2027-01-01,Cochabamba,Puerto Villarroel,4.64,7.33,4.93,2.77,Medio,no
+2027-01-01,Cochabamba,Punata,2.8,3.02,2.47,2.95,Bajo,no
+2027-01-01,Cochabamba,Quillacollo,2.61,5.28,1.45,2.33,Bajo,no
+2027-01-01,Cochabamba,Sacaba,3.03,5.68,2.01,2.43,Bajo,no
+2027-01-01,Cochabamba,Sacabamba,2.85,0.25,7.49,6.17,Bajo,no
+2027-01-01,Cochabamba,San Benito,2.56,2.69,2.41,2.59,Bajo,no
+2027-01-01,Cochabamba,Santivañez,3.05,1.98,4.16,3.43,Bajo,no
+2027-01-01,Cochabamba,Shinahota,3.5,3.42,4.53,2.76,Bajo,no
+2027-01-01,Cochabamba,Sicaya,3.54,3.02,6.24,2.35,Bajo,no
+2027-01-01,Cochabamba,Sipesipe,4.04,5.64,4.07,2.88,Medio,no
+2027-01-01,Cochabamba,Tacachi,1.71,0.09,2.21,4.52,Muy bajo,no
+2027-01-01,Cochabamba,Tacopaya,5.76,5,8.75,4.38,Medio,no
+2027-01-01,Cochabamba,Tapacarí,5.65,4.64,9.52,4.08,Medio,no
+2027-01-01,Cochabamba,Tarata,3.65,3.89,4.73,2.64,Bajo,no
+2027-01-01,Cochabamba,Tiquipaya,2.13,4.14,1.11,2.09,Bajo,no
+2027-01-01,Cochabamba,Tiraque,3.33,1.65,6.87,3.26,Bajo,no
+2027-01-01,Cochabamba,Toco,3.74,2.37,4.42,4.97,Bajo,no
+2027-01-01,Cochabamba,Tolata,3.49,3.91,3.07,3.53,Bajo,no
+2027-01-01,Cochabamba,Totora,5.22,5.44,8.61,3.04,Medio,no
+2027-01-01,Cochabamba,Vacas,3.62,1.98,7.3,3.29,Bajo,no
+2027-01-01,Cochabamba,Vila Vila,5.06,2.51,9.34,5.52,Medio,no
+2027-01-01,Cochabamba,Villa Gualberto Villarroel,2.25,0.25,4.03,5.65,Bajo,no
+2027-01-01,Cochabamba,Villa Rivero,3.35,1.98,4.16,4.54,Bajo,no
+2027-01-01,Cochabamba,Villa Tunari,5.36,7.47,6,3.43,Medio,no
+2027-01-01,Cochabamba,Vinto,3.09,5.28,2.4,2.34,Bajo,no
+2027-01-01,La Paz,Achacachi,5.4,6.61,5.65,4.21,Medio,no
+2027-01-01,La Paz,Achocalla,2.51,1.31,4.69,2.59,Bajo,no
+2027-01-01,La Paz,Alto Beni,3.72,2.11,5.53,4.42,Bajo,no
+2027-01-01,La Paz,Apolo,7.8,7.34,7.68,8.43,Alto,no
+2027-01-01,La Paz,Aucapata,4.71,1.66,7.81,8.05,Medio,no
+2027-01-01,La Paz,Ayata,6.36,4.14,8.14,7.65,Alto,no
+2027-01-01,La Paz,Ayo Ayo,2.09,0.25,7.18,2.53,Bajo,no
+2027-01-01,La Paz,Batallas,4.34,3.42,6.18,3.86,Medio,no
+2027-01-01,La Paz,Cairoma,4.11,1.98,6.69,5.23,Medio,no
+2027-01-01,La Paz,Cajuata,3.65,1.65,4.65,6.36,Bajo,no
+2027-01-01,La Paz,Calacoto,6.49,6.1,7.13,6.29,Alto,no
+2027-01-01,La Paz,Calamarca,3.7,2.51,5.81,3.46,Bajo,no
+2027-01-01,La Paz,Caquiaviri,5.53,3.72,6.48,7.03,Medio,no
+2027-01-01,La Paz,Caranavi,4.87,6.32,4.57,4.01,Medio,no
+2027-01-01,La Paz,Catacora,5.55,3.89,5.08,8.66,Medio,no
+2027-01-01,La Paz,Chacarilla,6.52,4.9,7.7,7.34,Alto,no
+2027-01-01,La Paz,Charazani,4.65,1.65,7.99,7.61,Medio,no
+2027-01-01,La Paz,Charaña,4.39,1.98,6.34,6.73,Medio,no
+2027-01-01,La Paz,Chua Cocani,4.09,4.34,4.34,3.63,Medio,no
+2027-01-01,La Paz,Chulumani,4.42,5.42,3.46,4.62,Medio,no
+2027-01-01,La Paz,Chuma,6.34,4.48,7.37,7.7,Alto,no
+2027-01-01,La Paz,Collana,3.08,1.65,3.86,4.56,Bajo,no
+2027-01-01,La Paz,Colquencha,3.64,2.37,4,5.08,Bajo,no
+2027-01-01,La Paz,Colquiri,3.16,0.85,7.45,4.98,Bajo,no
+2027-01-01,La Paz,Comanche,3.98,1.98,6.89,4.61,Bajo,no
+2027-01-01,La Paz,Combaya,3.98,1.65,7.65,4.96,Bajo,no
+2027-01-01,La Paz,Copacabana,5.74,6.25,6.52,4.64,Medio,no
+2027-01-01,La Paz,Coripata,2.18,0.46,3.8,5.49,Bajo,no
+2027-01-01,La Paz,Corocoro,4.99,3.82,6.74,4.83,Medio,no
+2027-01-01,La Paz,Coroico,4.36,5.02,4.09,4.02,Medio,no
+2027-01-01,La Paz,Curva,5.28,1.98,8.49,8.76,Medio,no
+2027-01-01,La Paz,Desaguadero,1.73,0.25,4,2.6,Muy bajo,no
+2027-01-01,La Paz,El Alto,3.15,9.12,1.91,1.8,Bajo,no
+2027-01-01,La Paz,Escoma,5.22,2.37,8.15,7.34,Medio,no
+2027-01-01,La Paz,Guanay,4.61,6.45,4.11,3.69,Medio,no
+2027-01-01,La Paz,Huarina,3.45,2.37,5.64,3.07,Bajo,no
+2027-01-01,La Paz,Huatajata,1.63,0.25,2.11,4.1,Muy bajo,no
+2027-01-01,La Paz,Humanata,3.19,0.09,9.26,6.99,Bajo,no
+2027-01-01,La Paz,Ichoca,5.64,4.64,7.94,4.88,Medio,no
+2027-01-01,La Paz,Inquisivi,5.47,4.37,8.1,4.63,Medio,no
+2027-01-01,La Paz,Irupana,5.26,5.72,5.14,4.94,Medio,no
+2027-01-01,La Paz,Ixiamas,6.65,6.6,5.65,7.89,Alto,no
+2027-01-01,La Paz,Jesús de Machaka,3.88,1.98,5.25,5.63,Bajo,no
+2027-01-01,La Paz,La (Marka) San Andrés de Mach,4.65,2.37,6.96,6.1,Medio,no
+2027-01-01,La Paz,La Asunta,6.25,5.42,6.27,7.19,Alto,no
+2027-01-01,La Paz,Laja,4.3,3.72,6.29,3.4,Medio,no
+2027-01-01,La Paz,Luribay,5.69,6.77,6.12,4.45,Medio,no
+2027-01-01,La Paz,Malla,3.97,1.31,7.29,6.55,Bajo,no
+2027-01-01,La Paz,Mapiri,4.81,5.42,3.21,6.42,Medio,no
+2027-01-01,La Paz,Mecapaca,4.81,5.79,4.62,4.17,Medio,no
+2027-01-01,La Paz,Mocomoco,7.04,5.44,8.5,7.54,Alto,no
+2027-01-01,La Paz,Nazacara de Pacajes,4.15,1.65,6.83,6.33,Medio,no
+2027-01-01,La Paz,Nuestra Señora de La Paz,1.94,9.19,0.79,1,Muy bajo,no
+2027-01-01,La Paz,Palca,5.31,5.28,7.77,3.66,Medio,no
+2027-01-01,La Paz,Palos Blancos,5.54,6.52,4.81,5.41,Medio,no
+2027-01-01,La Paz,Papel Pampa,4.47,4.64,6.47,2.98,Medio,no
+2027-01-01,La Paz,Patacamaya,3.78,3.18,5.26,3.24,Bajo,no
+2027-01-01,La Paz,Pelechuco,5.82,4.14,5.74,8.28,Medio,no
+2027-01-01,La Paz,Pucarani,4.22,4.34,6.73,2.57,Medio,no
+2027-01-01,La Paz,Puerto Acosta,7.35,6.62,8.96,6.68,Alto,no
+2027-01-01,La Paz,Puerto Mayor de Carabuco,5.86,3.82,8.1,6.5,Medio,no
+2027-01-01,La Paz,Puerto Mayor de Guaqui,2.71,1.65,5.43,2.23,Bajo,no
+2027-01-01,La Paz,Puerto Pérez,4.07,3.02,7.77,2.87,Medio,no
+2027-01-01,La Paz,Quiabaya,4.65,1.65,7.96,7.63,Medio,no
+2027-01-01,La Paz,Quime,2.95,1.98,4.94,2.63,Bajo,no
+2027-01-01,La Paz,San Buenaventura,4.53,6.97,2.6,5.13,Medio,no
+2027-01-01,La Paz,San Pedro de Curahuara,5.61,4.71,6.49,5.76,Medio,no
+2027-01-01,La Paz,San Pedro de Tiquina,4.51,3.02,5.77,5.27,Medio,no
+2027-01-01,La Paz,Santiago de Callapa,5.31,2.78,8.86,6.07,Medio,no
+2027-01-01,La Paz,Santiago de Huata,2.06,0.09,4.98,3.53,Bajo,no
+2027-01-01,La Paz,Santiago de Machaca,5.31,3.02,5.99,8.27,Medio,no
+2027-01-01,La Paz,Sapahaqui,5.88,5.7,7.8,4.57,Medio,no
+2027-01-01,La Paz,Sicasica,4.24,4.77,5.97,2.68,Medio,no
+2027-01-01,La Paz,Sorata,5.88,5.02,6.85,5.91,Medio,no
+2027-01-01,La Paz,Tacacoma,3.97,1.31,6.42,7.46,Bajo,no
+2027-01-01,La Paz,Taraco,3.38,1.31,6.91,4.26,Bajo,no
+2027-01-01,La Paz,Teoponte,4.77,4.71,5.39,4.27,Medio,no
+2027-01-01,La Paz,Tiahuanacu,3.37,1.31,6.68,4.37,Bajo,no
+2027-01-01,La Paz,Tipuani,4.02,8.57,3.21,2.37,Medio,no
+2027-01-01,La Paz,Tito Yupanqui,3.79,1.31,7.34,5.67,Bajo,no
+2027-01-01,La Paz,Umala,4.98,4.14,6.4,4.66,Medio,no
+2027-01-01,La Paz,Viacha,3.59,6.48,2.79,2.56,Bajo,no
+2027-01-01,La Paz,Villa Ancoraimes,5.34,3.42,8.15,5.47,Medio,no
+2027-01-01,La Paz,Villa Libertad Licoma,2.11,0.09,4.09,4.62,Bajo,no
+2027-01-01,La Paz,Waldo Ballivian,2.16,0.25,3.81,5.26,Bajo,no
+2027-01-01,La Paz,Yaco,2.79,0.46,7.22,6,Bajo,no
+2027-01-01,La Paz,Yanacachi,2.81,3.42,2.76,2.36,Bajo,no
+2027-01-01,Oruro,Andamarca,4.22,5.11,5.89,2.5,Medio,no
+2027-01-01,Oruro,Antequera,3.08,1.98,3.23,4.56,Bajo,no
+2027-01-01,Oruro,Belén de Andamarca,2.84,1.31,3.82,4.6,Bajo,no
+2027-01-01,Oruro,Caracollo,5.11,6.32,4.99,4.23,Medio,no
+2027-01-01,Oruro,Carangas,2.6,0.46,5.09,6.87,Bajo,no
+2027-01-01,Oruro,Challapata,5.98,6.14,7.33,4.76,Medio,no
+2027-01-01,Oruro,Chipaya,5.16,4.14,5.29,6.29,Medio,no
+2027-01-01,Oruro,Choquecota,2.13,0.46,4.21,4.6,Bajo,no
+2027-01-01,Oruro,Coipasa,1.78,0.46,2.4,4.67,Muy bajo,no
+2027-01-01,Oruro,Corque,5.33,5.34,5.92,4.78,Medio,no
+2027-01-01,Oruro,Cruz de Machacamarca,2.76,0.85,3.81,6.49,Bajo,no
+2027-01-01,Oruro,Curahuara de Carangas,5.89,4.92,6.38,6.52,Medio,no
+2027-01-01,Oruro,El Choro,4.65,4.77,6.94,3.03,Medio,no
+2027-01-01,Oruro,Escara,2.95,1.31,4.18,4.7,Bajo,no
+2027-01-01,Oruro,Esmeralda,2.6,0.85,3.21,6.41,Bajo,no
+2027-01-01,Oruro,Eucaliptus,3.51,1.98,5.25,4.15,Bajo,no
+2027-01-01,Oruro,Huachacalla,1.82,0.46,1.7,7.12,Muy bajo,no
+2027-01-01,Oruro,Huanuni,2.63,4.62,1.34,2.93,Bajo,no
+2027-01-01,Oruro,Huayllamarca,4.24,1.65,6.08,7.57,Medio,no
+2027-01-01,Oruro,La Rivera,3.58,1.31,5.08,6.9,Bajo,no
+2027-01-01,Oruro,Machacamarca,3.23,3.89,2.36,3.67,Bajo,no
+2027-01-01,Oruro,Oruro,2.64,9.03,1.12,1.83,Bajo,no
+2027-01-01,Oruro,Pampa Aullagas,5.11,2.85,6.27,7.46,Medio,no
+2027-01-01,Oruro,Paria,4.66,5.19,6.77,2.88,Medio,no
+2027-01-01,Oruro,Pazña,3.97,3.42,4.8,3.81,Bajo,no
+2027-01-01,Oruro,Poopó,3.17,2.85,3.2,3.49,Bajo,no
+2027-01-01,Oruro,Sabaya,4.91,4.29,4.26,6.48,Medio,no
+2027-01-01,Oruro,Salinas de Garcí Mendoza,5.27,4.92,4.41,6.75,Medio,no
+2027-01-01,Oruro,Santiago de Huari,4.02,2.37,6.25,4.37,Medio,no
+2027-01-01,Oruro,Santuario de Quillacas,2.78,0.85,4.67,5.4,Bajo,no
+2027-01-01,Oruro,Todos Santos,3.36,2.37,2.29,6.98,Bajo,no
+2027-01-01,Oruro,Toledo,5.48,5.12,6.49,4.96,Medio,no
+2027-01-01,Oruro,Totora,4.09,1.65,6.63,6.26,Medio,no
+2027-01-01,Oruro,Turco,3.99,2.11,5.68,5.32,Bajo,no
+2027-01-01,Oruro,Yunguyo del Litoral,1.42,0.25,1.29,4.49,Muy bajo,no
+2027-01-01,Pando,Bella Flor,3.91,2.45,3.32,7.32,Bajo,no
+2027-01-01,Pando,Bolpebra,3.22,2.37,3.56,3.97,Bajo,no
+2027-01-01,Pando,Cobija,2.06,7.57,0.66,1.73,Bajo,no
+2027-01-01,Pando,Filadelfia,5.05,4.69,3.56,7.7,Medio,no
+2027-01-01,Pando,Ingavi,3.05,0.46,6.31,8.99,Bajo,no
+2027-01-01,Pando,Nueva Esperanza,3.38,0.89,4.65,9.32,Bajo,no
+2027-01-01,Pando,Porvenir,2.72,3.02,1.47,4.55,Bajo,no
+2027-01-01,Pando,Puerto Gonzalo Moreno,3.84,2.11,4.35,6.17,Bajo,no
+2027-01-01,Pando,Puerto Rico,4.3,5.72,3.05,4.55,Medio,no
+2027-01-01,Pando,San Lorenzo,4.72,4.22,3.68,6.8,Medio,no
+2027-01-01,Pando,San Pedro,5.15,2.37,6.87,8.41,Medio,no
+2027-01-01,Pando,Santa Rosa,3.44,1.98,3.62,5.69,Bajo,no
+2027-01-01,Pando,Santos Mercado,3.99,1.31,5.28,9.15,Bajo,no
+2027-01-01,Pando,Sena,5.61,3.82,5.33,8.68,Medio,no
+2027-01-01,Pando,Villa Nueva,2.61,0.46,4.4,8.06,Bajo,no
+2027-01-01,Potosí,Acasio,2.68,0.09,8.46,4.56,Bajo,no
+2027-01-01,Potosí,Arampampa,2.11,0.09,9.03,2.08,Bajo,no
+2027-01-01,Potosí,Atocha,2.08,1.31,1.99,3.43,Bajo,no
+2027-01-01,Potosí,Betanzos,6.04,5.69,7.25,5.35,Alto,no
+2027-01-01,Potosí,"Caiza ""D""",4.68,3.49,4.39,6.71,Medio,no
+2027-01-01,Potosí,Caripuyo,3.74,0.89,9.22,6.39,Bajo,no
+2027-01-01,Potosí,Chaquí,5.22,3.42,7.55,5.5,Medio,no
+2027-01-01,Potosí,Chayanta,4.71,2.37,7.24,6.08,Medio,no
+2027-01-01,Potosí,Chuquihuta Ayllu Jucumani,3.65,0.85,8.56,6.67,Bajo,no
+2027-01-01,Potosí,Ckochas,3.87,0.85,9.29,7.36,Bajo,no
+2027-01-01,Potosí,"Colcha ""K""",3.16,4.85,1.47,4.43,Bajo,no
+2027-01-01,Potosí,Colquechaca,5.7,3.42,8.88,6.1,Medio,no
+2027-01-01,Potosí,Cotagaita,5.73,5.5,5.47,6.24,Medio,no
+2027-01-01,Potosí,Llallagua,3.4,3.42,3.54,3.25,Bajo,no
+2027-01-01,Potosí,Llica,3.32,2.45,2.25,6.66,Bajo,no
+2027-01-01,Potosí,Mojinete,2.62,0.46,4.25,8.46,Bajo,no
+2027-01-01,Potosí,Ocurí,5.69,2.69,9.64,7.12,Medio,no
+2027-01-01,Potosí,Pocoata,6.79,4.94,8.76,7.22,Alto,no
+2027-01-01,Potosí,Porco,2.95,2.37,2.35,4.62,Bajo,no
+2027-01-01,Potosí,Potosí,3.1,8.87,1.65,2.03,Bajo,no
+2027-01-01,Potosí,Puna,6.03,5.19,6.54,6.45,Alto,no
+2027-01-01,Potosí,Ravelo,5.97,3.49,9.19,6.62,Medio,no
+2027-01-01,Potosí,Sacaca,4.86,1.98,9.12,6.35,Medio,no
+2027-01-01,Potosí,San Agustín,3.09,2.51,1.99,5.92,Bajo,no
+2027-01-01,Potosí,San Antonio de Esmoruco,4.42,1.98,6.51,6.7,Medio,no
+2027-01-01,Potosí,San Pablo,5.75,5.57,5.44,6.26,Medio,no
+2027-01-01,Potosí,San Pedro,4.66,1.65,9.76,6.29,Medio,no
+2027-01-01,Potosí,San Pedro de Quemes,3.44,3.57,1.69,6.71,Bajo,no
+2027-01-01,Potosí,Tacobamba,6.13,4.48,9.84,5.24,Alto,no
+2027-01-01,Potosí,Tahua,3.71,2.46,3.48,5.95,Bajo,no
+2027-01-01,Potosí,Tinguipaya,6.26,3.91,9.57,6.56,Alto,no
+2027-01-01,Potosí,Tomave,5.14,4.22,6.11,5.28,Medio,no
+2027-01-01,Potosí,Toro Toro,5.26,2.78,9.05,5.77,Medio,no
+2027-01-01,Potosí,Tupiza,3.6,6.39,2.27,3.2,Bajo,no
+2027-01-01,Potosí,Uncía,4.33,3.02,6.38,4.23,Medio,no
+2027-01-01,Potosí,Urmiri,3.07,0.46,8.4,6.91,Bajo,no
+2027-01-01,Potosí,Uyuni,2.23,2.37,2.97,1.57,Bajo,no
+2027-01-01,Potosí,Villazón,3.96,5.57,2.73,4.07,Bajo,no
+2027-01-01,Potosí,Vitiche,5.34,4.14,5.72,6.42,Medio,no
+2027-01-01,Potosí,Yocalla,3.94,3.02,5.54,3.66,Bajo,no
+2027-01-01,Santa Cruz,Ascención de Guarayos,5.72,7.28,4.97,5.18,Medio,no
+2027-01-01,Santa Cruz,Boyuibe,4.96,4.92,3.09,8,Medio,no
+2027-01-01,Santa Cruz,Buena Vista,3.15,3.17,2.79,3.52,Bajo,no
+2027-01-01,Santa Cruz,Cabezas,5.69,7.28,4.32,5.87,Medio,no
+2027-01-01,Santa Cruz,Camiri,3.24,7,1.13,4.27,Bajo,no
+2027-01-01,Santa Cruz,Charagua,5.96,9.05,4.18,5.59,Medio,no
+2027-01-01,Santa Cruz,Colpa Bélgica,1.87,1.26,1.55,3.33,Muy bajo,no
+2027-01-01,Santa Cruz,Comarapa,5.58,6.14,4.63,6.11,Medio,no
+2027-01-01,Santa Cruz,Concepción,6.87,6.71,5.8,8.34,Alto,no
+2027-01-01,Santa Cruz,Cotoca,2.41,2.85,1.86,2.64,Bajo,no
+2027-01-01,Santa Cruz,Cuatro Cañadas,3.31,1.65,3.51,6.27,Bajo,no
+2027-01-01,Santa Cruz,Cuevo,3.38,4.34,1.65,5.4,Bajo,no
+2027-01-01,Santa Cruz,El Carmen Rivero Tórrez,3.22,1.05,3.42,9.3,Bajo,no
+2027-01-01,Santa Cruz,El Puente,6.9,6.71,5.8,8.43,Alto,no
+2027-01-01,Santa Cruz,El Torno,3.73,7.28,2.99,2.39,Bajo,no
+2027-01-01,Santa Cruz,Fernández Alonso,3.58,2.11,3.84,5.67,Bajo,no
+2027-01-01,Santa Cruz,General Saavedra,2.22,0.85,3.07,4.18,Bajo,no
+2027-01-01,Santa Cruz,Gutiérrez,5.46,5.94,4.61,5.95,Medio,no
+2027-01-01,Santa Cruz,La Guardia,2.72,3.89,1.51,3.42,Bajo,no
+2027-01-01,Santa Cruz,Lagunillas,4.18,4.92,3.08,4.82,Medio,no
+2027-01-01,Santa Cruz,Mairana,2.4,0.85,4.45,3.66,Bajo,no
+2027-01-01,Santa Cruz,Mineros,3.64,4.52,2.37,4.51,Bajo,no
+2027-01-01,Santa Cruz,Montero,2.52,6.9,1.16,2.01,Bajo,no
+2027-01-01,Santa Cruz,Moromoro,2.97,0.85,4.73,6.5,Bajo,no
+2027-01-01,Santa Cruz,Okinawa Uno,2.02,3.17,1.57,1.66,Bajo,no
+2027-01-01,Santa Cruz,Pailón,5.84,7.28,4,6.83,Medio,no
+2027-01-01,Santa Cruz,Pampa Grande,2.79,1.26,4.66,3.7,Bajo,no
+2027-01-01,Santa Cruz,Porongo,1.43,2.45,0.69,1.73,Muy bajo,no
+2027-01-01,Santa Cruz,Portachuelo,2.09,4.22,0.62,3.51,Bajo,no
+2027-01-01,Santa Cruz,Postrervalle,3.61,1.65,3.93,7.24,Bajo,no
+2027-01-01,Santa Cruz,Pucará,2.46,0.89,3.83,4.36,Bajo,no
+2027-01-01,Santa Cruz,Puerto Quijarro,1.41,0.46,1.12,5.04,Muy bajo,no
+2027-01-01,Santa Cruz,Puerto Suarez,3.26,4.62,0.91,8.22,Bajo,no
+2027-01-01,Santa Cruz,Quirusillas,2.38,0.85,2.59,6.15,Bajo,no
+2027-01-01,Santa Cruz,Roboré,3.31,4.45,1.43,5.69,Bajo,no
+2027-01-01,Santa Cruz,Saipina,4.71,3.98,4.13,6.37,Medio,no
+2027-01-01,Santa Cruz,Samaipata,2.01,0.85,3.01,3.16,Bajo,no
+2027-01-01,Santa Cruz,San Antonio de Lomerio,3.86,2.06,3.25,8.6,Bajo,no
+2027-01-01,Santa Cruz,San Carlos,2.82,1.65,3.17,4.28,Bajo,no
+2027-01-01,Santa Cruz,San Ignacio,5.78,7.42,4.94,5.27,Medio,no
+2027-01-01,Santa Cruz,San Javier,3.24,1.65,4.08,5.04,Bajo,no
+2027-01-01,Santa Cruz,San José,5.25,5.65,5.31,4.83,Medio,no
+2027-01-01,Santa Cruz,San Juan,2.97,3.31,2.38,3.33,Bajo,no
+2027-01-01,Santa Cruz,San Julián,5.47,7.7,3.71,5.72,Medio,no
+2027-01-01,Santa Cruz,San Matías,4.56,3.65,3.3,7.89,Medio,no
+2027-01-01,Santa Cruz,San Miguel,5.96,4.85,5.16,8.48,Medio,no
+2027-01-01,Santa Cruz,San Pedro,3.48,3.17,1.87,7.13,Bajo,no
+2027-01-01,Santa Cruz,San Rafael,4.64,4.09,5.31,4.61,Medio,no
+2027-01-01,Santa Cruz,San Ramón,5.15,5.94,3.31,6.95,Medio,no
+2027-01-01,Santa Cruz,Santa Cruz de la Sierra,2.32,9.16,0.8,1.7,Bajo,no
+2027-01-01,Santa Cruz,Santa Rosa,5.63,5.94,3.99,7.53,Medio,no
+2027-01-01,Santa Cruz,Trigal,1.55,0.85,0.89,4.91,Muy bajo,no
+2027-01-01,Santa Cruz,Urubicha,4.99,4.78,3.32,7.83,Medio,no
+2027-01-01,Santa Cruz,Vallegrande,3.32,5.51,2.13,3.12,Bajo,no
+2027-01-01,Santa Cruz,Warnes,3.22,6.5,1.76,2.9,Bajo,no
+2027-01-01,Santa Cruz,Yapacaní,5.17,8.32,4.2,3.95,Medio,no
+2027-01-01,Tarija,Bermejo,3.44,7.61,1.7,3.14,Bajo,no
+2027-01-01,Tarija,Caraparí,4.07,7.42,2.37,3.84,Medio,no
+2027-01-01,Tarija,El Puente,3.44,3.42,4.23,2.81,Bajo,no
+2027-01-01,Tarija,Entre Ríos,4.09,6.37,4.33,2.47,Medio,no
+2027-01-01,Tarija,Padcaya,4.86,6.67,4.44,3.88,Medio,no
+2027-01-01,Tarija,San Lorenzo,3.69,6.41,3.8,2.06,Bajo,no
+2027-01-01,Tarija,Tarija,2.55,9.08,1.08,1.68,Bajo,no
+2027-01-01,Tarija,Uriondo,3.56,5.5,3.68,2.22,Bajo,no
+2027-01-01,Tarija,Villa Montes,3.1,8.27,1.57,2.29,Bajo,no
+2027-01-01,Tarija,Yacuiba,3.66,9.76,2.1,2.39,Bajo,no
+2027-01-01,Tarija,Yunchará,4.58,4.77,5.17,3.89,Medio,no

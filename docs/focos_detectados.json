@@ -380,7 +380,11 @@
    "Santa Cruz": 45
   },
   "2027-01-01": {
-   "Santa Cruz": 28
+   "Santa Cruz": 35,
+   "Tarija": 2,
+   "Cochabamba": 2,
+   "La Paz": 1,
+   "Beni": 5
   }
  },
  "municipios": {
@@ -1086,17 +1090,23 @@
    "San Julián (Santa Cruz)": 1
   },
   "2027-01-01": {
-   "San Ignacio (Santa Cruz)": 14,
+   "San Ignacio (Santa Cruz)": 16,
    "Puerto Suarez (Santa Cruz)": 7,
-   "San Miguel (Santa Cruz)": 3,
+   "San Miguel (Santa Cruz)": 5,
+   "Exaltación (Beni)": 4,
+   "San Rafael (Santa Cruz)": 3,
    "San Matías (Santa Cruz)": 2,
-   "San Rafael (Santa Cruz)": 1,
-   "Charagua (Santa Cruz)": 1
+   "Yacuiba (Tarija)": 2,
+   "Cochabamba (Cochabamba)": 2,
+   "Charagua (Santa Cruz)": 1,
+   "El Carmen Rivero Tórrez (Santa Cruz)": 1,
+   "Sicasica (La Paz)": 1,
+   "San Ramón (Beni)": 1
   }
  },
- "actualizado": "2027-01-01T17:31:46.103402Z",
+ "actualizado": "2027-01-01T20:34:26.834614Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 705,
+ "detecciones_fuera_de_limites": 725,
  "slack_dia": "2027-01-01"
 }
