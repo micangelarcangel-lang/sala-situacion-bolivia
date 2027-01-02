@@ -1,12 +1,12 @@
 {
- "actualizado": "2027-01-02T06:07:45.976855Z",
- "dia": "2027-01-01",
+ "actualizado": "2027-01-02T09:11:42.754122Z",
+ "dia": "2027-01-02",
  "complejos": [
   {
-   "n": 14,
-   "frp_mw": 53.8,
-   "lat": -15.935,
-   "lon": -60.983,
+   "n": 13,
+   "frp_mw": 46.0,
+   "lat": -15.936,
+   "lon": -60.981,
    "departamento": "Santa Cruz",
    "municipio": "San Ignacio",
    "municipios": [
@@ -15,46 +15,10 @@
    "bbox": [
     -61.021,
     -15.944,
-    -60.975,
+    -60.973,
     -15.907
    ],
-   "id": "2027-01-01:1"
-  },
-  {
-   "n": 18,
-   "frp_mw": 43.3,
-   "lat": -17.271,
-   "lon": -58.458,
-   "departamento": "Santa Cruz",
-   "municipio": "San Matías",
-   "municipios": [
-    "San Matías"
-   ],
-   "bbox": [
-    -58.5,
-    -17.291,
-    -58.434,
-    -17.244
-   ],
-   "id": "2027-01-01:2"
-  },
-  {
-   "n": 12,
-   "frp_mw": 23.6,
-   "lat": -19.057,
-   "lon": -58.031,
-   "departamento": "Santa Cruz",
-   "municipio": "Puerto Suarez",
-   "municipios": [
-    "Puerto Suarez"
-   ],
-   "bbox": [
-    -58.034,
-    -19.061,
-    -58.026,
-    -19.053
-   ],
-   "id": "2027-01-01:3"
+   "id": "2027-01-02:1"
   }
  ]
 }
