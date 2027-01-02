@@ -363,7 +363,7 @@
    "Beni": 3
   },
   "2026-12-29": {
-   "Santa Cruz": 84,
+   "Santa Cruz": 83,
    "Pando": 1,
    "Tarija": 1,
    "Potosí": 1,
@@ -1049,7 +1049,7 @@
   "2026-12-29": {
    "Charagua (Santa Cruz)": 15,
    "San José (Santa Cruz)": 14,
-   "San Ignacio (Santa Cruz)": 12,
+   "San Ignacio (Santa Cruz)": 11,
    "San Julián (Santa Cruz)": 8,
    "Pailón (Santa Cruz)": 6,
    "San Rafael (Santa Cruz)": 6,
@@ -1104,9 +1104,9 @@
    "San Ramón (Beni)": 1
   }
  },
- "actualizado": "2027-01-01T23:47:41.867395Z",
+ "actualizado": "2027-01-02T03:02:08.929099Z",
  "fuente": "NASA FIRMS VIIRS_NOAA21_NRT",
  "aclaracion": "Detecciones térmicas del satélite VIIRS; incluyen quemas agrícolas y no equivalen a incendios confirmados.",
- "detecciones_fuera_de_limites": 725,
- "slack_dia": "2027-01-01"
+ "detecciones_fuera_de_limites": 535,
+ "slack_dia": "2027-01-02"
 }
