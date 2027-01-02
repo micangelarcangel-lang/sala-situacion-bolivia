@@ -1,7 +1,7 @@
 {
- "generado_local": "2027-01-01 22:47",
+ "generado_local": "2027-01-02 01:53",
  "zona_horaria": "America/La_Paz (UTC-4)",
- "registros_eventos": 1945,
+ "registros_eventos": 1946,
  "registros_hechos": 949,
  "alcance": "Solo hechos de Bolivia. Datos preliminares de fuentes abiertas, sin validación oficial.",
  "fuentes": [
@@ -17,5 +17,5 @@
   "Fallecidos y heridos son cifras de prensa, sin validar. En un hecho se toma el máximo reportado, no la suma.",
   "La ubicación puede ser aproximada (ver metodo_ubicacion)."
  ],
- "cita_sugerida": "Sala de Situación Bolivia – CCES. Base de eventos de amenazas (datos preliminares de fuentes abiertas). Consulta: 2027-01-01 22:47."
+ "cita_sugerida": "Sala de Situación Bolivia – CCES. Base de eventos de amenazas (datos preliminares de fuentes abiertas). Consulta: 2027-01-02 01:53."
 }
